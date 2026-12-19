@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VÉRTES | Minimalista Ruházat</title>
+    <title>Steve Store | Ruházat & Kiegészítők</title>
     <style>
         /* --- ALAPBEÁLLÍTÁSOK --- */
         * {
@@ -13,53 +13,62 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
             background-color: #ffffff;
-            color: #111111;
+            color: #1d1d1f;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            padding-top: 52px;
+            padding-top: 44px;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- APPLE/ZARA STÍLUSÚ FEJLÉC --- */
-        .site-header {
+        /* --- APPLE STÍLUSÚ FEJLÉC --- */
+        .apple-header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 52px;
-            background-color: rgba(255, 255, 255, 0.85);
+            height: 44px;
+            background-color: rgba(251, 251, 253, 0.8);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
             z-index: 1000;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
         .nav-container {
             width: 100%;
-            max-width: 1440px;
-            padding: 0 24px;
+            max-width: 1200px;
+            padding: 0 22px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 100%;
         }
 
         .brand-logo {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.18em;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
             text-decoration: none;
-            color: #000000;
-            text-transform: uppercase;
+            color: #1d1d1f;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+
+        .brand-logo:hover {
+            opacity: 1;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
+            align-items: center;
             gap: 28px;
         }
 
@@ -67,44 +76,127 @@
             background: none;
             border: none;
             font-family: inherit;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #555;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #1d1d1f;
+            opacity: 0.75;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: opacity 0.2s;
             padding: 4px 0;
         }
 
         .nav-links button:hover,
         .nav-links button.active {
-            color: #000000;
-            border-bottom: 1px solid #000000;
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
 
         .cart-btn {
             background: none;
             border: none;
             font-family: inherit;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 400;
             cursor: pointer;
-            color: #000000;
+            color: #1d1d1f;
+            opacity: 0.85;
             display: flex;
             align-items: center;
             gap: 6px;
+            transition: opacity 0.2s;
         }
 
-        /* --- FŐ TARTALOM / TERMÉKRÁCS --- */
+        .cart-btn:hover {
+            opacity: 1;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1d1d1f;
+        }
+
+        /* --- HERO BANNER (ZARA EDITORIAL STÍLUS) --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 460px;
+            overflow: hidden;
+            background: #111;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            opacity: 0.88;
+        }
+
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #ffffff;
+            padding: 48px 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+            width: 100%;
+        }
+
+        .hero-overlay h1 {
+            font-size: 42px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .hero-overlay p {
+            font-size: 15px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0.92;
+        }
+
+        .hero-btn {
+            background: #ffffff;
+            color: #1d1d1f;
+            border: none;
+            padding: 12px 32px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .hero-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* --- TERMÉKRÁCS --- */
         main {
             flex: 1;
             width: 100%;
-            max-width: 1440px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 40px 24px 80px;
+            padding: 56px 24px 80px;
         }
 
         .collection-header {
@@ -113,26 +205,27 @@
             align-items: baseline;
             margin-bottom: 32px;
             padding-bottom: 12px;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid #e5e5ea;
         }
 
-        .collection-header h1 {
-            font-size: 13px;
+        .collection-header h2 {
+            font-size: 14px;
             font-weight: 600;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
+            color: #1d1d1f;
         }
 
         .product-count {
             font-size: 11px;
-            color: #777;
+            color: #86868b;
             letter-spacing: 0.05em;
         }
 
         .product-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 32px 16px;
+            gap: 36px 18px;
         }
 
         .product-card {
@@ -145,7 +238,7 @@
             width: 100%;
             aspect-ratio: 3 / 4;
             overflow: hidden;
-            background-color: #f4f4f4;
+            background-color: #f5f5f7;
             margin-bottom: 12px;
             position: relative;
         }
@@ -169,8 +262,8 @@
             background: rgba(255, 255, 255, 0.92);
             text-align: center;
             padding: 10px;
-            font-size: 11px;
-            letter-spacing: 0.08em;
+            font-size: 10px;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             font-weight: 600;
             transform: translateY(100%);
@@ -192,14 +285,15 @@
             font-size: 12px;
             font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #111;
+            letter-spacing: 0.03em;
+            color: #1d1d1f;
         }
 
         .product-price {
             font-size: 12px;
             font-weight: 500;
             white-space: nowrap;
+            color: #1d1d1f;
         }
 
         /* --- OVERLAY & TERMÉK MODAL --- */
@@ -207,7 +301,7 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(2px);
+            backdrop-filter: blur(4px);
             z-index: 2000;
             opacity: 0;
             pointer-events: none;
@@ -224,7 +318,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -48%);
-            background: #fff;
+            background: #ffffff;
             width: 92%;
             max-width: 820px;
             max-height: 90vh;
@@ -235,7 +329,7 @@
             opacity: 0;
             pointer-events: none;
             transition: all 0.3s ease;
-            border: 1px solid #000;
+            border: 1px solid #d2d2d7;
         }
 
         .modal.open {
@@ -262,27 +356,27 @@
 
         .close-btn {
             position: absolute;
-            top: 16px;
-            right: 20px;
+            top: 14px;
+            right: 18px;
             background: none;
             border: none;
             font-size: 22px;
             cursor: pointer;
-            color: #000;
+            color: #1d1d1f;
         }
 
         .modal-category {
             font-size: 10px;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #777;
+            color: #86868b;
             margin-bottom: 8px;
         }
 
         .modal-title {
             font-size: 18px;
             font-weight: 500;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             margin-bottom: 10px;
         }
@@ -295,7 +389,7 @@
         .modal-desc {
             font-size: 13px;
             line-height: 1.6;
-            color: #444;
+            color: #424245;
             margin-bottom: 24px;
         }
 
@@ -316,7 +410,7 @@
         .size-btn {
             flex: 1;
             padding: 10px 0;
-            border: 1px solid #d4d4d4;
+            border: 1px solid #d2d2d7;
             background: #fff;
             font-size: 12px;
             cursor: pointer;
@@ -325,20 +419,20 @@
 
         .size-btn:hover,
         .size-btn.selected {
-            border-color: #000;
-            background: #000;
+            border-color: #1d1d1f;
+            background: #1d1d1f;
             color: #fff;
         }
 
         .btn-primary {
             width: 100%;
             padding: 14px;
-            background: #000;
+            background: #1d1d1f;
             color: #fff;
-            border: 1px solid #000;
+            border: 1px solid #1d1d1f;
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             cursor: pointer;
             transition: opacity 0.2s;
@@ -348,7 +442,7 @@
             opacity: 0.85;
         }
 
-        /* --- KOSÁR OLDALSÁV (DRAWER) --- */
+        /* --- KOSÁR OLDALSÁV --- */
         .cart-drawer {
             position: fixed;
             top: 0;
@@ -362,7 +456,7 @@
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             flex-direction: column;
-            border-left: 1px solid #e5e5e5;
+            border-left: 1px solid #e5e5ea;
         }
 
         .cart-drawer.open {
@@ -371,7 +465,7 @@
 
         .cart-header {
             padding: 20px 24px;
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid #e5e5ea;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -391,7 +485,7 @@
 
         .empty-cart-msg {
             font-size: 13px;
-            color: #777;
+            color: #86868b;
             text-align: center;
             margin-top: 60px;
         }
@@ -408,7 +502,7 @@
             width: 72px;
             height: 96px;
             object-fit: cover;
-            background: #f4f4f4;
+            background: #f5f5f7;
         }
 
         .cart-item-details {
@@ -421,12 +515,12 @@
         .cart-item-title {
             font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
         }
 
         .cart-item-meta {
             font-size: 11px;
-            color: #777;
+            color: #86868b;
             margin-top: 4px;
         }
 
@@ -440,7 +534,7 @@
         .qty-box {
             display: flex;
             align-items: center;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #d2d2d7;
         }
 
         .qty-box button {
@@ -463,14 +557,14 @@
             font-size: 10px;
             text-transform: uppercase;
             text-decoration: underline;
-            color: #777;
+            color: #86868b;
             cursor: pointer;
         }
 
         .cart-footer {
             padding: 20px 24px 28px;
-            border-top: 1px solid #e5e5e5;
-            background: #fafafa;
+            border-top: 1px solid #e5e5ea;
+            background: #fbfbfd;
         }
 
         .cart-total-row {
@@ -478,12 +572,12 @@
             justify-content: space-between;
             font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             margin-bottom: 16px;
         }
 
-        /* --- TESZTFIZETÉS (CHECKOUT) ŰRLAP --- */
+        /* --- TESZTFIZETÉS MODAL --- */
         .checkout-modal {
             position: fixed;
             top: 50%;
@@ -494,7 +588,7 @@
             max-width: 480px;
             z-index: 2300;
             padding: 36px 32px;
-            border: 1px solid #000;
+            border: 1px solid #d2d2d7;
             opacity: 0;
             pointer-events: none;
             transition: all 0.3s ease;
@@ -508,18 +602,18 @@
 
         .checkout-modal h2 {
             font-size: 14px;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 8px;
         }
 
         .test-notice {
             font-size: 11px;
-            color: #666;
+            color: #424245;
             background: #f5f5f7;
-            padding: 10px;
+            padding: 10px 12px;
             margin-bottom: 20px;
-            border-left: 2px solid #000;
+            border-left: 2px solid #1d1d1f;
         }
 
         .form-group {
@@ -530,22 +624,22 @@
             display: block;
             font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             margin-bottom: 6px;
-            color: #333;
+            color: #424245;
         }
 
         .form-group input {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid #ccc;
+            border: 1px solid #d2d2d7;
             font-size: 13px;
             font-family: inherit;
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: #000;
+            border-color: #1d1d1f;
         }
 
         .form-row {
@@ -568,44 +662,91 @@
 
         .success-box p {
             font-size: 13px;
-            color: #555;
+            color: #424245;
             line-height: 1.6;
             margin-bottom: 24px;
         }
 
-        /* --- APPLE/ZARA LÁBLÉC --- */
-        .site-footer {
+        /* --- APPLE STÍLUSÚ LÁBLÉC --- */
+        .apple-footer {
             background-color: #f5f5f7;
             color: #6e6e73;
-            font-size: 11px;
-            padding: 32px 0;
-            border-top: 1px solid #e5e5e5;
+            font-size: 12px;
+            line-height: 1.33337;
+            padding: 24px 0 28px;
+            border-top: 1px solid #d2d2d7;
         }
 
         .footer-container {
             width: 100%;
-            max-width: 1440px;
+            max-width: 1024px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 22px;
+        }
+
+        .footer-top {
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #d2d2d7;
         }
 
-        .footer-links {
-            display: flex;
-            gap: 20px;
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
         }
 
-        .footer-links a {
-            color: #424245;
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 6px;
+        }
+
+        .footer-col a {
             text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            color: #424245;
+            transition: text-decoration 0.2s;
         }
 
-        .footer-links a:hover {
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            font-size: 12px;
+        }
+
+        .footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-legal a {
+            text-decoration: none;
+            color: #424245;
+            padding-right: 10px;
+            border-right: 1px solid #d2d2d7;
+        }
+
+        .footer-legal a:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .footer-legal a:hover {
             text-decoration: underline;
         }
 
@@ -617,68 +758,168 @@
         }
 
         @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 44px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 44px);
+                background-color: #fbfbfd;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 30px;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links button {
+                font-size: 22px;
+                font-weight: 600;
+                opacity: 1;
+                width: 100%;
+                text-align: left;
+                padding: 8px 0;
+                border-bottom: 1px solid #e5e5ea;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
             .product-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 24px 12px;
             }
+
             .modal {
                 grid-template-columns: 1fr;
             }
+
             .modal-img {
                 max-height: 280px;
             }
-            .nav-links {
-                display: none; /* Mobilon a kategória gombok elrejthetők vagy hamburgerré alakíthatók */
+
+            .hero-overlay h1 {
+                font-size: 32px;
+            }
+
+            .footer-top,
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- FEJLÉC -->
-    <header class="site-header">
+    <!-- APPLE STÍLUSÚ FEJLÉC -->
+    <header class="apple-header">
         <nav class="nav-container">
-            <a href="#" class="brand-logo" onclick="filterProducts('all')">VÉRTES</a>
+            <a href="#" class="brand-logo" onclick="filterProducts('all')">Steve Store</a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><button class="filter-btn active" data-cat="all">Összes</button></li>
                 <li><button class="filter-btn" data-cat="noi">Női</button></li>
                 <li><button class="filter-btn" data-cat="ferfi">Férfi</button></li>
                 <li><button class="filter-btn" data-cat="kiegeszitok">Kiegészítők</button></li>
             </ul>
 
-            <button class="cart-btn" id="openCartBtn">
-                KOSÁR (<span id="cartCount">0</span>)
-            </button>
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn" aria-label="Kosár">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    (<span id="cartCount">0</span>)
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="8" x2="21" y2="8"></line>
+                        <line x1="3" y1="16" x2="21" y2="16"></line>
+                    </svg>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- TERMÉKEK -->
-    <main>
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kollekció">
+        <div class="hero-overlay">
+            <h1>Steve Store</h1>
+            <p>Új Őszi / Téli Kollekció 2026</p>
+            <button class="hero-btn" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Kollekció megtekintése</button>
+        </div>
+    </section>
+
+    <!-- TERMÉKRÁCS -->
+    <main id="shopSection">
         <div class="collection-header">
-            <h1 id="categoryTitle">ÖSSZES TERMÉK</h1>
-            <span class="product-count" id="productCount">8 TERMÉK</span>
+            <h2 id="categoryTitle">Összes termék</h2>
+            <span class="product-count" id="productCount">10 termék</span>
         </div>
 
-        <div class="product-grid" id="productGrid">
-            <!-- A JavaScript tölti fel -->
-        </div>
+        <div class="product-grid" id="productGrid"></div>
     </main>
 
-    <!-- LÁBLÉC -->
-    <footer class="site-footer">
+    <!-- APPLE STÍLUSÚ LÁBLÉC -->
+    <footer class="apple-footer">
         <div class="footer-container">
-            <p>COPYRIGHT © 2026 VÉRTES STUDIO. TESZT WEBSHOP.</p>
-            <div class="footer-links">
-                <a href="#">Adatvédelem</a>
-                <a href="#">ÁSZF</a>
-                <a href="#">Szállítás</a>
-                <a href="#">Kapcsolat</a>
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h4>Vásárlás</h4>
+                    <ul>
+                        <li><a href="#shopSection" onclick="filterProducts('noi')">Női kollekció</a></li>
+                        <li><a href="#shopSection" onclick="filterProducts('ferfi')">Férfi kollekció</a></li>
+                        <li><a href="#shopSection" onclick="filterProducts('kiegeszitok')">Kiegészítők</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ügyfélszolgálat</h4>
+                    <ul>
+                        <li><a href="#">Szállítás és visszaküldés</a></li>
+                        <li><a href="#">Mérettáblázat</a></li>
+                        <li><a href="#">Gyakori kérdések</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Steve Store</h4>
+                    <ul>
+                        <li><a href="#">Rólunk</a></li>
+                        <li><a href="#">Üzleteink</a></li>
+                        <li><a href="#">Kapcsolat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kövess minket</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+                <div class="footer-legal">
+                    <a href="#">Adatvédelmi irányelvek</a>
+                    <a href="#">Felhasználási feltételek</a>
+                    <a href="#">ÁSZF</a>
+                    <a href="#">Impresszum</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- SÖTÉTÍTETT HÁTTÉR -->
+    <!-- HÁTTÉR SÖTÉTÍTÉS -->
     <div class="overlay" id="overlay"></div>
 
     <!-- TERMÉK RÉSZLETEK MODAL -->
@@ -701,14 +942,14 @@
                 </div>
             </div>
 
-            <button class="btn-primary" id="addToCartModalBtn">KOSÁRBA TESZEM</button>
+            <button class="btn-primary" id="addToCartModalBtn">Kosárba teszem</button>
         </div>
     </div>
 
     <!-- KOSÁR OLDALSÁV -->
     <aside class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h2>KOSÁR (<span id="drawerCartCount">0</span>)</h2>
+            <h2>Kosár (<span id="drawerCartCount">0</span>)</h2>
             <button class="close-btn" id="closeCartBtn" style="position:static;">&times;</button>
         </div>
         <div class="cart-items" id="cartItemsContainer">
@@ -716,10 +957,10 @@
         </div>
         <div class="cart-footer">
             <div class="cart-total-row">
-                <span>ÖSSZESEN</span>
+                <span>Összesen</span>
                 <span id="cartTotal">0 Ft</span>
             </div>
-            <button class="btn-primary" id="goToCheckoutBtn">TOVÁBB A PÉNZTÁRHOZ</button>
+            <button class="btn-primary" id="goToCheckoutBtn">Tovább a pénztárhoz</button>
         </div>
     </aside>
 
@@ -728,9 +969,9 @@
         <button class="close-btn" id="closeCheckoutBtn">&times;</button>
         
         <div id="checkoutFormView">
-            <h2>TESZTFIZETÉS</h2>
+            <h2>Tesztfizetés</h2>
             <div class="test-notice">
-                Ez egy szimulált fizetési felület. Valódi pénzlevonás nem történik, nyugodtan írj be teszt adatokat.
+                Ez egy bemutató fizetési felület. Valódi terhelés nem történik, nyugodtan használj teszt adatokat.
             </div>
             <form id="checkoutForm">
                 <div class="form-group">
@@ -746,7 +987,7 @@
                     <input type="text" required placeholder="1051 Budapest, Fő utca 12.">
                 </div>
                 <div class="form-group">
-                    <label>Teszt kártyaszám</label>
+                    <label>Kártyaszám</label>
                     <input type="text" value="4242 •••• •••• 4242" required>
                 </div>
                 <div class="form-row">
@@ -760,22 +1001,21 @@
                     </div>
                 </div>
                 <div class="cart-total-row" style="margin-top: 12px;">
-                    <span>FIZETENDŐ</span>
+                    <span>Fizetendő</span>
                     <span id="checkoutTotal">0 Ft</span>
                 </div>
-                <button type="submit" class="btn-primary">TESZTRENDELÉS LEADÁSA</button>
+                <button type="submit" class="btn-primary">Rendelés leadása</button>
             </form>
         </div>
 
         <div id="checkoutSuccessView" class="success-box" style="display: none;">
-            <h3>RENDELÉS RÖGZÍTVE</h3>
-            <p>Köszönjük a tesztvásárlást!<br>Rendelésszám: <strong id="orderNumber">#VRT-0000</strong><br>A visszaigazolást szimuláltuk.</p>
-            <button class="btn-primary" id="finishOrderBtn">VISSZA A BOLTBA</button>
+            <h3>Köszönjük a rendelést!</h3>
+            <p>A rendelésedet sikeresen rögzítettük.<br>Rendelésszám: <strong id="orderNumber">#STV-0000</strong><br>A visszaigazolást elküldtük a megadott e-mail címre.</p>
+            <button class="btn-primary" id="finishOrderBtn">Vissza a Steve Store-ba</button>
         </div>
     </div>
 
     <script>
-        // --- TERMÉK ADATBÁZIS ---
         const products = [
             {
                 id: 1,
@@ -827,6 +1067,14 @@
             },
             {
                 id: 7,
+                title: "Bőrkabát Letisztult Szabással",
+                category: "ferfi",
+                price: 49990,
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
+                desc: "Fekete, matt felületű műbőr dzseki rejtett cipzárral."
+            },
+            {
+                id: 8,
                 title: "Selyem Kendő",
                 category: "kiegeszitok",
                 price: 12990,
@@ -834,12 +1082,20 @@
                 desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő."
             },
             {
-                id: 8,
-                title: "Bőrkabát Letisztult Szabással",
+                id: 9,
+                title: "Bézs Ballonkabát",
+                category: "noi",
+                price: 44990,
+                image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80",
+                desc: "Klasszikus hosszú fazonú ballonkabát övvel és vízlepergető felülettel."
+            },
+            {
+                id: 10,
+                title: "Férfi Szövetzakó",
                 category: "ferfi",
-                price: 49990,
-                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
-                desc: "Fekete, matt felületű műbőr dzseki rejtett cipzárral."
+                price: 39990,
+                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+                desc: "Modern szabású, enyhén elasztikus gyapjúkeverék zakó mindennapi és alkalmi viselethez."
             }
         ];
 
@@ -849,10 +1105,14 @@
 
         const formatPrice = (num) => num.toLocaleString('hu-HU') + ' Ft';
 
-        // --- TERMÉKEK MEGJELENÍTÉSE ---
         const productGrid = document.getElementById('productGrid');
         const categoryTitle = document.getElementById('categoryTitle');
         const productCount = document.getElementById('productCount');
+        const navLinks = document.getElementById('navLinks');
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
 
         function renderProducts(category = 'all') {
             const filtered = category === 'all' 
@@ -860,13 +1120,13 @@
                 : products.filter(p => p.category === category);
 
             const names = {
-                all: "ÖSSZES TERMÉK",
-                noi: "NŐI KOLLEKCIÓ",
-                ferfi: "FÉRFI KOLLEKCIÓ",
-                kiegeszitok: "KIEGÉSZÍTŐK"
+                all: "Összes termék",
+                noi: "Női kollekció",
+                ferfi: "Férfi kollekció",
+                kiegeszitok: "Kiegészítők"
             };
             categoryTitle.textContent = names[category];
-            productCount.textContent = `${filtered.length} TERMÉK`;
+            productCount.textContent = `${filtered.length} termék`;
 
             productGrid.innerHTML = filtered.map(p => `
                 <article class="product-card" onclick="openProductModal(${p.id})">
@@ -886,6 +1146,7 @@
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === cat);
             });
+            navLinks.classList.remove('active');
             renderProducts(cat);
         }
 
@@ -893,7 +1154,6 @@
             btn.addEventListener('click', () => filterProducts(btn.dataset.cat));
         });
 
-        // --- OVERLAY ÉS MODÁLOK KEZELÉSE ---
         const overlay = document.getElementById('overlay');
         const productModal = document.getElementById('productModal');
         const cartDrawer = document.getElementById('cartDrawer');
@@ -911,7 +1171,6 @@
         document.getElementById('closeCartBtn').addEventListener('click', closeAll);
         document.getElementById('closeCheckoutBtn').addEventListener('click', closeAll);
 
-        // --- TERMÉK MODAL ---
         function openProductModal(id) {
             activeProduct = products.find(p => p.id === id);
             document.getElementById('modalImg').src = activeProduct.image;
@@ -950,7 +1209,6 @@
             cartDrawer.classList.add('open');
         });
 
-        // --- KOSÁR KEZELÉS ---
         document.getElementById('openCartBtn').addEventListener('click', () => {
             overlay.classList.add('open');
             cartDrawer.classList.add('open');
@@ -1005,7 +1263,6 @@
             `).join('');
         }
 
-        // --- TESZTFIZETÉS ---
         document.getElementById('goToCheckoutBtn').addEventListener('click', () => {
             if (cart.length === 0) {
                 alert("A kosarad üres! Előbb tegyél bele egy terméket.");
@@ -1020,7 +1277,7 @@
         document.getElementById('checkoutForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const randomOrder = Math.floor(1000 + Math.random() * 9000);
-            document.getElementById('orderNumber').textContent = `#VRT-${randomOrder}`;
+            document.getElementById('orderNumber').textContent = `#STV-${randomOrder}`;
             document.getElementById('checkoutFormView').style.display = 'none';
             document.getElementById('checkoutSuccessView').style.display = 'block';
             cart = [];
@@ -1029,7 +1286,6 @@
 
         document.getElementById('finishOrderBtn').addEventListener('click', closeAll);
 
-        // Kezdő betöltés
         renderProducts('all');
     </script>
 </body>
