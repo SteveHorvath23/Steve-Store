@@ -186,12 +186,12 @@
             color: #1d1d1f;
         }
 
-        /* --- HERO BANNER (ZARA EDITORIAL STÍLUS) --- */
+        /* --- HERO BANNER --- */
         .hero {
             position: relative;
             width: 100%;
-            height: 68vh;
-            min-height: 440px;
+            height: 64vh;
+            min-height: 420px;
             overflow: hidden;
             background: #111;
             display: flex;
@@ -254,7 +254,7 @@
         /* --- KATEGÓRIA VÁLASZTÓ SÁV --- */
         .sub-categories {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             overflow-x: auto;
             padding-bottom: 12px;
             margin-bottom: 24px;
@@ -1072,7 +1072,7 @@
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kollekció">
         <div class="hero-overlay">
             <h1>Steve Store</h1>
-            <p>Új Kollekció — Női · Férfi · Gyerek · Kiegészítők</p>
+            <p>Új Kollekció — Női · Férfi · Gyerek · Cipők · Kiegészítők</p>
             <button class="hero-btn" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Kollekció felfedezése</button>
         </div>
     </section>
@@ -1081,16 +1081,16 @@
     <main id="shopSection">
         <div class="collection-header">
             <h2 id="categoryTitle">Összes termék</h2>
-            <span class="product-count" id="productCount">25 termék</span>
+            <span class="product-count" id="productCount">160 termék</span>
         </div>
 
-        <div class="sub-categories">
-            <button class="sub-cat-btn active" data-cat="all">Összes (25)</button>
-            <button class="sub-cat-btn" data-cat="noi">Női (6)</button>
-            <button class="sub-cat-btn" data-cat="ferfi">Férfi (6)</button>
-            <button class="sub-cat-btn" data-cat="gyerek">Gyerek (4)</button>
-            <button class="sub-cat-btn" data-cat="cipok">Cipők (4)</button>
-            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (5)</button>
+        <div class="sub-categories" id="subCategories">
+            <button class="sub-cat-btn active" data-cat="all">Összes (160)</button>
+            <button class="sub-cat-btn" data-cat="noi">Női (32)</button>
+            <button class="sub-cat-btn" data-cat="ferfi">Férfi (32)</button>
+            <button class="sub-cat-btn" data-cat="gyerek">Gyerek (32)</button>
+            <button class="sub-cat-btn" data-cat="cipok">Cipők (32)</button>
+            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (32)</button>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
@@ -1162,7 +1162,6 @@
                 <div class="modal-price" id="modalPrice">0 Ft</div>
                 <p class="modal-desc" id="modalDesc">Leírás...</p>
 
-                <!-- Dinamikus méretválasztó vagy "Egy méret" megjegyzés -->
                 <div id="sizeWrapper">
                     <span class="size-label" id="sizeLabel">Válassz méretet</span>
                     <div class="size-selector" id="sizeSelector"></div>
@@ -1176,7 +1175,7 @@
         </div>
     </div>
 
-    <!-- INFORMÁCIÓS MODAL (LÁBLÉC TARTALMAK) -->
+    <!-- INFORMÁCIÓS MODAL -->
     <div class="info-modal" id="infoModal">
         <button class="close-btn" id="closeInfoModalBtn">&times;</button>
         <h2 id="infoModalTitle">Információ</h2>
@@ -1253,7 +1252,7 @@
     </div>
 
     <script>
-        // --- VALÓSÁGHŰ BETÖLTŐ KÉPERNYŐ (2.6 mp) ---
+        // --- BETÖLTŐ KÉPERNYŐ (2.6 mp) ---
         (function runPreloader() {
             const bar = document.getElementById('preloaderBar');
             const percentEl = document.getElementById('preloaderPercent');
@@ -1267,9 +1266,7 @@
                     progress = 100;
                     clearInterval(interval);
                     textEl.textContent = "Kész.";
-                    setTimeout(() => {
-                        preloader.classList.add('hidden');
-                    }, 350);
+                    setTimeout(() => preloader.classList.add('hidden'), 350);
                 } else if (progress > 70) {
                     textEl.textContent = "Üdvözöljük a Steve Store-ban...";
                 } else if (progress > 35) {
@@ -1280,134 +1277,51 @@
             }, 65);
         })();
 
-        // --- LÁBLÉC INFORMÁCIÓS OLDALAK TARTALMA ---
+        // --- LÁBLÉC INFORMÁCIÓS OLDALAK ---
         const infoPages = {
             szallitas: {
                 title: "Szállítás és visszaküldés",
-                html: `
-                    <h3>Házhozszállítás</h3>
-                    <p>Magyarország egész területén 2–4 munkanapon belül kézbesítjük a rendeléseket. 25 000 Ft feletti vásárlás esetén a szállítás ingyenes.</p>
-                    <ul>
-                        <li>Futárszolgálat (GLS / DPD): 1 490 Ft</li>
-                        <li>Csomagautomata (Foxpost): 990 Ft</li>
-                        <li>Átvétel Steve Store üzletben: Ingyenes</li>
-                    </ul>
-                    <h3>Visszaküldés és csere</h3>
-                    <p>A kézhezvételtől számított 30 napon belül indoklás nélkül visszaküldheted a nem használt, eredeti címkével ellátott termékeket. A visszatérítést a csomag beérkezését követő 5 munkanapon belül elindítjuk.</p>
-                `
+                html: `<h3>Házhozszállítás</h3><p>Magyarország egész területén 2–4 munkanapon belül kézbesítjük a rendeléseket. 25 000 Ft feletti vásárlás esetén a szállítás ingyenes.</p><ul><li>Futárszolgálat (GLS / DPD): 1 490 Ft</li><li>Csomagautomata (Foxpost): 990 Ft</li><li>Átvétel Steve Store üzletben: Ingyenes</li></ul><h3>Visszaküldés és csere</h3><p>A kézhezvételtől számított 30 napon belül indoklás nélkül visszaküldheted a nem használt, eredeti címkével ellátott termékeket.</p>`
             },
             merettablazat: {
                 title: "Mérettáblázat",
-                html: `
-                    <p>Az alábbi táblázat segít a megfelelő ruhaméret kiválasztásában. Bizonytalanság esetén két méret között a nagyobbat javasoljuk.</p>
-                    <table class="info-table">
-                        <tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Csípőbőség (cm)</th></tr>
-                        <tr><td>XS</td><td>80–84</td><td>62–66</td><td>86–90</td></tr>
-                        <tr><td>S</td><td>84–88</td><td>66–70</td><td>90–94</td></tr>
-                        <tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td></tr>
-                        <tr><td>L</td><td>94–100</td><td>76–82</td><td>100–106</td></tr>
-                        <tr><td>XL</td><td>100–108</td><td>82–90</td><td>106–114</td></tr>
-                    </table>
-                    <p><em>Megjegyzés: Kiegészítők (napszemüveg, fülbevaló, táska, sál, kendő) esetén nincs méretválasztás, ezek univerzális méretűek.</em></p>
-                `
+                html: `<p>Az alábbi táblázat segít a megfelelő ruhaméret kiválasztásában.</p><table class="info-table"><tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Csípőbőség (cm)</th></tr><tr><td>XS</td><td>80–84</td><td>62–66</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>66–70</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>76–82</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>82–90</td><td>106–114</td></tr></table><p><em>Kiegészítők (napszemüveg, fülbevaló, táska, sál, kendő) esetén nincs méretválasztás.</em></p>`
             },
             gyik: {
                 title: "Gyakori kérdések",
-                html: `
-                    <h3>Módosíthatom a rendelésemet leadás után?</h3>
-                    <p>A rendelés leadását követő 2 órán belül ügyfélszolgálatunkon keresztül van lehetőség a cím vagy a méret módosítására.</p>
-                    <h3>Milyen fizetési módok érhetők el?</h3>
-                    <p>Webáruházunkban bankkártyával (Visa, Mastercard), Apple Pay-jel, Google Pay-jel és utánvéttel is fizethetsz.</p>
-                    <h3>Hogyan tudom követni a csomagomat?</h3>
-                    <p>A feladáskor e-mailben elküldjük a csomagszámot és a futárszolgálat nyomkövetési linkjét.</p>
-                `
+                html: `<h3>Módosíthatom a rendelésemet leadás után?</h3><p>A rendelés leadását követő 2 órán belül ügyfélszolgálatunkon keresztül van lehetőség a módosításra.</p><h3>Milyen fizetési módok érhetők el?</h3><p>Bankkártyával (Visa, Mastercard), Apple Pay-jel, Google Pay-jel és utánvéttel is fizethetsz.</p>`
             },
             rolunk: {
                 title: "Rólunk — Steve Store",
-                html: `
-                    <p>A <strong>Steve Store</strong> 2026-ban indult azzal a céllal, hogy a modern, letisztult szabásvonalakat és a prémium alapanyagokat mindenki számára elérhetővé tegye.</p>
-                    <h3>Filozófiánk</h3>
-                    <p>Hiszünk az időtálló darabokban. Kollekcióinkat a minimalista esztétika, a gondosan válogatott textíliák (organikus pamut, gyapjú, kasmír, tiszta selyem) és a mindennapi kényelem inspirálja.</p>
-                    <h3>Fenntarthatóság</h3>
-                    <p>Csomagolásaink 100%-ban újrahasznosított papírból készülnek, és évről évre növeljük a fenntartható forrásból származó anyagok arányát kínálatunkban.</p>
-                `
+                html: `<p>A <strong>Steve Store</strong> 2026-ban indult azzal a céllal, hogy a modern, letisztult szabásvonalakat és a prémium alapanyagokat mindenki számára elérhetővé tegye.</p><h3>Filozófiánk</h3><p>Minimalista esztétika, gondosan válogatott textíliák és mindennapi kényelem.</p>`
             },
             uzletek: {
                 title: "Üzleteink",
-                html: `
-                    <h3>Budapest — Andrássy út (Flagship Store)</h3>
-                    <p>1061 Budapest, Andrássy út 24.<br>Nyitvatartás: H–Szo 10:00–20:00 | V 10:00–18:00</p>
-                    <h3>Győr — Árkád Bevásárlóközpont</h3>
-                    <p>9027 Győr, Budai út 1.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
-                    <h3>Szeged — Árkád Szeged</h3>
-                    <p>6724 Szeged, Londoni krt. 3.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
-                    <h3>Debrecen — Fórum</h3>
-                    <p>4029 Debrecen, Csapó u. 30.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
-                `
+                html: `<h3>Budapest — Andrássy út (Flagship Store)</h3><p>1061 Budapest, Andrássy út 24.<br>Nyitvatartás: H–Szo 10:00–20:00 | V 10:00–18:00</p><h3>Győr — Árkád</h3><p>9027 Győr, Budai út 1.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Szeged — Árkád Szeged</h3><p>6724 Szeged, Londoni krt. 3.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Debrecen — Fórum</h3><p>4029 Debrecen, Csapó u. 30.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>`
             },
             kapcsolat: {
                 title: "Kapcsolat",
-                html: `
-                    <p>Kérdésed van egy termékkel vagy rendeléssel kapcsolatban? Keress minket bizalommal!</p>
-                    <ul>
-                        <li><strong>E-mail:</strong> info@stevestore.hu</li>
-                        <li><strong>Telefon:</strong> +36 1 555 0199 (H–P 09:00–17:00)</li>
-                        <li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li>
-                    </ul>
-                    <p>Munkatársaink 24 órán belül válaszolnak minden megkeresésre.</p>
-                `
+                html: `<ul><li><strong>E-mail:</strong> info@stevestore.hu</li><li><strong>Telefon:</strong> +36 1 555 0199 (H–P 09:00–17:00)</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li></ul>`
             },
             social: {
                 title: "Kövess minket",
-                html: `
-                    <p>Csatlakozz a Steve Store közösségéhez a közösségi médiában, ahol elsőként értesülhetsz az új kollekciókról, lookbookokról és exkluzív ajánlatokról:</p>
-                    <ul>
-                        <li><strong>Instagram:</strong> @stevestore.official</li>
-                        <li><strong>Facebook:</strong> Steve Store Magyarország</li>
-                        <li><strong>TikTok:</strong> @stevestore</li>
-                    </ul>
-                `
+                html: `<ul><li><strong>Instagram:</strong> @stevestore.official</li><li><strong>Facebook:</strong> Steve Store Magyarország</li><li><strong>TikTok:</strong> @stevestore</li></ul>`
             },
             adatvedelem: {
                 title: "Adatvédelmi irányelvek",
-                html: `
-                    <p>A Steve Store elkötelezett a vásárlók személyes adatainak védelme mellett. Adataidat a GDPR (EU 2016/679) előírásainak megfelelően, biztonságosan kezeljük.</p>
-                    <h3>Kezelt adatok köre</h3>
-                    <p>A rendelések teljesítése során kizárólag a szállításhoz és számlázáshoz szükséges adatokat (név, e-mail cím, telefonszám, szállítási cím) kezeljük.</p>
-                    <h3>Az Ön jogai</h3>
-                    <p>Bármikor kérheted személyes adataid módosítását, törlését vagy az adatkezelés korlátozását az <strong>info@stevestore.hu</strong> e-mail címen.</p>
-                `
+                html: `<p>Adataidat a GDPR (EU 2016/679) előírásainak megfelelően, biztonságosan kezeljük. Bármikor kérheted személyes adataid módosítását vagy törlését az <strong>info@stevestore.hu</strong> címen.</p>`
             },
             feltetelek: {
                 title: "Felhasználási feltételek",
-                html: `
-                    <p>A Steve Store weboldalának használatával elfogadod a jelen felhasználási feltételeket. Az oldalon megjelenő összes szöveg, kép és grafika a Steve Store szellemi tulajdonát képezi.</p>
-                    <p>A weboldalon feltüntetett árak magyar forintban (Ft) értendők, és tartalmazzák a mindenkori ÁFÁ-t.</p>
-                `
+                html: `<p>Az oldalon megjelenő összes szöveg, kép és grafika a Steve Store szellemi tulajdonát képezi. Az árak magyar forintban (Ft) értendők és tartalmazzák az ÁFÁ-t.</p>`
             },
             aszf: {
                 title: "Általános Szerződési Feltételek (ÁSZF)",
-                html: `
-                    <h3>1. Bevezetés</h3>
-                    <p>Jelen ÁSZF szabályozza a Steve Store Kft. által üzemeltetett webáruházban történő vásárlás feltételeit.</p>
-                    <h3>2. Rendelés és fizetés</h3>
-                    <p>A kosárba helyezett termékek megvásárlása a pénztár űrlap kitöltésével és a rendelés véglegesítésével történik.</p>
-                    <h3>3. Elállási jog</h3>
-                    <p>A fogyasztót a törvényes 14 nap helyett üzletünkben 30 napos elállási jog illeti meg.</p>
-                `
+                html: `<p>Jelen ÁSZF szabályozza a Steve Store Kft. által üzemeltetett webáruházban történő vásárlás feltételeit. A fogyasztót 30 napos elállási jog illeti meg.</p>`
             },
             impresszum: {
                 title: "Impresszum",
-                html: `
-                    <ul>
-                        <li><strong>Üzemeltető:</strong> Steve Store Kft.</li>
-                        <li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li>
-                        <li><strong>Cégjegyzékszám:</strong> 01-09-123456</li>
-                        <li><strong>Adószám:</strong> 12345678-2-41</li>
-                        <li><strong>E-mail:</strong> info@stevestore.hu</li>
-                        <li><strong>Telefon:</strong> +36 1 555 0199</li>
-                    </ul>
-                `
+                html: `<ul><li><strong>Üzemeltető:</strong> Steve Store Kft.</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li><li><strong>Cégjegyzékszám:</strong> 01-09-123456</li><li><strong>Adószám:</strong> 12345678-2-41</li><li><strong>E-mail:</strong> info@stevestore.hu</li></ul>`
             }
         };
 
@@ -1420,43 +1334,98 @@
             document.getElementById('infoModal').classList.add('open');
         }
 
-        // --- 25 TERMÉK (noSize: true -> nincs méretválasztó) ---
-        const products = [
-            // NŐI (6)
-            { id: 1, title: "Oversized Gyapjú Kabát", category: "noi", price: 59990, image: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80", desc: "Minimalista szabású, duplasoros gombolású gyapjúkeverék kabát ejtett vállakkal." },
-            { id: 2, title: "Strukturált Blézer", category: "noi", price: 34990, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", desc: "Egyenes vonalvezetésű, enyhén karcsúsított blézer matt gombokkal." },
-            { id: 3, title: "Széles Szárú Szövetnadrág", category: "noi", price: 19990, image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80", desc: "Magas derekú, lágy esésű nadrág elöl élre vasalt redőkkel." },
-            { id: 4, title: "Bézs Ballonkabát", category: "noi", price: 44990, image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80", desc: "Klasszikus hosszú fazonú ballonkabát övvel és vízlepergető felülettel." },
-            { id: 5, title: "Szatén Midi Ruha", category: "noi", price: 24990, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Lágyan omló, vékony pántos szatén ruha letisztult megjelenéssel." },
-            { id: 6, title: "Bordázott Garbó", category: "noi", price: 14990, image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80", desc: "Puha tapintású, testhezálló kötött garbó mindennapi rétegezéshez." },
+        // --- 160 TERMÉK GENERÁLÁSA (KATEGÓRIÁNKÉNT 32 DB) ---
+        const colors = ["Fekete", "Bézs", "Törtfehér", "Sötétkék", "Teveszín", "Antracit", "Olívazöld", "Krémszín"];
 
-            // FÉRFI (6)
-            { id: 7, title: "Kötött Kasmír Pulóver", category: "ferfi", price: 29990, image: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80", desc: "Vastag szövésű, kerek nyakú pulóver puha gyapjú-kasmír keverékből." },
-            { id: 8, title: "Minimalista Pamut Póló", category: "ferfi", price: 9990, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "Nehézsúlyú organikus pamutból készült, laza szabású alapdarab." },
-            { id: 9, title: "Bőrkabát Letisztult Szabással", category: "ferfi", price: 49990, image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", desc: "Fekete, matt felületű műbőr dzseki rejtett cipzárral." },
-            { id: 10, title: "Férfi Szövetzakó", category: "ferfi", price: 39990, image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", desc: "Modern szabású, enyhén elasztikus gyapjúkeverék zakó." },
-            { id: 11, title: "Vászon Ing Fehér", category: "ferfi", price: 15990, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", desc: "Légáteresztő 100% vászon ing galléros kialakítással." },
-            { id: 12, title: "Relaxed Fit Farmer", category: "ferfi", price: 21990, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80", desc: "Egyenes szárú, kényelmes szabású farmer tartós pamutanyagból." },
+        const categoryTemplates = {
+            noi: {
+                noSize: false,
+                items: [
+                    { name: "Oversized Gyapjú Kabát", price: 59990, img: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80", desc: "Minimalista szabású, duplasoros gombolású gyapjúkeverék kabát ejtett vállakkal." },
+                    { name: "Strukturált Blézer", price: 34990, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", desc: "Egyenes vonalvezetésű, enyhén karcsúsított blézer matt gombokkal és selyembéléssel." },
+                    { name: "Széles Szárú Szövetnadrág", price: 19990, img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80", desc: "Magas derekú, lágy esésű nadrág elöl élre vasalt redőkkel." },
+                    { name: "Ballonkabát Övvel", price: 44990, img: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80", desc: "Klasszikus hosszú fazonú ballonkabát vízlepergető felülettel." },
+                    { name: "Szatén Midi Ruha", price: 24990, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Lágyan omló, vékony pántos szatén ruha letisztult megjelenéssel." },
+                    { name: "Bordázott Kötött Garbó", price: 14990, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80", desc: "Puha tapintású, testhezálló kötött garbó mindennapi rétegezéshez." },
+                    { name: "Laza Szabású Vászon Ing", price: 16990, img: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=80", desc: "Légáteresztő 100% vászon ing rejtett gombolással." },
+                    { name: "Magas Derekú Farmer", price: 21990, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80", desc: "Egyenes szárú, tartós pamut farmer minimalista koptatással." }
+                ]
+            },
+            ferfi: {
+                noSize: false,
+                items: [
+                    { name: "Kötött Kasmír Pulóver", price: 29990, img: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80", desc: "Vastag szövésű, kerek nyakú pulóver puha gyapjú-kasmír keverékből." },
+                    { name: "Minimalista Pamut Póló", price: 9990, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "Nehézsúlyú organikus pamutból készült, laza szabású alapdarab." },
+                    { name: "Letisztult Bőrkabát", price: 49990, img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", desc: "Matt felületű bőrdzseki rejtett cipzárral és modern szabással." },
+                    { name: "Szövetzakó", price: 39990, img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", desc: "Modern szabású, enyhén elasztikus gyapjúkeverék zakó." },
+                    { name: "Vászon Ing", price: 15990, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", desc: "Légáteresztő 100% vászon ing galléros kialakítással." },
+                    { name: "Relaxed Fit Farmer", price: 21990, img: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80", desc: "Egyenes szárú, kényelmes szabású farmer tartós pamutanyagból." },
+                    { name: "Oversized Kapucnis Pulóver", price: 17990, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "Vastag, bolyhozott belsejű pamut hoodie ejtett vállakkal." },
+                    { name: "Hosszú Gyapjúkabát", price: 54990, img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80", desc: "Elegáns, egyszínű férfi télikabát rejtett gombolással." }
+                ]
+            },
+            gyerek: {
+                noSize: false,
+                items: [
+                    { name: "Gyerek Stepelt Dzseki", price: 16990, img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80", desc: "Könnyű, meleg kapucnis dzseki vízlepergető bevonattal." },
+                    { name: "Pamut Kötött Kardigán", price: 11990, img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80", desc: "Puha, gombos kardigán organikus pamutból a hűvösebb napokra." },
+                    { name: "Gyerek Kapucnis Pulóver", price: 9990, img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80", desc: "Kényelmes, laza fazonú hoodie kenguruzsebbel." },
+                    { name: "Alapdarab Póló Szett", price: 7990, img: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80", desc: "Kétrészes, 100% pamutból készült mindennapi póló szett." },
+                    { name: "Gyerek Farmerdzseki", price: 14990, img: "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?auto=format&fit=crop&w=800&q=80", desc: "Strapabíró, puha mosású pamut farmerkabát." },
+                    { name: "Kötött Sapka & Sál Szett", price: 6990, img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80", desc: "Meleg, bőrbarát kötött szett téli sétákhoz." },
+                    { name: "Sportos Jogger Nadrág", price: 8990, img: "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=800&q=80", desc: "Rugalmas derekú, kényelmes pamut nadrág mindennapos játékhoz." },
+                    { name: "Ünnepi Pamut Ing", price: 10990, img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80", desc: "Légáteresztő, finom szövésű gyerek ing." }
+                ]
+            },
+            cipok: {
+                noSize: false,
+                items: [
+                    { name: "Bőr Chelsea Csizma", price: 32990, img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80", desc: "Bőr bokacsizma rugalmas oldalsó betéttel és vastag talppal." },
+                    { name: "Minimalista Sneaker", price: 22990, img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", desc: "Letisztult, varrás nélküli megjelenésű bőr edzőcipő." },
+                    { name: "Velúr Loafer", price: 27990, img: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80", desc: "Puha velúrból készült belebújós félcipő bőr béléssel." },
+                    { name: "Chunky Fűzős Bakancs", price: 34990, img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80", desc: "Robusztus, recézett talpú bakancs városi viselethez." },
+                    { name: "Futósziluett Sneaker", price: 25990, img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80", desc: "Könnyű, légáteresztő talpszerkezettel ellátott modern sportcipő." },
+                    { name: "Bőr Derby Félcipő", price: 29990, img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80", desc: "Klasszikus eleganciájú, fűzős bőrcipő." },
+                    { name: "Magasszárú Vászoncipő", price: 18990, img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80", desc: "Kényelmes, vulcanizált gumitalpú hétköznapi cipő." },
+                    { name: "Hegyes Orrú Bokacsizma", price: 31990, img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80", desc: "Karcsú sziluettű, stabil sarkú bőr bokacsizma." }
+                ]
+            },
+            kiegeszitok: {
+                noSize: true,
+                items: [
+                    { name: "Bőr Crossbody Táska", price: 24990, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80", desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal." },
+                    { name: "Selyem Kendő", price: 12990, img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő." },
+                    { name: "Acetát Napszemüveg", price: 15990, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "UV400 védelemmel ellátott, minimalista keretű napszemüveg." },
+                    { name: "Kasmír Sál", price: 18990, img: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80", desc: "Rendkívül puha, meleg kasmír sál rojtos szegéllyel." },
+                    { name: "Aranyozott Karika Fülbevaló", price: 8990, img: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80", desc: "Finom, minimalista aranyozott fülbevaló nikkelmentes kivitelben." },
+                    { name: "Minimalista Bőr Tote Táska", price: 29990, img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80", desc: "Tágas belső terű, mágneses záródású bőr válltáska." },
+                    { name: "Ezüstözött Gyűrű Szett", price: 7990, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", desc: "Háromrészes, finoman csiszolt minimalista ékszer szett." },
+                    { name: "Bőr Kártyatartó", price: 9990, img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80", desc: "Vékony kialakítású, 6 zsebes valódi bőr kártyatartó." }
+                ]
+            }
+        };
 
-            // GYEREK (4)
-            { id: 13, title: "Gyerek Stepelt Dzseki", category: "gyerek", price: 16990, image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80", desc: "Könnyű, meleg kapucnis dzseki vízlepergető bevonattal." },
-            { id: 14, title: "Pamut Kötött Kardigán", category: "gyerek", price: 11990, image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80", desc: "Puha, gombos kardigán organikus pamutból a hűvösebb napokra." },
-            { id: 15, title: "Gyerek Kapucnis Pulóver", category: "gyerek", price: 9990, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80", desc: "Kényelmes, laza fazonú hoodie kenguruzsebbel." },
-            { id: 16, title: "Alapdarab Póló Szett", category: "gyerek", price: 7990, image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80", desc: "Kétrészes, 100% pamutból készült mindennapi póló szett." },
-
-            // CIPŐK (4)
-            { id: 17, title: "Bőr Chelsea Csizma", category: "cipok", price: 32990, image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80", desc: "Fekete bőr bokacsizma rugalmas oldalsó betéttel és vastag talppal." },
-            { id: 18, title: "Minimalista Fehér Sneaker", category: "cipok", price: 22990, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", desc: "Letisztult, varrás nélküli megjelenésű bőr edzőcipő." },
-            { id: 19, title: "Velúr Loafer", category: "cipok", price: 27990, image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80", desc: "Puha velúrból készült belebújós félcipő bőr béléssel." },
-            { id: 20, title: "Chunky Fűzős Bakancs", category: "cipok", price: 34990, image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80", desc: "Robusztus, recézett talpú bakancs városi viselethez." },
-
-            // KIEGÉSZÍTŐK (5) — mind noSize: true!
-            { id: 21, title: "Bőr Crossbody Táska", category: "kiegeszitok", noSize: true, price: 24990, image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80", desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal." },
-            { id: 22, title: "Selyem Kendő", category: "kiegeszitok", noSize: true, price: 12990, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő." },
-            { id: 23, title: "Acetát Napszemüveg", category: "kiegeszitok", noSize: true, price: 15990, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "UV400 védelemmel ellátott, minimalista keretű napszemüveg." },
-            { id: 24, title: "Kasmír Sál Bézs", category: "kiegeszitok", noSize: true, price: 18990, image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80", desc: "Rendkívül puha, meleg kasmír sál rojtos szegéllyel." },
-            { id: 25, title: "Aranyozott Karika Fülbevaló", category: "kiegeszitok", noSize: true, price: 8990, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80", desc: "Finom, minimalista aranyozott fülbevaló nikkelmentes kivitelben." }
-        ];
+        const products = [];
+        let nextId = 1;
+        Object.keys(categoryTemplates).forEach(cat => {
+            const tpl = categoryTemplates[cat];
+            // 8 alaptermék × 4 színvariáció = 32 termék kategóriánként (összesen 160)
+            for (let v = 0; v < 4; v++) {
+                tpl.items.forEach((item, idx) => {
+                    const color = colors[(v * 2 + idx) % colors.length];
+                    const priceAdjust = (v * 1000) - (idx % 2 === 0 ? 0 : 1000);
+                    products.push({
+                        id: nextId++,
+                        title: `${item.name} — ${color}`,
+                        category: cat,
+                        noSize: tpl.noSize,
+                        price: Math.max(5990, item.price + priceAdjust),
+                        image: item.img,
+                        desc: `${item.desc} Színvariáció: ${color}.`
+                    });
+                });
+            }
+        });
 
         let cart = [];
         let activeProduct = null;
@@ -1547,7 +1516,6 @@
             const sizeSelector = document.getElementById('sizeSelector');
             const oneSizeNote = document.getElementById('oneSizeNote');
 
-            // OKOS MÉRETKEZELÉS
             if (activeProduct.noSize) {
                 sizeWrapper.style.display = 'none';
                 oneSizeNote.style.display = 'block';
