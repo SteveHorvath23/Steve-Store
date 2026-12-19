@@ -39,7 +39,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
         }
 
         .preloader.hidden {
@@ -51,36 +51,36 @@
         .preloader-logo {
             font-size: 26px;
             font-weight: 600;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
             color: #1d1d1f;
-            margin-bottom: 22px;
-            animation: fadeInOut 1.8s ease-in-out infinite;
+            margin-bottom: 24px;
         }
 
         .preloader-bar-wrap {
-            width: 180px;
+            width: 220px;
             height: 2px;
             background-color: #e5e5ea;
             overflow: hidden;
             position: relative;
+            margin-bottom: 12px;
         }
 
         .preloader-bar {
             width: 0%;
             height: 100%;
             background-color: #1d1d1f;
-            animation: loadProgress 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: width 0.08s linear;
         }
 
-        @keyframes loadProgress {
-            0% { width: 0%; }
-            100% { width: 100%; }
-        }
-
-        @keyframes fadeInOut {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
+        .preloader-status {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #86868b;
+            display: flex;
+            justify-content: space-between;
+            width: 220px;
         }
 
         /* --- APPLE STÍLUSÚ FEJLÉC --- */
@@ -251,7 +251,7 @@
             opacity: 0.85;
         }
 
-        /* --- KATEGÓRIA VÁLASZTÓ SÁV A TERMÉKEK FELETT --- */
+        /* --- KATEGÓRIA VÁLASZTÓ SÁV --- */
         .sub-categories {
             display: flex;
             gap: 12px;
@@ -502,18 +502,20 @@
 
         .size-selector {
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 28px;
         }
 
         .size-btn {
-            flex: 1;
-            padding: 10px 0;
+            flex: 1 0 48px;
+            padding: 10px 8px;
             border: 1px solid #d2d2d7;
             background: #fff;
             font-size: 12px;
             cursor: pointer;
             transition: all 0.2s;
+            white-space: nowrap;
         }
 
         .size-btn:hover,
@@ -521,6 +523,15 @@
             border-color: #1d1d1f;
             background: #1d1d1f;
             color: #fff;
+        }
+
+        .one-size-note {
+            font-size: 12px;
+            color: #6e6e73;
+            padding: 10px 12px;
+            background: #f5f5f7;
+            border-left: 2px solid #1d1d1f;
+            margin-bottom: 24px;
         }
 
         .btn-primary {
@@ -539,6 +550,88 @@
 
         .btn-primary:hover {
             opacity: 0.85;
+        }
+
+        /* --- INFORMÁCIÓS MODAL (LÁBLÉC OLDALAKHOZ) --- */
+        .info-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -48%);
+            background: #ffffff;
+            width: 92%;
+            max-width: 640px;
+            max-height: 85vh;
+            overflow-y: auto;
+            z-index: 2250;
+            padding: 40px 36px;
+            border: 1px solid #d2d2d7;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .info-modal.open {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%);
+        }
+
+        .info-modal h2 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e5ea;
+        }
+
+        .info-modal-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #424245;
+        }
+
+        .info-modal-content h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d1d1f;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 18px 0 6px;
+        }
+
+        .info-modal-content p {
+            margin-bottom: 12px;
+        }
+
+        .info-modal-content ul {
+            padding-left: 18px;
+            margin-bottom: 12px;
+        }
+
+        .info-modal-content li {
+            margin-bottom: 6px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .info-table th, .info-table td {
+            border: 1px solid #e5e5ea;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            font-weight: 600;
         }
 
         /* --- KOSÁR OLDALSÁV --- */
@@ -676,7 +769,7 @@
             margin-bottom: 16px;
         }
 
-        /* --- TESZTFIZETÉS MODAL (AUTO-ZOOM VÉDELEMMEL) --- */
+        /* --- TESZTFIZETÉS MODAL --- */
         .checkout-modal {
             position: fixed;
             top: 50%;
@@ -730,10 +823,7 @@
             color: #424245;
         }
 
-        /* A 16px font-size akadályozza meg a mobil böngészők automatikus ráközelítését gépeléskor */
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .form-group input {
             width: 100%;
             padding: 11px 12px;
             border: 1px solid #d2d2d7;
@@ -819,6 +909,7 @@
         .footer-col a {
             text-decoration: none;
             color: #424245;
+            cursor: pointer;
             transition: text-decoration 0.2s;
         }
 
@@ -847,6 +938,7 @@
             color: #424245;
             padding-right: 10px;
             border-right: 1px solid #d2d2d7;
+            cursor: pointer;
         }
 
         .footer-legal a:last-child {
@@ -920,6 +1012,10 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+
+            .info-modal {
+                padding: 30px 22px;
+            }
         }
     </style>
 </head>
@@ -929,7 +1025,11 @@
     <div class="preloader" id="preloader">
         <div class="preloader-logo">Steve Store</div>
         <div class="preloader-bar-wrap">
-            <div class="preloader-bar"></div>
+            <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+        <div class="preloader-status">
+            <span id="preloaderText">Kollekció betöltése...</span>
+            <span id="preloaderPercent">0%</span>
         </div>
     </div>
 
@@ -981,17 +1081,16 @@
     <main id="shopSection">
         <div class="collection-header">
             <h2 id="categoryTitle">Összes termék</h2>
-            <span class="product-count" id="productCount">24 termék</span>
+            <span class="product-count" id="productCount">25 termék</span>
         </div>
 
-        <!-- Gyors kategória szűrő sáv -->
         <div class="sub-categories">
-            <button class="sub-cat-btn active" data-cat="all">Összes (24)</button>
+            <button class="sub-cat-btn active" data-cat="all">Összes (25)</button>
             <button class="sub-cat-btn" data-cat="noi">Női (6)</button>
             <button class="sub-cat-btn" data-cat="ferfi">Férfi (6)</button>
             <button class="sub-cat-btn" data-cat="gyerek">Gyerek (4)</button>
             <button class="sub-cat-btn" data-cat="cipok">Cipők (4)</button>
-            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (4)</button>
+            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (5)</button>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
@@ -1014,25 +1113,25 @@
                 <div class="footer-col">
                     <h4>Ügyfélszolgálat</h4>
                     <ul>
-                        <li><a href="#">Szállítás és visszaküldés</a></li>
-                        <li><a href="#">Mérettáblázat</a></li>
-                        <li><a href="#">Gyakori kérdések</a></li>
+                        <li><a onclick="openInfoModal('szallitas')">Szállítás és visszaküldés</a></li>
+                        <li><a onclick="openInfoModal('merettablazat')">Mérettáblázat</a></li>
+                        <li><a onclick="openInfoModal('gyik')">Gyakori kérdések</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Steve Store</h4>
                     <ul>
-                        <li><a href="#">Rólunk</a></li>
-                        <li><a href="#">Üzleteink</a></li>
-                        <li><a href="#">Kapcsolat</a></li>
+                        <li><a onclick="openInfoModal('rolunk')">Rólunk</a></li>
+                        <li><a onclick="openInfoModal('uzletek')">Üzleteink</a></li>
+                        <li><a onclick="openInfoModal('kapcsolat')">Kapcsolat</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Kövess minket</h4>
                     <ul>
-                        <li><a href="#">Instagram</a></li>
-                        <li><a href="#">Facebook</a></li>
-                        <li><a href="#">TikTok</a></li>
+                        <li><a onclick="openInfoModal('social')">Instagram</a></li>
+                        <li><a onclick="openInfoModal('social')">Facebook</a></li>
+                        <li><a onclick="openInfoModal('social')">TikTok</a></li>
                     </ul>
                 </div>
             </div>
@@ -1040,10 +1139,10 @@
             <div class="footer-bottom">
                 <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
                 <div class="footer-legal">
-                    <a href="#">Adatvédelmi irányelvek</a>
-                    <a href="#">Felhasználási feltételek</a>
-                    <a href="#">ÁSZF</a>
-                    <a href="#">Impresszum</a>
+                    <a onclick="openInfoModal('adatvedelem')">Adatvédelmi irányelvek</a>
+                    <a onclick="openInfoModal('feltetelek')">Felhasználási feltételek</a>
+                    <a onclick="openInfoModal('aszf')">ÁSZF</a>
+                    <a onclick="openInfoModal('impresszum')">Impresszum</a>
                 </div>
             </div>
         </div>
@@ -1063,18 +1162,25 @@
                 <div class="modal-price" id="modalPrice">0 Ft</div>
                 <p class="modal-desc" id="modalDesc">Leírás...</p>
 
-                <span class="size-label">Válassz méretet</span>
-                <div class="size-selector" id="sizeSelector">
-                    <button class="size-btn" data-size="XS">XS</button>
-                    <button class="size-btn" data-size="S">S</button>
-                    <button class="size-btn selected" data-size="M">M</button>
-                    <button class="size-btn" data-size="L">L</button>
-                    <button class="size-btn" data-size="XL">XL</button>
+                <!-- Dinamikus méretválasztó vagy "Egy méret" megjegyzés -->
+                <div id="sizeWrapper">
+                    <span class="size-label" id="sizeLabel">Válassz méretet</span>
+                    <div class="size-selector" id="sizeSelector"></div>
+                </div>
+                <div id="oneSizeNote" class="one-size-note" style="display: none;">
+                    Ez a termék univerzális méretben (Egy méret) érhető el.
                 </div>
             </div>
 
             <button class="btn-primary" id="addToCartModalBtn">Kosárba teszem</button>
         </div>
+    </div>
+
+    <!-- INFORMÁCIÓS MODAL (LÁBLÉC TARTALMAK) -->
+    <div class="info-modal" id="infoModal">
+        <button class="close-btn" id="closeInfoModalBtn">&times;</button>
+        <h2 id="infoModalTitle">Információ</h2>
+        <div class="info-modal-content" id="infoModalContent"></div>
     </div>
 
     <!-- KOSÁR OLDALSÁV -->
@@ -1147,14 +1253,174 @@
     </div>
 
     <script>
-        // --- BETÖLTŐ KÉPERNYŐ ELREJTÉSE ---
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('preloader').classList.add('hidden');
-            }, 1350);
-        });
+        // --- VALÓSÁGHŰ BETÖLTŐ KÉPERNYŐ (2.6 mp) ---
+        (function runPreloader() {
+            const bar = document.getElementById('preloaderBar');
+            const percentEl = document.getElementById('preloaderPercent');
+            const textEl = document.getElementById('preloaderText');
+            const preloader = document.getElementById('preloader');
 
-        // --- 24 TERMÉK (NŐI, FÉRFI, GYEREK, CIPŐK, KIEGÉSZÍTŐK) ---
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 5) + 2;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    textEl.textContent = "Kész.";
+                    setTimeout(() => {
+                        preloader.classList.add('hidden');
+                    }, 350);
+                } else if (progress > 70) {
+                    textEl.textContent = "Üdvözöljük a Steve Store-ban...";
+                } else if (progress > 35) {
+                    textEl.textContent = "Készlet szinkronizálása...";
+                }
+                bar.style.width = progress + '%';
+                percentEl.textContent = progress + '%';
+            }, 65);
+        })();
+
+        // --- LÁBLÉC INFORMÁCIÓS OLDALAK TARTALMA ---
+        const infoPages = {
+            szallitas: {
+                title: "Szállítás és visszaküldés",
+                html: `
+                    <h3>Házhozszállítás</h3>
+                    <p>Magyarország egész területén 2–4 munkanapon belül kézbesítjük a rendeléseket. 25 000 Ft feletti vásárlás esetén a szállítás ingyenes.</p>
+                    <ul>
+                        <li>Futárszolgálat (GLS / DPD): 1 490 Ft</li>
+                        <li>Csomagautomata (Foxpost): 990 Ft</li>
+                        <li>Átvétel Steve Store üzletben: Ingyenes</li>
+                    </ul>
+                    <h3>Visszaküldés és csere</h3>
+                    <p>A kézhezvételtől számított 30 napon belül indoklás nélkül visszaküldheted a nem használt, eredeti címkével ellátott termékeket. A visszatérítést a csomag beérkezését követő 5 munkanapon belül elindítjuk.</p>
+                `
+            },
+            merettablazat: {
+                title: "Mérettáblázat",
+                html: `
+                    <p>Az alábbi táblázat segít a megfelelő ruhaméret kiválasztásában. Bizonytalanság esetén két méret között a nagyobbat javasoljuk.</p>
+                    <table class="info-table">
+                        <tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Csípőbőség (cm)</th></tr>
+                        <tr><td>XS</td><td>80–84</td><td>62–66</td><td>86–90</td></tr>
+                        <tr><td>S</td><td>84–88</td><td>66–70</td><td>90–94</td></tr>
+                        <tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td></tr>
+                        <tr><td>L</td><td>94–100</td><td>76–82</td><td>100–106</td></tr>
+                        <tr><td>XL</td><td>100–108</td><td>82–90</td><td>106–114</td></tr>
+                    </table>
+                    <p><em>Megjegyzés: Kiegészítők (napszemüveg, fülbevaló, táska, sál, kendő) esetén nincs méretválasztás, ezek univerzális méretűek.</em></p>
+                `
+            },
+            gyik: {
+                title: "Gyakori kérdések",
+                html: `
+                    <h3>Módosíthatom a rendelésemet leadás után?</h3>
+                    <p>A rendelés leadását követő 2 órán belül ügyfélszolgálatunkon keresztül van lehetőség a cím vagy a méret módosítására.</p>
+                    <h3>Milyen fizetési módok érhetők el?</h3>
+                    <p>Webáruházunkban bankkártyával (Visa, Mastercard), Apple Pay-jel, Google Pay-jel és utánvéttel is fizethetsz.</p>
+                    <h3>Hogyan tudom követni a csomagomat?</h3>
+                    <p>A feladáskor e-mailben elküldjük a csomagszámot és a futárszolgálat nyomkövetési linkjét.</p>
+                `
+            },
+            rolunk: {
+                title: "Rólunk — Steve Store",
+                html: `
+                    <p>A <strong>Steve Store</strong> 2026-ban indult azzal a céllal, hogy a modern, letisztult szabásvonalakat és a prémium alapanyagokat mindenki számára elérhetővé tegye.</p>
+                    <h3>Filozófiánk</h3>
+                    <p>Hiszünk az időtálló darabokban. Kollekcióinkat a minimalista esztétika, a gondosan válogatott textíliák (organikus pamut, gyapjú, kasmír, tiszta selyem) és a mindennapi kényelem inspirálja.</p>
+                    <h3>Fenntarthatóság</h3>
+                    <p>Csomagolásaink 100%-ban újrahasznosított papírból készülnek, és évről évre növeljük a fenntartható forrásból származó anyagok arányát kínálatunkban.</p>
+                `
+            },
+            uzletek: {
+                title: "Üzleteink",
+                html: `
+                    <h3>Budapest — Andrássy út (Flagship Store)</h3>
+                    <p>1061 Budapest, Andrássy út 24.<br>Nyitvatartás: H–Szo 10:00–20:00 | V 10:00–18:00</p>
+                    <h3>Győr — Árkád Bevásárlóközpont</h3>
+                    <p>9027 Győr, Budai út 1.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
+                    <h3>Szeged — Árkád Szeged</h3>
+                    <p>6724 Szeged, Londoni krt. 3.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
+                    <h3>Debrecen — Fórum</h3>
+                    <p>4029 Debrecen, Csapó u. 30.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>
+                `
+            },
+            kapcsolat: {
+                title: "Kapcsolat",
+                html: `
+                    <p>Kérdésed van egy termékkel vagy rendeléssel kapcsolatban? Keress minket bizalommal!</p>
+                    <ul>
+                        <li><strong>E-mail:</strong> info@stevestore.hu</li>
+                        <li><strong>Telefon:</strong> +36 1 555 0199 (H–P 09:00–17:00)</li>
+                        <li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li>
+                    </ul>
+                    <p>Munkatársaink 24 órán belül válaszolnak minden megkeresésre.</p>
+                `
+            },
+            social: {
+                title: "Kövess minket",
+                html: `
+                    <p>Csatlakozz a Steve Store közösségéhez a közösségi médiában, ahol elsőként értesülhetsz az új kollekciókról, lookbookokról és exkluzív ajánlatokról:</p>
+                    <ul>
+                        <li><strong>Instagram:</strong> @stevestore.official</li>
+                        <li><strong>Facebook:</strong> Steve Store Magyarország</li>
+                        <li><strong>TikTok:</strong> @stevestore</li>
+                    </ul>
+                `
+            },
+            adatvedelem: {
+                title: "Adatvédelmi irányelvek",
+                html: `
+                    <p>A Steve Store elkötelezett a vásárlók személyes adatainak védelme mellett. Adataidat a GDPR (EU 2016/679) előírásainak megfelelően, biztonságosan kezeljük.</p>
+                    <h3>Kezelt adatok köre</h3>
+                    <p>A rendelések teljesítése során kizárólag a szállításhoz és számlázáshoz szükséges adatokat (név, e-mail cím, telefonszám, szállítási cím) kezeljük.</p>
+                    <h3>Az Ön jogai</h3>
+                    <p>Bármikor kérheted személyes adataid módosítását, törlését vagy az adatkezelés korlátozását az <strong>info@stevestore.hu</strong> e-mail címen.</p>
+                `
+            },
+            feltetelek: {
+                title: "Felhasználási feltételek",
+                html: `
+                    <p>A Steve Store weboldalának használatával elfogadod a jelen felhasználási feltételeket. Az oldalon megjelenő összes szöveg, kép és grafika a Steve Store szellemi tulajdonát képezi.</p>
+                    <p>A weboldalon feltüntetett árak magyar forintban (Ft) értendők, és tartalmazzák a mindenkori ÁFÁ-t.</p>
+                `
+            },
+            aszf: {
+                title: "Általános Szerződési Feltételek (ÁSZF)",
+                html: `
+                    <h3>1. Bevezetés</h3>
+                    <p>Jelen ÁSZF szabályozza a Steve Store Kft. által üzemeltetett webáruházban történő vásárlás feltételeit.</p>
+                    <h3>2. Rendelés és fizetés</h3>
+                    <p>A kosárba helyezett termékek megvásárlása a pénztár űrlap kitöltésével és a rendelés véglegesítésével történik.</p>
+                    <h3>3. Elállási jog</h3>
+                    <p>A fogyasztót a törvényes 14 nap helyett üzletünkben 30 napos elállási jog illeti meg.</p>
+                `
+            },
+            impresszum: {
+                title: "Impresszum",
+                html: `
+                    <ul>
+                        <li><strong>Üzemeltető:</strong> Steve Store Kft.</li>
+                        <li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li>
+                        <li><strong>Cégjegyzékszám:</strong> 01-09-123456</li>
+                        <li><strong>Adószám:</strong> 12345678-2-41</li>
+                        <li><strong>E-mail:</strong> info@stevestore.hu</li>
+                        <li><strong>Telefon:</strong> +36 1 555 0199</li>
+                    </ul>
+                `
+            }
+        };
+
+        function openInfoModal(key) {
+            const page = infoPages[key];
+            if (!page) return;
+            document.getElementById('infoModalTitle').textContent = page.title;
+            document.getElementById('infoModalContent').innerHTML = page.html;
+            overlay.classList.add('open');
+            document.getElementById('infoModal').classList.add('open');
+        }
+
+        // --- 25 TERMÉK (noSize: true -> nincs méretválasztó) ---
         const products = [
             // NŐI (6)
             { id: 1, title: "Oversized Gyapjú Kabát", category: "noi", price: 59990, image: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80", desc: "Minimalista szabású, duplasoros gombolású gyapjúkeverék kabát ejtett vállakkal." },
@@ -1184,11 +1450,12 @@
             { id: 19, title: "Velúr Loafer", category: "cipok", price: 27990, image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80", desc: "Puha velúrból készült belebújós félcipő bőr béléssel." },
             { id: 20, title: "Chunky Fűzős Bakancs", category: "cipok", price: 34990, image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80", desc: "Robusztus, recézett talpú bakancs városi viselethez." },
 
-            // KIEGÉSZÍTŐK (4)
-            { id: 21, title: "Bőr Crossbody Táska", category: "kiegeszitok", price: 24990, image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80", desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal." },
-            { id: 22, title: "Selyem Kendő", category: "kiegeszitok", price: 12990, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő." },
-            { id: 23, title: "Acetát Napszemüveg", category: "kiegeszitok", price: 15990, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "UV400 védelemmel ellátott, minimalista keretű napszemüveg." },
-            { id: 24, title: "Kasmír Sál Bézs", category: "kiegeszitok", price: 18990, image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80", desc: "Rendkívül puha, meleg kasmír sál rojtos szegéllyel." }
+            // KIEGÉSZÍTŐK (5) — mind noSize: true!
+            { id: 21, title: "Bőr Crossbody Táska", category: "kiegeszitok", noSize: true, price: 24990, image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80", desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal." },
+            { id: 22, title: "Selyem Kendő", category: "kiegeszitok", noSize: true, price: 12990, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő." },
+            { id: 23, title: "Acetát Napszemüveg", category: "kiegeszitok", noSize: true, price: 15990, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "UV400 védelemmel ellátott, minimalista keretű napszemüveg." },
+            { id: 24, title: "Kasmír Sál Bézs", category: "kiegeszitok", noSize: true, price: 18990, image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80", desc: "Rendkívül puha, meleg kasmír sál rojtos szegéllyel." },
+            { id: 25, title: "Aranyozott Karika Fülbevaló", category: "kiegeszitok", noSize: true, price: 8990, image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80", desc: "Finom, minimalista aranyozott fülbevaló nikkelmentes kivitelben." }
         ];
 
         let cart = [];
@@ -1250,18 +1517,21 @@
 
         const overlay = document.getElementById('overlay');
         const productModal = document.getElementById('productModal');
+        const infoModal = document.getElementById('infoModal');
         const cartDrawer = document.getElementById('cartDrawer');
         const checkoutModal = document.getElementById('checkoutModal');
 
         function closeAll() {
             overlay.classList.remove('open');
             productModal.classList.remove('open');
+            infoModal.classList.remove('open');
             cartDrawer.classList.remove('open');
             checkoutModal.classList.remove('open');
         }
 
         overlay.addEventListener('click', closeAll);
         document.getElementById('closeModalBtn').addEventListener('click', closeAll);
+        document.getElementById('closeInfoModalBtn').addEventListener('click', closeAll);
         document.getElementById('closeCartBtn').addEventListener('click', closeAll);
         document.getElementById('closeCheckoutBtn').addEventListener('click', closeAll);
 
@@ -1273,22 +1543,47 @@
             document.getElementById('modalPrice').textContent = formatPrice(activeProduct.price);
             document.getElementById('modalDesc').textContent = activeProduct.desc;
 
-            selectedSize = "M";
-            document.querySelectorAll('.size-btn').forEach(b => {
-                b.classList.toggle('selected', b.dataset.size === "M");
-            });
+            const sizeWrapper = document.getElementById('sizeWrapper');
+            const sizeSelector = document.getElementById('sizeSelector');
+            const oneSizeNote = document.getElementById('oneSizeNote');
+
+            // OKOS MÉRETKEZELÉS
+            if (activeProduct.noSize) {
+                sizeWrapper.style.display = 'none';
+                oneSizeNote.style.display = 'block';
+                selectedSize = "Egy méret";
+            } else {
+                sizeWrapper.style.display = 'block';
+                oneSizeNote.style.display = 'none';
+
+                let sizes = ["XS", "S", "M", "L", "XL"];
+                let defaultSize = "M";
+
+                if (activeProduct.category === "cipok") {
+                    sizes = ["37", "38", "39", "40", "41", "42", "43"];
+                    defaultSize = "40";
+                } else if (activeProduct.category === "gyerek") {
+                    sizes = ["4-5 év", "6-7 év", "8-9 év", "10-12 év"];
+                    defaultSize = "6-7 év";
+                }
+
+                selectedSize = defaultSize;
+                sizeSelector.innerHTML = sizes.map(s => 
+                    `<button class="size-btn ${s === defaultSize ? 'selected' : ''}" data-size="${s}">${s}</button>`
+                ).join('');
+
+                sizeSelector.querySelectorAll('.size-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedSize = btn.dataset.size;
+                        sizeSelector.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                    });
+                });
+            }
 
             overlay.classList.add('open');
             productModal.classList.add('open');
         }
-
-        document.querySelectorAll('.size-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                selectedSize = btn.dataset.size;
-                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-            });
-        });
 
         document.getElementById('addToCartModalBtn').addEventListener('click', () => {
             if (!activeProduct) return;
@@ -1342,7 +1637,7 @@
                     <div class="cart-item-details">
                         <div>
                             <div class="cart-item-title">${item.title}</div>
-                            <div class="cart-item-meta">Méret: ${item.size} &nbsp;|&nbsp; ${formatPrice(item.price)}</div>
+                            <div class="cart-item-meta">${item.noSize ? 'Egy méret' : 'Méret: ' + item.size} &nbsp;|&nbsp; ${formatPrice(item.price)}</div>
                         </div>
                         <div class="cart-item-controls">
                             <div class="qty-box">
