@@ -59,21 +59,12 @@
         }
 
         .preloader-logo-img {
-            height: 82px;
+            height: 92px;
             width: auto;
-            max-width: min(320px, 84vw);
+            max-width: min(340px, 86vw);
             display: block;
-            margin-bottom: 12px;
+            margin-bottom: 28px;
             object-fit: contain;
-        }
-
-        .preloader-site-title {
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: #1d1d1f;
-            margin-bottom: 24px;
         }
 
         .preloader-bar-wrap {
@@ -128,30 +119,33 @@
             pointer-events: all;
         }
 
+        /* Rejtett bezáró zóna + gomb: csak a készítő tud róla */
         .maintenance-close-btn {
             position: fixed;
-            top: 22px;
-            right: 22px;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            border: 1px solid #e5e5ea;
-            background: #f5f5f7;
+            top: 0;
+            right: 0;
+            width: 68px;
+            height: 68px;
+            border: none;
+            background: transparent;
             color: #1d1d1f;
-            font-size: 24px;
+            font-size: 22px;
             line-height: 1;
-            cursor: pointer;
+            cursor: default;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+            opacity: 0;
+            transition: opacity 0.25s ease;
             z-index: 9600;
         }
 
-        .maintenance-close-btn:hover {
-            background: #e5e5ea;
-            border-color: #1d1d1f;
-            transform: scale(1.04);
+        .maintenance-close-btn:hover,
+        .maintenance-close-btn:focus-visible,
+        .maintenance-close-btn.revealed {
+            opacity: 0.22;
+            cursor: pointer;
+            outline: none;
         }
 
         .maintenance-content {
@@ -164,21 +158,12 @@
         }
 
         .maintenance-logo-img {
-            height: 92px;
+            height: 102px;
             width: auto;
-            max-width: min(360px, 88vw);
+            max-width: min(380px, 88vw);
             display: block;
-            margin-bottom: 12px;
+            margin-bottom: 18px;
             object-fit: contain;
-        }
-
-        .maintenance-site-title {
-            font-size: 16px;
-            font-weight: 600;
-            letter-spacing: 0.34em;
-            text-transform: uppercase;
-            color: #1d1d1f;
-            margin-bottom: 6px;
         }
 
         .maintenance-kicker {
@@ -187,7 +172,7 @@
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: #86868b;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .maintenance-bar-wrap {
@@ -258,7 +243,6 @@
         .brand-logo {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
             text-decoration: none;
             color: #1d1d1f;
             cursor: pointer;
@@ -270,13 +254,6 @@
             width: auto;
             display: block;
             object-fit: contain;
-        }
-
-        .brand-logo-text {
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
         }
 
         .nav-links {
@@ -1509,11 +1486,11 @@
             }
 
             .preloader-logo-img {
-                height: 68px;
+                height: 74px;
             }
 
             .maintenance-logo-img {
-                height: 76px;
+                height: 82px;
             }
 
             .footer-top,
@@ -1528,8 +1505,7 @@
 
     <!-- BETÖLTŐ KÉPERNYŐ -->
     <div class="preloader" id="preloader">
-        <img alt="Steve Store" class="preloader-logo-img steve-logo-img">
-        <div class="preloader-site-title">Steve Store</div>
+        <img alt="Logó" class="preloader-logo-img steve-logo-img">
         <div class="preloader-bar-wrap">
             <div class="preloader-bar" id="preloaderBar"></div>
         </div>
@@ -1541,10 +1517,9 @@
 
     <!-- TELJES KÉPERNYŐS KARBANTARTÁSI / LEZÁRÁSI RÉTEG -->
     <div class="maintenance-overlay" id="maintenanceOverlay" aria-hidden="true">
-        <button class="maintenance-close-btn" id="closeMaintenanceBtn" title="Weboldal megnyitása" aria-label="Bezárás">&times;</button>
+        <button class="maintenance-close-btn" id="closeMaintenanceBtn" aria-label="Bezárás">&times;</button>
         <div class="maintenance-content">
-            <img alt="Steve Store" class="maintenance-logo-img steve-logo-img">
-            <div class="maintenance-site-title">Steve Store</div>
+            <img alt="Logó" class="maintenance-logo-img steve-logo-img">
             <div class="maintenance-kicker">Karbantartás &amp; Frissítés</div>
             <div class="maintenance-bar-wrap">
                 <div class="maintenance-bar-indeterminate"></div>
@@ -1558,9 +1533,8 @@
     <!-- APPLE STÍLUSÚ FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
-            <a class="brand-logo" onclick="refreshHomeExperience()" aria-label="Steve Store">
-                <img alt="Steve Store" class="steve-logo-img">
-                <span class="brand-logo-text">Store</span>
+            <a class="brand-logo" onclick="refreshHomeExperience()" aria-label="Főoldal">
+                <img alt="Logó" class="steve-logo-img">
             </a>
 
             <ul class="nav-links" id="navLinks">
@@ -1910,6 +1884,19 @@
             }
         }
 
+        function unlockMaintenanceOverlay() {
+            stopMaintenanceRotation();
+            setScrollLock(false);
+            const overlayEl = document.getElementById('maintenanceOverlay');
+            const closeBtn = document.getElementById('closeMaintenanceBtn');
+            overlayEl.classList.remove('open');
+            overlayEl.setAttribute('aria-hidden', 'true');
+            closeBtn.classList.remove('revealed');
+            randomizeHomeEditorial();
+            showHome();
+            runPreloader();
+        }
+
         document.getElementById('lockSiteBtn').addEventListener('click', () => {
             closeAll();
             setScrollLock(true);
@@ -1920,15 +1907,15 @@
             startMaintenanceRotation();
         });
 
-        document.getElementById('closeMaintenanceBtn').addEventListener('click', () => {
-            stopMaintenanceRotation();
-            setScrollLock(false);
+        document.getElementById('closeMaintenanceBtn').addEventListener('click', unlockMaintenanceOverlay);
+
+        document.addEventListener('keydown', (e) => {
             const overlayEl = document.getElementById('maintenanceOverlay');
-            overlayEl.classList.remove('open');
-            overlayEl.setAttribute('aria-hidden', 'true');
-            randomizeHomeEditorial();
-            showHome();
-            runPreloader();
+            if (!overlayEl.classList.contains('open')) return;
+            if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'u') {
+                e.preventDefault();
+                unlockMaintenanceOverlay();
+            }
         });
 
         // --- CANVAS MOZGÓ VIDEÓ-MOTOR (GARANTÁLTAN FUTÓ FALLBACK) ---
