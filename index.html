@@ -3,701 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloce — Áruház és Bemutató Elrendezés</title>
+    <title>Laptop Konfigurátor — PearBook Pro stílus</title>
     <style>
         :root {
-            --black: #000000;
-            --surface-dark: #161617;
-            --bg-light: #f5f5f7;
-            --white: #ffffff;
-            --ink-light: #1d1d1f;
-            --ink-dark: #f5f5f7;
-            --muted: #86868b;
-            --blue: #0071e3;
-            --blue-bright: #2997ff;
-            --line-dark: rgba(255, 255, 255, 0.14);
-            --line-light: rgba(0, 0, 0, 0.1);
+            --bg: #f5f5f7;
+            --card: #ffffff;
+            --ink: #1d1d1f;
+            --muted: #6e6e73;
+            --line: #d2d2d7;
+            --accent: #0071e3;
+            --accent-soft: rgba(0, 113, 227, 0.08);
+            --radius: 16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--ink); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+
+        .topbar {
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+            padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .topbar strong { font-size: 0.95rem; }
+        .bag-btn {
+            background: var(--ink); color: #fff; border: none; border-radius: 980px;
+            padding: 7px 14px; font-size: 0.85rem; cursor: pointer;
         }
 
-        html { scroll-behavior: smooth; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
 
-        body {
-            background: var(--white);
-            color: var(--ink-light);
-            -webkit-font-smoothing: antialiased;
+        .header { margin-bottom: 24px; }
+        .pill { display: inline-block; color: #bf4800; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+        .header h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; }
+        .header .sub { color: var(--muted); font-size: 1.05rem; margin-top: 6px; }
+        .quick-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+        .quick-links button { background: none; border: none; color: var(--accent); font-size: 0.9rem; cursor: pointer; padding: 0; }
+        .quick-links button:hover { text-decoration: underline; }
+
+        .layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+        .gallery { position: sticky; top: 72px; display: grid; gap: 12px; }
+        @media (max-width: 900px) { .gallery { position: static; } }
+
+        .shot {
+            background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+            padding: 24px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between;
         }
-
-        /* 1. Fejléc (rögzített, áttetsző, egyszintű) */
-        .top-bar {
-            position: sticky;
-            top: 0;
-            z-index: 60;
-            height: 44px;
-            background: rgba(22, 22, 23, 0.85);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--line-dark);
-            display: flex;
-            justify-content: center;
+        .shot-art {
+            height: 125px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em;
+            transition: background 0.35s ease, transform 0.35s ease;
         }
+        .shot caption, .shot-cap { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
 
-        .top-bar-inner {
-            width: 100%;
-            max-width: 1024px;
-            padding: 0 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            overflow-x: auto;
+        .step { margin-bottom: 28px; }
+        .step h2 { font-size: 1.25rem; margin-bottom: 10px; }
+        .step h2 span { color: var(--muted); font-weight: 500; }
+
+        .options { display: grid; gap: 10px; }
+        .options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 600px) { .options.two, .options.three { grid-template-columns: 1fr; } }
+
+        .opt {
+            background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+            padding: 14px 16px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; gap: 12px;
+            transition: border-color 0.2s, background 0.2s;
         }
+        .opt.active { border-color: var(--accent); background: var(--accent-soft); }
+        .opt .title { font-weight: 600; font-size: 0.98rem; display: block; }
+        .opt .desc { color: var(--muted); font-size: 0.84rem; display: block; margin-top: 2px; }
+        .opt .price { font-size: 0.86rem; color: var(--muted); white-space: nowrap; font-weight: 600; }
 
-        .top-bar button {
-            background: none;
-            border: none;
-            color: var(--ink-dark);
-            font-size: 0.78rem;
-            cursor: pointer;
-            white-space: nowrap;
-            opacity: 0.86;
-            transition: opacity 0.2s ease, color 0.2s ease;
+        .swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+        .swatch {
+            background: var(--card); border: 1.5px solid var(--line); border-radius: 980px;
+            padding: 8px 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;
         }
+        .swatch.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+        .dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.2); }
 
-        .top-bar button:hover {
-            opacity: 1;
-            color: var(--blue-bright);
+        .bullets { margin-top: 8px; padding-left: 18px; color: var(--muted); font-size: 0.83rem; }
+
+        .summary {
+            background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+            padding: 24px; margin-top: 12px;
         }
-
-        .brand-mark {
-            font-weight: 700;
-            font-size: 0.95rem !important;
-            letter-spacing: 0.06em;
-            opacity: 1 !important;
+        .summary .total { font-size: 1.9rem; font-weight: 700; margin: 10px 0 4px; }
+        .summary .monthly { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+        .cta {
+            width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 12px;
+            padding: 13px 18px; font-size: 1rem; font-weight: 600; cursor: pointer;
         }
+        .status { margin-top: 10px; font-size: 0.88rem; color: #15803d; min-height: 20px; }
 
-        .bag-chip {
-            background: rgba(255, 255, 255, 0.14) !important;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
+        .faq { margin-top: 48px; display: grid; gap: 12px; }
+        .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+        .faq summary { font-weight: 600; cursor: pointer; }
+        .faq p { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
 
-        /* 2. Felső tájékoztató sáv */
-        .notice-strip {
-            background: #1d1d1f;
-            color: var(--ink-dark);
-            text-align: center;
-            padding: 10px 16px;
-            font-size: 0.82rem;
-        }
-
-        .notice-strip button {
-            background: none;
-            border: none;
-            color: var(--blue-bright);
-            font-size: inherit;
-            cursor: pointer;
-            text-decoration: underline;
-            margin-left: 6px;
-        }
-
-        /* 3. Teljes szélességű hero blokkok */
-        .hero-band {
-            padding: 64px 20px 56px;
-            text-align: center;
-            cursor: pointer;
-            border-bottom: 12px solid var(--white);
-            transition: filter 0.25s ease;
-        }
-
-        .hero-band:hover { filter: brightness(1.04); }
-        .hero-band.dark { background: var(--black); color: var(--ink-dark); }
-        .hero-band.light { background: var(--bg-light); color: var(--ink-light); }
-
-        .hero-band h1,
-        .hero-band h2 {
-            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.06;
-        }
-
-        .hero-band .lead {
-            margin: 10px auto 20px;
-            max-width: 620px;
-            font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-            color: var(--muted);
-        }
-
-        .cta-group {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-
-        .btn {
-            border-radius: 980px;
-            padding: 10px 20px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .btn:hover { transform: scale(1.02); }
-        .btn-blue { background: var(--blue); color: #fff; }
-        .btn-ghost-dark { background: transparent; color: var(--blue-bright); border-color: var(--blue-bright); }
-        .btn-ghost-light { background: transparent; color: var(--blue); border-color: var(--blue); }
-
-        .stage {
-            max-width: 920px;
-            height: 250px;
-            margin: 0 auto;
-            border-radius: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-        }
-
-        .stage .badge {
-            position: absolute;
-            top: 16px;
-            left: 18px;
-            background: rgba(0, 0, 0, 0.58);
-            color: #fff;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-        }
-
-        .stage .frame {
-            width: min(76%, 560px);
-            height: 150px;
-            border-radius: 22px;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            background: linear-gradient(120deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.35rem;
-            font-weight: 600;
-            backdrop-filter: blur(8px);
-        }
-
-        /* 4. Kétoszlopos promórács */
-        .promo-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            padding: 0 12px 12px;
-        }
-
-        @media (max-width: 760px) {
-            .promo-grid { grid-template-columns: 1fr; }
-        }
-
-        .promo-tile {
-            min-height: 400px;
-            padding: 40px 24px;
-            text-align: center;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .promo-tile.dark { background: #0b0b0c; color: var(--ink-dark); }
-        .promo-tile.light { background: var(--bg-light); color: var(--ink-light); }
-
-        .promo-tile h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-        }
-
-        .promo-tile p {
-            color: var(--muted);
-            margin: 6px auto 14px;
-            max-width: 380px;
-        }
-
-        .promo-visual {
-            height: 170px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin-top: 16px;
-        }
-
-        /* 5. Felugró nézetek */
-        .overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            z-index: 120;
-        }
-
-        .overlay.open { display: flex; }
-
-        .dialog {
-            width: 100%;
-            max-width: 760px;
-            max-height: 92vh;
-            overflow-y: auto;
-            background: #141416;
-            color: var(--ink-dark);
-            border: 1px solid var(--line-dark);
-            border-radius: 28px;
-            padding: 26px;
-        }
-
-        .dialog-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .close-x {
-            width: 36px;
-            height: 36px;
-            border-radius: 999px;
-            border: none;
-            background: rgba(255, 255, 255, 0.16);
-            color: #fff;
-            font-size: 1.1rem;
-            cursor: pointer;
-        }
-
-        canvas {
-            width: 100%;
-            height: 250px;
-            border-radius: 18px;
-            background: #050507;
-            display: block;
-            margin-bottom: 14px;
-        }
-
-        .color-row {
-            display: flex;
-            gap: 10px;
-            margin: 12px 0 18px;
-            flex-wrap: wrap;
-        }
-
-        .color-pill {
-            border: 1px solid var(--line-dark);
-            background: #1f1f23;
-            color: var(--ink-dark);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .color-pill.active {
-            border-color: var(--blue-bright);
-            box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.35);
-        }
-
-        .cart-items {
-            list-style: none;
-            display: grid;
-            gap: 8px;
-            margin: 12px 0 18px;
-        }
-
-        .cart-items li {
-            display: flex;
-            justify-content: space-between;
-            background: #1f1f23;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 0.92rem;
-        }
-
-        footer {
-            background: var(--bg-light);
-            color: #6e6e73;
-            padding: 28px 20px;
-            text-align: center;
-            font-size: 0.82rem;
-            border-top: 1px solid var(--line-light);
-        }
+        .guide { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+        .guide p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
     </style>
 </head>
 <body>
-    <nav class="top-bar" aria-label="Fő navigáció">
-        <div class="top-bar-inner">
-            <button class="brand-mark" data-open="catalog">VELOCE</button>
-            <button data-open="flagship">Mobil</button>
-            <button data-open="notebook">Laptop</button>
-            <button data-open="slate">Tablet</button>
-            <button data-open="chrono">Okosóra</button>
-            <button data-open="wave">Hang</button>
-            <button data-open="hub">Otthon</button>
-            <button class="bag-chip" id="openCartBtn">Kosár (<span id="cartCount">0</span>)</button>
-        </div>
-    </nav>
-
-    <div class="notice-strip">
-        Saját demó-elrendezés (semmilyen külső márka vagy védjegy nélkül).
-        <button data-open="flagship">Bemutatófilm megnyitása ›</button>
+    <div class="topbar">
+        <strong>PearBook Pro Konfigurátor (Demó)</strong>
+        <button class="bag-btn" id="bagBtn">Kosár (<span id="bagCount">0</span>)</button>
     </div>
 
-    <section class="hero-band dark" data-open="flagship">
-        <h1>Apex One Pro</h1>
-        <p class="lead">Letisztult fémház, azonnali előnézet és interaktív színválasztó.</p>
-        <div class="cta-group">
-            <button class="btn btn-blue" data-open="flagship">Részletek</button>
-            <button class="btn btn-ghost-dark" data-add="flagship">Kosárba</button>
-        </div>
-        <div class="stage" style="background: radial-gradient(circle at 50% 20%, #274060, #090b10 75%);">
-            <span class="badge">▶ Kattints a filmhez</span>
-            <div class="frame">Apex One Pro — Előnézet</div>
-        </div>
-    </section>
+    <main class="container">
+        <header class="header">
+            <div class="pill">Új</div>
+            <h1>PearBook Pro</h1>
+            <p class="sub" id="heroPrice">1 599 $-tól — Válassz kijelzőt, chipet és memóriát. A végösszeg azonnal frissül.</p>
+            <div class="quick-links">
+                <button data-jump="sec-chip">Segíts választani</button>
+                <button data-jump="sec-screen">Méret összehasonlítás</button>
+                <button data-jump="sec-trade">Beszámítási becslés</button>
+            </div>
+        </header>
 
-    <section class="hero-band light" data-open="notebook">
-        <h2>AeroBook 15</h2>
-        <p class="lead">Pehelykönnyű váz, hosszú üzemidő és csendes működés.</p>
-        <div class="cta-group">
-            <button class="btn btn-blue" data-open="notebook">Részletek</button>
-            <button class="btn btn-ghost-light" data-add="notebook">Kosárba</button>
-        </div>
-        <div class="stage" style="background: linear-gradient(135deg, #dbeafe, #e5e7eb);">
-            <span class="badge">▶ Kattints a filmhez</span>
-            <div class="frame" style="color:#111827; border-color:rgba(0,0,0,0.22);">AeroBook 15 — Demó</div>
-        </div>
-    </section>
+        <div class="layout">
+            <aside class="gallery">
+                <div class="shot">
+                    <div class="shot-art" id="shot1">Elölnézet</div>
+                    <div class="shot-cap">Vékony ház nagy kijelzővel.</div>
+                </div>
+                <div class="shot">
+                    <div class="shot-art" id="shot2">Billentyűzet</div>
+                    <div class="shot-cap">Teljes méretű billentyűzet és nagy trackpad.</div>
+                </div>
+                <div class="shot">
+                    <div class="shot-art" id="shot3">Külső kijelző</div>
+                    <div class="shot-cap">Külső monitorral is használható.</div>
+                </div>
+            </aside>
 
-    <section class="promo-grid">
-        <article class="promo-tile dark" data-open="chrono">
             <div>
-                <h3>Pulse Band X</h3>
-                <p>Strapabíró tok és élő hullám-szimuláció.</p>
-                <div class="cta-group" style="margin-bottom:0;">
-                    <button class="btn btn-blue" data-open="chrono">Megnyitás</button>
-                    <button class="btn btn-ghost-dark" data-add="chrono">Kosárba</button>
-                </div>
-            </div>
-            <div class="promo-visual" style="background: linear-gradient(135deg, #7c2d12, #111827);">Pulse Film</div>
-        </article>
+                <section class="step" id="sec-screen">
+                    <h2>Kijelző. <span>Válassz méretet.</span></h2>
+                    <div class="options two" id="screenOpts"></div>
+                </section>
 
-        <article class="promo-tile light" data-open="slate">
-            <div>
-                <h3>Canvas Pad</h3>
-                <p>Vékony profil, rajzvászon és lejátszó nézet.</p>
-                <div class="cta-group" style="margin-bottom:0;">
-                    <button class="btn btn-blue" data-open="slate">Megnyitás</button>
-                    <button class="btn btn-ghost-light" data-add="slate">Kosárba</button>
-                </div>
-            </div>
-            <div class="promo-visual" style="background: linear-gradient(135deg, #312e81, #0284c7);">Canvas Film</div>
-        </article>
+                <section class="step" id="sec-color">
+                    <h2>Szín. <span>Válassz borítást.</span></h2>
+                    <div class="swatches" id="colorOpts"></div>
+                </section>
 
-        <article class="promo-tile light" data-open="wave">
-            <div>
-                <h3>Sonic Pods</h3>
-                <p>Zajszűrés-vizualizáció és színváltó.</p>
-                <div class="cta-group" style="margin-bottom:0;">
-                    <button class="btn btn-blue" data-open="wave">Megnyitás</button>
-                    <button class="btn btn-ghost-light" data-add="wave">Kosárba</button>
-                </div>
-            </div>
-            <div class="promo-visual" style="background: linear-gradient(135deg, #0f172a, #475569);">Sonic Film</div>
-        </article>
+                <section class="step" id="sec-chip">
+                    <h2>Chip. <span>Válassz processzort.</span></h2>
+                    <div class="options" id="chipOpts"></div>
+                </section>
 
-        <article class="promo-tile dark" data-open="hub">
-            <div>
-                <h3>Room Hub</h3>
-                <p>Nappali-központú felület és demó vezérlő.</p>
-                <div class="cta-group" style="margin-bottom:0;">
-                    <button class="btn btn-blue" data-open="hub">Megnyitás</button>
-                    <button class="btn btn-ghost-dark" data-add="hub">Kosárba</button>
-                </div>
-            </div>
-            <div class="promo-visual" style="background: linear-gradient(135deg, #134e4a, #0f172a);">Hub Film</div>
-        </article>
-    </section>
+                <section class="step" id="sec-mem">
+                    <h2>Memória. <span>Mennyire van szükséged?</span></h2>
+                    <div class="options three" id="memOpts"></div>
+                </section>
 
-    <div class="overlay" id="detailOverlay" aria-hidden="true">
-        <div class="dialog" role="dialog" aria-modal="true">
-            <div class="dialog-head">
-                <div>
-                    <div id="dCat" style="color:var(--blue-bright); font-size:0.82rem; font-weight:600;">Kategória</div>
-                    <h2 id="dTitle" style="font-size:1.8rem;">Termék</h2>
-                </div>
-                <button class="close-x" id="closeDetail" aria-label="Bezárás">✕</button>
-            </div>
-            <canvas id="motionCanvas" width="700" height="250"></canvas>
-            <p id="dDesc" style="color:#d2d2d7;"></p>
-            <div class="color-row" id="colorRow"></div>
-            <div class="cta-group" style="justify-content:flex-start; margin-bottom:0;">
-                <button class="btn btn-blue" id="dAddBtn">Hozzáadás a kosárhoz</button>
-                <button class="btn btn-ghost-dark" id="dToggleBtn">Lejátszás / Szünet</button>
+                <section class="step" id="sec-storage">
+                    <h2>Tárhely. <span>Válassz kapacitást.</span></h2>
+                    <div class="options three" id="storageOpts"></div>
+                </section>
+
+                <section class="step">
+                    <h2>További testreszabás</h2>
+                    <div class="options two" id="adapterOpts"></div>
+                    <div class="options two" id="kbdOpts" style="margin-top:10px;"></div>
+                </section>
+
+                <section class="step" id="sec-trade">
+                    <h2>Beszámítás. <span>Van cserélhető laptopod?</span></h2>
+                    <div class="options two" id="tradeOpts"></div>
+                </section>
+
+                <section class="step">
+                    <h2>Fizetés. <span>Válassz módot.</span></h2>
+                    <div class="options two" id="payOpts"></div>
+                </section>
+
+                <section class="step">
+                    <h2>Védelem. <span>Válassz garanciát.</span></h2>
+                    <div class="options two" id="careOpts"></div>
+                </section>
+
+                <section class="summary">
+                    <div class="pill" style="color:var(--accent);">A te PearBook Pro géped</div>
+                    <p style="color:var(--muted); font-size:0.9rem;">Kiszállítás 3–5 munkanapon belül. Ingyenes átvétel a közeli üzletben.</p>
+                    <div class="total" id="totalPrice">$1,599</div>
+                    <div class="monthly" id="monthlyPrice">Vagy $66.63 / hó, 24 hónapra</div>
+                    <button class="cta" id="addToBag">Kosárba</button>
+                    <div class="status" id="statusMsg"></div>
+                </section>
             </div>
         </div>
-    </div>
 
-    <div class="overlay" id="cartOverlay" aria-hidden="true">
-        <div class="dialog" role="dialog" aria-modal="true">
-            <div class="dialog-head">
-                <div>
-                    <div style="color:var(--blue-bright); font-size:0.82rem; font-weight:600;">Helyi demó</div>
-                    <h2 style="font-size:1.7rem;">Kosár</h2>
-                </div>
-                <button class="close-x" id="closeCart" aria-label="Bezárás">✕</button>
-            </div>
-            <ul class="cart-items" id="cartList"></ul>
-            <div class="cta-group" style="justify-content:space-between; align-items:center; margin-bottom:0;">
-                <strong id="cartTotal">Összesen: 0 Ft</strong>
-                <button class="btn btn-ghost-dark" id="clearCartBtn">Ürítés</button>
-            </div>
-        </div>
-    </div>
+        <section class="faq">
+            <h2>Kérdések a PearBook Pro gépről</h2>
+            <details open>
+                <summary>Mit változtat a chip?</summary>
+                <p>Minden lépcső növeli a processzor- és grafikus magok számát, valamint a választható maximális memóriát.</p>
+            </details>
+            <details>
+                <summary>Módosíthatom a választásomat rendelés után?</summary>
+                <p>A memória és a tárhely a rendeléskor rögzül; feladás előtt 14 napon belül lemondható vagy módosítható.</p>
+            </details>
+            <details>
+                <summary>Hogyan számolja a havi részletet?</summary>
+                <p>A végösszeg 24-ed része, kamatmentes mintaszámítás szerint.</p>
+            </details>
+        </section>
 
-    <footer>
-        Veloce Demó — saját, független elrendezés (nincs valódi fizetés vagy külső márka).
-    </footer>
+        <section class="guide">
+            <h2>A megfelelő PearBook Pro kiválasztása</h2>
+            <p>A 14 hüvelykes modell könnyebb, a 16 hüvelykes több helyet ad az ablakoknak. A chip a nehéz exportálást gyorsítja, a memória pedig azt, hány nagy app maradhat nyitva egyszerre.</p>
+        </section>
+    </main>
 
     <script>
-        const CATALOG = {
-            flagship: {
-                cat: "Mobil",
-                title: "Apex One Pro",
-                price: 499000,
-                desc: "Gyors kamera-előnézet, vékony keret és interaktív színválasztó.",
-                colors: [
-                    { name: "Grafit", hue: 215, accent: "#38bdf8" },
-                    { name: "Homok", hue: 35, accent: "#eab308" },
-                    { name: "Acélkék", hue: 200, accent: "#60a5fa" }
-                ]
-            },
-            notebook: {
-                cat: "Laptop",
-                title: "AeroBook 15",
-                price: 549000,
-                desc: "Ventilátormentes működés, éles tipográfia és azonnali ébredés.",
-                colors: [
-                    { name: "Éjfél", hue: 225, accent: "#818cf8" },
-                    { name: "Pezsgő", hue: 45, accent: "#fde047" },
-                    { name: "Ezüst", hue: 210, accent: "#cbd5e1" }
-                ]
-            },
-            chrono: {
-                cat: "Okosóra",
-                title: "Pulse Band X",
-                price: 349000,
-                desc: "Nagy kontrasztú számlap és animált hullám-előnézet.",
-                colors: [
-                    { name: "Rozsda", hue: 22, accent: "#fb923c" },
-                    { name: "Sötét", hue: 190, accent: "#22d3ee" }
-                ]
-            },
-            slate: {
-                cat: "Tablet",
-                title: "Canvas Pad",
-                price: 429000,
-                desc: "Kreatív vászon, osztott nézet és sima animáció.",
-                colors: [
-                    { name: "Szilva", hue: 260, accent: "#c084fc" },
-                    { name: "Jég", hue: 200, accent: "#38bdf8" }
-                ]
-            },
-            wave: {
-                cat: "Hang",
-                title: "Sonic Pods",
-                price: 119000,
-                desc: "Térhangzás-szimuláció és zajszűrési hullámforma.",
-                colors: [
-                    { name: "Fehér", hue: 180, accent: "#5eead4" },
-                    { name: "Korall", hue: 330, accent: "#f472b6" }
-                ]
-            },
-            hub: {
-                cat: "Otthon",
-                title: "Room Hub",
-                price: 89000,
-                desc: "Nappali-központú jelenetek és lejátszó-demó.",
-                colors: [
-                    { name: "Fenyő", hue: 160, accent: "#34d399" }
-                ]
-            },
-            catalog: {
-                cat: "Katalógus",
-                title: "Összes kategória",
-                price: 0,
-                desc: "Kattints bármelyik sávra vagy kártyára a részletekért.",
-                colors: [
-                    { name: "Alap", hue: 210, accent: "#2997ff" }
-                ]
-            }
+        const BASE = 1599;
+        const SCREENS = [
+            { id: "14", label: "14 in", desc: "Kompakt és könnyű", price: 0 },
+            { id: "16", label: "16 in", desc: "Több hely multitaskinghoz", price: 400 }
+        ];
+        const COLORS = [
+            { id: "space", label: "Asztroszürke", hex: "#2f333a", grad: "linear-gradient(135deg,#2f333a,#0f172a)" },
+            { id: "silver", label: "Ezüst", hex: "#cbd5e1", grad: "linear-gradient(135deg,#94a3b8,#475569)" },
+            { id: "midnight", label: "Éjfél", hex: "#1e3a5f", grad: "linear-gradient(135deg,#1e3a5f,#090d16)" }
+        ];
+        const CHIPS = [
+            { id: "base", label: "Chip Base", desc: "Napi munkához", price: 0, bullets: ["8 magos CPU", "10 magos GPU", "Akár 24 GB memória"] },
+            { id: "plus", label: "Chip Plus", desc: "Nagyobb projektekhez", price: 300, bullets: ["10 magos CPU", "16 magos GPU", "Akár 64 GB memória"] },
+            { id: "max", label: "Chip Max", desc: "Rendereléshez és kódhoz", price: 700, bullets: ["14 magos CPU", "32 magos GPU", "Akár 128 GB memória"] }
+        ];
+        const MEMS = [
+            { id: "16", label: "16 GB", desc: "Alap", price: 0 },
+            { id: "32", label: "32 GB", desc: "Bővített", price: 200 },
+            { id: "64", label: "64 GB", desc: "Pro", price: 400 }
+        ];
+        const STORAGES = [
+            { id: "512", label: "512 GB", desc: "Alap", price: 0 },
+            { id: "1tb", label: "1 TB", desc: "Közepes", price: 300 },
+            { id: "2tb", label: "2 TB", desc: "Nagy", price: 700 }
+        ];
+        const ADAPTERS = [
+            { id: "96", label: "Standard, 96 W", desc: "Alap töltő", price: 0 },
+            { id: "140", label: "Gyors, 140 W", desc: "Gyorsabb töltés", price: 49 }
+        ];
+        const KBDS = [
+            { id: "off", label: "Háttérvilágítás: Ki", desc: "Alap", price: 0 },
+            { id: "on", label: "Háttérvilágítás: Be", desc: "Sötétben is", price: 0 }
+        ];
+        const TRADES = [
+            { id: "no", label: "Nincs beszámítás", desc: "Teljes ár", price: 0 },
+            { id: "yes", label: "Laptop beszámítás", desc: "Minta jóváírás", price: -250 }
+        ];
+        const PAYS = [
+            { id: "full", label: "Egy összegben", desc: "Ma fizetve" },
+            { id: "monthly", label: "Havi részlet", desc: "24 hónap, 0% THM" }
+        ];
+        const CARES = [
+            { id: "no", label: "Nincs védelem", desc: "Alap garancia", price: 0 },
+            { id: "3y", label: "3 éves védelem", desc: "Káreset és akku", price: 299 }
+        ];
+
+        const state = {
+            screen: "14", color: "space", chip: "base", mem: "16",
+            storage: "512", adapter: "96", kbd: "off", trade: "no", pay: "full", care: "no", bag: 0
         };
 
-        let activeKey = "flagship";
-        let activeColor = 0;
-        let playing = true;
-        let tick = 0;
-        let raf = null;
-        const cart = [];
+        const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
-        const canvas = document.getElementById("motionCanvas");
-        const ctx = canvas.getContext("2d");
-
-        function drawMotion() {
-            const item = CATALOG[activeKey] || CATALOG.flagship;
-            const col = item.colors[activeColor] || item.colors[0];
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            bg.addColorStop(0, "#090a0f");
-            bg.addColorStop(1, `hsla(${col.hue}, 55%, 18%, 1)`);
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.beginPath();
-            for (let x = 0; x <= canvas.width; x += 8) {
-                const y = canvas.height * 0.5 + Math.sin(x * 0.02 + tick * 0.08) * 34 * Math.cos(x * 0.006 - tick * 0.03);
-                if (x === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = col.accent;
-            ctx.lineWidth = 3.5;
-            ctx.stroke();
-
-            ctx.fillStyle = "#f5f5f7";
-            ctx.font = "700 26px -apple-system, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(`${item.title} — ${col.name}`, canvas.width * 0.5, 56);
-
-            ctx.fillStyle = "rgba(245,245,247,0.72)";
-            ctx.font = "500 14px -apple-system, sans-serif";
-            ctx.fillText(playing ? "● Film-demó fut" : "❚❚ Szüneteltetve", canvas.width * 0.5, canvas.height - 24);
-
-            if (playing) {
-                tick += 1;
-                raf = requestAnimationFrame(drawMotion);
-            }
-        }
-
-        function openDetail(key) {
-            activeKey = CATALOG[key] ? key : "flagship";
-            activeColor = 0;
-            const item = CATALOG[activeKey];
-            document.getElementById("dCat").textContent = item.cat;
-            document.getElementById("dTitle").textContent = item.title;
-            document.getElementById("dDesc").textContent = item.desc;
-
-            const row = document.getElementById("colorRow");
-            row.innerHTML = "";
-            item.colors.forEach((c, i) => {
-                const b = document.createElement("button");
-                b.className = "color-pill" + (i === 0 ? " active" : "");
-                b.textContent = c.name;
-                b.addEventListener("click", () => {
-                    activeColor = i;
-                    row.querySelectorAll(".color-pill").forEach((el, idx) => el.classList.toggle("active", idx === i));
-                    drawMotion();
-                });
-                row.appendChild(b);
+        function renderGroup(elId, list, key, withBullets = false) {
+            const el = document.getElementById(elId);
+            el.innerHTML = "";
+            list.forEach((item) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "opt" + (state[key] === item.id ? " active" : "");
+                const priceTxt = item.price === undefined ? "" : item.price === 0 ? "Tartalmazza" : (item.price < 0 ? "-$" + Math.abs(item.price) : "+$" + item.price);
+                btn.innerHTML = `
+                    <div>
+                        <span class="title">${item.label}</span>
+                        <span class="desc">${item.desc}</span>
+                        ${withBullets ? `<ul class="bullets">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+                    </div>
+                    <span class="price">${priceTxt}</span>
+                `;
+                btn.addEventListener("click", () => { state[key] = item.id; update(); });
+                el.appendChild(btn);
             });
-
-            playing = true;
-            cancelAnimationFrame(raf);
-            document.getElementById("detailOverlay").classList.add("open");
-            drawMotion();
         }
 
-        function addCart(key) {
-            const item = CATALOG[key];
-            if (!item || !item.price) return;
-            const col = item.colors[activeColor] || item.colors[0];
-            cart.push({ title: `${item.title} (${col.name})`, price: item.price });
-            renderCart();
+        function renderColors() {
+            const el = document.getElementById("colorOpts");
+            el.innerHTML = "";
+            COLORS.forEach((c) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "swatch" + (state.color === c.id ? " active" : "");
+                btn.innerHTML = `<span class="dot" style="background:${c.hex}"></span>${c.label}`;
+                btn.addEventListener("click", () => { state.color = c.id; update(); });
+                el.appendChild(btn);
+            });
         }
 
-        function renderCart() {
-            document.getElementById("cartCount").textContent = cart.length;
-            const list = document.getElementById("cartList");
-            list.innerHTML = cart.length
-                ? cart.map((c) => `<li><span>${c.title}</span><strong>${c.price.toLocaleString("hu-HU")} Ft</strong></li>`).join("")
-                : "<li><span>A kosár még üres.</span><strong>0 Ft</strong></li>";
-            const total = cart.reduce((s, c) => s + c.price, 0);
-            document.getElementById("cartTotal").textContent = `Összesen: ${total.toLocaleString("hu-HU")} Ft`;
+        function update() {
+            renderGroup("screenOpts", SCREENS, "screen");
+            renderColors();
+            renderGroup("chipOpts", CHIPS, "chip", true);
+            renderGroup("memOpts", MEMS, "mem");
+            renderGroup("storageOpts", STORAGES, "storage");
+            renderGroup("adapterOpts", ADAPTERS, "adapter");
+            renderGroup("kbdOpts", KBDS, "kbd");
+            renderGroup("tradeOpts", TRADES, "trade");
+            renderGroup("payOpts", PAYS, "pay");
+            renderGroup("careOpts", CARES, "care");
+
+            const sum = (list, id) => (list.find((x) => x.id === id)?.price || 0);
+            const total = Math.max(0, BASE + sum(SCREENS, state.screen) + sum(CHIPS, state.chip) + sum(MEMS, state.mem) + sum(STORAGES, state.storage) + sum(ADAPTERS, state.adapter) + sum(TRADES, state.trade) + sum(CARES, state.care));
+            const monthly = total / 24;
+
+            const col = COLORS.find((c) => c.id === state.color) || COLORS[0];
+            document.getElementById("shot1").style.background = col.grad;
+            document.getElementById("shot1").textContent = `PearBook Pro ${state.screen}" — ${col.label}`;
+            document.getElementById("shot2").style.background = col.grad;
+            document.getElementById("shot2").textContent = state.kbd === "on" ? "Háttérvilágítás: BE" : "Háttérvilágítás: KI";
+            document.getElementById("shot3").style.background = col.grad;
+            document.getElementById("shot3").textContent = `Adapter: ${state.adapter}W`;
+
+            document.getElementById("totalPrice").textContent = fmt(total);
+            document.getElementById("monthlyPrice").textContent = `Vagy ${fmt(Number(monthly.toFixed(2)))} / hó, 24 hónapra`;
+            document.getElementById("bagCount").textContent = state.bag;
         }
 
-        document.addEventListener("click", (e) => {
-            const addKey = e.target.closest("[data-add]")?.dataset.add;
-            if (addKey) {
-                e.stopPropagation();
-                addCart(addKey);
-                document.getElementById("cartOverlay").classList.add("open");
-                return;
-            }
-            const openKey = e.target.closest("[data-open]")?.dataset.open;
-            if (openKey) openDetail(openKey);
+        document.querySelectorAll("[data-jump]").forEach((b) => {
+            b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth" }));
         });
 
-        document.getElementById("closeDetail").addEventListener("click", () => {
-            playing = false;
-            cancelAnimationFrame(raf);
-            document.getElementById("detailOverlay").classList.remove("open");
+        document.getElementById("addToBag").addEventListener("click", () => {
+            state.bag += 1;
+            update();
+            document.getElementById("statusMsg").textContent = `Hozzáadva a demó kosárhoz (${document.getElementById("totalPrice").textContent}).`;
         });
 
-        document.getElementById("dToggleBtn").addEventListener("click", () => {
-            playing = !playing;
-            if (playing) drawMotion();
+        document.getElementById("bagBtn").addEventListener("click", () => {
+            document.getElementById("statusMsg").textContent = `Jelenleg ${state.bag} gép van a demó kosárban.`;
         });
 
-        document.getElementById("dAddBtn").addEventListener("click", () => {
-            addCart(activeKey);
-            document.getElementById("detailOverlay").classList.remove("open");
-            document.getElementById("cartOverlay").classList.add("open");
-        });
-
-        document.getElementById("openCartBtn").addEventListener("click", () => {
-            renderCart();
-            document.getElementById("cartOverlay").classList.add("open");
-        });
-
-        document.getElementById("closeCart").addEventListener("click", () => {
-            document.getElementById("cartOverlay").classList.remove("open");
-        });
-
-        document.getElementById("clearCartBtn").addEventListener("click", () => {
-            cart.length = 0;
-            renderCart();
-        });
-
-        renderCart();
+        update();
     </script>
 </body>
 </html>
