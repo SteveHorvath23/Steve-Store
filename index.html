@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Steve Store | Ruházat & Kiegészítők</title>
+    <title>Steve Store | Ruházat &amp; Kiegészítők</title>
     <style>
         /* --- ALAPBEÁLLÍTÁSOK --- */
         * {
@@ -20,6 +20,13 @@
             background-color: #ffffff;
             color: #1d1d1f;
             -webkit-font-smoothing: antialiased;
+        }
+
+        html.scroll-locked,
+        body.scroll-locked {
+            overflow: hidden !important;
+            height: 100vh !important;
+            touch-action: none !important;
         }
 
         body {
@@ -48,10 +55,18 @@
             pointer-events: none;
         }
 
-        .preloader-logo {
-            font-size: 26px;
+        .preloader-logo-img {
+            height: 54px;
+            width: auto;
+            display: block;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .preloader-site-title {
+            font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.24em;
+            letter-spacing: 0.28em;
             text-transform: uppercase;
             color: #1d1d1f;
             margin-bottom: 24px;
@@ -84,22 +99,21 @@
             width: 220px;
         }
 
-        /* --- KARBANTARTÁSI / LEZÁRÁSI RÉTEG --- */
+        /* --- KARBANTARTÁSI / WEBOLDAL LEZÁRÁSI RÉTEG --- */
         .maintenance-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(245, 245, 247, 0.96);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            background-color: #ffffff;
             z-index: 9500;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
             padding: 24px;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
         .maintenance-overlay.open {
@@ -110,13 +124,13 @@
 
         .maintenance-close-btn {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 22px;
+            right: 22px;
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            border: 1px solid #d2d2d7;
-            background: #ffffff;
+            border: 1px solid #e5e5ea;
+            background: #f5f5f7;
             color: #1d1d1f;
             font-size: 24px;
             line-height: 1;
@@ -124,72 +138,87 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s, transform 0.15s;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
             z-index: 9600;
         }
 
         .maintenance-close-btn:hover {
             background: #e5e5ea;
-            transform: scale(1.03);
+            border-color: #1d1d1f;
+            transform: scale(1.04);
         }
 
-        .maintenance-card {
-            width: 100%;
-            max-width: 560px;
-            background: #ffffff;
-            border: 1px solid #d2d2d7;
-            border-radius: 18px;
-            padding: 44px 36px;
+        .maintenance-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
+            max-width: 460px;
+            width: 100%;
         }
 
-        .maintenance-badge {
-            display: inline-block;
-            font-size: 10px;
+        .maintenance-logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .maintenance-site-title {
+            font-size: 14px;
             font-weight: 600;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.3em;
             text-transform: uppercase;
-            color: #6e6e73;
-            background: #f5f5f7;
-            padding: 6px 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
+            color: #1d1d1f;
+            margin-bottom: 6px;
         }
 
-        .maintenance-card h2 {
-            font-size: 26px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-            color: #1d1d1f;
+        .maintenance-kicker {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #86868b;
+            margin-bottom: 26px;
+        }
+
+        .maintenance-bar-wrap {
+            width: 240px;
+            height: 3px;
+            background-color: #e5e5ea;
+            overflow: hidden;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .maintenance-bar-indeterminate {
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background-color: #1d1d1f;
+            border-radius: 999px;
+            animation: indeterminateSlide 1.8s ease-in-out infinite;
+        }
+
+        @keyframes indeterminateSlide {
+            0% { left: -40%; width: 35%; }
+            50% { left: 35%; width: 45%; }
+            100% { left: 100%; width: 35%; }
         }
 
         .maintenance-rotating-text {
-            font-size: 15px;
-            line-height: 1.65;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1.7;
             color: #424245;
-            min-height: 50px;
-            margin-bottom: 24px;
+            min-height: 44px;
             transition: opacity 0.35s ease;
-        }
-
-        .maintenance-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .maintenance-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: #d2d2d7;
-            transition: background 0.3s, width 0.3s;
-        }
-
-        .maintenance-dot.active {
-            width: 22px;
-            background: #1d1d1f;
         }
 
         /* --- APPLE STÍLUSÚ FEJLÉC --- */
@@ -220,13 +249,27 @@
         }
 
         .brand-logo {
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
             color: #1d1d1f;
             cursor: pointer;
             white-space: nowrap;
+        }
+
+        .brand-logo img {
+            height: 22px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .brand-logo-text {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
         .nav-links {
@@ -1458,8 +1501,9 @@
                 max-height: 260px;
             }
 
-            .maintenance-card {
-                padding: 34px 22px;
+            .preloader-logo-img,
+            .maintenance-logo-img {
+                height: 46px;
             }
 
             .footer-top,
@@ -1474,7 +1518,8 @@
 
     <!-- BETÖLTŐ KÉPERNYŐ -->
     <div class="preloader" id="preloader">
-        <div class="preloader-logo">Steve Store</div>
+        <img src="steve (1).svg" alt="Steve Store" class="preloader-logo-img">
+        <div class="preloader-site-title">Steve Store</div>
         <div class="preloader-bar-wrap">
             <div class="preloader-bar" id="preloaderBar"></div>
         </div>
@@ -1487,25 +1532,26 @@
     <!-- KARBANTARTÁSI / WEBOLDAL LEZÁRÁSI RÉTEG -->
     <div class="maintenance-overlay" id="maintenanceOverlay" aria-hidden="true">
         <button class="maintenance-close-btn" id="closeMaintenanceBtn" title="Weboldal megnyitása" aria-label="Bezárás">&times;</button>
-        <div class="maintenance-card">
-            <div class="maintenance-badge">Steve Store · Karbantartás</div>
-            <h2 id="maintenanceHeading">A weboldal átmenetileg frissítés alatt áll</h2>
-            <p class="maintenance-rotating-text" id="maintenanceRotatingText">
-                Hamarosan elérhető — új kollekcióinkat és rendszerünket finomhangoljuk.
-            </p>
-            <div class="maintenance-dots" id="maintenanceDots">
-                <span class="maintenance-dot active"></span>
-                <span class="maintenance-dot"></span>
-                <span class="maintenance-dot"></span>
-                <span class="maintenance-dot"></span>
+        <div class="maintenance-content">
+            <img src="steve (1).svg" alt="Steve Store" class="maintenance-logo-img">
+            <div class="maintenance-site-title">Steve Store</div>
+            <div class="maintenance-kicker">Karbantartás &amp; Frissítés</div>
+            <div class="maintenance-bar-wrap">
+                <div class="maintenance-bar-indeterminate"></div>
             </div>
+            <p class="maintenance-rotating-text" id="maintenanceRotatingText">
+                Hamarosan elérhető — új kollekcióinkat finomhangoljuk.
+            </p>
         </div>
     </div>
 
     <!-- APPLE STÍLUSÚ FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
-            <a class="brand-logo" onclick="refreshHomeExperience()">Steve Store</a>
+            <a class="brand-logo" onclick="refreshHomeExperience()" aria-label="Steve Store">
+                <img src="steve (1).svg" alt="Steve Store">
+                <span class="brand-logo-text">Store</span>
+            </a>
 
             <ul class="nav-links" id="navLinks">
                 <li><button class="nav-btn active" data-view="home" onclick="refreshHomeExperience()">Főoldal</button></li>
@@ -1567,16 +1613,14 @@
         <div class="video-section-wrap">
             <div class="video-showcase" data-video-theme="editorial">
                 <canvas id="canvas1" class="video-canvas"></canvas>
-                <video id="video1" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-                </video>
+                <video id="video1" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto"></video>
                 <button class="video-control-btn" onclick="toggleVideo('video1', 'canvas1', this)">❚❚ Szünet</button>
                 <div class="video-overlay">
                     <div class="video-text">
                         <h3 id="video1Title">Női Lookbook 2026</h3>
-                        <p>Lágy esésű gyapjúkabátok, strukturált blézerek és időtálló alapdarabok mozgásban.</p>
+                        <p id="video1Desc">Lágy esésű gyapjúkabátok, strukturált blézerek és időtálló alapdarabok mozgásban.</p>
                     </div>
-                    <button class="hero-btn" onclick="openCategory('noi')">Megnézem</button>
+                    <button class="hero-btn" id="video1Cta" onclick="openCategory('noi')">Megnézem</button>
                 </div>
             </div>
         </div>
@@ -1594,16 +1638,14 @@
         <div class="video-section-wrap">
             <div class="video-showcase" data-video-theme="urban">
                 <canvas id="canvas2" class="video-canvas"></canvas>
-                <video id="video2" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-                </video>
+                <video id="video2" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto"></video>
                 <button class="video-control-btn" onclick="toggleVideo('video2', 'canvas2', this)">❚❚ Szünet</button>
                 <div class="video-overlay">
                     <div class="video-text">
                         <h3 id="video2Title">Férfi &amp; Városi Stílus</h3>
-                        <p>Letisztult sziluettek és prémium kiegészítők a mindennapokra.</p>
+                        <p id="video2Desc">Letisztult sziluettek és prémium kiegészítők a mindennapokra.</p>
                     </div>
-                    <button class="hero-btn" onclick="openCategory('ferfi')">Férfi kollekció</button>
+                    <button class="hero-btn" id="video2Cta" onclick="openCategory('ferfi')">Férfi kollekció</button>
                 </div>
             </div>
         </div>
@@ -1778,7 +1820,7 @@
     </div>
 
     <script>
-        // --- BETÖLTŐ KÉPERNYŐ (2.6 mp) ---
+        // --- BETÖLTŐ KÉPERNYŐ ---
         function runPreloader(onComplete) {
             const bar = document.getElementById('preloaderBar');
             const percentEl = document.getElementById('preloaderPercent');
@@ -1811,27 +1853,30 @@
             }, 65);
         }
 
-        // --- WEBOLDAL LEZÁRÁSA (KARBANTARTÁSI MÓD) ---
+        // --- WEBOLDAL LEZÁRÁSA (KARBANTARTÁSI MÓD + GÖRGÉTÉS TILTÁS) ---
         const maintenanceMessages = [
-            "Hamarosan elérhető — új kollekcióinkat és rendszerünket finomhangoljuk.",
-            "Már mi is várjuk az újdonságokat — friss szabásvonalakkal térünk vissza.",
-            "Steve Store karbantartás alatt — rövid frissítés után újra megnyitunk.",
-            "Köszönjük a türelmed — a következő szezon darabjait készítjük elő."
+            "Hamarosan elérhető — új kollekcióinkat finomhangoljuk.",
+            "Már mi is várjuk az újdonságokat — hamarosan visszatérünk.",
+            "Steve Store karbantartás alatt — rövid frissítés zajlik.",
+            "Köszönjük a türelmed — a következő szezont készítjük elő."
         ];
         let maintenanceIndex = 0;
         let maintenanceTimer = null;
 
+        function setScrollLock(locked) {
+            document.documentElement.classList.toggle('scroll-locked', locked);
+            document.body.classList.toggle('scroll-locked', locked);
+        }
+
         function startMaintenanceRotation() {
             stopMaintenanceRotation();
             const textEl = document.getElementById('maintenanceRotatingText');
-            const dots = document.querySelectorAll('#maintenanceDots .maintenance-dot');
 
             const applyMsg = () => {
                 textEl.style.opacity = '0';
                 setTimeout(() => {
                     textEl.textContent = maintenanceMessages[maintenanceIndex];
                     textEl.style.opacity = '1';
-                    dots.forEach((d, i) => d.classList.toggle('active', i === maintenanceIndex));
                     maintenanceIndex = (maintenanceIndex + 1) % maintenanceMessages.length;
                 }, 220);
             };
@@ -1849,6 +1894,7 @@
 
         document.getElementById('lockSiteBtn').addEventListener('click', () => {
             closeAll();
+            setScrollLock(true);
             const overlayEl = document.getElementById('maintenanceOverlay');
             overlayEl.classList.add('open');
             overlayEl.setAttribute('aria-hidden', 'false');
@@ -1858,6 +1904,7 @@
 
         document.getElementById('closeMaintenanceBtn').addEventListener('click', () => {
             stopMaintenanceRotation();
+            setScrollLock(false);
             const overlayEl = document.getElementById('maintenanceOverlay');
             overlayEl.classList.remove('open');
             overlayEl.setAttribute('aria-hidden', 'true');
@@ -1869,10 +1916,11 @@
         // --- CANVAS MOZGÓ VIDEÓ-MOTOR (GARANTÁLTAN FUTÓ FALLBACK) ---
         const canvasEngines = {};
 
-        function initCanvasEngine(canvasId, palette) {
+        function initCanvasEngine(canvasId, initialPalette) {
             const canvas = document.getElementById(canvasId);
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            let palette = initialPalette;
             let t = 0;
             let running = false;
             let rafId = null;
@@ -1903,7 +1951,6 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Finom fénysávok / editorial hullámok
                 for (let i = 0; i < 3; i++) {
                     ctx.beginPath();
                     const baseY = h * (0.35 + i * 0.18);
@@ -1930,12 +1977,85 @@
                     running = false;
                     if (rafId) cancelAnimationFrame(rafId);
                 },
+                setPalette: (nextPalette) => {
+                    palette = nextPalette;
+                },
                 isRunning: () => running
             };
         }
 
         initCanvasEngine('canvas1', ['#1c1917', '#44403c', '#0c0a09']);
         initCanvasEngine('canvas2', ['#0f172a', '#334155', '#090d16']);
+
+        // --- KÜLÖNBÖZŐ RUHÁZATI / DIVAT VIDEÓ- ÉS SZÖVEGCSOMAGOK ---
+        const videoPools = [
+            {
+                title: "Női Lookbook 2026",
+                desc: "Lágy esésű gyapjúkabátok, strukturált blézerek és időtálló alapdarabok mozgásban.",
+                ctaLabel: "Megnézem",
+                cat: "noi",
+                poster: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                ],
+                palette: ["#241f1c", "#574d46", "#120f0d"]
+            },
+            {
+                title: "Férfi & Városi Stílus",
+                desc: "Letisztult sziluettek, gyapjúzakók és prémium rétegezés a mindennapokra.",
+                ctaLabel: "Férfi kollekció",
+                cat: "ferfi",
+                poster: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                ],
+                palette: ["#0f172a", "#334155", "#090d16"]
+            },
+            {
+                title: "Atelier Kötött & Textil",
+                desc: "Kasmír, merinó és sűrű szövésű kötöttáru közelről, a szabászat ritmusában.",
+                ctaLabel: "Női kötöttek",
+                cat: "noi",
+                poster: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+                ],
+                palette: ["#2b2623", "#6b5e54", "#171412"]
+            },
+            {
+                title: "Lépésben a Városban",
+                desc: "Bőr chelsea csizmák, velúr loaferok és városi talpszerkezetek a szezonra.",
+                ctaLabel: "Cipők",
+                cat: "cipok",
+                poster: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+                ],
+                palette: ["#1e1b18", "#4a4238", "#0d0b09"]
+            },
+            {
+                title: "Bőr & Selyem Kiegészítők",
+                desc: "Strukturált táskák, selyemkendők és apró részletek, amelyek összefogják a szettet.",
+                ctaLabel: "Kiegészítők",
+                cat: "kiegeszitok",
+                poster: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4"
+                ],
+                palette: ["#261d18", "#634b3d", "#120d0a"]
+            },
+            {
+                title: "Gyerek Szezonváltás",
+                desc: "Könnyű stepelt dzsekik, puha pamut rétegek és mozgásszabadság egész napra.",
+                ctaLabel: "Gyerek kollekció",
+                cat: "gyerek",
+                poster: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1600&q=80",
+                sources: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+                ],
+                palette: ["#1b2631", "#4a6572", "#0e141a"]
+            }
+        ];
 
         // --- VIDEÓ KEZELÉS (GÖRGETÉSRE AUTOPLAY + CANVAS FALLBACK) ---
         const videoState = {
@@ -1970,6 +2090,44 @@
 
         setupVideoFallback('video1');
         setupVideoFallback('video2');
+
+        function applyVideoSlot(videoId, canvasId, titleId, descId, ctaId, item) {
+            const video = document.getElementById(videoId);
+            const titleEl = document.getElementById(titleId);
+            const descEl = document.getElementById(descId);
+            const ctaEl = document.getElementById(ctaId);
+            const st = videoState[videoId];
+
+            if (titleEl) titleEl.textContent = item.title;
+            if (descEl) descEl.textContent = item.desc;
+            if (ctaEl) {
+                ctaEl.textContent = item.ctaLabel;
+                ctaEl.onclick = () => openCategory(item.cat);
+            }
+
+            if (canvasEngines[canvasId]) {
+                canvasEngines[canvasId].setPalette(item.palette);
+            }
+
+            if (video) {
+                video.poster = item.poster;
+                video.innerHTML = item.sources
+                    .map(src => `<source src="${src}" type="video/mp4">`)
+                    .join("");
+                video.load();
+                video.classList.remove("playing");
+                if (st) {
+                    st.manualPaused = false;
+                    st.useCanvasFallback = false;
+                }
+                const btn = video.parentElement?.querySelector(".video-control-btn");
+                if (btn) btn.textContent = "❚❚ Szünet";
+                video.play().catch(() => {
+                    if (st) st.useCanvasFallback = true;
+                    if (canvasEngines[canvasId]) canvasEngines[canvasId].start();
+                });
+            }
+        }
 
         function toggleVideo(videoId, canvasId, btn) {
             const video = document.getElementById(videoId);
@@ -2147,9 +2305,9 @@
 
         // --- DINAMIKUS FŐOLDALI VARIÁCIÓK (FRISSÍTÉSKOR & LOGÓRA KATTINTVA) ---
         const heroThemes = [
-            { kicker: "Ősz / Tél 2026", title: "Steve Store", subtitle: "Új Editorial Kollekció — Minimalizmus & Formavilág", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85", heading: "Újdonságok", v1: "Női Lookbook 2026", v2: "Férfi & Városi Stílus" },
-            { kicker: "Capsule Drop #04", title: "Atelier Kiadás", subtitle: "Textil, mozgás és visszafogott sziluettek", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85", heading: "Friss Válogatás", v1: "Mozgásban a Kollekció", v2: "Esti & Városi Kódex" },
-            { kicker: "Városi Archívum", title: "Steve Store", subtitle: "Szezonális alapdarabok új arányokkal", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85", heading: "Kiemelt Darabok", v1: "Gyapjú & Struktúra", v2: "Mindennapi Pontosság" }
+            { kicker: "Ősz / Tél 2026", title: "Steve Store", subtitle: "Új Editorial Kollekció — Minimalizmus & Formavilág", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85", heading: "Újdonságok" },
+            { kicker: "Capsule Drop #04", title: "Atelier Kiadás", subtitle: "Textil, mozgás és visszafogott sziluettek", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85", heading: "Friss Válogatás" },
+            { kicker: "Városi Archívum", title: "Steve Store", subtitle: "Szezonális alapdarabok új arányokkal", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85", heading: "Kiemelt Darabok" }
         ];
 
         let lastThemeIdx = -1;
@@ -2165,10 +2323,14 @@
             document.getElementById('heroSubtitle').textContent = theme.subtitle;
             document.getElementById('heroImg').src = theme.img;
             document.getElementById('newArrivalsHeading').textContent = theme.heading;
-            document.getElementById('video1Title').textContent = theme.v1;
-            document.getElementById('video2Title').textContent = theme.v2;
 
-            // Újdonságok sáv véletlenszerű válogatása minden kategóriából
+            const idxA = Math.floor(Math.random() * videoPools.length);
+            let idxB = Math.floor(Math.random() * videoPools.length);
+            if (idxB === idxA) idxB = (idxA + 1) % videoPools.length;
+
+            applyVideoSlot('video1', 'canvas1', 'video1Title', 'video1Desc', 'video1Cta', videoPools[idxA]);
+            applyVideoSlot('video2', 'canvas2', 'video2Title', 'video2Desc', 'video2Cta', videoPools[idxB]);
+
             const cats = ['noi', 'ferfi', 'gyerek', 'cipok', 'kiegeszitok'];
             const picked = [];
             cats.forEach(c => {
@@ -2191,7 +2353,6 @@
                 </article>
             `).join('');
 
-            // Mozaik sorrendjének finom frissítése
             const mosaicCards = [
                 { cat: 'noi', wide: true, label: 'Női', img: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=1200&q=80' },
                 { cat: 'ferfi', wide: false, label: 'Férfi', img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
