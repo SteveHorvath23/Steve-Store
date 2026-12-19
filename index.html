@@ -1,312 +1,60 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apple (Magyarország)</title>
-  <link rel="stylesheet" href="./style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub | Portfólió</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Fix felső fejléc (Global Nav) -->
-  <header class="global-header" id="globalHeader">
-    <nav class="nav-container" aria-label="Fő navigáció">
-      <a href="#top" class="nav-logo" aria-label="Apple">
-        <svg viewBox="0 0 14 44" width="14" height="44" fill="currentColor">
-          <path d="M13.0729 17.6825a3.61 3.61 0 0 0-1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1-1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1-1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0-.031-.32 3.5686 3.5686 0 0 0-2.3445 1.2084 3.4629 3.4629 0 0 0-.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/>
-        </svg>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#holiday">Store</a></li>
-        <li><a href="#mac">Mac</a></li>
-        <li><a href="#ipad">iPad</a></li>
-        <li><a href="#iphone18pro">iPhone</a></li>
-        <li><a href="#watch">Watch</a></li>
-        <li><a href="#airpods">AirPods</a></li>
-        <li><a href="#tv">TV és Otthon</a></li>
-        <li><a href="#entertainment">Szórakozás</a></li>
-        <li><a href="#holiday">Tartozékok</a></li>
-        <li><a href="#support">Támogatás</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="searchToggle" aria-label="Keresés">
-          <svg viewBox="0 0 15 44" width="15" height="44" fill="currentColor">
-            <path d="M14.298 27.202l-3.87-3.87c.701-.929 1.122-2.081 1.122-3.332 0-3.06-2.489-5.55-5.55-5.55s-5.55 2.49-5.55 5.55 2.49 5.55 5.55 5.55c1.251 0 2.403-.421 3.332-1.122l3.87 3.87c.151.151.35.228.548.228s.396-.076.548-.228c.302-.303.302-.793 0-1.096zM1.55 20c0-2.454 1.997-4.45 4.45-4.45s4.45 1.997 4.45 4.45-1.997 4.45-4.45 4.45-4.45-1.996-4.45-4.45z"/>
-          </svg>
-        </button>
-
-        <button class="icon-btn bag-icon-wrap" id="bagBtn" aria-label="Bevásárlótáska">
-          <svg viewBox="0 0 14 44" width="14" height="44" fill="currentColor">
-            <path d="M11.3535 16.0283h-1.0205a3.4229 3.4229 0 0 0-3.333-2.9648 3.4229 3.4229 0 0 0-3.333 2.9648H2.6465a2.1184 2.1184 0 0 0-2.1162 2.1162v7.7155a2.1186 2.1186 0 0 0 2.1162 2.1167h8.707a2.1186 2.1186 0 0 0 2.1168-2.1167v-7.7155a2.1184 2.1184 0 0 0-2.1168-2.1162zM7 14.0635a2.457 2.457 0 0 1 2.3456 1.9648H4.6544A2.457 2.457 0 0 1 7 14.0635zm5.4702 11.7965a1.1173 1.1173 0 0 1-1.1167 1.1167h-8.707a1.1173 1.1173 0 0 1-1.1162-1.1167v-7.7155a1.1173 1.1173 0 0 1 1.1162-1.1162h8.707a1.1173 1.1173 0 0 1 1.1167 1.1162z"/>
-          </svg>
-          <span class="bag-badge" id="bagBadge">0</span>
-        </button>
-
-        <button class="hamburger" id="hamburgerBtn" aria-label="Menü">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">Dev.</a>
+            <ul class="nav-links">
+                <li><a href="#projektek">Projektek</a></li>
+                <li><a href="#rolam">Rólam</a></li>
+                <li><a href="https://github.com" target="_blank" class="btn-small">GitHub</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <!-- Keresősáv lenyíló -->
-    <div class="search-drawer" id="searchDrawer">
-      <div class="search-inner">
-        <input type="text" id="searchInput" placeholder="Keresés az apple.com/hu oldalon (pl. iPhone, MacBook, Watch...)" />
-        <button id="searchClose" aria-label="Bezárás">&times;</button>
-      </div>
-      <div class="search-quicklinks" id="searchResults">
-        <p>Gyorshivatkozások</p>
-        <a href="#iphone18pro">iPhone 18 Pro</a>
-        <a href="#iphoneduo">iPhone Duo</a>
-        <a href="#iphoneair">iPhone Air</a>
-        <a href="#mac">MacBook Pro</a>
-        <a href="#watch">Apple Watch</a>
-        <a href="#airpods">AirPods</a>
-      </div>
-    </div>
+    <header class="hero">
+        <h1 class="fade-in">Egyszerűség.<br><span class="gradient-text">Kódba öntve.</span></h1>
+        <p class="subtitle fade-in">Modern webalkalmazások és nyílt forráskódú eszközök fejlesztése a letisztultság jegyében.</p>
+        <div class="hero-buttons fade-in">
+            <a href="#projektek" class="btn-primary">Projektek megtekintése</a>
+            <a href="https://github.com" target="_blank" class="btn-secondary">Profil &rsaquo;</a>
+        </div>
+    </header>
 
-    <!-- Bevásárlótáska lenyíló -->
-    <div class="bag-drawer" id="bagDrawer">
-      <div class="bag-inner">
-        <div class="bag-header">
-          <h3>Bevásárlótáska</h3>
-          <button id="bagClose" aria-label="Bezárás">&times;</button>
+    <section id="projektek" class="projects">
+        <h2 class="section-title">Kiemelt Projektek</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <div class="card-tag">JavaScript</div>
+                <h3>UI Kit</h3>
+                <p>Minimalista, függőség nélküli komponens könyvtár modern weboldalakhoz.</p>
+                <a href="#" class="card-link">További részletek &rsaquo;</a>
+            </div>
+            <div class="card reveal">
+                <div class="card-tag">TypeScript</div>
+                <h3>Fast CLI</h3>
+                <p>Villámgyors parancssori eszköz projektek automatizálásához és indításához.</p>
+                <a href="#" class="card-link">További részletek &rsaquo;</a>
+            </div>
+            <div class="card reveal">
+                <div class="card-tag">CSS / HTML</div>
+                <h3>Glass Themes</h3>
+                <p>Apple-inspirált sötét és világos témák gyűjteménye fejlesztőknek.</p>
+                <a href="#" class="card-link">További részletek &rsaquo;</a>
+            </div>
         </div>
-        <div id="bagItemsContainer" class="bag-items">
-          <p class="bag-empty">A bevásárlótáskád jelenleg üres.</p>
-        </div>
-        <div class="bag-footer" id="bagFooter" style="display: none;">
-          <div class="bag-total">
-            <span>Végösszeg:</span>
-            <strong id="bagTotal">0 Ft</strong>
-          </div>
-          <button class="btn btn-primary btn-block" id="checkoutBtn">Tovább a pénztárhoz</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Ünnepi felső csík -->
-    <div class="ribbon">
-      <p>Hív a tökéletes ajándék. Ingyenes visszaküldés meghosszabbított határidővel 2027. január 8-ig. <a href="#holiday">Vásárlás &rsaquo;</a></p>
-    </div>
-
-    <!-- 1. HERO: iPhone 18 Pro (Videó háttérrel) -->
-    <section class="hero hero-dark" id="iphone18pro">
-      <video class="hero-video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1600&q=85">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-smartphone-in-the-dark-with-neon-lights-41612-large.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <h1 class="hero-title">iPhone 18 Pro</h1>
-        <p class="hero-subtitle">A20 Pro. Változtatható rekesznyílás. Burgundi és gleccser színekben.</p>
-        <p class="hero-price">Indulóár: 549 990 Ft</p>
-        <div class="cta-group">
-          <button class="btn btn-primary" data-action="learn" data-product="iphone18pro">Bővebben</button>
-          <button class="btn btn-outline-light" data-action="buy" data-product="iphone18pro">Vásárlás</button>
-        </div>
-      </div>
-      <div class="hero-image-wrap">
-        <img
-          src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1600&q=85"
-          alt="iPhone 18 Pro"
-          class="hero-img"
-        />
-      </div>
     </section>
 
-    <!-- 2. HERO: iPhone Duo (Hajlítható) -->
-    <section class="hero hero-light" id="iphoneduo">
-      <div class="hero-content">
-        <h2 class="hero-title">iPhone Duo</h2>
-        <p class="hero-subtitle">Az Apple első hajlítható iPhone készüléke. Két világ, egy élmény.</p>
-        <p class="hero-price">Indulóár: 899 990 Ft</p>
-        <div class="cta-group">
-          <button class="btn btn-primary" data-action="learn" data-product="iphoneduo">Bővebben</button>
-          <button class="btn btn-outline-dark" data-action="buy" data-product="iphoneduo">Vásárlás</button>
-        </div>
-      </div>
-      <div class="hero-image-wrap">
-        <img
-          src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1600&q=85"
-          alt="iPhone Duo hajlítható kijelző"
-          class="hero-img"
-        />
-      </div>
-    </section>
+    <footer id="rolam">
+        <p>&copy; 2026 | Készült a letisztultság jegyében.</p>
+    </footer>
 
-    <!-- 3. HERO: iPhone Air -->
-    <section class="hero hero-soft" id="iphoneair">
-      <div class="hero-content">
-        <h2 class="hero-title">iPhone Air</h2>
-        <p class="hero-subtitle">Elképesztően vékony. Meglepően erős. Az Apple Intelligence-hez tervezve.</p>
-        <p class="hero-price">Indulóár: 449 990 Ft</p>
-        <div class="cta-group">
-          <button class="btn btn-primary" data-action="learn" data-product="iphoneair">Bővebben</button>
-          <button class="btn btn-outline-dark" data-action="buy" data-product="iphoneair">Vásárlás</button>
-        </div>
-      </div>
-      <div class="hero-image-wrap">
-        <img
-          src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1600&q=85"
-          alt="iPhone Air"
-          class="hero-img"
-        />
-      </div>
-    </section>
-
-    <!-- 2x2 Promo Grid -->
-    <section class="promo-grid" id="holiday">
-      <article class="promo-card promo-light" id="ipad">
-        <div class="promo-content">
-          <h3>iPad Air</h3>
-          <p>Hív a tökéletes ajándék. Ingyenes kézbesítéssel.</p>
-          <div class="cta-group">
-            <button class="btn btn-primary btn-sm" data-action="learn" data-product="ipad">Bővebben</button>
-            <button class="btn btn-outline-dark btn-sm" data-action="buy" data-product="ipad">Vásárlás</button>
-          </div>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85"
-          alt="iPad Air"
-        />
-      </article>
-
-      <article class="promo-card promo-dark" id="mac">
-        <div class="promo-content">
-          <h3>MacBook Pro</h3>
-          <p>Lenyűgöző teljesítmény. Egész napos üzemidő.</p>
-          <div class="cta-group">
-            <button class="btn btn-primary btn-sm" data-action="learn" data-product="macbook">Bővebben</button>
-            <button class="btn btn-outline-light btn-sm" data-action="buy" data-product="macbook">Vásárlás</button>
-          </div>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=85"
-          alt="MacBook Pro"
-        />
-      </article>
-
-      <article class="promo-card promo-light" id="watch">
-        <div class="promo-content">
-          <h3>Apple Watch</h3>
-          <p>Maradj aktív és egészséges egész évben.</p>
-          <div class="cta-group">
-            <button class="btn btn-primary btn-sm" data-action="learn" data-product="watch">Bővebben</button>
-            <button class="btn btn-outline-dark btn-sm" data-action="buy" data-product="watch">Vásárlás</button>
-          </div>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=85"
-          alt="Apple Watch"
-        />
-      </article>
-
-      <article class="promo-card promo-dark" id="airpods">
-        <div class="promo-content">
-          <h3>AirPods</h3>
-          <p>Mesésen könnyen csatlakozik az iPhone-odhoz.</p>
-          <div class="cta-group">
-            <button class="btn btn-primary btn-sm" data-action="learn" data-product="airpods">Bővebben</button>
-            <button class="btn btn-outline-light btn-sm" data-action="buy" data-product="airpods">Vásárlás</button>
-          </div>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85"
-          alt="AirPods"
-        />
-      </article>
-    </section>
-
-    <!-- TV és Otthon + Szórakozás szekció -->
-    <section class="entertainment-strip" id="entertainment">
-      <div class="ent-header" id="tv">
-        <h2>Apple TV+ és Szórakozás</h2>
-        <p>Eredeti sorozatok, filmek és zene, mind egy helyen.</p>
-      </div>
-      <div class="ent-grid">
-        <div class="ent-card">
-          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" alt="Apple TV+" />
-          <div class="ent-overlay">
-            <h3>Apple TV+</h3>
-            <p>Díjnyertes Apple Originals filmek és sorozatok.</p>
-            <button class="btn btn-outline-light btn-sm" data-action="learn" data-product="tvplus">Megtekintés</button>
-          </div>
-        </div>
-        <div class="ent-card">
-          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="Apple Music" />
-          <div class="ent-overlay">
-            <h3>Apple Music</h3>
-            <p>Több mint 100 millió dal, veszteségmentes hangzással.</p>
-            <button class="btn btn-outline-light btn-sm" data-action="learn" data-product="music">Próbáld ki</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Termék részletek Modal -->
-  <div class="modal-backdrop" id="productModal" aria-hidden="true">
-    <div class="modal-content" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Bezárás">&times;</button>
-      <img id="modalImg" src="" alt="" class="modal-img" />
-      <div class="modal-body">
-        <h3 id="modalTitle">Termék neve</h3>
-        <p id="modalPrice" class="modal-price"></p>
-        <p id="modalDesc" class="modal-desc"></p>
-        <div class="modal-actions">
-          <button class="btn btn-primary" id="modalAddToBag">Kosárba teszem</button>
-          <button class="btn btn-outline-dark" id="modalCloseBtn">Bezárás</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Értesítés (Toast) -->
-  <div class="toast" id="toast"></div>
-
-  <!-- Lábléc -->
-  <footer class="global-footer" id="support">
-    <div class="footer-inner">
-      <p class="footer-note">
-        A feltüntetett árak az áfát tartalmazzák. Az ünnepi meghosszabbított visszaküldési időszak 2027. január 8-ig érvényes a jogosult rendelésekre.
-      </p>
-      <div class="footer-grid">
-        <div>
-          <h4>Vásárlás és tájékozódás</h4>
-          <a href="#holiday">Store</a>
-          <a href="#mac">Mac</a>
-          <a href="#ipad">iPad</a>
-          <a href="#iphone18pro">iPhone</a>
-          <a href="#watch">Watch</a>
-          <a href="#airpods">AirPods</a>
-        </div>
-        <div>
-          <h4>Fiók és szolgáltatások</h4>
-          <a href="#entertainment">Apple Music</a>
-          <a href="#tv">Apple TV+</a>
-          <a href="#entertainment">Apple Arcade</a>
-          <a href="#support">iCloud+</a>
-          <a href="#support">Apple One</a>
-        </div>
-        <div>
-          <h4>Apple az üzleti életben</h4>
-          <a href="#support">Kisvállalkozások</a>
-          <a href="#support">Oktatás</a>
-          <a href="#support">Támogatás</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>Copyright &copy; 2026 Apple Inc. Minden jog fenntartva.</p>
-        <span>Magyarország</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="./index.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>
