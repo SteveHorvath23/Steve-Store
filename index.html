@@ -25,14 +25,14 @@
         html.scroll-locked,
         body.scroll-locked {
             overflow: hidden !important;
-            height: 100vh !important;
+            height: 100dvh !important;
             touch-action: none !important;
         }
 
         body {
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            min-height: 100dvh;
             padding-top: 44px;
         }
 
@@ -40,12 +40,15 @@
         .preloader {
             position: fixed;
             inset: 0;
+            width: 100vw;
+            height: 100dvh;
             background-color: #ffffff;
             z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 24px;
             transition: opacity 0.65s ease, visibility 0.65s ease;
         }
 
@@ -56,17 +59,18 @@
         }
 
         .preloader-logo-img {
-            height: 54px;
+            height: 82px;
             width: auto;
+            max-width: min(320px, 84vw);
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             object-fit: contain;
         }
 
         .preloader-site-title {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
-            letter-spacing: 0.28em;
+            letter-spacing: 0.3em;
             text-transform: uppercase;
             color: #1d1d1f;
             margin-bottom: 24px;
@@ -99,17 +103,19 @@
             width: 220px;
         }
 
-        /* --- KARBANTARTÁSI / WEBOLDAL LEZÁRÁSI RÉTEG --- */
+        /* --- TELJES KÉPERNYŐS KARBANTARTÁSI / LEZÁRÁSI RÉTEG --- */
         .maintenance-overlay {
             position: fixed;
             inset: 0;
+            width: 100vw;
+            height: 100dvh;
             background-color: #ffffff;
             z-index: 9500;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 24px;
+            padding: 32px 24px;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -153,22 +159,23 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            max-width: 460px;
+            max-width: 520px;
             width: 100%;
         }
 
         .maintenance-logo-img {
-            height: 60px;
+            height: 92px;
             width: auto;
+            max-width: min(360px, 88vw);
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             object-fit: contain;
         }
 
         .maintenance-site-title {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
-            letter-spacing: 0.3em;
+            letter-spacing: 0.34em;
             text-transform: uppercase;
             color: #1d1d1f;
             margin-bottom: 6px;
@@ -177,10 +184,10 @@
         .maintenance-kicker {
             font-size: 10px;
             font-weight: 500;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
             color: #86868b;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
 
         .maintenance-bar-wrap {
@@ -211,13 +218,13 @@
         }
 
         .maintenance-rotating-text {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 500;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            line-height: 1.7;
+            line-height: 1.75;
             color: #424245;
-            min-height: 44px;
+            min-height: 46px;
             transition: opacity 0.35s ease;
         }
 
@@ -1501,9 +1508,12 @@
                 max-height: 260px;
             }
 
-            .preloader-logo-img,
+            .preloader-logo-img {
+                height: 68px;
+            }
+
             .maintenance-logo-img {
-                height: 46px;
+                height: 76px;
             }
 
             .footer-top,
@@ -1518,7 +1528,7 @@
 
     <!-- BETÖLTŐ KÉPERNYŐ -->
     <div class="preloader" id="preloader">
-        <img src="steve (1).svg" alt="Steve Store" class="preloader-logo-img">
+        <img alt="Steve Store" class="preloader-logo-img steve-logo-img">
         <div class="preloader-site-title">Steve Store</div>
         <div class="preloader-bar-wrap">
             <div class="preloader-bar" id="preloaderBar"></div>
@@ -1529,11 +1539,11 @@
         </div>
     </div>
 
-    <!-- KARBANTARTÁSI / WEBOLDAL LEZÁRÁSI RÉTEG -->
+    <!-- TELJES KÉPERNYŐS KARBANTARTÁSI / LEZÁRÁSI RÉTEG -->
     <div class="maintenance-overlay" id="maintenanceOverlay" aria-hidden="true">
         <button class="maintenance-close-btn" id="closeMaintenanceBtn" title="Weboldal megnyitása" aria-label="Bezárás">&times;</button>
         <div class="maintenance-content">
-            <img src="steve (1).svg" alt="Steve Store" class="maintenance-logo-img">
+            <img alt="Steve Store" class="maintenance-logo-img steve-logo-img">
             <div class="maintenance-site-title">Steve Store</div>
             <div class="maintenance-kicker">Karbantartás &amp; Frissítés</div>
             <div class="maintenance-bar-wrap">
@@ -1549,7 +1559,7 @@
     <header class="apple-header">
         <nav class="nav-container">
             <a class="brand-logo" onclick="refreshHomeExperience()" aria-label="Steve Store">
-                <img src="steve (1).svg" alt="Steve Store">
+                <img alt="Steve Store" class="steve-logo-img">
                 <span class="brand-logo-text">Store</span>
             </a>
 
@@ -1820,6 +1830,14 @@
     </div>
 
     <script>
+        // --- BEÁGYAZOTT STEVE LOGÓ (SVG DATA URI) ---
+        const STEVE_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" fill="none"><path d="M168 35C148 16 112 10 79 20C45 30 22 54 27 78C32 102 68 111 108 118C148 125 180 137 177 161C174 185 134 198 92 195C54 192 26 179 16 164" stroke="#1d1d1f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M245 32L224 183M195 89L283 84" stroke="#1d1d1f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 133C336 132 365 117 366 99C367 84 349 77 330 84C302 94 287 125 292 154C297 180 326 189 362 179" stroke="#1d1d1f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 89L430 179L474 87" stroke="#1d1d1f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M510 133C546 132 575 117 576 99C577 84 559 77 540 84C512 94 497 125 502 154C507 180 546 188 618 175" stroke="#1d1d1f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const STEVE_LOGO_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(STEVE_LOGO_SVG);
+
+        document.querySelectorAll('.steve-logo-img').forEach(img => {
+            img.src = STEVE_LOGO_DATA_URL;
+        });
+
         // --- BETÖLTŐ KÉPERNYŐ ---
         function runPreloader(onComplete) {
             const bar = document.getElementById('preloaderBar');
