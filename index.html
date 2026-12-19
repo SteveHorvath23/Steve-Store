@@ -14,10 +14,12 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f5f5f7;
+            background-color: #ffffff;
             color: #1d1d1f;
-            /* Hely hagyása a fix fejlécnek */
-            padding-top: 44px; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 44px; /* Hely a fix fejlécnek */
         }
 
         /* --- APPLE STÍLUSÚ FEJLÉC --- */
@@ -47,7 +49,6 @@
             height: 100%;
         }
 
-        /* Logó / Márkanév */
         .nav-logo {
             display: flex;
             align-items: center;
@@ -55,15 +56,12 @@
             color: #1d1d1f;
             opacity: 0.85;
             transition: opacity 0.2s ease;
-            font-weight: 600;
-            font-size: 14px;
         }
 
         .nav-logo:hover {
             opacity: 1;
         }
 
-        /* Menüpontok */
         .nav-links {
             display: flex;
             list-style: none;
@@ -85,7 +83,6 @@
             opacity: 1;
         }
 
-        /* Jobb oldali ikonok (Keresés / Kosár / stb.) */
         .nav-icons {
             display: flex;
             align-items: center;
@@ -107,7 +104,6 @@
             opacity: 1;
         }
 
-        /* Mobil hamburger menü gomb (asztali gépen rejtve) */
         .mobile-menu-btn {
             display: none;
             background: none;
@@ -117,31 +113,92 @@
             padding: 4px;
         }
 
-        /* --- MINTA TARTALOM (hogy lásd a görgetésnél az áttetszőséget) --- */
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: #ffffff;
-            margin-bottom: 12px;
+        /* Üres főtartalom rész, ami lenyomja a láblécet az oldal aljára */
+        main {
+            flex: 1;
         }
 
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
-        }
-
-        .hero p {
-            font-size: 21px;
+        /* --- APPLE STÍLUSÚ LÁBLÉC --- */
+        .apple-footer {
+            background-color: #f5f5f7;
             color: #6e6e73;
+            font-size: 12px;
+            line-height: 1.33337;
+            padding: 17px 0 21px;
+            border-top: 1px solid #d2d2d7;
         }
 
-        .spacer {
-            height: 150vh;
-            padding: 40px 20px;
-            text-align: center;
-            color: #86868b;
+        .footer-container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #d2d2d7;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 6px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #424245;
+            transition: text-decoration 0.2s;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 12px;
+            font-size: 12px;
+        }
+
+        .footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-legal a {
+            text-decoration: none;
+            color: #424245;
+            padding-right: 10px;
+            border-right: 1px solid #d2d2d7;
+        }
+
+        .footer-legal a:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .footer-legal a:hover {
+            text-decoration: underline;
         }
 
         /* --- RESZPONZIVITÁS (Mobil nézet) --- */
@@ -176,22 +233,29 @@
             .mobile-menu-btn {
                 display: flex;
             }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- FEJLÉC KEZDETE -->
+    <!-- FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
-            <!-- Bal oldal: Logó (jelenleg egy egyszerű SVG, cserélhető) -->
             <a href="#" class="nav-logo" aria-label="Kezdőlap">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <circle cx="12" cy="12" r="10"/>
                 </svg>
             </a>
 
-            <!-- Közép: Menüpontok -->
             <ul class="nav-links" id="navLinks">
                 <li><a href="#rolam">Rólam</a></li>
                 <li><a href="#projektek">Projektek</a></li>
@@ -200,7 +264,6 @@
                 <li><a href="#kapcsolat">Kapcsolat</a></li>
             </ul>
 
-            <!-- Jobb oldal: Ikonok + Mobil gomb -->
             <div class="nav-icons">
                 <button class="icon-btn" aria-label="Keresés">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -218,20 +281,50 @@
             </div>
         </nav>
     </header>
-    <!-- FEJLÉC VÉGE -->
 
-    <!-- MINTA TARTALOM -->
-    <main>
-        <section class="hero">
-            <h1>Ez az új fejléced.</h1>
-            <p>Görgess lejjebb, hogy lásd a homályosított üveg hatást.</p>
-        </section>
-        <div class="spacer">
-            <p>Ide jöhet majd a weboldalad valódi tartalma...</p>
+    <!-- ÜRES TARTALOM RÉSZ (a lábléc lent maradásához) -->
+    <main></main>
+
+    <!-- LÁBLÉC -->
+    <footer class="apple-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h4>Felfedezés</h4>
+                    <ul>
+                        <li><a href="#rolam">Rólam</a></li>
+                        <li><a href="#projektek">Projektek</a></li>
+                        <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Információk</h4>
+                    <ul>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#kapcsolat">Kapcsolat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Közösség</h4>
+                    <ul>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">E-mail</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright © 2026 Minden jog fenntartva.</p>
+                <div class="footer-legal">
+                    <a href="#adatvedelem">Adatvédelem</a>
+                    <a href="#feltetelek">Felhasználási feltételek</a>
+                    <a href="#impresszum">Impresszum</a>
+                </div>
+            </div>
         </div>
-    </main>
+    </footer>
 
-    <!-- JAVASCRIPT a mobilos menühöz -->
     <script>
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
