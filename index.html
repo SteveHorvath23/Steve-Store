@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Steve Store | Ruházat & Kiegészítők</title>
     <style>
         /* --- ALAPBEÁLLÍTÁSOK --- */
@@ -10,17 +10,77 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
             background-color: #ffffff;
             color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
             display: flex;
             flex-direction: column;
             min-height: 100vh;
             padding-top: 44px;
-            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BETÖLTŐ KÉPERNYŐ (PRELOADER) --- */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-logo {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #1d1d1f;
+            margin-bottom: 22px;
+            animation: fadeInOut 1.8s ease-in-out infinite;
+        }
+
+        .preloader-bar-wrap {
+            width: 180px;
+            height: 2px;
+            background-color: #e5e5ea;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preloader-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #1d1d1f;
+            animation: loadProgress 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
         }
 
         /* --- APPLE STÍLUSÚ FEJLÉC --- */
@@ -30,7 +90,7 @@
             left: 0;
             width: 100%;
             height: 44px;
-            background-color: rgba(251, 251, 253, 0.8);
+            background-color: rgba(251, 251, 253, 0.82);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -42,7 +102,7 @@
 
         .nav-container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1280px;
             padding: 0 22px;
             display: flex;
             justify-content: space-between;
@@ -69,7 +129,7 @@
             display: flex;
             list-style: none;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
         }
 
         .nav-links button {
@@ -80,16 +140,17 @@
             font-weight: 400;
             letter-spacing: -0.01em;
             color: #1d1d1f;
-            opacity: 0.75;
+            opacity: 0.7;
             cursor: pointer;
             transition: opacity 0.2s;
             padding: 4px 0;
+            white-space: nowrap;
         }
 
         .nav-links button:hover,
         .nav-links button.active {
             opacity: 1;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .nav-actions {
@@ -129,8 +190,8 @@
         .hero {
             position: relative;
             width: 100%;
-            height: 70vh;
-            min-height: 460px;
+            height: 68vh;
+            min-height: 440px;
             overflow: hidden;
             background: #111;
             display: flex;
@@ -154,7 +215,7 @@
             text-align: center;
             color: #ffffff;
             padding: 48px 24px;
-            background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+            background: linear-gradient(to top, rgba(0,0,0,0.58), transparent);
             width: 100%;
         }
 
@@ -166,8 +227,8 @@
         }
 
         .hero-overlay p {
-            font-size: 15px;
-            letter-spacing: 0.06em;
+            font-size: 14px;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-bottom: 20px;
             opacity: 0.92;
@@ -190,20 +251,57 @@
             opacity: 0.85;
         }
 
+        /* --- KATEGÓRIA VÁLASZTÓ SÁV A TERMÉKEK FELETT --- */
+        .sub-categories {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            scrollbar-width: none;
+        }
+
+        .sub-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sub-cat-btn {
+            background: #f5f5f7;
+            border: 1px solid transparent;
+            color: #1d1d1f;
+            padding: 8px 18px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .sub-cat-btn:hover {
+            background: #e5e5ea;
+        }
+
+        .sub-cat-btn.active {
+            background: #1d1d1f;
+            color: #ffffff;
+        }
+
         /* --- TERMÉKRÁCS --- */
         main {
             flex: 1;
             width: 100%;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 56px 24px 80px;
+            padding: 48px 24px 80px;
         }
 
         .collection-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 32px;
+            margin-bottom: 20px;
             padding-bottom: 12px;
             border-bottom: 1px solid #e5e5ea;
         }
@@ -360,9 +458,10 @@
             right: 18px;
             background: none;
             border: none;
-            font-size: 22px;
+            font-size: 24px;
             cursor: pointer;
             color: #1d1d1f;
+            line-height: 1;
         }
 
         .modal-category {
@@ -540,14 +639,14 @@
         .qty-box button {
             background: none;
             border: none;
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         .qty-box span {
-            font-size: 11px;
+            font-size: 12px;
             padding: 0 8px;
         }
 
@@ -577,7 +676,7 @@
             margin-bottom: 16px;
         }
 
-        /* --- TESZTFIZETÉS MODAL --- */
+        /* --- TESZTFIZETÉS MODAL (AUTO-ZOOM VÉDELEMMEL) --- */
         .checkout-modal {
             position: fixed;
             top: 50%;
@@ -586,8 +685,10 @@
             background: #fff;
             width: 92%;
             max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
             z-index: 2300;
-            padding: 36px 32px;
+            padding: 36px 28px;
             border: 1px solid #d2d2d7;
             opacity: 0;
             pointer-events: none;
@@ -608,7 +709,7 @@
         }
 
         .test-notice {
-            font-size: 11px;
+            font-size: 12px;
             color: #424245;
             background: #f5f5f7;
             padding: 10px 12px;
@@ -622,19 +723,26 @@
 
         .form-group label {
             display: block;
-            font-size: 10px;
+            font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             margin-bottom: 6px;
             color: #424245;
         }
 
-        .form-group input {
+        /* A 16px font-size akadályozza meg a mobil böngészők automatikus ráközelítését gépeléskor */
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
-            padding: 10px 12px;
+            padding: 11px 12px;
             border: 1px solid #d2d2d7;
-            font-size: 13px;
+            font-size: 16px !important;
+            line-height: 1.3;
             font-family: inherit;
+            border-radius: 0;
+            -webkit-appearance: none;
+            background-color: #ffffff;
         }
 
         .form-group input:focus {
@@ -654,14 +762,14 @@
         }
 
         .success-box h3 {
-            font-size: 15px;
+            font-size: 16px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             margin-bottom: 12px;
         }
 
         .success-box p {
-            font-size: 13px;
+            font-size: 14px;
             color: #424245;
             line-height: 1.6;
             margin-bottom: 24px;
@@ -800,7 +908,7 @@
             }
 
             .modal-img {
-                max-height: 280px;
+                max-height: 260px;
             }
 
             .hero-overlay h1 {
@@ -817,6 +925,14 @@
 </head>
 <body>
 
+    <!-- BETÖLTŐ KÉPERNYŐ -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">Steve Store</div>
+        <div class="preloader-bar-wrap">
+            <div class="preloader-bar"></div>
+        </div>
+    </div>
+
     <!-- APPLE STÍLUSÚ FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
@@ -826,6 +942,8 @@
                 <li><button class="filter-btn active" data-cat="all">Összes</button></li>
                 <li><button class="filter-btn" data-cat="noi">Női</button></li>
                 <li><button class="filter-btn" data-cat="ferfi">Férfi</button></li>
+                <li><button class="filter-btn" data-cat="gyerek">Gyerek</button></li>
+                <li><button class="filter-btn" data-cat="cipok">Cipők</button></li>
                 <li><button class="filter-btn" data-cat="kiegeszitok">Kiegészítők</button></li>
             </ul>
 
@@ -854,8 +972,8 @@
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kollekció">
         <div class="hero-overlay">
             <h1>Steve Store</h1>
-            <p>Új Őszi / Téli Kollekció 2026</p>
-            <button class="hero-btn" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Kollekció megtekintése</button>
+            <p>Új Kollekció — Női · Férfi · Gyerek · Kiegészítők</p>
+            <button class="hero-btn" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Kollekció felfedezése</button>
         </div>
     </section>
 
@@ -863,7 +981,17 @@
     <main id="shopSection">
         <div class="collection-header">
             <h2 id="categoryTitle">Összes termék</h2>
-            <span class="product-count" id="productCount">10 termék</span>
+            <span class="product-count" id="productCount">24 termék</span>
+        </div>
+
+        <!-- Gyors kategória szűrő sáv -->
+        <div class="sub-categories">
+            <button class="sub-cat-btn active" data-cat="all">Összes (24)</button>
+            <button class="sub-cat-btn" data-cat="noi">Női (6)</button>
+            <button class="sub-cat-btn" data-cat="ferfi">Férfi (6)</button>
+            <button class="sub-cat-btn" data-cat="gyerek">Gyerek (4)</button>
+            <button class="sub-cat-btn" data-cat="cipok">Cipők (4)</button>
+            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (4)</button>
         </div>
 
         <div class="product-grid" id="productGrid"></div>
@@ -878,6 +1006,8 @@
                     <ul>
                         <li><a href="#shopSection" onclick="filterProducts('noi')">Női kollekció</a></li>
                         <li><a href="#shopSection" onclick="filterProducts('ferfi')">Férfi kollekció</a></li>
+                        <li><a href="#shopSection" onclick="filterProducts('gyerek')">Gyerek kollekció</a></li>
+                        <li><a href="#shopSection" onclick="filterProducts('cipok')">Cipők</a></li>
                         <li><a href="#shopSection" onclick="filterProducts('kiegeszitok')">Kiegészítők</a></li>
                     </ul>
                 </div>
@@ -935,6 +1065,7 @@
 
                 <span class="size-label">Válassz méretet</span>
                 <div class="size-selector" id="sizeSelector">
+                    <button class="size-btn" data-size="XS">XS</button>
                     <button class="size-btn" data-size="S">S</button>
                     <button class="size-btn selected" data-size="M">M</button>
                     <button class="size-btn" data-size="L">L</button>
@@ -1016,87 +1147,48 @@
     </div>
 
     <script>
+        // --- BETÖLTŐ KÉPERNYŐ ELREJTÉSE ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1350);
+        });
+
+        // --- 24 TERMÉK (NŐI, FÉRFI, GYEREK, CIPŐK, KIEGÉSZÍTŐK) ---
         const products = [
-            {
-                id: 1,
-                title: "Oversized Gyapjú Kabát",
-                category: "noi",
-                price: 59990,
-                image: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80",
-                desc: "Minimalista szabású, duplasoros gombolású gyapjúkeverék kabát ejtett vállakkal."
-            },
-            {
-                id: 2,
-                title: "Strukturált Blézer",
-                category: "noi",
-                price: 34990,
-                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
-                desc: "Egyenes vonalvezetésű, enyhén karcsúsított blézer matt gombokkal és selyembéléssel."
-            },
-            {
-                id: 3,
-                title: "Kötött Kasmír Pulóver",
-                category: "ferfi",
-                price: 29990,
-                image: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80",
-                desc: "Vastag szövésű, kerek nyakú pulóver puha gyapjú-kasmír keverékből."
-            },
-            {
-                id: 4,
-                title: "Bőr Crossbody Táska",
-                category: "kiegeszitok",
-                price: 24990,
-                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
-                desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal és mágneses zárral."
-            },
-            {
-                id: 5,
-                title: "Széles Szárú Szövetnadrág",
-                category: "noi",
-                price: 19990,
-                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80",
-                desc: "Magas derekú, lágy esésű nadrág elöl élre vasalt redőkkel."
-            },
-            {
-                id: 6,
-                title: "Minimalista Pamut Póló",
-                category: "ferfi",
-                price: 9990,
-                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-                desc: "Nehézsúlyú organikus pamutból készült, laza szabású alapdarab."
-            },
-            {
-                id: 7,
-                title: "Bőrkabát Letisztult Szabással",
-                category: "ferfi",
-                price: 49990,
-                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",
-                desc: "Fekete, matt felületű műbőr dzseki rejtett cipzárral."
-            },
-            {
-                id: 8,
-                title: "Selyem Kendő",
-                category: "kiegeszitok",
-                price: 12990,
-                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
-                desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő."
-            },
-            {
-                id: 9,
-                title: "Bézs Ballonkabát",
-                category: "noi",
-                price: 44990,
-                image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80",
-                desc: "Klasszikus hosszú fazonú ballonkabát övvel és vízlepergető felülettel."
-            },
-            {
-                id: 10,
-                title: "Férfi Szövetzakó",
-                category: "ferfi",
-                price: 39990,
-                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
-                desc: "Modern szabású, enyhén elasztikus gyapjúkeverék zakó mindennapi és alkalmi viselethez."
-            }
+            // NŐI (6)
+            { id: 1, title: "Oversized Gyapjú Kabát", category: "noi", price: 59990, image: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80", desc: "Minimalista szabású, duplasoros gombolású gyapjúkeverék kabát ejtett vállakkal." },
+            { id: 2, title: "Strukturált Blézer", category: "noi", price: 34990, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", desc: "Egyenes vonalvezetésű, enyhén karcsúsított blézer matt gombokkal." },
+            { id: 3, title: "Széles Szárú Szövetnadrág", category: "noi", price: 19990, image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80", desc: "Magas derekú, lágy esésű nadrág elöl élre vasalt redőkkel." },
+            { id: 4, title: "Bézs Ballonkabát", category: "noi", price: 44990, image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80", desc: "Klasszikus hosszú fazonú ballonkabát övvel és vízlepergető felülettel." },
+            { id: 5, title: "Szatén Midi Ruha", category: "noi", price: 24990, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Lágyan omló, vékony pántos szatén ruha letisztult megjelenéssel." },
+            { id: 6, title: "Bordázott Garbó", category: "noi", price: 14990, image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80", desc: "Puha tapintású, testhezálló kötött garbó mindennapi rétegezéshez." },
+
+            // FÉRFI (6)
+            { id: 7, title: "Kötött Kasmír Pulóver", category: "ferfi", price: 29990, image: "https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80", desc: "Vastag szövésű, kerek nyakú pulóver puha gyapjú-kasmír keverékből." },
+            { id: 8, title: "Minimalista Pamut Póló", category: "ferfi", price: 9990, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "Nehézsúlyú organikus pamutból készült, laza szabású alapdarab." },
+            { id: 9, title: "Bőrkabát Letisztult Szabással", category: "ferfi", price: 49990, image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", desc: "Fekete, matt felületű műbőr dzseki rejtett cipzárral." },
+            { id: 10, title: "Férfi Szövetzakó", category: "ferfi", price: 39990, image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", desc: "Modern szabású, enyhén elasztikus gyapjúkeverék zakó." },
+            { id: 11, title: "Vászon Ing Fehér", category: "ferfi", price: 15990, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", desc: "Légáteresztő 100% vászon ing galléros kialakítással." },
+            { id: 12, title: "Relaxed Fit Farmer", category: "ferfi", price: 21990, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80", desc: "Egyenes szárú, kényelmes szabású farmer tartós pamutanyagból." },
+
+            // GYEREK (4)
+            { id: 13, title: "Gyerek Stepelt Dzseki", category: "gyerek", price: 16990, image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80", desc: "Könnyű, meleg kapucnis dzseki vízlepergető bevonattal." },
+            { id: 14, title: "Pamut Kötött Kardigán", category: "gyerek", price: 11990, image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=80", desc: "Puha, gombos kardigán organikus pamutból a hűvösebb napokra." },
+            { id: 15, title: "Gyerek Kapucnis Pulóver", category: "gyerek", price: 9990, image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80", desc: "Kényelmes, laza fazonú hoodie kenguruzsebbel." },
+            { id: 16, title: "Alapdarab Póló Szett", category: "gyerek", price: 7990, image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80", desc: "Kétrészes, 100% pamutból készült mindennapi póló szett." },
+
+            // CIPŐK (4)
+            { id: 17, title: "Bőr Chelsea Csizma", category: "cipok", price: 32990, image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80", desc: "Fekete bőr bokacsizma rugalmas oldalsó betéttel és vastag talppal." },
+            { id: 18, title: "Minimalista Fehér Sneaker", category: "cipok", price: 22990, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", desc: "Letisztult, varrás nélküli megjelenésű bőr edzőcipő." },
+            { id: 19, title: "Velúr Loafer", category: "cipok", price: 27990, image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80", desc: "Puha velúrból készült belebújós félcipő bőr béléssel." },
+            { id: 20, title: "Chunky Fűzős Bakancs", category: "cipok", price: 34990, image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80", desc: "Robusztus, recézett talpú bakancs városi viselethez." },
+
+            // KIEGÉSZÍTŐK (4)
+            { id: 21, title: "Bőr Crossbody Táska", category: "kiegeszitok", price: 24990, image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80", desc: "Geometrikus formájú, letisztult bőrtáska állítható vállpánttal." },
+            { id: 22, title: "Selyem Kendő", category: "kiegeszitok", price: 12990, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "100% tiszta selyemből készült, monokróm mintázatú kiegészítő." },
+            { id: 23, title: "Acetát Napszemüveg", category: "kiegeszitok", price: 15990, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "UV400 védelemmel ellátott, minimalista keretű napszemüveg." },
+            { id: 24, title: "Kasmír Sál Bézs", category: "kiegeszitok", price: 18990, image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80", desc: "Rendkívül puha, meleg kasmír sál rojtos szegéllyel." }
         ];
 
         let cart = [];
@@ -1123,6 +1215,8 @@
                 all: "Összes termék",
                 noi: "Női kollekció",
                 ferfi: "Férfi kollekció",
+                gyerek: "Gyerek kollekció",
+                cipok: "Cipők",
                 kiegeszitok: "Kiegészítők"
             };
             categoryTitle.textContent = names[category];
@@ -1143,14 +1237,14 @@
         }
 
         function filterProducts(cat) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
+            document.querySelectorAll('.filter-btn, .sub-cat-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === cat);
             });
             navLinks.classList.remove('active');
             renderProducts(cat);
         }
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
+        document.querySelectorAll('.filter-btn, .sub-cat-btn').forEach(btn => {
             btn.addEventListener('click', () => filterProducts(btn.dataset.cat));
         });
 
