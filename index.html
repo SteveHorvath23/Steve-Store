@@ -1,68 +1,230 @@
 <!DOCTYPE html>
-<html lang="hu" class="scroll-smooth">
+<html lang="hu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev. | Egyszerűség. Kódba öntve.</title>
-    <!-- Tailwind CSS betöltése -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter betűtípus (Apple SF Pro-hoz nagyon hasonló) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                    },
-                    colors: {
-                        appleDark: '#000000',
-                        appleCard: '#161617',
-                        appleBorder: 'rgba(255, 255, 255, 0.1)',
-                        appleBlue: '#2997ff',
-                        appleMuted: '#86868b',
-                    }
-                }
-            }
-        }
-    </script>
-
+    <title>Portfólió</title>
     <style>
-        body {
-            background-color: #000000;
-            color: #f5f5f7;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+        :root {
+            --bg-color: #000000;
+            --card-bg: #161617;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent: #2997ff;
+            --glass-bg: rgba(0, 0, 0, 0.72);
+            --border: rgba(255, 255, 255, 0.1);
         }
 
-        /* Üveghatás (Glassmorphism) a navigációs sávhoz */
-        .glass-nav {
-            background: rgba(0, 0, 0, 0.72);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 52px;
+            background: var(--glass-bg);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
         }
 
-        /* Finom háttérfény a Hero szekció mögött */
-        .hero-glow {
-            background: radial-gradient(circle at 50% 35%, rgba(41, 151, 255, 0.12), rgba(158, 84, 255, 0.06) 40%, transparent 70%);
+        .nav-content {
+            width: 100%;
+            max-width: 980px;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* Színátmenetes szöveg */
+        .logo {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .btn-small {
+            background: var(--text-primary);
+            color: var(--bg-color) !important;
+            padding: 5px 14px;
+            border-radius: 980px;
+            font-weight: 500;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
         .gradient-text {
-            background: linear-gradient(90deg, #2997ff 0%, #9e54ff 50%, #ff5e84 100%);
+            background: linear-gradient(90deg, #2997ff, #9e54ff, #ff5e84);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Megjelenési animációk */
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover { text-decoration: underline; }
+
+        .projects {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 80px 22px 100px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px;
+            transition: transform 0.35s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card-link:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
         .fade-in {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
+
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
@@ -71,171 +233,70 @@
         .reveal {
             opacity: 0;
             transform: translateY(30px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.7s ease, transform 0.7s ease;
         }
+
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
         }
     </style>
 </head>
-<body class="bg-appleDark text-[#f5f5f7] selection:bg-appleBlue/30 selection:text-white">
-
-    <!-- Felső áttetsző navigációs sáv -->
-    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-14 border-b border-appleBorder flex items-center justify-center">
-        <div class="w-full max-w-5xl px-6 flex items-center justify-between">
-            <!-- Logó -->
-            <a href="#" class="text-lg font-semibold tracking-tight text-white hover:opacity-80 transition-opacity">
-                Dev<span class="text-appleBlue">.</span>
-            </a>
-
-            <!-- Navigációs linkek -->
-            <ul class="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium text-appleMuted">
-                <li>
-                    <a href="#projektek" class="hover:text-white transition-colors">Projektek</a>
-                </li>
-                <li>
-                    <a href="#rolam" class="hover:text-white transition-colors">Rólam</a>
-                </li>
-                <li>
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
-                       class="bg-white text-black px-4 py-1.5 rounded-full text-xs font-semibold hover:bg-gray-200 transition-colors">
-                        GitHub
-                    </a>
-                </li>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">Dev.</a>
+            <ul class="nav-links">
+                <li><a href="#projektek">Projektek</a></li>
+                <li><a href="#rolam">Rólam</a></li>
+                <li><a href="https://github.com" target="_blank" class="btn-small">GitHub</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero szekció -->
-    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16 hero-glow">
-        <div class="max-w-3xl mx-auto">
-            <h1 class="fade-in text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
-                Egyszerűség.<br>
-                <span class="gradient-text">Kódba öntve.</span>
-            </h1>
-            
-            <p class="fade-in text-lg sm:text-xl text-appleMuted max-w-xl mx-auto mb-10 font-normal leading-relaxed">
-                Modern webalkalmazások és nyílt forráskódú eszközök fejlesztése a letisztultság és a felhasználói élmény jegyében.
-            </p>
-            
-            <div class="fade-in flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-                <a href="#projektek" 
-                   class="w-full sm:w-auto bg-appleBlue text-white px-7 py-3 rounded-full text-sm sm:text-base font-medium hover:opacity-90 hover:scale-[1.02] transition-all shadow-lg shadow-appleBlue/20">
-                    Projektek megtekintése
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer"
-                   class="text-appleBlue hover:underline text-sm sm:text-base font-medium inline-flex items-center gap-1 py-2">
-                    GitHub profil &rsaquo;
-                </a>
-            </div>
+    <header class="hero">
+        <h1 class="fade-in">Egyszerűség.<br><span class="gradient-text">Kódba öntve.</span></h1>
+        <p class="subtitle fade-in">Modern weboldalak és letisztult digitális megoldások fejlesztése.</p>
+        <div class="hero-buttons fade-in">
+            <a href="#projektek" class="btn-primary">Projektek megtekintése</a>
+            <a href="https://github.com" target="_blank" class="btn-secondary">Profil &rsaquo;</a>
         </div>
     </header>
 
-    <!-- Kiemelt Projektek szekció -->
-    <section id="projektek" class="w-full max-w-5xl mx-auto px-6 py-24 sm:py-32">
-        <div class="text-center mb-16 reveal">
-            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight mb-4">Kiemelt Projektek</h2>
-            <p class="text-appleMuted text-base sm:text-lg">Válogatás a legfrissebb nyílt forráskódú munkáimból.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- 1. Kártya: UI Kit -->
-            <div class="reveal group bg-appleCard border border-appleBorder rounded-3xl p-8 hover:-translate-y-2 hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-appleBlue mb-3">
-                        JavaScript
-                    </div>
-                    <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white">
-                        UI Kit
-                    </h3>
-                    <p class="text-appleMuted text-sm leading-relaxed mb-8">
-                        Minimalista, külső függőségektől mentes komponens könyvtár modern, gyors weboldalak építéséhez.
-                    </p>
-                </div>
-                <button onclick="openModal('UI Kit', 'A UI Kit egy pehelykönnyű, nulla függőségű JavaScript és CSS komponens gyűjtemény, amelyet kifejezetten modern portfóliókhoz és webalkalmazásokhoz terveztem.')"
-                        class="text-left text-appleBlue text-sm font-medium inline-flex items-center gap-1 group-hover:underline cursor-pointer">
-                    További részletek &rsaquo;
-                </button>
+    <section id="projektek" class="projects">
+        <h2 class="section-title">Kiemelt Projektek</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <div class="card-tag">Web</div>
+                <h3>UI Kit</h3>
+                <p>Minimalista, gyors és reszponzív felületek modern weboldalakhoz.</p>
+                <a href="#" class="card-link">Részletek &rsaquo;</a>
             </div>
-
-            <!-- 2. Kártya: Fast CLI -->
-            <div class="reveal group bg-appleCard border border-appleBorder rounded-3xl p-8 hover:-translate-y-2 hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-purple-400 mb-3">
-                        TypeScript
-                    </div>
-                    <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white">
-                        Fast CLI
-                    </h3>
-                    <p class="text-appleMuted text-sm leading-relaxed mb-8">
-                        Villámgyors parancssori eszköz projektek automatizálásához, sablonok generálásához és azonnali indításhoz.
-                    </p>
-                </div>
-                <button onclick="openModal('Fast CLI', 'A Fast CLI segít másodpercek alatt létrehozni és konfigurálni új fejlesztési környezeteket, megspórolva a manuális beállításokkal töltött időt.')"
-                        class="text-left text-appleBlue text-sm font-medium inline-flex items-center gap-1 group-hover:underline cursor-pointer">
-                    További részletek &rsaquo;
-                </button>
+            <div class="card reveal">
+                <div class="card-tag">Projekt</div>
+                <h3>Automata Eszköz</h3>
+                <p>Egyszerű megoldás mindennapi feladatok gyors automatizálásához.</p>
+                <a href="#" class="card-link">Részletek &rsaquo;</a>
             </div>
-
-            <!-- 3. Kártya: Glass Themes -->
-            <div class="reveal group bg-appleCard border border-appleBorder rounded-3xl p-8 hover:-translate-y-2 hover:border-white/25 transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-pink-400 mb-3">
-                        CSS / HTML
-                    </div>
-                    <h3 class="text-2xl font-semibold tracking-tight mb-3 text-white">
-                        Glass Themes
-                    </h3>
-                    <p class="text-appleMuted text-sm leading-relaxed mb-8">
-                        Apple-inspirált, üveghatású sötét és világos témák gyűjteménye webfejlesztők és tervezők számára.
-                    </p>
-                </div>
-                <button onclick="openModal('Glass Themes', 'A Glass Themes egy gondosan összeállított szín- és effektgyűjtemény, amely segít elegáns, modern megjelenést adni bármilyen weboldalnak.')"
-                        class="text-left text-appleBlue text-sm font-medium inline-flex items-center gap-1 group-hover:underline cursor-pointer">
-                    További részletek &rsaquo;
-                </button>
+            <div class="card reveal">
+                <div class="card-tag">Dizájn</div>
+                <h3>Sötét Téma</h3>
+                <p>Apple-inspirált sötét és letisztult megjelenés bárki számára.</p>
+                <a href="#" class="card-link">Részletek &rsaquo;</a>
             </div>
         </div>
     </section>
 
-    <!-- Lábléc -->
-    <footer id="rolam" class="border-t border-appleBorder py-12 px-6 text-center">
-        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-appleMuted">
-            <p>&copy; 2026 Dev. &mdash; Készült a letisztultság jegyében.</p>
-            <div class="flex items-center gap-6">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-                <a href="#projektek" class="hover:text-white transition-colors">Projektek</a>
-            </div>
-        </div>
+    <footer id="rolam">
+        <p>&copy; 2026 | Saját oldal</p>
     </footer>
 
-    <!-- Egyszerű felugró ablak (Modal) a projekt részletekhez -->
-    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-appleCard border border-appleBorder rounded-3xl max-w-md w-full p-8 shadow-2xl transform transition-all">
-            <h3 id="modalTitle" class="text-2xl font-semibold text-white mb-3"></h3>
-            <p id="modalDesc" class="text-appleMuted text-sm leading-relaxed mb-6"></p>
-            <div class="flex justify-end gap-3">
-                <button onclick="closeModal()" class="bg-white/10 hover:bg-white/20 text-white px-5 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer">
-                    Bezárás
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- JavaScript animációkhoz és interakcióhoz -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Hero elemek fokozatos megjelenítése betöltéskor
-            const heroElements = document.querySelectorAll(".fade-in");
-            heroElements.forEach((el, index) => {
-                setTimeout(() => {
-                    el.classList.add("visible");
-                }, 100 + index * 150);
+            document.querySelectorAll(".fade-in").forEach((el, index) => {
+                setTimeout(() => el.classList.add("visible"), index * 150);
             });
 
-            // Kártyák és szekciók megjelenítése görgetéskor
-            const revealElements = document.querySelectorAll(".reveal");
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
@@ -243,34 +304,9 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, {
-                threshold: 0.15,
-                rootMargin: "0px 0px -40px 0px"
-            });
+            }, { threshold: 0.15 });
 
-            revealElements.forEach((el) => observer.observe(el));
-        });
-
-        // Modal ablak kezelése
-        const modal = document.getElementById("projectModal");
-        const modalTitle = document.getElementById("modalTitle");
-        const modalDesc = document.getElementById("modalDesc");
-
-        function openModal(title, description) {
-            modalTitle.textContent = title;
-            modalDesc.textContent = description;
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeModal() {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        // Bezárás háttérre kattintáskor
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeModal();
+            document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
         });
     </script>
 </body>
