@@ -84,6 +84,114 @@
             width: 220px;
         }
 
+        /* --- KARBANTARTÁSI / LEZÁRÁSI RÉTEG --- */
+        .maintenance-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(245, 245, 247, 0.96);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .maintenance-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+
+        .maintenance-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid #d2d2d7;
+            background: #ffffff;
+            color: #1d1d1f;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.15s;
+            z-index: 9600;
+        }
+
+        .maintenance-close-btn:hover {
+            background: #e5e5ea;
+            transform: scale(1.03);
+        }
+
+        .maintenance-card {
+            width: 100%;
+            max-width: 560px;
+            background: #ffffff;
+            border: 1px solid #d2d2d7;
+            border-radius: 18px;
+            padding: 44px 36px;
+            text-align: center;
+        }
+
+        .maintenance-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #6e6e73;
+            background: #f5f5f7;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .maintenance-card h2 {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        .maintenance-rotating-text {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #424245;
+            min-height: 50px;
+            margin-bottom: 24px;
+            transition: opacity 0.35s ease;
+        }
+
+        .maintenance-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .maintenance-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #d2d2d7;
+            transition: background 0.3s, width 0.3s;
+        }
+
+        .maintenance-dot.active {
+            width: 22px;
+            background: #1d1d1f;
+        }
+
         /* --- APPLE STÍLUSÚ FEJLÉC --- */
         .apple-header {
             position: fixed;
@@ -405,14 +513,13 @@
             border-radius: 18px;
         }
 
-        .video-bg-poster {
+        .video-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             z-index: 0;
-            animation: slowZoom 26s ease-in-out infinite alternate;
         }
 
         .video-showcase video {
@@ -422,8 +529,12 @@
             height: 100%;
             object-fit: cover;
             z-index: 1;
-            opacity: 0.92;
-            background: transparent;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .video-showcase video.playing {
+            opacity: 0.94;
         }
 
         .video-control-btn {
@@ -431,7 +542,7 @@
             top: 18px;
             right: 18px;
             z-index: 4;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.48);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.35);
             backdrop-filter: blur(10px);
@@ -446,7 +557,7 @@
         }
 
         .video-control-btn:hover {
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(0, 0, 0, 0.7);
         }
 
         .video-overlay {
@@ -1235,6 +1346,7 @@
         .footer-legal {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 10px;
         }
 
@@ -1249,6 +1361,25 @@
         .footer-legal a:last-child {
             border-right: none;
             padding-right: 0;
+        }
+
+        .lock-site-btn {
+            background: #ffffff;
+            border: 1px solid #d2d2d7;
+            color: #1d1d1f;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .lock-site-btn:hover {
+            background: #e5e5ea;
+            border-color: #1d1d1f;
         }
 
         /* --- RESZPONZIVITÁS --- */
@@ -1327,6 +1458,10 @@
                 max-height: 260px;
             }
 
+            .maintenance-card {
+                padding: 34px 22px;
+            }
+
             .footer-top,
             .footer-bottom {
                 flex-direction: column;
@@ -1349,13 +1484,31 @@
         </div>
     </div>
 
+    <!-- KARBANTARTÁSI / WEBOLDAL LEZÁRÁSI RÉTEG -->
+    <div class="maintenance-overlay" id="maintenanceOverlay" aria-hidden="true">
+        <button class="maintenance-close-btn" id="closeMaintenanceBtn" title="Weboldal megnyitása" aria-label="Bezárás">&times;</button>
+        <div class="maintenance-card">
+            <div class="maintenance-badge">Steve Store · Karbantartás</div>
+            <h2 id="maintenanceHeading">A weboldal átmenetileg frissítés alatt áll</h2>
+            <p class="maintenance-rotating-text" id="maintenanceRotatingText">
+                Hamarosan elérhető — új kollekcióinkat és rendszerünket finomhangoljuk.
+            </p>
+            <div class="maintenance-dots" id="maintenanceDots">
+                <span class="maintenance-dot active"></span>
+                <span class="maintenance-dot"></span>
+                <span class="maintenance-dot"></span>
+                <span class="maintenance-dot"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- APPLE STÍLUSÚ FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
-            <a class="brand-logo" onclick="showHome()">Steve Store</a>
+            <a class="brand-logo" onclick="refreshHomeExperience()">Steve Store</a>
 
             <ul class="nav-links" id="navLinks">
-                <li><button class="nav-btn active" data-view="home" onclick="showHome()">Főoldal</button></li>
+                <li><button class="nav-btn active" data-view="home" onclick="refreshHomeExperience()">Főoldal</button></li>
                 <li><button class="nav-btn" data-cat="noi" onclick="openCategory('noi')">Női</button></li>
                 <li><button class="nav-btn" data-cat="ferfi" onclick="openCategory('ferfi')">Férfi</button></li>
                 <li><button class="nav-btn" data-cat="gyerek" onclick="openCategory('gyerek')">Gyerek</button></li>
@@ -1388,11 +1541,11 @@
         <!-- Hero -->
         <div class="hero-wrap">
             <div class="hero">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kampány">
+                <img id="heroImg" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kampány">
                 <div class="hero-overlay">
-                    <div class="hero-kicker">Ősz / Tél 2026</div>
-                    <h1>Steve Store</h1>
-                    <p>Új Editorial Kollekció — Minimalizmus &amp; Formavilág</p>
+                    <div class="hero-kicker" id="heroKicker">Ősz / Tél 2026</div>
+                    <h1 id="heroTitle">Steve Store</h1>
+                    <p id="heroSubtitle">Új Editorial Kollekció — Minimalizmus &amp; Formavilág</p>
                     <div class="hero-actions">
                         <button class="hero-btn" onclick="openCategory('noi')">Női kollekció</button>
                         <button class="hero-btn outline" onclick="openCategory('ferfi')">Férfi kollekció</button>
@@ -1404,7 +1557,7 @@
         <!-- Újdonságok horizontális sáv -->
         <div class="editorial-block">
             <div class="section-heading">
-                <h2>Újdonságok</h2>
+                <h2 id="newArrivalsHeading">Újdonságok</h2>
                 <span>Húzd oldalra a válogatáshoz &rarr;</span>
             </div>
             <div class="new-arrivals-scroll" id="newArrivalsRow"></div>
@@ -1412,17 +1565,15 @@
 
         <!-- 1. Automatikusan induló kampányvideó görgetésre -->
         <div class="video-section-wrap">
-            <div class="video-showcase">
-                <!-- Lassan mozgó háttérkép fallback, ha lassú a hálózat -->
-                <img class="video-bg-poster" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80" alt="Női Lookbook">
-                <video id="video1" class="auto-play-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="https://cdn.coverr.co/videos/coverr-woman-walking-in-a-minimalist-store-5421/1080p.mp4" type="video/mp4">
+            <div class="video-showcase" data-video-theme="editorial">
+                <canvas id="canvas1" class="video-canvas"></canvas>
+                <video id="video1" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto">
                     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
                 </video>
-                <button class="video-control-btn" onclick="toggleVideo('video1', this)">❚❚ Szünet</button>
+                <button class="video-control-btn" onclick="toggleVideo('video1', 'canvas1', this)">❚❚ Szünet</button>
                 <div class="video-overlay">
                     <div class="video-text">
-                        <h3>Női Lookbook 2026</h3>
+                        <h3 id="video1Title">Női Lookbook 2026</h3>
                         <p>Lágy esésű gyapjúkabátok, strukturált blézerek és időtálló alapdarabok mozgásban.</p>
                     </div>
                     <button class="hero-btn" onclick="openCategory('noi')">Megnézem</button>
@@ -1436,42 +1587,20 @@
                 <h2>Kategóriák</h2>
                 <span>Válassz a kollekciók közül</span>
             </div>
-            <div class="category-mosaic">
-                <div class="mosaic-card wide" onclick="openCategory('noi')">
-                    <img src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=1200&q=80" alt="Női">
-                    <div class="mosaic-label"><h3>Női</h3><span>32 termék &rarr;</span></div>
-                </div>
-                <div class="mosaic-card" onclick="openCategory('ferfi')">
-                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Férfi">
-                    <div class="mosaic-label"><h3>Férfi</h3><span>32 termék &rarr;</span></div>
-                </div>
-                <div class="mosaic-card" onclick="openCategory('gyerek')">
-                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80" alt="Gyerek">
-                    <div class="mosaic-label"><h3>Gyerek</h3><span>32 termék &rarr;</span></div>
-                </div>
-                <div class="mosaic-card" onclick="openCategory('cipok')">
-                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80" alt="Cipők">
-                    <div class="mosaic-label"><h3>Cipők</h3><span>32 termék &rarr;</span></div>
-                </div>
-                <div class="mosaic-card" onclick="openCategory('kiegeszitok')">
-                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Kiegészítők">
-                    <div class="mosaic-label"><h3>Kiegészítők</h3><span>32 termék &rarr;</span></div>
-                </div>
-            </div>
+            <div class="category-mosaic" id="categoryMosaic"></div>
         </div>
 
         <!-- 2. Automatikusan induló kampányvideó görgetésre -->
         <div class="video-section-wrap">
-            <div class="video-showcase">
-                <img class="video-bg-poster" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80" alt="Férfi és Városi Stílus">
-                <video id="video2" class="auto-play-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="https://cdn.coverr.co/videos/coverr-clothes-hanging-on-a-rack-4862/1080p.mp4" type="video/mp4">
-                    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            <div class="video-showcase" data-video-theme="urban">
+                <canvas id="canvas2" class="video-canvas"></canvas>
+                <video id="video2" class="auto-play-video" muted loop playsinline webkit-playsinline preload="auto">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
                 </video>
-                <button class="video-control-btn" onclick="toggleVideo('video2', this)">❚❚ Szünet</button>
+                <button class="video-control-btn" onclick="toggleVideo('video2', 'canvas2', this)">❚❚ Szünet</button>
                 <div class="video-overlay">
                     <div class="video-text">
-                        <h3>Férfi &amp; Városi Stílus</h3>
+                        <h3 id="video2Title">Férfi &amp; Városi Stílus</h3>
                         <p>Letisztult sziluettek és prémium kiegészítők a mindennapokra.</p>
                     </div>
                     <button class="hero-btn" onclick="openCategory('ferfi')">Férfi kollekció</button>
@@ -1483,7 +1612,7 @@
     <!-- 2. KATEGÓRIA NÉZET -->
     <section id="categoryView" class="view-section">
         <main class="category-main">
-            <button class="back-home-btn" onclick="showHome()">&larr; Vissza a főoldalra</button>
+            <button class="back-home-btn" onclick="refreshHomeExperience()">&larr; Vissza a főoldalra</button>
             <div class="collection-header">
                 <h2 id="categoryTitle">Kategória</h2>
                 <span class="product-count" id="productCount">32 termék</span>
@@ -1539,6 +1668,7 @@
                     <a onclick="openInfoModal('feltetelek')">Felhasználási feltételek</a>
                     <a onclick="openInfoModal('aszf')">ÁSZF</a>
                     <a onclick="openInfoModal('impresszum')">Impresszum</a>
+                    <button class="lock-site-btn" id="lockSiteBtn">Weboldal lezárása</button>
                 </div>
             </div>
         </div>
@@ -1649,11 +1779,16 @@
 
     <script>
         // --- BETÖLTŐ KÉPERNYŐ (2.6 mp) ---
-        (function runPreloader() {
+        function runPreloader(onComplete) {
             const bar = document.getElementById('preloaderBar');
             const percentEl = document.getElementById('preloaderPercent');
             const textEl = document.getElementById('preloaderText');
             const preloader = document.getElementById('preloader');
+
+            preloader.classList.remove('hidden');
+            bar.style.width = '0%';
+            percentEl.textContent = '0%';
+            textEl.textContent = 'Kollekció betöltése...';
 
             let progress = 0;
             const interval = setInterval(() => {
@@ -1662,7 +1797,10 @@
                     progress = 100;
                     clearInterval(interval);
                     textEl.textContent = "Kész.";
-                    setTimeout(() => preloader.classList.add('hidden'), 350);
+                    setTimeout(() => {
+                        preloader.classList.add('hidden');
+                        if (typeof onComplete === 'function') onComplete();
+                    }, 350);
                 } else if (progress > 70) {
                     textEl.textContent = "Üdvözöljük a Steve Store-ban...";
                 } else if (progress > 35) {
@@ -1671,40 +1809,220 @@
                 bar.style.width = progress + '%';
                 percentEl.textContent = progress + '%';
             }, 65);
-        })();
+        }
 
-        // --- VIDEÓ KEZELÉS (GÖRGETÉSRE AUTOPLAY + KÉZI VEZÉRLÉS) ---
-        function toggleVideo(id, btn) {
-            const video = document.getElementById(id);
-            if (!video) return;
-            if (video.paused) {
-                video.play().catch(() => {});
-                btn.textContent = "❚❚ Szünet";
-            } else {
-                video.pause();
+        // --- WEBOLDAL LEZÁRÁSA (KARBANTARTÁSI MÓD) ---
+        const maintenanceMessages = [
+            "Hamarosan elérhető — új kollekcióinkat és rendszerünket finomhangoljuk.",
+            "Már mi is várjuk az újdonságokat — friss szabásvonalakkal térünk vissza.",
+            "Steve Store karbantartás alatt — rövid frissítés után újra megnyitunk.",
+            "Köszönjük a türelmed — a következő szezon darabjait készítjük elő."
+        ];
+        let maintenanceIndex = 0;
+        let maintenanceTimer = null;
+
+        function startMaintenanceRotation() {
+            stopMaintenanceRotation();
+            const textEl = document.getElementById('maintenanceRotatingText');
+            const dots = document.querySelectorAll('#maintenanceDots .maintenance-dot');
+
+            const applyMsg = () => {
+                textEl.style.opacity = '0';
+                setTimeout(() => {
+                    textEl.textContent = maintenanceMessages[maintenanceIndex];
+                    textEl.style.opacity = '1';
+                    dots.forEach((d, i) => d.classList.toggle('active', i === maintenanceIndex));
+                    maintenanceIndex = (maintenanceIndex + 1) % maintenanceMessages.length;
+                }, 220);
+            };
+
+            applyMsg();
+            maintenanceTimer = setInterval(applyMsg, 3400);
+        }
+
+        function stopMaintenanceRotation() {
+            if (maintenanceTimer) {
+                clearInterval(maintenanceTimer);
+                maintenanceTimer = null;
+            }
+        }
+
+        document.getElementById('lockSiteBtn').addEventListener('click', () => {
+            closeAll();
+            const overlayEl = document.getElementById('maintenanceOverlay');
+            overlayEl.classList.add('open');
+            overlayEl.setAttribute('aria-hidden', 'false');
+            maintenanceIndex = 0;
+            startMaintenanceRotation();
+        });
+
+        document.getElementById('closeMaintenanceBtn').addEventListener('click', () => {
+            stopMaintenanceRotation();
+            const overlayEl = document.getElementById('maintenanceOverlay');
+            overlayEl.classList.remove('open');
+            overlayEl.setAttribute('aria-hidden', 'true');
+            randomizeHomeEditorial();
+            showHome();
+            runPreloader();
+        });
+
+        // --- CANVAS MOZGÓ VIDEÓ-MOTOR (GARANTÁLTAN FUTÓ FALLBACK) ---
+        const canvasEngines = {};
+
+        function initCanvasEngine(canvasId, palette) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let t = 0;
+            let running = false;
+            let rafId = null;
+
+            const resize = () => {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = Math.max(1, Math.floor(rect.width));
+                canvas.height = Math.max(1, Math.floor(rect.height));
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            const draw = () => {
+                if (!running) return;
+                t += 0.008;
+                const w = canvas.width;
+                const h = canvas.height;
+
+                const grad = ctx.createLinearGradient(
+                    w * (0.2 + 0.2 * Math.sin(t)),
+                    0,
+                    w * (0.8 + 0.2 * Math.cos(t * 0.7)),
+                    h
+                );
+                grad.addColorStop(0, palette[0]);
+                grad.addColorStop(0.5, palette[1]);
+                grad.addColorStop(1, palette[2]);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Finom fénysávok / editorial hullámok
+                for (let i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    const baseY = h * (0.35 + i * 0.18);
+                    for (let x = 0; x <= w; x += 24) {
+                        const y = baseY + Math.sin(x * 0.004 + t * (1.2 + i * 0.3) + i) * 38;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = `rgba(255,255,255,${0.08 + i * 0.03})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                rafId = requestAnimationFrame(draw);
+            };
+
+            canvasEngines[canvasId] = {
+                start: () => {
+                    if (running) return;
+                    running = true;
+                    draw();
+                },
+                stop: () => {
+                    running = false;
+                    if (rafId) cancelAnimationFrame(rafId);
+                },
+                isRunning: () => running
+            };
+        }
+
+        initCanvasEngine('canvas1', ['#1c1917', '#44403c', '#0c0a09']);
+        initCanvasEngine('canvas2', ['#0f172a', '#334155', '#090d16']);
+
+        // --- VIDEÓ KEZELÉS (GÖRGETÉSRE AUTOPLAY + CANVAS FALLBACK) ---
+        const videoState = {
+            video1: { canvasId: 'canvas1', manualPaused: false, useCanvasFallback: false },
+            video2: { canvasId: 'canvas2', manualPaused: false, useCanvasFallback: false }
+        };
+
+        function setupVideoFallback(videoId) {
+            const video = document.getElementById(videoId);
+            const st = videoState[videoId];
+            if (!video || !st) return;
+
+            const activateFallback = () => {
+                st.useCanvasFallback = true;
+                video.classList.remove('playing');
+                if (!st.manualPaused && canvasEngines[st.canvasId]) {
+                    canvasEngines[st.canvasId].start();
+                }
+            };
+
+            video.addEventListener('playing', () => {
+                st.useCanvasFallback = false;
+                video.classList.add('playing');
+                if (canvasEngines[st.canvasId]) canvasEngines[st.canvasId].stop();
+            });
+
+            video.addEventListener('error', activateFallback);
+            video.addEventListener('stalled', () => {
+                if (video.readyState < 2) activateFallback();
+            });
+        }
+
+        setupVideoFallback('video1');
+        setupVideoFallback('video2');
+
+        function toggleVideo(videoId, canvasId, btn) {
+            const video = document.getElementById(videoId);
+            const st = videoState[videoId];
+            const engine = canvasEngines[canvasId];
+            if (!st) return;
+
+            if (!st.manualPaused) {
+                st.manualPaused = true;
+                if (video) video.pause();
+                if (engine) engine.stop();
                 btn.textContent = "▶ Lejátszás";
+            } else {
+                st.manualPaused = false;
+                btn.textContent = "❚❚ Szünet";
+                if (video && !st.useCanvasFallback) {
+                    video.play().catch(() => {
+                        st.useCanvasFallback = true;
+                        if (engine) engine.start();
+                    });
+                } else if (engine) {
+                    engine.start();
+                }
             }
         }
 
         const videoObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 const video = entry.target;
+                const st = videoState[video.id];
+                if (!st) return;
+                const engine = canvasEngines[st.canvasId];
                 const btn = video.parentElement.querySelector('.video-control-btn');
-                if (entry.isIntersecting) {
+
+                if (entry.isIntersecting && !st.manualPaused) {
                     video.muted = true;
-                    const playPromise = video.play();
-                    if (playPromise !== undefined) {
-                        playPromise.then(() => {
+                    const p = video.play();
+                    if (p !== undefined) {
+                        p.then(() => {
+                            video.classList.add('playing');
                             if (btn) btn.textContent = "❚❚ Szünet";
                         }).catch(() => {
-                            if (btn) btn.textContent = "▶ Lejátszás";
+                            st.useCanvasFallback = true;
+                            if (engine) engine.start();
+                            if (btn) btn.textContent = "❚❚ Szünet";
                         });
                     }
                 } else {
                     video.pause();
+                    if (engine) engine.stop();
                 }
             });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.25 });
 
         document.querySelectorAll('.auto-play-video').forEach(v => {
             v.muted = true;
@@ -1827,6 +2145,80 @@
             }
         });
 
+        // --- DINAMIKUS FŐOLDALI VARIÁCIÓK (FRISSÍTÉSKOR & LOGÓRA KATTINTVA) ---
+        const heroThemes = [
+            { kicker: "Ősz / Tél 2026", title: "Steve Store", subtitle: "Új Editorial Kollekció — Minimalizmus & Formavilág", img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85", heading: "Újdonságok", v1: "Női Lookbook 2026", v2: "Férfi & Városi Stílus" },
+            { kicker: "Capsule Drop #04", title: "Atelier Kiadás", subtitle: "Textil, mozgás és visszafogott sziluettek", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85", heading: "Friss Válogatás", v1: "Mozgásban a Kollekció", v2: "Esti & Városi Kódex" },
+            { kicker: "Városi Archívum", title: "Steve Store", subtitle: "Szezonális alapdarabok új arányokkal", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85", heading: "Kiemelt Darabok", v1: "Gyapjú & Struktúra", v2: "Mindennapi Pontosság" }
+        ];
+
+        let lastThemeIdx = -1;
+
+        function randomizeHomeEditorial() {
+            let idx = Math.floor(Math.random() * heroThemes.length);
+            if (idx === lastThemeIdx) idx = (idx + 1) % heroThemes.length;
+            lastThemeIdx = idx;
+
+            const theme = heroThemes[idx];
+            document.getElementById('heroKicker').textContent = theme.kicker;
+            document.getElementById('heroTitle').textContent = theme.title;
+            document.getElementById('heroSubtitle').textContent = theme.subtitle;
+            document.getElementById('heroImg').src = theme.img;
+            document.getElementById('newArrivalsHeading').textContent = theme.heading;
+            document.getElementById('video1Title').textContent = theme.v1;
+            document.getElementById('video2Title').textContent = theme.v2;
+
+            // Újdonságok sáv véletlenszerű válogatása minden kategóriából
+            const cats = ['noi', 'ferfi', 'gyerek', 'cipok', 'kiegeszitok'];
+            const picked = [];
+            cats.forEach(c => {
+                const pool = products.filter(p => p.category === c);
+                picked.push(pool[Math.floor(Math.random() * pool.length)]);
+                picked.push(pool[Math.floor(Math.random() * pool.length)]);
+            });
+            picked.sort(() => Math.random() - 0.5);
+
+            document.getElementById('newArrivalsRow').innerHTML = picked.slice(0, 8).map(p => `
+                <article class="new-arrival-card" onclick="openProductModal(${p.id})">
+                    <div class="new-arrival-img">
+                        <span class="badge-new">ÚJ</span>
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${p.title}</h3>
+                        <span class="product-price">${formatPrice(p.price)}</span>
+                    </div>
+                </article>
+            `).join('');
+
+            // Mozaik sorrendjének finom frissítése
+            const mosaicCards = [
+                { cat: 'noi', wide: true, label: 'Női', img: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=1200&q=80' },
+                { cat: 'ferfi', wide: false, label: 'Férfi', img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
+                { cat: 'gyerek', wide: false, label: 'Gyerek', img: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80' },
+                { cat: 'cipok', wide: false, label: 'Cipők', img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80' },
+                { cat: 'kiegeszitok', wide: false, label: 'Kiegészítők', img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80' }
+            ];
+            if (idx % 2 === 1) {
+                const first = mosaicCards.shift();
+                mosaicCards.push(first);
+                mosaicCards[0].wide = true;
+                mosaicCards.forEach((m, i) => { if (i > 0) m.wide = false; });
+            }
+
+            document.getElementById('categoryMosaic').innerHTML = mosaicCards.map(m => `
+                <div class="mosaic-card ${m.wide ? 'wide' : ''}" onclick="openCategory('${m.cat}')">
+                    <img src="${m.img}" alt="${m.label}">
+                    <div class="mosaic-label"><h3>${m.label}</h3><span>32 termék &rarr;</span></div>
+                </div>
+            `).join('');
+        }
+
+        function refreshHomeExperience() {
+            randomizeHomeEditorial();
+            showHome();
+        }
+
         let cart = [];
         let activeProduct = null;
         let selectedSize = "M";
@@ -1843,22 +2235,6 @@
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-
-        function renderNewArrivals() {
-            const picks = [products[0], products[32], products[64], products[96], products[128], products[1], products[33], products[132]];
-            document.getElementById('newArrivalsRow').innerHTML = picks.map(p => `
-                <article class="new-arrival-card" onclick="openProductModal(${p.id})">
-                    <div class="new-arrival-img">
-                        <span class="badge-new">ÚJ</span>
-                        <img src="${p.image}" alt="${p.title}" loading="lazy">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-title">${p.title}</h3>
-                        <span class="product-price">${formatPrice(p.price)}</span>
-                    </div>
-                </article>
-            `).join('');
-        }
 
         function showHome() {
             categoryView.classList.remove('active');
@@ -2061,7 +2437,9 @@
 
         document.getElementById('finishOrderBtn').addEventListener('click', closeAll);
 
-        renderNewArrivals();
+        // Indítás
+        randomizeHomeEditorial();
+        runPreloader();
     </script>
 </body>
 </html>
