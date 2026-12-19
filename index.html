@@ -2,370 +2,244 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PearBook Pro Konfigurátor — Reszponzív</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weboldalam</title>
     <style>
-        :root {
-            --bg: #f5f5f7;
-            --card: #ffffff;
-            --ink: #1d1d1f;
-            --muted: #6e6e73;
-            --line: #d2d2d7;
-            --accent: #0071e3;
-            --accent-soft: rgba(0, 113, 227, 0.09);
-            --radius: 16px;
+        /* Alapbeállítások */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body { background: var(--bg); color: var(--ink); line-height: 1.45; -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom); }
-
-        .topbar {
-            position: sticky; top: 0; z-index: 30;
-            background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--line);
-            padding: max(10px, env(safe-area-inset-top)) 16px 10px;
-            display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        }
-        .topbar strong { font-size: clamp(0.88rem, 2.5vw, 0.98rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .bag-btn {
-            background: var(--ink); color: #fff; border: none; border-radius: 980px;
-            padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            /* Hely hagyása a fix fejlécnek */
+            padding-top: 44px; 
         }
 
-        .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 72px; }
-        @media (min-width: 900px) { .container { padding: 32px 24px 80px; } }
-
-        .header { margin-bottom: 22px; }
-        .pill { display: inline-block; color: #bf4800; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-        .header h1 { font-size: clamp(1.9rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
-        .header .sub { color: var(--muted); font-size: clamp(0.95rem, 2.5vw, 1.08rem); margin-top: 8px; }
-
-        .quick-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-        .quick-links button {
-            background: var(--card); border: 1px solid var(--line); color: var(--accent);
-            font-size: 0.86rem; font-weight: 500; cursor: pointer; padding: 7px 12px; border-radius: 980px;
+        /* --- APPLE STÍLUSÚ FEJLÉC --- */
+        .apple-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            background-color: rgba(251, 251, 253, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        .layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
-        @media (min-width: 900px) { .layout { grid-template-columns: 1.05fr 1fr; gap: 28px; } }
-
-        /* Galéria: telefonon vízszintes sáv, PC-n ragadós oszlop */
-        .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 80vw); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-        @media (min-width: 900px) {
-            .gallery { position: sticky; top: 68px; grid-auto-flow: row; grid-auto-columns: auto; overflow-x: visible; scroll-snap-type: none; padding-bottom: 0; }
-        }
-        .shot {
-            scroll-snap-align: start;
-            background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-            padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 175px;
-        }
-        @media (min-width: 900px) { .shot { padding: 22px; min-height: 190px; } }
-        .shot-art {
-            height: 112px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.25rem); text-align: center; padding: 0 12px;
-            transition: background 0.35s ease;
-        }
-        .shot-cap { color: var(--muted); font-size: 0.86rem; margin-top: 10px; }
-
-        .step { margin-bottom: 24px; }
-        .step h2 { font-size: clamp(1.1rem, 3vw, 1.28rem); margin-bottom: 10px; }
-        .step h2 span { color: var(--muted); font-weight: 500; }
-
-        .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        @media (min-width: 600px) {
-            .options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .nav-container {
+            width: 100%;
+            max-width: 1024px;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
         }
 
-        .opt {
-            background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
-            padding: 14px 15px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-            min-height: 54px; transition: border-color 0.2s, background 0.2s;
+        /* Logó / Márkanév */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #1d1d1f;
+            opacity: 0.85;
+            transition: opacity 0.2s ease;
+            font-weight: 600;
+            font-size: 14px;
         }
-        .opt.active { border-color: var(--accent); background: var(--accent-soft); }
-        .opt .title { font-weight: 600; font-size: 0.96rem; display: block; }
-        .opt .desc { color: var(--muted); font-size: 0.83rem; display: block; margin-top: 2px; }
-        .opt .price { font-size: 0.84rem; color: var(--muted); white-space: nowrap; font-weight: 600; }
 
-        .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
-        .swatch {
-            background: var(--card); border: 1.5px solid var(--line); border-radius: 980px;
-            padding: 9px 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; min-height: 44px;
+        .nav-logo:hover {
+            opacity: 1;
         }
-        .swatch.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-        .dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
 
-        .bullets { margin-top: 8px; padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
-
-        .summary {
-            background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-            padding: 20px; margin-top: 10px;
+        /* Menüpontok */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 32px;
         }
-        @media (min-width: 900px) { .summary { padding: 24px; } }
-        .summary .total { font-size: clamp(1.6rem, 5vw, 2rem); font-weight: 700; margin: 10px 0 4px; }
-        .summary .monthly { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-        .cta {
-            width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 12px;
-            padding: 14px 18px; font-size: 1rem; font-weight: 600; cursor: pointer; min-height: 48px;
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
         }
-        .status { margin-top: 10px; font-size: 0.88rem; color: #15803d; min-height: 20px; }
 
-        .faq { margin-top: 40px; display: grid; gap: 10px; }
-        .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-        .faq summary { font-weight: 600; cursor: pointer; }
-        .faq p { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
+        .nav-links a:hover {
+            opacity: 1;
+        }
 
-        .guide { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-        .guide p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
+        /* Jobb oldali ikonok (Keresés / Kosár / stb.) */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1d1d1f;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            transition: opacity 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobil hamburger menü gomb (asztali gépen rejtve) */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1d1d1f;
+            padding: 4px;
+        }
+
+        /* --- MINTA TARTALOM (hogy lásd a görgetésnél az áttetszőséget) --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            color: #6e6e73;
+        }
+
+        .spacer {
+            height: 150vh;
+            padding: 40px 20px;
+            text-align: center;
+            color: #86868b;
+        }
+
+        /* --- RESZPONZIVITÁS (Mobil nézet) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 44px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 44px);
+                background-color: #fbfbfd;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 30px;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 24px;
+                font-weight: 600;
+                opacity: 1;
+                width: 100%;
+                padding: 8px 0;
+                border-bottom: 1px solid #e5e5ea;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="topbar">
-        <strong>PearBook Pro Konfigurátor</strong>
-        <button class="bag-btn" id="bagBtn">Kosár (<span id="bagCount">0</span>)</button>
-    </div>
 
-    <main class="container">
-        <header class="header">
-            <div class="pill">Új</div>
-            <h1>PearBook Pro</h1>
-            <p class="sub">1 599 $-tól — Válassz kijelzőt, chipet és memóriát. A végösszeg azonnal frissül.</p>
-            <div class="quick-links">
-                <button type="button" data-jump="sec-chip">Segíts választani</button>
-                <button type="button" data-jump="sec-screen">Méret összehasonlítás</button>
-                <button type="button" data-jump="sec-trade">Beszámítási becslés</button>
+    <!-- FEJLÉC KEZDETE -->
+    <header class="apple-header">
+        <nav class="nav-container">
+            <!-- Bal oldal: Logó (jelenleg egy egyszerű SVG, cserélhető) -->
+            <a href="#" class="nav-logo" aria-label="Kezdőlap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10"/>
+                </svg>
+            </a>
+
+            <!-- Közép: Menüpontok -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#rolam">Rólam</a></li>
+                <li><a href="#projektek">Projektek</a></li>
+                <li><a href="#szolgaltatasok">Szolgáltatások</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#kapcsolat">Kapcsolat</a></li>
+            </ul>
+
+            <!-- Jobb oldal: Ikonok + Mobil gomb -->
+            <div class="nav-icons">
+                <button class="icon-btn" aria-label="Keresés">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="8" x2="21" y2="8"></line>
+                        <line x1="3" y1="16" x2="21" y2="16"></line>
+                    </svg>
+                </button>
             </div>
-        </header>
+        </nav>
+    </header>
+    <!-- FEJLÉC VÉGE -->
 
-        <div class="layout">
-            <aside class="gallery" aria-label="Terméknézetek">
-                <div class="shot">
-                    <div class="shot-art" id="shot1">Elölnézet</div>
-                    <div class="shot-cap">Vékony ház nagy kijelzővel.</div>
-                </div>
-                <div class="shot">
-                    <div class="shot-art" id="shot2">Billentyűzet</div>
-                    <div class="shot-cap">Teljes méretű billentyűzet és nagy trackpad.</div>
-                </div>
-                <div class="shot">
-                    <div class="shot-art" id="shot3">Külső kijelző</div>
-                    <div class="shot-cap">Külső monitorral is használható.</div>
-                </div>
-            </aside>
-
-            <div>
-                <section class="step" id="sec-screen">
-                    <h2>Kijelző. <span>Válassz méretet.</span></h2>
-                    <div class="options two" id="screenOpts"></div>
-                </section>
-
-                <section class="step" id="sec-color">
-                    <h2>Szín. <span>Válassz borítást.</span></h2>
-                    <div class="swatches" id="colorOpts"></div>
-                </section>
-
-                <section class="step" id="sec-chip">
-                    <h2>Chip. <span>Válassz processzort.</span></h2>
-                    <div class="options" id="chipOpts"></div>
-                </section>
-
-                <section class="step" id="sec-mem">
-                    <h2>Memória. <span>Mennyire van szükséged?</span></h2>
-                    <div class="options three" id="memOpts"></div>
-                </section>
-
-                <section class="step" id="sec-storage">
-                    <h2>Tárhely. <span>Válassz kapacitást.</span></h2>
-                    <div class="options three" id="storageOpts"></div>
-                </section>
-
-                <section class="step">
-                    <h2>További testreszabás</h2>
-                    <div class="options two" id="adapterOpts"></div>
-                    <div class="options two" id="kbdOpts" style="margin-top:10px;"></div>
-                </section>
-
-                <section class="step" id="sec-trade">
-                    <h2>Beszámítás. <span>Van cserélhető laptopod?</span></h2>
-                    <div class="options two" id="tradeOpts"></div>
-                </section>
-
-                <section class="step">
-                    <h2>Fizetés. <span>Válassz módot.</span></h2>
-                    <div class="options two" id="payOpts"></div>
-                </section>
-
-                <section class="step">
-                    <h2>Védelem. <span>Válassz garanciát.</span></h2>
-                    <div class="options two" id="careOpts"></div>
-                </section>
-
-                <section class="summary">
-                    <div class="pill" style="color:var(--accent);">A te PearBook Pro géped</div>
-                    <p style="color:var(--muted); font-size:0.9rem;">Kiszállítás 3–5 munkanapon belül. Ingyenes átvétel a közeli üzletben.</p>
-                    <div class="total" id="totalPrice">$1,599</div>
-                    <div class="monthly" id="monthlyPrice">Vagy $66.63 / hó, 24 hónapra</div>
-                    <button type="button" class="cta" id="addToBag">Kosárba</button>
-                    <div class="status" id="statusMsg"></div>
-                </section>
-            </div>
+    <!-- MINTA TARTALOM -->
+    <main>
+        <section class="hero">
+            <h1>Ez az új fejléced.</h1>
+            <p>Görgess lejjebb, hogy lásd a homályosított üveg hatást.</p>
+        </section>
+        <div class="spacer">
+            <p>Ide jöhet majd a weboldalad valódi tartalma...</p>
         </div>
-
-        <section class="faq">
-            <h2>Kérdések a PearBook Pro gépről</h2>
-            <details open>
-                <summary>Mit változtat a chip?</summary>
-                <p>Minden lépcső növeli a processzor- és grafikus magok számát, valamint a választható maximális memóriát.</p>
-            </details>
-            <details>
-                <summary>Módosíthatom a választásomat rendelés után?</summary>
-                <p>A memória és a tárhely a rendeléskor rögzül; feladás előtt 14 napon belül lemondható vagy módosítható.</p>
-            </details>
-            <details>
-                <summary>Hogyan számolja a havi részletet?</summary>
-                <p>A végösszeg 24-ed része, kamatmentes mintaszámítás szerint.</p>
-            </details>
-        </section>
-
-        <section class="guide">
-            <h2>A megfelelő PearBook Pro kiválasztása</h2>
-            <p>A 14 hüvelykes modell könnyebb, a 16 hüvelykes több helyet ad az ablakoknak. A chip a nehéz exportálást gyorsítja, a memória pedig azt, hány nagy app maradhat nyitva egyszerre.</p>
-        </section>
     </main>
 
+    <!-- JAVASCRIPT a mobilos menühöz -->
     <script>
-        const BASE = 1599;
-        const SCREENS = [
-            { id: "14", label: "14 in", desc: "Kompakt és könnyű", price: 0 },
-            { id: "16", label: "16 in", desc: "Több hely multitaskinghoz", price: 400 }
-        ];
-        const COLORS = [
-            { id: "space", label: "Asztroszürke", hex: "#2f333a", grad: "linear-gradient(135deg,#2f333a,#0f172a)" },
-            { id: "silver", label: "Ezüst", hex: "#cbd5e1", grad: "linear-gradient(135deg,#94a3b8,#475569)" },
-            { id: "midnight", label: "Éjfél", hex: "#1e3a5f", grad: "linear-gradient(135deg,#1e3a5f,#090d16)" }
-        ];
-        const CHIPS = [
-            { id: "base", label: "Chip Base", desc: "Napi munkához", price: 0, bullets: ["8 magos CPU", "10 magos GPU", "Akár 24 GB memória"] },
-            { id: "plus", label: "Chip Plus", desc: "Nagyobb projektekhez", price: 300, bullets: ["10 magos CPU", "16 magos GPU", "Akár 64 GB memória"] },
-            { id: "max", label: "Chip Max", desc: "Rendereléshez és kódhoz", price: 700, bullets: ["14 magos CPU", "32 magos GPU", "Akár 128 GB memória"] }
-        ];
-        const MEMS = [
-            { id: "16", label: "16 GB", desc: "Alap", price: 0 },
-            { id: "32", label: "32 GB", desc: "Bővített", price: 200 },
-            { id: "64", label: "64 GB", desc: "Pro", price: 400 }
-        ];
-        const STORAGES = [
-            { id: "512", label: "512 GB", desc: "Alap", price: 0 },
-            { id: "1tb", label: "1 TB", desc: "Közepes", price: 300 },
-            { id: "2tb", label: "2 TB", desc: "Nagy", price: 700 }
-        ];
-        const ADAPTERS = [
-            { id: "96", label: "Standard, 96 W", desc: "Alap töltő", price: 0 },
-            { id: "140", label: "Gyors, 140 W", desc: "Gyorsabb töltés", price: 49 }
-        ];
-        const KBDS = [
-            { id: "off", label: "Háttérvilágítás: Ki", desc: "Alap", price: 0 },
-            { id: "on", label: "Háttérvilágítás: Be", desc: "Sötétben is", price: 0 }
-        ];
-        const TRADES = [
-            { id: "no", label: "Nincs beszámítás", desc: "Teljes ár", price: 0 },
-            { id: "yes", label: "Laptop beszámítás", desc: "Minta jóváírás", price: -250 }
-        ];
-        const PAYS = [
-            { id: "full", label: "Egy összegben", desc: "Ma fizetve" },
-            { id: "monthly", label: "Havi részlet", desc: "24 hónap, 0% THM" }
-        ];
-        const CARES = [
-            { id: "no", label: "Nincs védelem", desc: "Alap garancia", price: 0 },
-            { id: "3y", label: "3 éves védelem", desc: "Káreset és akku", price: 299 }
-        ];
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
 
-        const state = {
-            screen: "14", color: "space", chip: "base", mem: "16",
-            storage: "512", adapter: "96", kbd: "off", trade: "no", pay: "full", care: "no", bag: 0
-        };
-
-        const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-
-        function renderGroup(elId, list, key, withBullets = false) {
-            const el = document.getElementById(elId);
-            el.innerHTML = "";
-            list.forEach((item) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "opt" + (state[key] === item.id ? " active" : "");
-                const priceTxt = item.price === undefined ? "" : item.price === 0 ? "Tartalmazza" : (item.price < 0 ? "-$" + Math.abs(item.price) : "+$" + item.price);
-                btn.innerHTML = `
-                    <div>
-                        <span class="title">${item.label}</span>
-                        <span class="desc">${item.desc}</span>
-                        ${withBullets ? `<ul class="bullets">${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
-                    </div>
-                    <span class="price">${priceTxt}</span>
-                `;
-                btn.addEventListener("click", () => { state[key] = item.id; update(); });
-                el.appendChild(btn);
-            });
-        }
-
-        function renderColors() {
-            const el = document.getElementById("colorOpts");
-            el.innerHTML = "";
-            COLORS.forEach((c) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "swatch" + (state.color === c.id ? " active" : "");
-                btn.innerHTML = `<span class="dot" style="background:${c.hex}"></span>${c.label}`;
-                btn.addEventListener("click", () => { state.color = c.id; update(); });
-                el.appendChild(btn);
-            });
-        }
-
-        function update() {
-            renderGroup("screenOpts", SCREENS, "screen");
-            renderColors();
-            renderGroup("chipOpts", CHIPS, "chip", true);
-            renderGroup("memOpts", MEMS, "mem");
-            renderGroup("storageOpts", STORAGES, "storage");
-            renderGroup("adapterOpts", ADAPTERS, "adapter");
-            renderGroup("kbdOpts", KBDS, "kbd");
-            renderGroup("tradeOpts", TRADES, "trade");
-            renderGroup("payOpts", PAYS, "pay");
-            renderGroup("careOpts", CARES, "care");
-
-            const sum = (list, id) => (list.find((x) => x.id === id)?.price || 0);
-            const total = Math.max(0, BASE + sum(SCREENS, state.screen) + sum(CHIPS, state.chip) + sum(MEMS, state.mem) + sum(STORAGES, state.storage) + sum(ADAPTERS, state.adapter) + sum(TRADES, state.trade) + sum(CARES, state.care));
-            const monthly = total / 24;
-
-            const col = COLORS.find((c) => c.id === state.color) || COLORS[0];
-            document.getElementById("shot1").style.background = col.grad;
-            document.getElementById("shot1").textContent = `PearBook Pro ${state.screen}" — ${col.label}`;
-            document.getElementById("shot2").style.background = col.grad;
-            document.getElementById("shot2").textContent = state.kbd === "on" ? "Háttérvilágítás: BE" : "Háttérvilágítás: KI";
-            document.getElementById("shot3").style.background = col.grad;
-            document.getElementById("shot3").textContent = `Adapter: ${state.adapter}W`;
-
-            document.getElementById("totalPrice").textContent = fmt(total);
-            document.getElementById("monthlyPrice").textContent = `Vagy ${fmt(Number(monthly.toFixed(2)))} / hó, 24 hónapra`;
-            document.getElementById("bagCount").textContent = state.bag;
-        }
-
-        document.querySelectorAll("[data-jump]").forEach((b) => {
-            b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth" }));
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
         });
-
-        document.getElementById("addToBag").addEventListener("click", () => {
-            state.bag += 1;
-            update();
-            document.getElementById("statusMsg").textContent = `Hozzáadva a demó kosárhoz (${document.getElementById("totalPrice").textContent}).`;
-        });
-
-        document.getElementById("bagBtn").addEventListener("click", () => {
-            document.getElementById("statusMsg").textContent = `Jelenleg ${state.bag} gép van a demó kosárban.`;
-        });
-
-        update();
     </script>
+
 </body>
 </html>
