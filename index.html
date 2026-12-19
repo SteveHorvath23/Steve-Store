@@ -29,7 +29,7 @@
             padding-top: 44px;
         }
 
-        /* --- BETÖLTŐ KÉPERNYŐ (PRELOADER) --- */
+        /* --- BETÖLTŐ KÉPERNYŐ --- */
         .preloader {
             position: fixed;
             inset: 0;
@@ -62,7 +62,6 @@
             height: 2px;
             background-color: #e5e5ea;
             overflow: hidden;
-            position: relative;
             margin-bottom: 12px;
         }
 
@@ -116,13 +115,8 @@
             letter-spacing: -0.02em;
             text-decoration: none;
             color: #1d1d1f;
-            opacity: 0.9;
-            transition: opacity 0.2s;
+            cursor: pointer;
             white-space: nowrap;
-        }
-
-        .brand-logo:hover {
-            opacity: 1;
         }
 
         .nav-links {
@@ -140,7 +134,7 @@
             font-weight: 400;
             letter-spacing: -0.01em;
             color: #1d1d1f;
-            opacity: 0.7;
+            opacity: 0.65;
             cursor: pointer;
             transition: opacity 0.2s;
             padding: 4px 0;
@@ -171,7 +165,6 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            transition: opacity 0.2s;
         }
 
         .cart-btn:hover {
@@ -186,14 +179,24 @@
             color: #1d1d1f;
         }
 
-        /* --- HERO BANNER --- */
+        /* --- NÉZETEK KEZELÉSE --- */
+        .view-section {
+            display: none;
+            flex: 1;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* --- FŐOLDAL (EDITORIAL / ZARA APP STÍLUS) --- */
         .hero {
             position: relative;
             width: 100%;
-            height: 64vh;
-            min-height: 420px;
+            height: calc(100vh - 44px);
+            min-height: 520px;
             overflow: hidden;
-            background: #111;
+            background: #0d0d0d;
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -214,104 +217,301 @@
             z-index: 2;
             text-align: center;
             color: #ffffff;
-            padding: 48px 24px;
-            background: linear-gradient(to top, rgba(0,0,0,0.58), transparent);
+            padding: 64px 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
             width: 100%;
         }
 
+        .hero-kicker {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            opacity: 0.85;
+        }
+
         .hero-overlay h1 {
-            font-size: 42px;
+            font-size: 48px;
             font-weight: 600;
             letter-spacing: -0.02em;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .hero-overlay p {
             font-size: 14px;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 20px;
-            opacity: 0.92;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .hero-btn {
             background: #ffffff;
             color: #1d1d1f;
-            border: none;
-            padding: 12px 32px;
+            border: 1px solid #ffffff;
+            padding: 12px 28px;
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .hero-btn:hover {
-            opacity: 0.85;
-        }
-
-        /* --- KATEGÓRIA VÁLASZTÓ SÁV --- */
-        .sub-categories {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 12px;
-            margin-bottom: 24px;
-            scrollbar-width: none;
-        }
-
-        .sub-categories::-webkit-scrollbar {
-            display: none;
-        }
-
-        .sub-cat-btn {
-            background: #f5f5f7;
-            border: 1px solid transparent;
-            color: #1d1d1f;
-            padding: 8px 18px;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            cursor: pointer;
-            white-space: nowrap;
             transition: all 0.2s;
         }
 
-        .sub-cat-btn:hover {
-            background: #e5e5ea;
-        }
-
-        .sub-cat-btn.active {
-            background: #1d1d1f;
+        .hero-btn.outline {
+            background: transparent;
             color: #ffffff;
         }
 
-        /* --- TERMÉKRÁCS --- */
-        main {
-            flex: 1;
+        .hero-btn:hover {
+            opacity: 0.82;
+        }
+
+        /* --- ÚJDONSÁGOK HORIZONTÁLIS SÁV --- */
+        .editorial-block {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 72px 24px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .section-heading span {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #86868b;
+        }
+
+        .new-arrivals-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .new-arrivals-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .new-arrival-card {
+            flex: 0 0 280px;
+            scroll-snap-align: start;
+            cursor: pointer;
+        }
+
+        .new-arrival-img {
             width: 100%;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: #f5f5f7;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .new-arrival-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .new-arrival-card:hover .new-arrival-img img {
+            transform: scale(1.04);
+        }
+
+        .badge-new {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ffffff;
+            color: #1d1d1f;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 4px 8px;
+            text-transform: uppercase;
+        }
+
+        /* --- AUTOMATIKUSAN INDULÓ VIDEÓ SZEKCIÓ --- */
+        .video-showcase {
+            position: relative;
+            width: 100%;
+            height: 75vh;
+            min-height: 460px;
+            background: #000000;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .video-showcase video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .video-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 56px 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-text h3 {
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .video-text p {
+            font-size: 13px;
+            opacity: 0.85;
+            letter-spacing: 0.03em;
+        }
+
+        .video-status-pill {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.45);
+            padding: 6px 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* --- KATEGÓRIA MOZAIK A FŐOLDALON --- */
+        .category-mosaic {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .mosaic-card {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            cursor: pointer;
+            background: #111;
+        }
+
+        .mosaic-card.wide {
+            grid-column: span 2;
+            aspect-ratio: 16 / 10;
+        }
+
+        .mosaic-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0.88;
+        }
+
+        .mosaic-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .mosaic-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 28px 20px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mosaic-label h3 {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .mosaic-label span {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        /* --- KATEGÓRIA NÉZET (TERMÉKRÁCS) --- */
+        .category-main {
             max-width: 1400px;
             margin: 0 auto;
             padding: 48px 24px 80px;
+        }
+
+        .back-home-btn {
+            background: none;
+            border: none;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #86868b;
+            cursor: pointer;
+            margin-bottom: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-home-btn:hover {
+            color: #1d1d1f;
         }
 
         .collection-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 20px;
+            margin-bottom: 28px;
             padding-bottom: 12px;
             border-bottom: 1px solid #e5e5ea;
         }
 
         .collection-header h2 {
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 600;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: #1d1d1f;
         }
 
         .product-count {
@@ -391,10 +591,9 @@
             font-size: 12px;
             font-weight: 500;
             white-space: nowrap;
-            color: #1d1d1f;
         }
 
-        /* --- OVERLAY & TERMÉK MODAL --- */
+        /* --- OVERLAY & MODÁLOK --- */
         .overlay {
             position: fixed;
             inset: 0;
@@ -552,7 +751,7 @@
             opacity: 0.85;
         }
 
-        /* --- INFORMÁCIÓS MODAL (LÁBLÉC OLDALAKHOZ) --- */
+        /* --- INFORMÁCIÓS MODAL --- */
         .info-modal {
             position: fixed;
             top: 50%;
@@ -598,7 +797,6 @@
             font-weight: 600;
             color: #1d1d1f;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
             margin: 18px 0 6px;
         }
 
@@ -609,10 +807,6 @@
         .info-modal-content ul {
             padding-left: 18px;
             margin-bottom: 12px;
-        }
-
-        .info-modal-content li {
-            margin-bottom: 6px;
         }
 
         .info-table {
@@ -631,7 +825,6 @@
         .info-table th {
             background-color: #f5f5f7;
             color: #1d1d1f;
-            font-weight: 600;
         }
 
         /* --- KOSÁR OLDALSÁV --- */
@@ -707,7 +900,6 @@
         .cart-item-title {
             font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
         }
 
         .cart-item-meta {
@@ -910,7 +1102,6 @@
             text-decoration: none;
             color: #424245;
             cursor: pointer;
-            transition: text-decoration 0.2s;
         }
 
         .footer-col a:hover {
@@ -946,14 +1137,16 @@
             padding-right: 0;
         }
 
-        .footer-legal a:hover {
-            text-decoration: underline;
-        }
-
         /* --- RESZPONZIVITÁS --- */
         @media (max-width: 1024px) {
             .product-grid {
                 grid-template-columns: repeat(3, 1fr);
+            }
+            .category-mosaic {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mosaic-card.wide {
+                grid-column: span 2;
             }
         }
 
@@ -990,6 +1183,19 @@
                 display: flex;
             }
 
+            .hero-overlay h1 {
+                font-size: 34px;
+            }
+
+            .category-mosaic {
+                grid-template-columns: 1fr;
+            }
+
+            .mosaic-card.wide {
+                grid-column: span 1;
+                aspect-ratio: 4 / 5;
+            }
+
             .product-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 24px 12px;
@@ -1003,18 +1209,10 @@
                 max-height: 260px;
             }
 
-            .hero-overlay h1 {
-                font-size: 32px;
-            }
-
             .footer-top,
             .footer-bottom {
                 flex-direction: column;
                 align-items: flex-start;
-            }
-
-            .info-modal {
-                padding: 30px 22px;
             }
         }
     </style>
@@ -1036,15 +1234,15 @@
     <!-- APPLE STÍLUSÚ FEJLÉC -->
     <header class="apple-header">
         <nav class="nav-container">
-            <a href="#" class="brand-logo" onclick="filterProducts('all')">Steve Store</a>
+            <a class="brand-logo" onclick="showHome()">Steve Store</a>
 
             <ul class="nav-links" id="navLinks">
-                <li><button class="filter-btn active" data-cat="all">Összes</button></li>
-                <li><button class="filter-btn" data-cat="noi">Női</button></li>
-                <li><button class="filter-btn" data-cat="ferfi">Férfi</button></li>
-                <li><button class="filter-btn" data-cat="gyerek">Gyerek</button></li>
-                <li><button class="filter-btn" data-cat="cipok">Cipők</button></li>
-                <li><button class="filter-btn" data-cat="kiegeszitok">Kiegészítők</button></li>
+                <li><button class="nav-btn active" data-view="home" onclick="showHome()">Főoldal</button></li>
+                <li><button class="nav-btn" data-cat="noi" onclick="openCategory('noi')">Női</button></li>
+                <li><button class="nav-btn" data-cat="ferfi" onclick="openCategory('ferfi')">Férfi</button></li>
+                <li><button class="nav-btn" data-cat="gyerek" onclick="openCategory('gyerek')">Gyerek</button></li>
+                <li><button class="nav-btn" data-cat="cipok" onclick="openCategory('cipok')">Cipők</button></li>
+                <li><button class="nav-btn" data-cat="kiegeszitok" onclick="openCategory('kiegeszitok')">Kiegészítők</button></li>
             </ul>
 
             <div class="nav-actions">
@@ -1067,34 +1265,101 @@
         </nav>
     </header>
 
-    <!-- HERO BANNER -->
-    <section class="hero">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kollekció">
-        <div class="hero-overlay">
-            <h1>Steve Store</h1>
-            <p>Új Kollekció — Női · Férfi · Gyerek · Cipők · Kiegészítők</p>
-            <button class="hero-btn" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Kollekció felfedezése</button>
+    <!-- 1. FŐOLDAL NÉZET (ÚJDONSÁGOK, VIDEÓK, MOZAIK) -->
+    <section id="homeView" class="view-section active">
+        <!-- Full-screen Hero -->
+        <div class="hero">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85" alt="Steve Store Kampány">
+            <div class="hero-overlay">
+                <div class="hero-kicker">Ősz / Tél 2026</div>
+                <h1>Steve Store</h1>
+                <p>Új Editorial Kollekció — Minimalizmus &amp; Formavilág</p>
+                <div class="hero-actions">
+                    <button class="hero-btn" onclick="openCategory('noi')">Női kollekció</button>
+                    <button class="hero-btn outline" onclick="openCategory('ferfi')">Férfi kollekció</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Újdonságok horizontális görgethető sáv (Zara app hangulat) -->
+        <div class="editorial-block">
+            <div class="section-heading">
+                <h2>Újdonságok</h2>
+                <span>Húzd oldalra a válogatáshoz &rarr;</span>
+            </div>
+            <div class="new-arrivals-scroll" id="newArrivalsRow"></div>
+        </div>
+
+        <!-- 1. Automatikusan induló kampányvideó görgetésre -->
+        <div class="video-showcase">
+            <video class="auto-play-video" muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-walking-in-a-minimalist-fashion-studio-39877-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay">
+                <div class="video-text">
+                    <h3>Női Lookbook 2026</h3>
+                    <p>Lágy esésű gyapjúkabátok, strukturált blézerek és időtálló alapdarabok mozgásban.</p>
+                </div>
+                <button class="hero-btn" onclick="openCategory('noi')">Megnézem</button>
+            </div>
+        </div>
+
+        <!-- Kategória Mozaik -->
+        <div class="editorial-block">
+            <div class="section-heading">
+                <h2>Kategóriák</h2>
+                <span>Válassz a kollekciók közül</span>
+            </div>
+            <div class="category-mosaic">
+                <div class="mosaic-card wide" onclick="openCategory('noi')">
+                    <img src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=1200&q=80" alt="Női">
+                    <div class="mosaic-label"><h3>Női</h3><span>32 termék &rarr;</span></div>
+                </div>
+                <div class="mosaic-card" onclick="openCategory('ferfi')">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80" alt="Férfi">
+                    <div class="mosaic-label"><h3>Férfi</h3><span>32 termék &rarr;</span></div>
+                </div>
+                <div class="mosaic-card" onclick="openCategory('gyerek')">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80" alt="Gyerek">
+                    <div class="mosaic-label"><h3>Gyerek</h3><span>32 termék &rarr;</span></div>
+                </div>
+                <div class="mosaic-card" onclick="openCategory('cipok')">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80" alt="Cipők">
+                    <div class="mosaic-label"><h3>Cipők</h3><span>32 termék &rarr;</span></div>
+                </div>
+                <div class="mosaic-card" onclick="openCategory('kiegeszitok')">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Kiegészítők">
+                    <div class="mosaic-label"><h3>Kiegészítők</h3><span>32 termék &rarr;</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Automatikusan induló kampányvideó görgetésre -->
+        <div class="video-showcase">
+            <video class="auto-play-video" muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-neon-light-39878-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay">
+                <div class="video-text">
+                    <h3>Férfi &amp; Városi Stílus</h3>
+                    <p>Letisztult sziluettek és prémium kiegészítők a mindennapokra.</p>
+                </div>
+                <button class="hero-btn" onclick="openCategory('ferfi')">Férfi kollekció</button>
+            </div>
         </div>
     </section>
 
-    <!-- TERMÉKRÁCS -->
-    <main id="shopSection">
-        <div class="collection-header">
-            <h2 id="categoryTitle">Összes termék</h2>
-            <span class="product-count" id="productCount">160 termék</span>
-        </div>
-
-        <div class="sub-categories" id="subCategories">
-            <button class="sub-cat-btn active" data-cat="all">Összes (160)</button>
-            <button class="sub-cat-btn" data-cat="noi">Női (32)</button>
-            <button class="sub-cat-btn" data-cat="ferfi">Férfi (32)</button>
-            <button class="sub-cat-btn" data-cat="gyerek">Gyerek (32)</button>
-            <button class="sub-cat-btn" data-cat="cipok">Cipők (32)</button>
-            <button class="sub-cat-btn" data-cat="kiegeszitok">Kiegészítők (32)</button>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-    </main>
+    <!-- 2. KATEGÓRIA NÉZET (CSAK KIVÁLASZTOTT KATEGÓRIA TERMÉKEI) -->
+    <section id="categoryView" class="view-section">
+        <main class="category-main">
+            <button class="back-home-btn" onclick="showHome()">&larr; Vissza a főoldalra</button>
+            <div class="collection-header">
+                <h2 id="categoryTitle">Kategória</h2>
+                <span class="product-count" id="productCount">32 termék</span>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </main>
+    </section>
 
     <!-- APPLE STÍLUSÚ LÁBLÉC -->
     <footer class="apple-footer">
@@ -1103,11 +1368,11 @@
                 <div class="footer-col">
                     <h4>Vásárlás</h4>
                     <ul>
-                        <li><a href="#shopSection" onclick="filterProducts('noi')">Női kollekció</a></li>
-                        <li><a href="#shopSection" onclick="filterProducts('ferfi')">Férfi kollekció</a></li>
-                        <li><a href="#shopSection" onclick="filterProducts('gyerek')">Gyerek kollekció</a></li>
-                        <li><a href="#shopSection" onclick="filterProducts('cipok')">Cipők</a></li>
-                        <li><a href="#shopSection" onclick="filterProducts('kiegeszitok')">Kiegészítők</a></li>
+                        <li><a onclick="openCategory('noi')">Női kollekció</a></li>
+                        <li><a onclick="openCategory('ferfi')">Férfi kollekció</a></li>
+                        <li><a onclick="openCategory('gyerek')">Gyerek kollekció</a></li>
+                        <li><a onclick="openCategory('cipok')">Cipők</a></li>
+                        <li><a onclick="openCategory('kiegeszitok')">Kiegészítők</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1163,7 +1428,7 @@
                 <p class="modal-desc" id="modalDesc">Leírás...</p>
 
                 <div id="sizeWrapper">
-                    <span class="size-label" id="sizeLabel">Válassz méretet</span>
+                    <span class="size-label">Válassz méretet</span>
                     <div class="size-selector" id="sizeSelector"></div>
                 </div>
                 <div id="oneSizeNote" class="one-size-note" style="display: none;">
@@ -1277,52 +1542,33 @@
             }, 65);
         })();
 
+        // --- AUTOMATIKUSAN INDULÓ VIDEÓK GÖRGETÉSRE ---
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.45 });
+
+        document.querySelectorAll('.auto-play-video').forEach(v => videoObserver.observe(v));
+
         // --- LÁBLÉC INFORMÁCIÓS OLDALAK ---
         const infoPages = {
-            szallitas: {
-                title: "Szállítás és visszaküldés",
-                html: `<h3>Házhozszállítás</h3><p>Magyarország egész területén 2–4 munkanapon belül kézbesítjük a rendeléseket. 25 000 Ft feletti vásárlás esetén a szállítás ingyenes.</p><ul><li>Futárszolgálat (GLS / DPD): 1 490 Ft</li><li>Csomagautomata (Foxpost): 990 Ft</li><li>Átvétel Steve Store üzletben: Ingyenes</li></ul><h3>Visszaküldés és csere</h3><p>A kézhezvételtől számított 30 napon belül indoklás nélkül visszaküldheted a nem használt, eredeti címkével ellátott termékeket.</p>`
-            },
-            merettablazat: {
-                title: "Mérettáblázat",
-                html: `<p>Az alábbi táblázat segít a megfelelő ruhaméret kiválasztásában.</p><table class="info-table"><tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Csípőbőség (cm)</th></tr><tr><td>XS</td><td>80–84</td><td>62–66</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>66–70</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>76–82</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>82–90</td><td>106–114</td></tr></table><p><em>Kiegészítők (napszemüveg, fülbevaló, táska, sál, kendő) esetén nincs méretválasztás.</em></p>`
-            },
-            gyik: {
-                title: "Gyakori kérdések",
-                html: `<h3>Módosíthatom a rendelésemet leadás után?</h3><p>A rendelés leadását követő 2 órán belül ügyfélszolgálatunkon keresztül van lehetőség a módosításra.</p><h3>Milyen fizetési módok érhetők el?</h3><p>Bankkártyával (Visa, Mastercard), Apple Pay-jel, Google Pay-jel és utánvéttel is fizethetsz.</p>`
-            },
-            rolunk: {
-                title: "Rólunk — Steve Store",
-                html: `<p>A <strong>Steve Store</strong> 2026-ban indult azzal a céllal, hogy a modern, letisztult szabásvonalakat és a prémium alapanyagokat mindenki számára elérhetővé tegye.</p><h3>Filozófiánk</h3><p>Minimalista esztétika, gondosan válogatott textíliák és mindennapi kényelem.</p>`
-            },
-            uzletek: {
-                title: "Üzleteink",
-                html: `<h3>Budapest — Andrássy út (Flagship Store)</h3><p>1061 Budapest, Andrássy út 24.<br>Nyitvatartás: H–Szo 10:00–20:00 | V 10:00–18:00</p><h3>Győr — Árkád</h3><p>9027 Győr, Budai út 1.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Szeged — Árkád Szeged</h3><p>6724 Szeged, Londoni krt. 3.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Debrecen — Fórum</h3><p>4029 Debrecen, Csapó u. 30.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>`
-            },
-            kapcsolat: {
-                title: "Kapcsolat",
-                html: `<ul><li><strong>E-mail:</strong> info@stevestore.hu</li><li><strong>Telefon:</strong> +36 1 555 0199 (H–P 09:00–17:00)</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li></ul>`
-            },
-            social: {
-                title: "Kövess minket",
-                html: `<ul><li><strong>Instagram:</strong> @stevestore.official</li><li><strong>Facebook:</strong> Steve Store Magyarország</li><li><strong>TikTok:</strong> @stevestore</li></ul>`
-            },
-            adatvedelem: {
-                title: "Adatvédelmi irányelvek",
-                html: `<p>Adataidat a GDPR (EU 2016/679) előírásainak megfelelően, biztonságosan kezeljük. Bármikor kérheted személyes adataid módosítását vagy törlését az <strong>info@stevestore.hu</strong> címen.</p>`
-            },
-            feltetelek: {
-                title: "Felhasználási feltételek",
-                html: `<p>Az oldalon megjelenő összes szöveg, kép és grafika a Steve Store szellemi tulajdonát képezi. Az árak magyar forintban (Ft) értendők és tartalmazzák az ÁFÁ-t.</p>`
-            },
-            aszf: {
-                title: "Általános Szerződési Feltételek (ÁSZF)",
-                html: `<p>Jelen ÁSZF szabályozza a Steve Store Kft. által üzemeltetett webáruházban történő vásárlás feltételeit. A fogyasztót 30 napos elállási jog illeti meg.</p>`
-            },
-            impresszum: {
-                title: "Impresszum",
-                html: `<ul><li><strong>Üzemeltető:</strong> Steve Store Kft.</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li><li><strong>Cégjegyzékszám:</strong> 01-09-123456</li><li><strong>Adószám:</strong> 12345678-2-41</li><li><strong>E-mail:</strong> info@stevestore.hu</li></ul>`
-            }
+            szallitas: { title: "Szállítás és visszaküldés", html: `<h3>Házhozszállítás</h3><p>Magyarország egész területén 2–4 munkanapon belül kézbesítjük a rendeléseket. 25 000 Ft feletti vásárlás esetén a szállítás ingyenes.</p><ul><li>Futárszolgálat (GLS / DPD): 1 490 Ft</li><li>Csomagautomata (Foxpost): 990 Ft</li><li>Átvétel Steve Store üzletben: Ingyenes</li></ul><h3>Visszaküldés és csere</h3><p>A kézhezvételtől számított 30 napon belül indoklás nélkül visszaküldheted a nem használt, eredeti címkével ellátott termékeket.</p>` },
+            merettablazat: { title: "Mérettáblázat", html: `<p>Az alábbi táblázat segít a megfelelő ruhaméret kiválasztásában.</p><table class="info-table"><tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Csípőbőség (cm)</th></tr><tr><td>XS</td><td>80–84</td><td>62–66</td><td>86–90</td></tr><tr><td>S</td><td>84–88</td><td>66–70</td><td>90–94</td></tr><tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td></tr><tr><td>L</td><td>94–100</td><td>76–82</td><td>100–106</td></tr><tr><td>XL</td><td>100–108</td><td>82–90</td><td>106–114</td></tr></table><p><em>Kiegészítők (napszemüveg, fülbevaló, táska, sál, kendő) esetén nincs méretválasztás.</em></p>` },
+            gyik: { title: "Gyakori kérdések", html: `<h3>Módosíthatom a rendelésemet leadás után?</h3><p>A rendelés leadását követő 2 órán belül ügyfélszolgálatunkon keresztül van lehetőség a módosításra.</p><h3>Milyen fizetési módok érhetők el?</h3><p>Bankkártyával (Visa, Mastercard), Apple Pay-jel, Google Pay-jel és utánvéttel is fizethetsz.</p>` },
+            rolunk: { title: "Rólunk — Steve Store", html: `<p>A <strong>Steve Store</strong> 2026-ban indult azzal a céllal, hogy a modern, letisztult szabásvonalakat és a prémium alapanyagokat mindenki számára elérhetővé tegye.</p><h3>Filozófiánk</h3><p>Minimalista esztétika, gondosan válogatott textíliák és mindennapi kényelem.</p>` },
+            uzletek: { title: "Üzleteink", html: `<h3>Budapest — Andrássy út (Flagship Store)</h3><p>1061 Budapest, Andrássy út 24.<br>Nyitvatartás: H–Szo 10:00–20:00 | V 10:00–18:00</p><h3>Győr — Árkád</h3><p>9027 Győr, Budai út 1.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Szeged — Árkád Szeged</h3><p>6724 Szeged, Londoni krt. 3.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p><h3>Debrecen — Fórum</h3><p>4029 Debrecen, Csapó u. 30.<br>Nyitvatartás: H–Szo 09:00–20:00 | V 10:00–18:00</p>` },
+            kapcsolat: { title: "Kapcsolat", html: `<ul><li><strong>E-mail:</strong> info@stevestore.hu</li><li><strong>Telefon:</strong> +36 1 555 0199 (H–P 09:00–17:00)</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li></ul>` },
+            social: { title: "Kövess minket", html: `<ul><li><strong>Instagram:</strong> @stevestore.official</li><li><strong>Facebook:</strong> Steve Store Magyarország</li><li><strong>TikTok:</strong> @stevestore</li></ul>` },
+            adatvedelem: { title: "Adatvédelmi irányelvek", html: `<p>Adataidat a GDPR (EU 2016/679) előírásainak megfelelően, biztonságosan kezeljük. Bármikor kérheted személyes adataid módosítását vagy törlését az <strong>info@stevestore.hu</strong> címen.</p>` },
+            feltetelek: { title: "Felhasználási feltételek", html: `<p>Az oldalon megjelenő összes szöveg, kép és grafika a Steve Store szellemi tulajdonát képezi. Az árak magyar forintban (Ft) értendők és tartalmazzák az ÁFÁ-t.</p>` },
+            aszf: { title: "Általános Szerződési Feltételek (ÁSZF)", html: `<p>Jelen ÁSZF szabályozza a Steve Store Kft. által üzemeltetett webáruházban történő vásárlás feltételeit. A fogyasztót 30 napos elállási jog illeti meg.</p>` },
+            impresszum: { title: "Impresszum", html: `<ul><li><strong>Üzemeltető:</strong> Steve Store Kft.</li><li><strong>Székhely:</strong> 1051 Budapest, Váci utca 12.</li><li><strong>Cégjegyzékszám:</strong> 01-09-123456</li><li><strong>Adószám:</strong> 12345678-2-41</li><li><strong>E-mail:</strong> info@stevestore.hu</li></ul>` }
         };
 
         function openInfoModal(key) {
@@ -1334,7 +1580,7 @@
             document.getElementById('infoModal').classList.add('open');
         }
 
-        // --- 160 TERMÉK GENERÁLÁSA (KATEGÓRIÁNKÉNT 32 DB) ---
+        // --- 160 TERMÉK (32 / KATEGÓRIA) ---
         const colors = ["Fekete", "Bézs", "Törtfehér", "Sötétkék", "Teveszín", "Antracit", "Olívazöld", "Krémszín"];
 
         const categoryTemplates = {
@@ -1409,7 +1655,6 @@
         let nextId = 1;
         Object.keys(categoryTemplates).forEach(cat => {
             const tpl = categoryTemplates[cat];
-            // 8 alaptermék × 4 színvariáció = 32 termék kategóriánként (összesen 160)
             for (let v = 0; v < 4; v++) {
                 tpl.items.forEach((item, idx) => {
                     const color = colors[(v * 2 + idx) % colors.length];
@@ -1433,6 +1678,8 @@
 
         const formatPrice = (num) => num.toLocaleString('hu-HU') + ' Ft';
 
+        const homeView = document.getElementById('homeView');
+        const categoryView = document.getElementById('categoryView');
         const productGrid = document.getElementById('productGrid');
         const categoryTitle = document.getElementById('categoryTitle');
         const productCount = document.getElementById('productCount');
@@ -1442,20 +1689,46 @@
             navLinks.classList.toggle('active');
         });
 
-        function renderProducts(category = 'all') {
-            const filtered = category === 'all' 
-                ? products 
-                : products.filter(p => p.category === category);
+        // Újdonságok feltöltése a főoldalon (minden kategóriából vegyesen 8 kiemelt darab)
+        function renderNewArrivals() {
+            const picks = [products[0], products[32], products[64], products[96], products[128], products[1], products[33], products[132]];
+            document.getElementById('newArrivalsRow').innerHTML = picks.map(p => `
+                <article class="new-arrival-card" onclick="openProductModal(${p.id})">
+                    <div class="new-arrival-img">
+                        <span class="badge-new">ÚJ</span>
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${p.title}</h3>
+                        <span class="product-price">${formatPrice(p.price)}</span>
+                    </div>
+                </article>
+            `).join('');
+        }
 
+        function showHome() {
+            categoryView.classList.remove('active');
+            homeView.classList.add('active');
+            navLinks.classList.remove('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'home'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCategory(cat) {
+            homeView.classList.remove('active');
+            categoryView.classList.add('active');
+            navLinks.classList.remove('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+
+            const filtered = products.filter(p => p.category === cat);
             const names = {
-                all: "Összes termék",
                 noi: "Női kollekció",
                 ferfi: "Férfi kollekció",
                 gyerek: "Gyerek kollekció",
                 cipok: "Cipők",
                 kiegeszitok: "Kiegészítők"
             };
-            categoryTitle.textContent = names[category];
+            categoryTitle.textContent = names[cat];
             productCount.textContent = `${filtered.length} termék`;
 
             productGrid.innerHTML = filtered.map(p => `
@@ -1470,20 +1743,11 @@
                     </div>
                 </article>
             `).join('');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function filterProducts(cat) {
-            document.querySelectorAll('.filter-btn, .sub-cat-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.cat === cat);
-            });
-            navLinks.classList.remove('active');
-            renderProducts(cat);
-        }
-
-        document.querySelectorAll('.filter-btn, .sub-cat-btn').forEach(btn => {
-            btn.addEventListener('click', () => filterProducts(btn.dataset.cat));
-        });
-
+        // --- MODÁLOK ÉS KOSÁR ---
         const overlay = document.getElementById('overlay');
         const productModal = document.getElementById('productModal');
         const infoModal = document.getElementById('infoModal');
@@ -1643,7 +1907,7 @@
 
         document.getElementById('finishOrderBtn').addEventListener('click', closeAll);
 
-        renderProducts('all');
+        renderNewArrivals();
     </script>
 </body>
 </html>
