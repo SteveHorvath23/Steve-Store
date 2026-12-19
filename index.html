@@ -3,311 +3,701 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólió</title>
+    <title>Veloce — Áruház és Bemutató Elrendezés</title>
     <style>
         :root {
-            --bg-color: #000000;
-            --card-bg: #161617;
-            --text-primary: #f5f5f7;
-            --text-secondary: #86868b;
-            --accent: #2997ff;
-            --glass-bg: rgba(0, 0, 0, 0.72);
-            --border: rgba(255, 255, 255, 0.1);
+            --black: #000000;
+            --surface-dark: #161617;
+            --bg-light: #f5f5f7;
+            --white: #ffffff;
+            --ink-light: #1d1d1f;
+            --ink-dark: #f5f5f7;
+            --muted: #86868b;
+            --blue: #0071e3;
+            --blue-bright: #2997ff;
+            --line-dark: rgba(255, 255, 255, 0.14);
+            --line-light: rgba(0, 0, 0, 0.1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.5;
+            background: var(--white);
+            color: var(--ink-light);
             -webkit-font-smoothing: antialiased;
         }
 
-        .navbar {
-            position: fixed;
+        /* 1. Fejléc (rögzített, áttetsző, egyszintű) */
+        .top-bar {
+            position: sticky;
             top: 0;
-            width: 100%;
-            height: 52px;
-            background: var(--glass-bg);
+            z-index: 60;
+            height: 44px;
+            background: rgba(22, 22, 23, 0.85);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
+            border-bottom: 1px solid var(--line-dark);
             display: flex;
             justify-content: center;
         }
 
-        .nav-content {
+        .top-bar-inner {
             width: 100%;
-            max-width: 980px;
-            padding: 0 22px;
+            max-width: 1024px;
+            padding: 0 18px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
         }
 
-        .logo {
-            color: var(--text-primary);
-            text-decoration: none;
+        .top-bar button {
+            background: none;
+            border: none;
+            color: var(--ink-dark);
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+            opacity: 0.86;
+            transition: opacity 0.2s ease, color 0.2s ease;
+        }
+
+        .top-bar button:hover {
+            opacity: 1;
+            color: var(--blue-bright);
+        }
+
+        .brand-mark {
+            font-weight: 700;
+            font-size: 0.95rem !important;
+            letter-spacing: 0.06em;
+            opacity: 1 !important;
+        }
+
+        .bag-chip {
+            background: rgba(255, 255, 255, 0.14) !important;
+            padding: 4px 10px;
+            border-radius: 999px;
             font-weight: 600;
-            font-size: 1.1rem;
         }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover { color: var(--text-primary); }
-
-        .btn-small {
-            background: var(--text-primary);
-            color: var(--bg-color) !important;
-            padding: 5px 14px;
-            border-radius: 980px;
-            font-weight: 500;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+        /* 2. Felső tájékoztató sáv */
+        .notice-strip {
+            background: #1d1d1f;
+            color: var(--ink-dark);
             text-align: center;
-            padding: 80px 20px 20px;
+            padding: 10px 16px;
+            font-size: 0.82rem;
         }
 
-        .hero h1 {
-            font-size: clamp(2.8rem, 7vw, 5.2rem);
+        .notice-strip button {
+            background: none;
+            border: none;
+            color: var(--blue-bright);
+            font-size: inherit;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 6px;
+        }
+
+        /* 3. Teljes szélességű hero blokkok */
+        .hero-band {
+            padding: 64px 20px 56px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 12px solid var(--white);
+            transition: filter 0.25s ease;
+        }
+
+        .hero-band:hover { filter: brightness(1.04); }
+        .hero-band.dark { background: var(--black); color: var(--ink-dark); }
+        .hero-band.light { background: var(--bg-light); color: var(--ink-light); }
+
+        .hero-band h1,
+        .hero-band h2 {
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin-bottom: 20px;
+            line-height: 1.06;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, #2997ff, #9e54ff, #ff5e84);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .hero-band .lead {
+            margin: 10px auto 20px;
+            max-width: 620px;
+            font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+            color: var(--muted);
         }
 
-        .subtitle {
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            color: var(--text-secondary);
-            max-width: 580px;
-            margin-bottom: 36px;
-        }
-
-        .hero-buttons {
+        .cta-group {
             display: flex;
-            gap: 20px;
-            align-items: center;
-            flex-wrap: wrap;
             justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            padding: 12px 26px;
+        .btn {
             border-radius: 980px;
-            text-decoration: none;
-            font-size: 1rem;
+            padding: 10px 20px;
+            font-size: 0.92rem;
             font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        .btn-primary:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
+        .btn:hover { transform: scale(1.02); }
+        .btn-blue { background: var(--blue); color: #fff; }
+        .btn-ghost-dark { background: transparent; color: var(--blue-bright); border-color: var(--blue-bright); }
+        .btn-ghost-light { background: transparent; color: var(--blue); border-color: var(--blue); }
 
-        .btn-secondary {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
-        }
-
-        .btn-secondary:hover { text-decoration: underline; }
-
-        .projects {
-            max-width: 980px;
+        .stage {
+            max-width: 920px;
+            height: 250px;
             margin: 0 auto;
-            padding: 80px 22px 100px;
+            border-radius: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
         }
 
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 40px;
-            text-align: center;
+        .stage .badge {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            background: rgba(0, 0, 0, 0.58);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
+        .stage .frame {
+            width: min(76%, 560px);
+            height: 150px;
             border-radius: 22px;
-            padding: 30px;
-            transition: transform 0.35s ease, border-color 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(255, 255, 255, 0.25);
-        }
-
-        .card-tag {
-            font-size: 0.75rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            background: linear-gradient(120deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.35rem;
             font-weight: 600;
-            margin-bottom: 10px;
+            backdrop-filter: blur(8px);
         }
 
-        .card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 10px;
+        /* 4. Kétoszlopos promórács */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            padding: 0 12px 12px;
         }
 
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
+        @media (max-width: 760px) {
+            .promo-grid { grid-template-columns: 1fr; }
         }
 
-        .card-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
+        .promo-tile {
+            min-height: 400px;
+            padding: 40px 24px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
         }
 
-        .card-link:hover { text-decoration: underline; }
+        .promo-tile.dark { background: #0b0b0c; color: var(--ink-dark); }
+        .promo-tile.light { background: var(--bg-light); color: var(--ink-light); }
+
+        .promo-tile h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .promo-tile p {
+            color: var(--muted);
+            margin: 6px auto 14px;
+            max-width: 380px;
+        }
+
+        .promo-visual {
+            height: 170px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 16px;
+        }
+
+        /* 5. Felugró nézetek */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 120;
+        }
+
+        .overlay.open { display: flex; }
+
+        .dialog {
+            width: 100%;
+            max-width: 760px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #141416;
+            color: var(--ink-dark);
+            border: 1px solid var(--line-dark);
+            border-radius: 28px;
+            padding: 26px;
+        }
+
+        .dialog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .close-x {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: 18px;
+            background: #050507;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .color-row {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0 18px;
+            flex-wrap: wrap;
+        }
+
+        .color-pill {
+            border: 1px solid var(--line-dark);
+            background: #1f1f23;
+            color: var(--ink-dark);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .color-pill.active {
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.35);
+        }
+
+        .cart-items {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .cart-items li {
+            display: flex;
+            justify-content: space-between;
+            background: #1f1f23;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+        }
 
         footer {
+            background: var(--bg-light);
+            color: #6e6e73;
+            padding: 28px 20px;
             text-align: center;
-            padding: 40px 20px;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--line-light);
         }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="#" class="logo">Dev.</a>
-            <ul class="nav-links">
-                <li><a href="#projektek">Projektek</a></li>
-                <li><a href="#rolam">Rólam</a></li>
-                <li><a href="https://github.com" target="_blank" class="btn-small">GitHub</a></li>
-            </ul>
+    <nav class="top-bar" aria-label="Fő navigáció">
+        <div class="top-bar-inner">
+            <button class="brand-mark" data-open="catalog">VELOCE</button>
+            <button data-open="flagship">Mobil</button>
+            <button data-open="notebook">Laptop</button>
+            <button data-open="slate">Tablet</button>
+            <button data-open="chrono">Okosóra</button>
+            <button data-open="wave">Hang</button>
+            <button data-open="hub">Otthon</button>
+            <button class="bag-chip" id="openCartBtn">Kosár (<span id="cartCount">0</span>)</button>
         </div>
     </nav>
 
-    <header class="hero">
-        <h1 class="fade-in">Egyszerűség.<br><span class="gradient-text">Kódba öntve.</span></h1>
-        <p class="subtitle fade-in">Modern weboldalak és letisztult digitális megoldások fejlesztése.</p>
-        <div class="hero-buttons fade-in">
-            <a href="#projektek" class="btn-primary">Projektek megtekintése</a>
-            <a href="https://github.com" target="_blank" class="btn-secondary">Profil &rsaquo;</a>
-        </div>
-    </header>
+    <div class="notice-strip">
+        Saját demó-elrendezés (semmilyen külső márka vagy védjegy nélkül).
+        <button data-open="flagship">Bemutatófilm megnyitása ›</button>
+    </div>
 
-    <section id="projektek" class="projects">
-        <h2 class="section-title">Kiemelt Projektek</h2>
-        <div class="grid">
-            <div class="card reveal">
-                <div class="card-tag">Web</div>
-                <h3>UI Kit</h3>
-                <p>Minimalista, gyors és reszponzív felületek modern weboldalakhoz.</p>
-                <a href="#" class="card-link">Részletek &rsaquo;</a>
-            </div>
-            <div class="card reveal">
-                <div class="card-tag">Projekt</div>
-                <h3>Automata Eszköz</h3>
-                <p>Egyszerű megoldás mindennapi feladatok gyors automatizálásához.</p>
-                <a href="#" class="card-link">Részletek &rsaquo;</a>
-            </div>
-            <div class="card reveal">
-                <div class="card-tag">Dizájn</div>
-                <h3>Sötét Téma</h3>
-                <p>Apple-inspirált sötét és letisztult megjelenés bárki számára.</p>
-                <a href="#" class="card-link">Részletek &rsaquo;</a>
-            </div>
+    <section class="hero-band dark" data-open="flagship">
+        <h1>Apex One Pro</h1>
+        <p class="lead">Letisztult fémház, azonnali előnézet és interaktív színválasztó.</p>
+        <div class="cta-group">
+            <button class="btn btn-blue" data-open="flagship">Részletek</button>
+            <button class="btn btn-ghost-dark" data-add="flagship">Kosárba</button>
+        </div>
+        <div class="stage" style="background: radial-gradient(circle at 50% 20%, #274060, #090b10 75%);">
+            <span class="badge">▶ Kattints a filmhez</span>
+            <div class="frame">Apex One Pro — Előnézet</div>
         </div>
     </section>
 
-    <footer id="rolam">
-        <p>&copy; 2026 | Saját oldal</p>
+    <section class="hero-band light" data-open="notebook">
+        <h2>AeroBook 15</h2>
+        <p class="lead">Pehelykönnyű váz, hosszú üzemidő és csendes működés.</p>
+        <div class="cta-group">
+            <button class="btn btn-blue" data-open="notebook">Részletek</button>
+            <button class="btn btn-ghost-light" data-add="notebook">Kosárba</button>
+        </div>
+        <div class="stage" style="background: linear-gradient(135deg, #dbeafe, #e5e7eb);">
+            <span class="badge">▶ Kattints a filmhez</span>
+            <div class="frame" style="color:#111827; border-color:rgba(0,0,0,0.22);">AeroBook 15 — Demó</div>
+        </div>
+    </section>
+
+    <section class="promo-grid">
+        <article class="promo-tile dark" data-open="chrono">
+            <div>
+                <h3>Pulse Band X</h3>
+                <p>Strapabíró tok és élő hullám-szimuláció.</p>
+                <div class="cta-group" style="margin-bottom:0;">
+                    <button class="btn btn-blue" data-open="chrono">Megnyitás</button>
+                    <button class="btn btn-ghost-dark" data-add="chrono">Kosárba</button>
+                </div>
+            </div>
+            <div class="promo-visual" style="background: linear-gradient(135deg, #7c2d12, #111827);">Pulse Film</div>
+        </article>
+
+        <article class="promo-tile light" data-open="slate">
+            <div>
+                <h3>Canvas Pad</h3>
+                <p>Vékony profil, rajzvászon és lejátszó nézet.</p>
+                <div class="cta-group" style="margin-bottom:0;">
+                    <button class="btn btn-blue" data-open="slate">Megnyitás</button>
+                    <button class="btn btn-ghost-light" data-add="slate">Kosárba</button>
+                </div>
+            </div>
+            <div class="promo-visual" style="background: linear-gradient(135deg, #312e81, #0284c7);">Canvas Film</div>
+        </article>
+
+        <article class="promo-tile light" data-open="wave">
+            <div>
+                <h3>Sonic Pods</h3>
+                <p>Zajszűrés-vizualizáció és színváltó.</p>
+                <div class="cta-group" style="margin-bottom:0;">
+                    <button class="btn btn-blue" data-open="wave">Megnyitás</button>
+                    <button class="btn btn-ghost-light" data-add="wave">Kosárba</button>
+                </div>
+            </div>
+            <div class="promo-visual" style="background: linear-gradient(135deg, #0f172a, #475569);">Sonic Film</div>
+        </article>
+
+        <article class="promo-tile dark" data-open="hub">
+            <div>
+                <h3>Room Hub</h3>
+                <p>Nappali-központú felület és demó vezérlő.</p>
+                <div class="cta-group" style="margin-bottom:0;">
+                    <button class="btn btn-blue" data-open="hub">Megnyitás</button>
+                    <button class="btn btn-ghost-dark" data-add="hub">Kosárba</button>
+                </div>
+            </div>
+            <div class="promo-visual" style="background: linear-gradient(135deg, #134e4a, #0f172a);">Hub Film</div>
+        </article>
+    </section>
+
+    <div class="overlay" id="detailOverlay" aria-hidden="true">
+        <div class="dialog" role="dialog" aria-modal="true">
+            <div class="dialog-head">
+                <div>
+                    <div id="dCat" style="color:var(--blue-bright); font-size:0.82rem; font-weight:600;">Kategória</div>
+                    <h2 id="dTitle" style="font-size:1.8rem;">Termék</h2>
+                </div>
+                <button class="close-x" id="closeDetail" aria-label="Bezárás">✕</button>
+            </div>
+            <canvas id="motionCanvas" width="700" height="250"></canvas>
+            <p id="dDesc" style="color:#d2d2d7;"></p>
+            <div class="color-row" id="colorRow"></div>
+            <div class="cta-group" style="justify-content:flex-start; margin-bottom:0;">
+                <button class="btn btn-blue" id="dAddBtn">Hozzáadás a kosárhoz</button>
+                <button class="btn btn-ghost-dark" id="dToggleBtn">Lejátszás / Szünet</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="cartOverlay" aria-hidden="true">
+        <div class="dialog" role="dialog" aria-modal="true">
+            <div class="dialog-head">
+                <div>
+                    <div style="color:var(--blue-bright); font-size:0.82rem; font-weight:600;">Helyi demó</div>
+                    <h2 style="font-size:1.7rem;">Kosár</h2>
+                </div>
+                <button class="close-x" id="closeCart" aria-label="Bezárás">✕</button>
+            </div>
+            <ul class="cart-items" id="cartList"></ul>
+            <div class="cta-group" style="justify-content:space-between; align-items:center; margin-bottom:0;">
+                <strong id="cartTotal">Összesen: 0 Ft</strong>
+                <button class="btn btn-ghost-dark" id="clearCartBtn">Ürítés</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Veloce Demó — saját, független elrendezés (nincs valódi fizetés vagy külső márka).
     </footer>
 
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            document.querySelectorAll(".fade-in").forEach((el, index) => {
-                setTimeout(() => el.classList.add("visible"), index * 150);
+        const CATALOG = {
+            flagship: {
+                cat: "Mobil",
+                title: "Apex One Pro",
+                price: 499000,
+                desc: "Gyors kamera-előnézet, vékony keret és interaktív színválasztó.",
+                colors: [
+                    { name: "Grafit", hue: 215, accent: "#38bdf8" },
+                    { name: "Homok", hue: 35, accent: "#eab308" },
+                    { name: "Acélkék", hue: 200, accent: "#60a5fa" }
+                ]
+            },
+            notebook: {
+                cat: "Laptop",
+                title: "AeroBook 15",
+                price: 549000,
+                desc: "Ventilátormentes működés, éles tipográfia és azonnali ébredés.",
+                colors: [
+                    { name: "Éjfél", hue: 225, accent: "#818cf8" },
+                    { name: "Pezsgő", hue: 45, accent: "#fde047" },
+                    { name: "Ezüst", hue: 210, accent: "#cbd5e1" }
+                ]
+            },
+            chrono: {
+                cat: "Okosóra",
+                title: "Pulse Band X",
+                price: 349000,
+                desc: "Nagy kontrasztú számlap és animált hullám-előnézet.",
+                colors: [
+                    { name: "Rozsda", hue: 22, accent: "#fb923c" },
+                    { name: "Sötét", hue: 190, accent: "#22d3ee" }
+                ]
+            },
+            slate: {
+                cat: "Tablet",
+                title: "Canvas Pad",
+                price: 429000,
+                desc: "Kreatív vászon, osztott nézet és sima animáció.",
+                colors: [
+                    { name: "Szilva", hue: 260, accent: "#c084fc" },
+                    { name: "Jég", hue: 200, accent: "#38bdf8" }
+                ]
+            },
+            wave: {
+                cat: "Hang",
+                title: "Sonic Pods",
+                price: 119000,
+                desc: "Térhangzás-szimuláció és zajszűrési hullámforma.",
+                colors: [
+                    { name: "Fehér", hue: 180, accent: "#5eead4" },
+                    { name: "Korall", hue: 330, accent: "#f472b6" }
+                ]
+            },
+            hub: {
+                cat: "Otthon",
+                title: "Room Hub",
+                price: 89000,
+                desc: "Nappali-központú jelenetek és lejátszó-demó.",
+                colors: [
+                    { name: "Fenyő", hue: 160, accent: "#34d399" }
+                ]
+            },
+            catalog: {
+                cat: "Katalógus",
+                title: "Összes kategória",
+                price: 0,
+                desc: "Kattints bármelyik sávra vagy kártyára a részletekért.",
+                colors: [
+                    { name: "Alap", hue: 210, accent: "#2997ff" }
+                ]
+            }
+        };
+
+        let activeKey = "flagship";
+        let activeColor = 0;
+        let playing = true;
+        let tick = 0;
+        let raf = null;
+        const cart = [];
+
+        const canvas = document.getElementById("motionCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function drawMotion() {
+            const item = CATALOG[activeKey] || CATALOG.flagship;
+            const col = item.colors[activeColor] || item.colors[0];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            bg.addColorStop(0, "#090a0f");
+            bg.addColorStop(1, `hsla(${col.hue}, 55%, 18%, 1)`);
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.beginPath();
+            for (let x = 0; x <= canvas.width; x += 8) {
+                const y = canvas.height * 0.5 + Math.sin(x * 0.02 + tick * 0.08) * 34 * Math.cos(x * 0.006 - tick * 0.03);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = col.accent;
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            ctx.fillStyle = "#f5f5f7";
+            ctx.font = "700 26px -apple-system, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(`${item.title} — ${col.name}`, canvas.width * 0.5, 56);
+
+            ctx.fillStyle = "rgba(245,245,247,0.72)";
+            ctx.font = "500 14px -apple-system, sans-serif";
+            ctx.fillText(playing ? "● Film-demó fut" : "❚❚ Szüneteltetve", canvas.width * 0.5, canvas.height - 24);
+
+            if (playing) {
+                tick += 1;
+                raf = requestAnimationFrame(drawMotion);
+            }
+        }
+
+        function openDetail(key) {
+            activeKey = CATALOG[key] ? key : "flagship";
+            activeColor = 0;
+            const item = CATALOG[activeKey];
+            document.getElementById("dCat").textContent = item.cat;
+            document.getElementById("dTitle").textContent = item.title;
+            document.getElementById("dDesc").textContent = item.desc;
+
+            const row = document.getElementById("colorRow");
+            row.innerHTML = "";
+            item.colors.forEach((c, i) => {
+                const b = document.createElement("button");
+                b.className = "color-pill" + (i === 0 ? " active" : "");
+                b.textContent = c.name;
+                b.addEventListener("click", () => {
+                    activeColor = i;
+                    row.querySelectorAll(".color-pill").forEach((el, idx) => el.classList.toggle("active", idx === i));
+                    drawMotion();
+                });
+                row.appendChild(b);
             });
 
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
+            playing = true;
+            cancelAnimationFrame(raf);
+            document.getElementById("detailOverlay").classList.add("open");
+            drawMotion();
+        }
 
-            document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+        function addCart(key) {
+            const item = CATALOG[key];
+            if (!item || !item.price) return;
+            const col = item.colors[activeColor] || item.colors[0];
+            cart.push({ title: `${item.title} (${col.name})`, price: item.price });
+            renderCart();
+        }
+
+        function renderCart() {
+            document.getElementById("cartCount").textContent = cart.length;
+            const list = document.getElementById("cartList");
+            list.innerHTML = cart.length
+                ? cart.map((c) => `<li><span>${c.title}</span><strong>${c.price.toLocaleString("hu-HU")} Ft</strong></li>`).join("")
+                : "<li><span>A kosár még üres.</span><strong>0 Ft</strong></li>";
+            const total = cart.reduce((s, c) => s + c.price, 0);
+            document.getElementById("cartTotal").textContent = `Összesen: ${total.toLocaleString("hu-HU")} Ft`;
+        }
+
+        document.addEventListener("click", (e) => {
+            const addKey = e.target.closest("[data-add]")?.dataset.add;
+            if (addKey) {
+                e.stopPropagation();
+                addCart(addKey);
+                document.getElementById("cartOverlay").classList.add("open");
+                return;
+            }
+            const openKey = e.target.closest("[data-open]")?.dataset.open;
+            if (openKey) openDetail(openKey);
         });
+
+        document.getElementById("closeDetail").addEventListener("click", () => {
+            playing = false;
+            cancelAnimationFrame(raf);
+            document.getElementById("detailOverlay").classList.remove("open");
+        });
+
+        document.getElementById("dToggleBtn").addEventListener("click", () => {
+            playing = !playing;
+            if (playing) drawMotion();
+        });
+
+        document.getElementById("dAddBtn").addEventListener("click", () => {
+            addCart(activeKey);
+            document.getElementById("detailOverlay").classList.remove("open");
+            document.getElementById("cartOverlay").classList.add("open");
+        });
+
+        document.getElementById("openCartBtn").addEventListener("click", () => {
+            renderCart();
+            document.getElementById("cartOverlay").classList.add("open");
+        });
+
+        document.getElementById("closeCart").addEventListener("click", () => {
+            document.getElementById("cartOverlay").classList.remove("open");
+        });
+
+        document.getElementById("clearCartBtn").addEventListener("click", () => {
+            cart.length = 0;
+            renderCart();
+        });
+
+        renderCart();
     </script>
 </body>
 </html>
