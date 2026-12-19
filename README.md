@@ -1,2 +1,0 @@
-# Steve-Store
-Steve Store
