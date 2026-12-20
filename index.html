@@ -132,7 +132,7 @@
     .movie-meta { font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; }
     .rating { color: #6ee7a2; font-weight: 600; }
 
-    /* ==================== KÜLÖN FILM / SOROZAT ADATLAP OLDAL (APPLE TV+ STÍLUS) ==================== */
+    /* ==================== KÜLÖN FILM / SOROZAT ADATLAP OLDAL ==================== */
     .detail-page {
       position: fixed;
       inset: 0;
@@ -141,7 +141,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       background: #000;
-      padding-bottom: 110px;
+      padding-bottom: 60px;
     }
     .detail-page.open { display: block; }
 
@@ -151,12 +151,12 @@
       z-index: 20;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding: 16px 18px;
       pointer-events: none;
     }
-    .detail-topbar-group { display: flex; gap: 10px; pointer-events: auto; }
     .icon-glass-btn {
+      pointer-events: auto;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -165,17 +165,17 @@
       backdrop-filter: saturate(200%) blur(24px);
       -webkit-backdrop-filter: saturate(200%) blur(24px);
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.4rem;
+      line-height: 1;
       display: grid;
       place-items: center;
       cursor: pointer;
-      text-decoration: none;
     }
 
     .detail-hero {
       position: relative;
       margin-top: -76px;
-      min-height: 76svh;
+      min-height: 74svh;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
@@ -411,43 +411,6 @@
     .info-val { font-size: 0.96rem; color: #fff; margin-top: 3px; line-height: 1.45; }
     .acc-badges { display: flex; gap: 8px; margin-bottom: 6px; }
 
-    /* Alsó Apple TV+ stílusú lebegő tab-sáv */
-    .detail-tabbar-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 14px;
-      z-index: 320;
-      display: none;
-      justify-content: center;
-      padding: 0 14px;
-      pointer-events: none;
-    }
-    .detail-tabbar-wrap.open { display: flex; }
-    .detail-tabbar {
-      pointer-events: auto;
-      display: flex;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(28, 28, 36, 0.72);
-      backdrop-filter: saturate(210%) blur(32px);
-      -webkit-backdrop-filter: saturate(210%) blur(32px);
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.65);
-    }
-    .detail-tabbar button {
-      border: 0;
-      background: transparent;
-      color: rgba(245,245,247,0.72);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .detail-tabbar button.active { background: rgba(255,255,255,0.2); color: #fff; }
-
     .footer { width: min(1320px, 92vw); margin: 0 auto 32px; padding: 26px 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); }
     .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted); }
 
@@ -554,13 +517,7 @@
   <!-- KÜLÖN FILM / SOROZAT OLDAL -->
   <section class="detail-page" id="detailPage" aria-hidden="true">
     <div class="detail-topbar">
-      <div class="detail-topbar-group">
-        <button type="button" class="icon-glass-btn" id="detailBackBtn" aria-label="Back">‹</button>
-      </div>
-      <div class="detail-topbar-group">
-        <button type="button" class="icon-glass-btn" id="detailDownloadBtn" title="Offline info">↓</button>
-        <button type="button" class="icon-glass-btn" id="detailShareBtn" title="Share">⇪</button>
-      </div>
+      <button type="button" class="icon-glass-btn" id="detailBackBtn" aria-label="Back">‹</button>
     </div>
 
     <div class="detail-hero">
@@ -672,15 +629,6 @@
       </div>
     </div>
   </section>
-
-  <div class="detail-tabbar-wrap" id="detailTabbar">
-    <nav class="detail-tabbar">
-      <button type="button" data-tab-action="home">Home</button>
-      <button type="button" class="active" data-tab-action="tv">tv+</button>
-      <button type="button" data-tab-action="back">Back</button>
-      <button type="button" data-tab-action="search">Search</button>
-    </nav>
-  </div>
 
   <footer class="footer">
     <div class="footer-bottom"><span>© 2026 STEVE tv+</span><span>Netflix · Disney+ · HBO Max · Apple TV+ · Paramount+</span></div>
@@ -1014,7 +962,6 @@
       page.classList.add("open");
       page.setAttribute("aria-hidden", "false");
       page.scrollTop = 0;
-      document.getElementById("detailTabbar").classList.add("open");
       document.body.classList.add("in-detail", "detail-lock");
       enrichWithTmdb(m);
     }
@@ -1024,7 +971,6 @@
       const page = document.getElementById("detailPage");
       page.classList.remove("open");
       page.setAttribute("aria-hidden", "true");
-      document.getElementById("detailTabbar").classList.remove("open");
       document.body.classList.remove("in-detail", "detail-lock");
       window.scrollTo(0, savedScrollY);
     }
@@ -1113,18 +1059,6 @@
     document.getElementById("detailPlayBtn").addEventListener("click", () => detailMovie && startDetailPlayer(detailMovie, "Trailer"));
     document.getElementById("detailStopPlayerBtn").addEventListener("click", stopDetailPlayer);
     document.getElementById("detailBackBtn").addEventListener("click", closeDetailPage);
-    document.getElementById("detailShareBtn").addEventListener("click", () => navigator.clipboard?.writeText(location.href).catch(() => {}));
-    document.getElementById("detailDownloadBtn").addEventListener("click", () => {
-      if (detailMovie) alert(`${currentLang === "hu" ? detailMovie.title_hu : detailMovie.title_en} — ${detailMovie.platform} (4K Dolby Vision)`);
-    });
-    document.querySelectorAll("[data-tab-action]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const act = btn.dataset.tabAction;
-        closeDetailPage();
-        if (act === "home") setView("home");
-        if (act === "search") document.getElementById("searchInput")?.focus();
-      });
-    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("detailPage").classList.contains("open")) closeDetailPage(); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
