@@ -396,15 +396,48 @@
   </footer>
 
   <script>
+    const TOPGUN_POSTER_MOBILE = "https://m.media-amazon.com/images/S/pv-target-images/710bf19dcb07ae62d3c2b164961d814fa70e729a755888e1eb3ab6216d389bd8.jpg";
+    const TOPGUN_POSTER_DESKTOP = "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg";
+
+    function makeMovie(opts) {
+      return {
+        id: opts.id,
+        tagType: opts.tagType || "new",
+        title_hu: opts.title_hu,
+        title_en: opts.title_en || opts.title_hu,
+        img_mobile: opts.img_mobile || TOPGUN_POSTER_MOBILE,
+        img_desktop: opts.img_desktop || TOPGUN_POSTER_DESKTOP,
+        yt_hu: opts.yt_hu || "giXco2jaZ_4",
+        yt_en: opts.yt_en || opts.yt_hu || "giXco2jaZ_4",
+        year: opts.year || 2023,
+        rating: opts.rating || "91%",
+        platform: opts.platform || "Apple TV+",
+        runtime_hu: opts.runtime_hu || "2 óra 05 perc",
+        runtime_en: opts.runtime_en || "2h 05m",
+        rated_hu: opts.rated_hu || "12+",
+        rated_en: opts.rated_en || "12",
+        region_hu: opts.region_hu || "Egyesült Államok",
+        region_en: opts.region_en || "United States",
+        orig_hu: opts.orig_hu || "Angol",
+        orig_en: opts.orig_en || "English",
+        audio_hu: opts.audio_hu || "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1)",
+        audio_en: opts.audio_en || "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)",
+        subs_hu: opts.subs_hu || "Magyar, Angol, Német, Francia, Spanyol",
+        subs_en: opts.subs_en || "Hungarian (SDH), English (CC, SDH), German (SDH), French (SDH), Spanish (SDH)",
+        desc_hu: opts.desc_hu,
+        desc_en: opts.desc_en || opts.desc_hu
+      };
+    }
+
     const CATALOG_BY_CATEGORY = {
       action: [
-        {
+        makeMovie({
           id: "top-gun-maverick",
           tagType: "new",
           title_hu: "Top Gun: Maverick",
           title_en: "Top Gun: Maverick",
-          img_mobile: "https://m.media-amazon.com/images/S/pv-target-images/710bf19dcb07ae62d3c2b164961d814fa70e729a755888e1eb3ab6216d389bd8.jpg",
-          img_desktop: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
+          img_mobile: TOPGUN_POSTER_MOBILE,
+          img_desktop: TOPGUN_POSTER_DESKTOP,
           yt_hu: "giXco2jaZ_4",
           yt_en: "giXco2jaZ_4",
           year: 2022,
@@ -414,25 +447,103 @@
           runtime_en: "2h 11m",
           rated_hu: "12+",
           rated_en: "12",
-          region_hu: "Egyesült Államok",
-          region_en: "United States",
-          orig_hu: "Angol",
-          orig_en: "English",
-          audio_hu: "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1)",
-          audio_en: "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)",
-          subs_hu: "Magyar, Angol, Német, Francia, Spanyol",
-          subs_en: "Hungarian (SDH), English (CC, SDH), German (SDH), French (SDH), Spanish (SDH)",
           desc_hu: "Pete „Maverick” Mitchell több mint harminc év után visszatér a haditengerészet elit pilótái közé, hogy egy lehetetlennek tűnő küldetésre képezze ki a következő generációt.",
           desc_en: "After more than thirty years of service as one of the Navy's top aviators, Pete Mitchell trains a detachment of graduates for a specialized mission."
-        }
+        }),
+        makeMovie({ id: "mad-max-fury-road", tagType: "new", title_hu: "Mad Max: A harag útja", title_en: "Mad Max: Fury Road", year: 2015, rating: "97%", platform: "HBO Max", runtime_hu: "2 óra 00 perc", runtime_en: "2h 00m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy posztapokaliptikus sivatagban Max és Furiosa szökésben van egy zsarnok hadúr elől." }),
+        makeMovie({ id: "john-wick-4", tagType: "new", title_hu: "John Wick: 4. felvonás", title_en: "John Wick: Chapter 4", year: 2023, rating: "94%", platform: "Netflix", runtime_hu: "2 óra 49 perc", runtime_en: "2h 49m", rated_hu: "18+", rated_en: "18", desc_hu: "John Wick új szövetségeseket talál, miközben a Felső Kör ellen harcol a szabadságáért." }),
+        makeMovie({ id: "mi-dead-reckoning", tagType: "new", title_hu: "Mission: Impossible – Leszámolás", title_en: "Mission: Impossible – Dead Reckoning", year: 2023, rating: "96%", platform: "Paramount+", runtime_hu: "2 óra 43 perc", runtime_en: "2h 43m", desc_hu: "Ethan Hunt és csapata egy veszélyes mesterséges intelligencia nyomába ered." }),
+        makeMovie({ id: "gladiator-2", tagType: "soon", title_hu: "Gladiátor II.", title_en: "Gladiator II", year: 2024, rating: "71%", platform: "Paramount+", runtime_hu: "2 óra 28 perc", runtime_en: "2h 28m", rated_hu: "16+", rated_en: "16", desc_hu: "Lucius a római arénában küzd a birodalom jövőjéért és a múltja igazságáért." }),
+        makeMovie({ id: "the-dark-knight", tagType: "new", title_hu: "A sötét lovag", title_en: "The Dark Knight", year: 2008, rating: "94%", platform: "HBO Max", runtime_hu: "2 óra 32 perc", runtime_en: "2h 32m", desc_hu: "Batman és Gordon felügyelő szembeszáll a káoszt teremtő Jokerrel Gotham városában." }),
+        makeMovie({ id: "f1-movie", tagType: "soon", title_hu: "F1", title_en: "F1", year: 2025, rating: "89%", platform: "Apple TV+", runtime_hu: "2 óra 35 perc", runtime_en: "2h 35m", desc_hu: "Egy visszatérő veterán pilóta mentorálja a Forma–1-es csapat fiatal tehetségét." }),
+        makeMovie({ id: "bullet-train", tagType: "soon", title_hu: "A gyilkos járat", title_en: "Bullet Train", year: 2022, rating: "76%", platform: "Netflix", runtime_hu: "2 óra 07 perc", runtime_en: "2h 07m", rated_hu: "16+", rated_en: "16", desc_hu: "Öt bérgyilkos találkozik egy száguldó japán szuperexpresszen." }),
+        makeMovie({ id: "extraction-2", tagType: "soon", title_hu: "Tyler Rake: A kimenekítés 2.", title_en: "Extraction 2", year: 2023, rating: "80%", platform: "Netflix", runtime_hu: "2 óra 03 perc", runtime_en: "2h 03m", rated_hu: "18+", rated_en: "18", desc_hu: "A zsoldos újabb életveszélyes bevetésre indul egy börtönből." }),
+        makeMovie({ id: "edge-of-tomorrow", tagType: "soon", title_hu: "A holnap határa", title_en: "Edge of Tomorrow", year: 2014, rating: "91%", platform: "HBO Max", runtime_hu: "1 óra 53 perc", runtime_en: "1h 53m", desc_hu: "Egy tiszt egyetlen nap időkurokjába ragad egy idegen invázió közepén." })
       ],
-      drama: [],
-      scifi_fantasy: [],
-      comedy: [],
-      horror: [],
-      family: [],
-      adult_animation: [],
-      crime: []
+      drama: [
+        makeMovie({ id: "oppenheimer", tagType: "new", title_hu: "Oppenheimer", title_en: "Oppenheimer", year: 2023, rating: "93%", platform: "HBO Max", runtime_hu: "3 óra 00 perc", runtime_en: "3h 00m", desc_hu: "J. Robert Oppenheimer élete és a Manhattan-terv erkölcsi következményei." }),
+        makeMovie({ id: "severance", tagType: "new", title_hu: "Különválás", title_en: "Severance", year: 2022, rating: "97%", platform: "Apple TV+", runtime_hu: "55 perc", runtime_en: "55m", desc_hu: "Egy vállalat dolgozóinak munkahelyi és magánéleti emlékeit szétválasztják." }),
+        makeMovie({ id: "the-bear", tagType: "new", title_hu: "A mackó", title_en: "The Bear", year: 2022, rating: "99%", platform: "Disney+", runtime_hu: "32 perc", runtime_en: "32m", desc_hu: "Egy csúcséttermi séf hazatér, hogy rendbe tegye családja kifőzdéjét." }),
+        makeMovie({ id: "succession", tagType: "new", title_hu: "Utódlás", title_en: "Succession", year: 2018, rating: "95%", platform: "HBO Max", runtime_hu: "60 perc", runtime_en: "60m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy médiabirodalom örökösei könyörtelen hatalmi harcot vívnak." }),
+        makeMovie({ id: "aftersun", tagType: "soon", title_hu: "Volt egyszer egy nyár", title_en: "Aftersun", year: 2022, rating: "96%", platform: "Apple TV+", runtime_hu: "1 óra 42 perc", runtime_en: "1h 42m", desc_hu: "Egy nő húsz évvel később idézi fel apjával töltött utolsó nyaralását." }),
+        makeMovie({ id: "past-lives", tagType: "soon", title_hu: "Előző életek", title_en: "Past Lives", year: 2023, rating: "95%", platform: "Apple TV+", runtime_hu: "1 óra 46 perc", runtime_en: "1h 46m", desc_hu: "Két gyerekkori barát évtizedekkel később újra találkozik New Yorkban." }),
+        makeMovie({ id: "whiplash", tagType: "new", title_hu: "Whiplash", title_en: "Whiplash", year: 2014, rating: "94%", platform: "Netflix", runtime_hu: "1 óra 46 perc", runtime_en: "1h 46m", desc_hu: "Egy ambiciózus dzsesszdobos könyörtelen tanár kezei alá kerül." }),
+        makeMovie({ id: "the-social-network", tagType: "soon", title_hu: "Social Network – A közösségi háló", title_en: "The Social Network", year: 2010, rating: "96%", platform: "Netflix", runtime_hu: "2 óra 00 perc", runtime_en: "2h 00m", desc_hu: "A Facebook születésének és az azt kísérő jogi csatáknak a története." }),
+        makeMovie({ id: "parasite", tagType: "soon", title_hu: "Élősködők", title_en: "Parasite", year: 2019, rating: "99%", platform: "HBO Max", runtime_hu: "2 óra 12 perc", runtime_en: "2h 12m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy szegény család fokozatosan beszivárog egy gazdag házaspár életébe." }),
+        makeMovie({ id: "shogun", tagType: "soon", title_hu: "A sógun", title_en: "Shōgun", year: 2024, rating: "99%", platform: "Disney+", runtime_hu: "60 perc", runtime_en: "60m", rated_hu: "18+", rated_en: "18", desc_hu: "Politikai intrikák és háború a feudális Japán küszöbén." })
+      ],
+      scifi_fantasy: [
+        makeMovie({ id: "dune-part-two", tagType: "new", title_hu: "Dűne: Második rész", title_en: "Dune: Part Two", year: 2024, rating: "93%", platform: "HBO Max", runtime_hu: "2 óra 46 perc", runtime_en: "2h 46m", desc_hu: "Paul Atreides szövetségre lép a fremenekkel, hogy bosszút álljon családjáért." }),
+        makeMovie({ id: "interstellar", tagType: "new", title_hu: "Csillagok között", title_en: "Interstellar", year: 2014, rating: "88%", platform: "Paramount+", runtime_hu: "2 óra 49 perc", runtime_en: "2h 49m", desc_hu: "Űrhajósok egy féreglyukon át keresnek új otthont az emberiségnek." }),
+        makeMovie({ id: "blade-runner-2049", tagType: "new", title_hu: "Szárnyas fejvadász 2049", title_en: "Blade Runner 2049", year: 2017, rating: "88%", platform: "Netflix", runtime_hu: "2 óra 44 perc", runtime_en: "2h 44m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy új replikáns olyan titokra bukkan, amely felborítja a társadalmi rendet." }),
+        makeMovie({ id: "silo", tagType: "new", title_hu: "A siló", title_en: "Silo", year: 2023, rating: "90%", platform: "Apple TV+", runtime_hu: "48 perc", runtime_en: "48m", desc_hu: "Tízezer ember él egy földalatti silóban a mérgező külvilág elől elzárva." }),
+        makeMovie({ id: "foundation", tagType: "soon", title_hu: "Alapítvány", title_en: "Foundation", year: 2021, rating: "86%", platform: "Apple TV+", runtime_hu: "55 perc", runtime_en: "55m", desc_hu: "Száműzött tudósok próbálják megmenteni a civilizáció tudását." }),
+        makeMovie({ id: "arrival", tagType: "soon", title_hu: "Érkezés", title_en: "Arrival", year: 2016, rating: "94%", platform: "Paramount+", runtime_hu: "1 óra 56 perc", runtime_en: "1h 56m", desc_hu: "Egy nyelvész megpróbálja megfejteni a Földre érkező idegenek üzenetét." }),
+        makeMovie({ id: "lotr-fellowship", tagType: "soon", title_hu: "A Gyűrűk Ura: A Gyűrű szövetsége", title_en: "The Lord of the Rings: The Fellowship of the Ring", year: 2001, rating: "92%", platform: "HBO Max", runtime_hu: "2 óra 58 perc", runtime_en: "2h 58m", desc_hu: "Kilenc útitárs útnak indul, hogy elpusztítsa az Egy Gyűrűt." }),
+        makeMovie({ id: "andor", tagType: "soon", title_hu: "Andor", title_en: "Andor", year: 2022, rating: "96%", platform: "Disney+", runtime_hu: "45 perc", runtime_en: "45m", desc_hu: "A lázadás kibontakozása a Galaktikus Birodalom árnyékában." }),
+        makeMovie({ id: "dark", tagType: "soon", title_hu: "Sötét", title_en: "Dark", year: 2017, rating: "95%", platform: "Netflix", runtime_hu: "55 perc", runtime_en: "55m", rated_hu: "16+", rated_en: "16", desc_hu: "Generációkon átívelő időutazás rejtélye egy német kisvárosban." }),
+        makeMovie({ id: "tron-ares", tagType: "soon", title_hu: "Tron: Ares", title_en: "Tron: Ares", year: 2025, rating: "84%", platform: "Disney+", runtime_hu: "2 óra 02 perc", runtime_en: "2h 02m", desc_hu: "Egy kifinomult program kilép a digitális világból az emberiség közé." })
+      ],
+      comedy: [
+        makeMovie({ id: "ted-lasso", tagType: "new", title_hu: "Ted Lasso", title_en: "Ted Lasso", year: 2020, rating: "93%", platform: "Apple TV+", runtime_hu: "35 perc", runtime_en: "35m", desc_hu: "Egy amerikaifutball-edző átvesz egy angol labdarúgóklubot." }),
+        makeMovie({ id: "the-studio", tagType: "new", title_hu: "A stúdió", title_en: "The Studio", year: 2025, rating: "95%", platform: "Apple TV+", runtime_hu: "30 perc", runtime_en: "30m", desc_hu: "Szatíra egy hollywoodi filmstúdió mindennapi káoszáról." }),
+        makeMovie({ id: "barbie", tagType: "new", title_hu: "Barbie", title_en: "Barbie", year: 2023, rating: "88%", platform: "HBO Max", runtime_hu: "1 óra 54 perc", runtime_en: "1h 54m", desc_hu: "Barbie és Ken elhagyja Barbielandet, hogy megismerje a valódi világot." }),
+        makeMovie({ id: "glass-onion", tagType: "new", title_hu: "Tőrbe ejtve – Az üveghagyma", title_en: "Glass Onion", year: 2022, rating: "92%", platform: "Netflix", runtime_hu: "2 óra 21 perc", runtime_en: "2h 21m", desc_hu: "Benoit Blanc egy techmilliárdos privát szigetén nyomoz." }),
+        makeMovie({ id: "palm-springs", tagType: "soon", title_hu: "Palm Springs", title_en: "Palm Springs", year: 2020, rating: "94%", platform: "Paramount+", runtime_hu: "1 óra 30 perc", runtime_en: "1h 30m", desc_hu: "Két esküvői vendég ugyanabban a napban ragad." }),
+        makeMovie({ id: "game-night", tagType: "soon", title_hu: "Éjszakai játék", title_en: "Game Night", year: 2018, rating: "85%", platform: "HBO Max", runtime_hu: "1 óra 40 perc", runtime_en: "1h 40m", desc_hu: "Egy baráti társasjáték-est váratlanul valódi bűnüggyé fajul." }),
+        makeMovie({ id: "the-menu", tagType: "soon", title_hu: "A menü", title_en: "The Menu", year: 2022, rating: "88%", platform: "Disney+", runtime_hu: "1 óra 47 perc", runtime_en: "1h 47m", rated_hu: "16+", rated_en: "16", desc_hu: "Exkluzív vacsora egy távoli szigeten, ahol semmi sem az, aminek látszik." }),
+        makeMovie({ id: "shrinking", tagType: "soon", title_hu: "Direkt terápia", title_en: "Shrinking", year: 2023, rating: "91%", platform: "Apple TV+", runtime_hu: "34 perc", runtime_en: "34m", desc_hu: "Egy gyászoló pszichológus radikálisan őszinte módszerekhez nyúl." }),
+        makeMovie({ id: "superbad", tagType: "soon", title_hu: "Superbad", title_en: "Superbad", year: 2007, rating: "88%", platform: "Netflix", runtime_hu: "1 óra 53 perc", runtime_en: "1h 53m", rated_hu: "16+", rated_en: "16", desc_hu: "Két végzős barát utolsó közös bulija az érettségi előtt." }),
+        makeMovie({ id: "only-murders", tagType: "soon", title_hu: "Gyilkos a házban", title_en: "Only Murders in the Building", year: 2021, rating: "97%", platform: "Disney+", runtime_hu: "35 perc", runtime_en: "35m", desc_hu: "Három szomszéd bűnügyi podcastot indít egy gyanús haláleset után." })
+      ],
+      horror: [
+        makeMovie({ id: "hereditary", tagType: "new", title_hu: "Örökség", title_en: "Hereditary", year: 2018, rating: "90%", platform: "Apple TV+", runtime_hu: "2 óra 07 perc", runtime_en: "2h 07m", rated_hu: "18+", rated_en: "18", desc_hu: "A nagymama halála után baljós családi titkok törnek felszínre." }),
+        makeMovie({ id: "get-out", tagType: "new", title_hu: "Tűnj el!", title_en: "Get Out", year: 2017, rating: "98%", platform: "Paramount+", runtime_hu: "1 óra 44 perc", runtime_en: "1h 44m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy fiatal férfi hétvégére utazik barátnője szüleihez, és rémálomba csöppen." }),
+        makeMovie({ id: "alien-romulus", tagType: "new", title_hu: "Alien: Romulus", title_en: "Alien: Romulus", year: 2024, rating: "80%", platform: "Disney+", runtime_hu: "1 óra 59 perc", runtime_en: "1h 59m", rated_hu: "18+", rated_en: "18", desc_hu: "Fiatal űrkutatók egy elhagyatott űrállomáson szembesülnek a legrettegettebb ragadozóval." }),
+        makeMovie({ id: "a-quiet-place", tagType: "new", title_hu: "Hang nélkül", title_en: "A Quiet Place", year: 2018, rating: "96%", platform: "Paramount+", runtime_hu: "1 óra 30 perc", runtime_en: "1h 30m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy családnak teljes csendben kell túlélnie a hangra vadászó lények világában." }),
+        makeMovie({ id: "talk-to-me", tagType: "soon", title_hu: "Beszélj hozzám!", title_en: "Talk to Me", year: 2022, rating: "94%", platform: "Netflix", runtime_hu: "1 óra 35 perc", runtime_en: "1h 35m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy bebalzsamozott kéz segítségével megidézhető szellemekkel játszanak a fiatalok." }),
+        makeMovie({ id: "the-shining", tagType: "soon", title_hu: "Ragyogás", title_en: "The Shining", year: 1980, rating: "84%", platform: "HBO Max", runtime_hu: "2 óra 26 perc", runtime_en: "2h 26m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy elszigetelt hegyi szálloda téli gondnoka fokozatosan elveszíti józan eszét." }),
+        makeMovie({ id: "midsommar", tagType: "soon", title_hu: "Fehér éjszakák", title_en: "Midsommar", year: 2019, rating: "83%", platform: "Apple TV+", runtime_hu: "2 óra 27 perc", runtime_en: "2h 27m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy svéd nyári napfordulós fesztivál nappali fényben válik lidércnyomássá." }),
+        makeMovie({ id: "nosferatu-2024", tagType: "soon", title_hu: "Nosferatu", title_en: "Nosferatu", year: 2024, rating: "85%", platform: "HBO Max", runtime_hu: "2 óra 12 perc", runtime_en: "2h 12m", rated_hu: "18+", rated_en: "18", desc_hu: "Gótikus rémtörténet egy kísérteties vámpírról és megszállottságáról." }),
+        makeMovie({ id: "sinners", tagType: "soon", title_hu: "Bűnösök", title_en: "Sinners", year: 2025, rating: "97%", platform: "HBO Max", runtime_hu: "2 óra 17 perc", runtime_en: "2h 17m", rated_hu: "18+", rated_en: "18", desc_hu: "Ikertestvérek hazatérnek, hogy új életet kezdjenek, de sötét erőkkel találkoznak." }),
+        makeMovie({ id: "the-witch", tagType: "soon", title_hu: "A boszorkány", title_en: "The Witch", year: 2015, rating: "90%", platform: "Apple TV+", runtime_hu: "1 óra 32 perc", runtime_en: "1h 32m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy puritán család az erdő szélén küzd a gyanakvással és a természetfelettivel." })
+      ],
+      family: [
+        makeMovie({ id: "inside-out-2", tagType: "new", title_hu: "Agymanók 2.", title_en: "Inside Out 2", year: 2024, rating: "91%", platform: "Disney+", runtime_hu: "1 óra 36 perc", runtime_en: "1h 36m", rated_hu: "6+", rated_en: "PG", desc_hu: "Riley kamaszodásával új érzelmek érkeznek a központba." }),
+        makeMovie({ id: "spider-verse-2", tagType: "new", title_hu: "Pókember: A pókverzumon át", title_en: "Spider-Man: Across the Spider-Verse", year: 2023, rating: "95%", platform: "Netflix", runtime_hu: "2 óra 20 perc", runtime_en: "2h 20m", desc_hu: "Miles Morales multiverzumokon átívelő kalandba kezd." }),
+        makeMovie({ id: "coco", tagType: "new", title_hu: "Lelki ismeretek / Coco", title_en: "Coco", year: 2017, rating: "97%", platform: "Disney+", runtime_hu: "1 óra 45 perc", runtime_en: "1h 45m", desc_hu: "Miguel a Holtak Világába utazik, hogy felfedezze családja zenei múltját." }),
+        makeMovie({ id: "paddington-2", tagType: "new", title_hu: "Paddington 2.", title_en: "Paddington 2", year: 2017, rating: "99%", platform: "HBO Max", runtime_hu: "1 óra 44 perc", runtime_en: "1h 44m", desc_hu: "A kedves kis medve egy ellopott könyv nyomába ered Londonban." }),
+        makeMovie({ id: "wall-e", tagType: "soon", title_hu: "WALL·E", title_en: "WALL·E", year: 2008, rating: "95%", platform: "Disney+", runtime_hu: "1 óra 38 perc", runtime_en: "1h 38m", desc_hu: "Egy magányos robot útnak indul a csillagok között." }),
+        makeMovie({ id: "the-wild-robot", tagType: "soon", title_hu: "Vad robot", title_en: "The Wild Robot", year: 2024, rating: "97%", platform: "Paramount+", runtime_hu: "1 óra 42 perc", runtime_en: "1h 42m", desc_hu: "Egy hajótörött robot alkalmazkodik a vadonhoz, és örökbe fogad egy kisfiókát." }),
+        makeMovie({ id: "toy-story-3", tagType: "soon", title_hu: "Toy Story 3.", title_en: "Toy Story 3", year: 2010, rating: "98%", platform: "Disney+", runtime_hu: "1 óra 43 perc", runtime_en: "1h 43m", desc_hu: "Andy főiskolára megy, a játékok pedig új kalandba keverednek." }),
+        makeMovie({ id: "how-to-train-dragon", tagType: "soon", title_hu: "Így neveld a sárkányodat", title_en: "How to Train Your Dragon", year: 2010, rating: "99%", platform: "Paramount+", runtime_hu: "1 óra 38 perc", runtime_en: "1h 38m", desc_hu: "Egy fiatal viking összebarátkozik egy sebesült Éjfúriával." }),
+        makeMovie({ id: "spirited-away", tagType: "soon", title_hu: "Chihiro Szellemországban", title_en: "Spirited Away", year: 2001, rating: "96%", platform: "Netflix", runtime_hu: "2 óra 05 perc", runtime_en: "2h 05m", desc_hu: "Chihiro egy varázslatos fürdőházban próbálja megmenteni szüleit." }),
+        makeMovie({ id: "soul", tagType: "soon", title_hu: "Lelkiismeret / Lelki", title_en: "Soul", year: 2020, rating: "95%", platform: "Disney+", runtime_hu: "1 óra 40 perc", runtime_en: "1h 40m", desc_hu: "Egy zongoratanár lelke a nagy színpad előtt különös helyre kerül." })
+      ],
+      adult_animation: [
+        makeMovie({ id: "arcane", tagType: "new", title_hu: "Arcane", title_en: "Arcane", year: 2021, rating: "100%", platform: "Netflix", runtime_hu: "42 perc", runtime_en: "42m", rated_hu: "16+", rated_en: "16", desc_hu: "Piltover és Zaun testvérpárjai a technológia és a hatalom peremén sodródnak." }),
+        makeMovie({ id: "bojack-horseman", tagType: "new", title_hu: "BoJack Horseman", title_en: "BoJack Horseman", year: 2014, rating: "93%", platform: "Netflix", runtime_hu: "26 perc", runtime_en: "26m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy egykori sitcom-sztár ló keresi önmagát Hollywoodban." }),
+        makeMovie({ id: "love-death-robots", tagType: "new", title_hu: "A szerelem, a halál és a robotok", title_en: "Love, Death & Robots", year: 2019, rating: "88%", platform: "Netflix", runtime_hu: "17 perc", runtime_en: "17m", rated_hu: "18+", rated_en: "18", desc_hu: "Antológia-sorozat sci-fi, horror és fekete humor jegyében." }),
+        makeMovie({ id: "invincible", tagType: "new", title_hu: "Legyőzhetetlen", title_en: "Invincible", year: 2021, rating: "98%", platform: "Apple TV+", runtime_hu: "48 perc", runtime_en: "48m", rated_hu: "18+", rated_en: "18", desc_hu: "Mark Grayson szupererőre tesz szert, de apja titka mindent megváltoztat." }),
+        makeMovie({ id: "cyberpunk-edgerunners", tagType: "soon", title_hu: "Cyberpunk: Edgerunners", title_en: "Cyberpunk: Edgerunners", year: 2022, rating: "96%", platform: "Netflix", runtime_hu: "25 perc", runtime_en: "25m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy utcai fiú zsoldosként próbál túlélni Night Cityben." }),
+        makeMovie({ id: "pantheon", tagType: "soon", title_hu: "Pantheon", title_en: "Pantheon", year: 2022, rating: "98%", platform: "Apple TV+", runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "16+", rated_en: "16", desc_hu: "Feltöltött emberi tudatok formálják át a jövőt." }),
+        makeMovie({ id: "rick-and-morty", tagType: "soon", title_hu: "Rick és Morty", title_en: "Rick and Morty", year: 2013, rating: "91%", platform: "HBO Max", runtime_hu: "23 perc", runtime_en: "23m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy cinikus tudós és unokája abszurd dimenziókat jár be." }),
+        makeMovie({ id: "archer", tagType: "soon", title_hu: "Archer", title_en: "Archer", year: 2009, rating: "89%", platform: "Disney+", runtime_hu: "22 perc", runtime_en: "22m", rated_hu: "16+", rated_en: "16", desc_hu: "Kémparódia a világ legkevésbé megbízható ügynökével." }),
+        makeMovie({ id: "blue-eye-samurai", tagType: "soon", title_hu: "Kékszemű szamuráj", title_en: "Blue Eye Samurai", year: 2023, rating: "98%", platform: "Netflix", runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "18+", rated_en: "18", desc_hu: "Bosszúhadjárat az Edo-kori Japánban." }),
+        makeMovie({ id: "scavengers-reign", tagType: "soon", title_hu: "Dögkeselyűk uralma", title_en: "Scavengers Reign", year: 2023, rating: "100%", platform: "HBO Max", runtime_hu: "25 perc", runtime_en: "25m", rated_hu: "16+", rated_en: "16", desc_hu: "Hajótörött legénység küzd a túlélésért egy szürreális bolygón." })
+      ],
+      crime: [
+        makeMovie({ id: "se7en", tagType: "new", title_hu: "Hetedik", title_en: "Se7en", year: 1995, rating: "83%", platform: "HBO Max", runtime_hu: "2 óra 07 perc", runtime_en: "2h 07m", rated_hu: "18+", rated_en: "18", desc_hu: "Két nyomozó a hét főbűn mintájára elkövetett gyilkosságok után kutat." }),
+        makeMovie({ id: "zodiac", tagType: "new", title_hu: "Zodiákus", title_en: "Zodiac", year: 2007, rating: "90%", platform: "Paramount+", runtime_hu: "2 óra 37 perc", runtime_en: "2h 37m", rated_hu: "16+", rated_en: "16", desc_hu: "Évtizedes hajsza a San Franciscó-i sorozatgyilkos után." }),
+        makeMovie({ id: "heat", tagType: "new", title_hu: "Szemtől szemben", title_en: "Heat", year: 1995, rating: "88%", platform: "Disney+", runtime_hu: "2 óra 50 perc", runtime_en: "2h 50m", rated_hu: "16+", rated_en: "16", desc_hu: "Mestermesteri bankrabló és egy megszállott nyomozó macska-egér játéka." }),
+        makeMovie({ id: "knives-out", tagType: "new", title_hu: "Tőrbe ejtve", title_en: "Knives Out", year: 2019, rating: "97%", platform: "Netflix", runtime_hu: "2 óra 10 perc", runtime_en: "2h 10m", desc_hu: "Egy különc detektív bogozza ki a gazdag család rejtélyes ügyét." }),
+        makeMovie({ id: "prisoners", tagType: "soon", title_hu: "Fogságban", title_en: "Prisoners", year: 2013, rating: "81%", platform: "HBO Max", runtime_hu: "2 óra 33 perc", runtime_en: "2h 33m", rated_hu: "16+", rated_en: "16", desc_hu: "Egy kétségbeesett apa saját kezébe veszi a nyomozást eltűnt lánya után." }),
+        makeMovie({ id: "true-detective-s1", tagType: "soon", title_hu: "A törvény nevében", title_en: "True Detective", year: 2014, rating: "91%", platform: "HBO Max", runtime_hu: "58 perc", runtime_en: "58m", rated_hu: "18+", rated_en: "18", desc_hu: "Két nyomozó évtizedeken át üldöz egy rituális gyilkost Louisianában." }),
+        makeMovie({ id: "mindhunter", tagType: "soon", title_hu: "Mindhunter – Mit rejt a gyilkos agya", title_en: "Mindhunter", year: 2017, rating: "97%", platform: "Netflix", runtime_hu: "50 perc", runtime_en: "50m", rated_hu: "18+", rated_en: "18", desc_hu: "FBI-ügynökök profilozzák a börtönben ülő sorozatgyilkosokat." }),
+        makeMovie({ id: "sicario", tagType: "soon", title_hu: "Sicario – A bérgyilkos", title_en: "Sicario", year: 2015, rating: "92%", platform: "Apple TV+", runtime_hu: "2 óra 01 perc", runtime_en: "2h 01m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy FBI-ügynököt bevonnak a határ menti kartellháborúba." }),
+        makeMovie({ id: "no-country-for-old-men", tagType: "soon", title_hu: "Nem vénnek való vidék", title_en: "No Country for Old Men", year: 2007, rating: "93%", platform: "Paramount+", runtime_hu: "2 óra 02 perc", runtime_en: "2h 02m", rated_hu: "18+", rated_en: "18", desc_hu: "Egy táska pénz elindít egy megállíthatatlan hajszát a sivatagban." }),
+        makeMovie({ id: "slow-horses", tagType: "soon", title_hu: "Utolsó befutók", title_en: "Slow Horses", year: 2022, rating: "97%", platform: "Apple TV+", runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "16+", rated_en: "16", desc_hu: "Száműzött MI5-ügynökök keverednek bele egy összeesküvésbe." })
+      ]
     };
 
     const MOVIES = Object.entries(CATALOG_BY_CATEGORY).flatMap(([category, items]) =>
@@ -479,21 +590,7 @@
     let savedScrollY = 0;
     let synopsisExpanded = false;
 
-    const activeHero = MOVIES[0] || {
-      id: "top-gun-maverick",
-      category: "action",
-      title_hu: "Top Gun: Maverick",
-      title_en: "Top Gun: Maverick",
-      img_mobile: "https://m.media-amazon.com/images/S/pv-target-images/710bf19dcb07ae62d3c2b164961d814fa70e729a755888e1eb3ab6216d389bd8.jpg",
-      img_desktop: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
-      yt_hu: "giXco2jaZ_4",
-      yt_en: "giXco2jaZ_4",
-      year: 2022,
-      rating: "96%",
-      platform: "Paramount+",
-      desc_hu: "",
-      desc_en: ""
-    };
+    const activeHero = MOVIES[0];
 
     const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
     const getPoster = (m) => isMobileViewport() ? (m.img_mobile || m.img_desktop) : (m.img_desktop || m.img_mobile);
@@ -516,14 +613,14 @@
       const bar = document.getElementById("loaderBar");
       const pct = document.getElementById("loaderPct");
       const start = performance.now();
-      const duration = 1200;
+      const duration = 1100;
       function tick(now) {
         const r = Math.min(1, (now - start) / duration);
         const val = Math.round((1 - Math.pow(1 - r, 3)) * 100);
         bar.style.width = val + "%";
         pct.textContent = val + "%";
         if (r < 1) requestAnimationFrame(tick);
-        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 150);
+        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 140);
       }
       requestAnimationFrame(tick);
     })();
