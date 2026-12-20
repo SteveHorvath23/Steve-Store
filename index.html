@@ -97,21 +97,35 @@
     .mobile-menu-inner button.active { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.28); }
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
-    /* ==================== HERO ==================== */
-    .hero { position: relative; min-height: 86svh; display: flex; align-items: flex-end; padding: 124px 0 64px; overflow: hidden; }
+    /* ==================== HERO (KISEBB, VIDEÓBARÁTABB) ==================== */
+    .hero { position: relative; min-height: 82svh; display: flex; align-items: flex-end; padding: 110px 0 42px; overflow: hidden; }
     .hero-video-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .hero-video-wrap iframe { position: absolute; top: 50%; left: 50%; width: max(120vw, 213.33vh); height: max(120vh, 67.5vw); transform: translate(-50%, -50%); border: 0; pointer-events: none; }
-    .hero-lock-shield { position: absolute; inset: 0; z-index: 1; pointer-events: auto; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.65) 38%, rgba(0,0,0,0.16) 75%, rgba(0,0,0,0.48) 100%), linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.22) 60%, transparent 100%); }
+    .hero-lock-shield {
+      position: absolute; inset: 0; z-index: 1; pointer-events: auto;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.24) 36%, transparent 72%),
+        linear-gradient(to right, rgba(0,0,0,0.42) 0%, transparent 55%);
+    }
     .hero-inner { position: relative; z-index: 2; width: min(1320px, 92vw); margin: 0 auto; }
-    .hero-glass-panel { max-width: 640px; padding: clamp(22px, 4vw, 36px); border-radius: var(--radius-lg); background: rgba(18,18,24,0.48); backdrop-filter: saturate(190%) blur(24px); -webkit-backdrop-filter: saturate(190%) blur(24px); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass); }
-    .hero-meta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.74rem; font-weight: 600; margin-bottom: 10px; }
-    .chip { padding: 3px 9px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.24); }
-    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; margin: 0 0 12px; }
-    .hero-desc { color: rgba(245,245,247,0.86); margin: 0 0 22px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-primary, .btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: var(--radius-pill); font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .hero-glass-panel {
+      max-width: 470px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(16, 16, 22, 0.34);
+      backdrop-filter: saturate(170%) blur(14px);
+      -webkit-backdrop-filter: saturate(170%) blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    .hero-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.68rem; font-weight: 600; margin-bottom: 7px; }
+    .chip { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); }
+    .hero h1 { font-size: clamp(1.55rem, 3.2vw, 2.35rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; margin: 0 0 8px; }
+    .hero-desc { color: rgba(245,245,247,0.84); font-size: 0.84rem; line-height: 1.42; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary, .btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
     .btn-primary { background: #fff; color: #000; }
-    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.26); backdrop-filter: blur(18px); }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.24); backdrop-filter: blur(14px); }
 
     /* ==================== KATALÓGUS ==================== */
     .catalog { width: min(1320px, 92vw); margin: 0 auto; padding: 26px 0 96px; display: grid; gap: 44px; }
@@ -138,7 +152,7 @@
     .detail-page.open { display: block; }
     .detail-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-start; padding: 16px 18px; pointer-events: none; }
     .icon-glass-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(28, 28, 36, 0.68); backdrop-filter: saturate(200%) blur(24px); -webkit-backdrop-filter: saturate(200%) blur(24px); color: #fff; font-size: 1.45rem; line-height: 1; display: grid; place-items: center; cursor: pointer; }
-    .detail-hero { position: relative; margin-top: -76px; min-height: 74svh; display: flex; align-items: flex-end; overflow: hidden; }
+    .detail-hero { position: relative; margin-top: -76px; min-height: 76svh; display: flex; align-items: flex-end; overflow: hidden; }
     .detail-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .detail-hero-vignette { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.24) 62%, rgba(0,0,0,0.45) 100%), linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 25%); }
     .detail-hero-content { position: relative; z-index: 2; width: min(760px, 92vw); margin: 0 auto; padding: 120px 0 22px; text-align: center; }
@@ -175,6 +189,27 @@
       .desktop-nav, .search-box { display: none; }
       .menu-toggle { display: flex; }
       .row-track { grid-auto-columns: 56%; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { min-height: 76svh; padding: 92px 0 24px; }
+      .hero-glass-panel { max-width: 340px; padding: 14px 16px; border-radius: 18px; }
+      .hero h1 { font-size: 1.38rem; }
+      .hero-desc { font-size: 0.78rem; -webkit-line-clamp: 2; margin-bottom: 10px; }
+      .btn-primary, .btn-glass { padding: 8px 13px; font-size: 0.76rem; }
+
+      .detail-hero { min-height: 92svh; }
+      .detail-hero-vignette {
+        background:
+          linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 42%, rgba(0,0,0,0.14) 76%, rgba(0,0,0,0.32) 100%),
+          linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, transparent 22%);
+      }
+      .detail-hero-content { padding: 46svh 0 24px; }
+      .detail-logo-title { font-size: clamp(2rem, 8.2vw, 2.85rem); margin-bottom: 8px; }
+      .detail-subtitle-line { margin-bottom: 14px; font-size: 0.88rem; }
+      .detail-play-btn { height: 48px; font-size: 0.96rem; }
+      .detail-plus-btn { width: 48px; height: 48px; }
+      .detail-synopsis-wrap { font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -361,10 +396,6 @@
   </footer>
 
   <script>
-    /* ==================== KÉZI KATALÓGUS KATEGÓRIÁNKÉNT ====================
-       Kizárólag az itt felsorolt címek jelennek meg az adott kategóriában.
-       tagType: "new" (Újdonságok) | "soon" (Hamarosan) | "catalog"
-    */
     const CATALOG_BY_CATEGORY = {
       action: [
         {
