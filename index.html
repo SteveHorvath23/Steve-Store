@@ -539,33 +539,99 @@
       { name: "Paramount+", url: "https://www.paramountplus.com/" }
     ];
 
+    /* ==================== KÜLÖN MOBIL & PC BORÍTÓKÉPEK (ITT SZERKESZD!) ====================
+       Minden film/sorozat külön kaphat:
+       - img_mobile : telefonos nézet borítóképe
+       - img_desktop: PC / széles nézet borítóképe
+       - yt_hu      : magyar előzetes YouTube ID
+       - yt_en      : angol előzetes YouTube ID
+    */
     const MEDIA_OVERRIDES = {
-      "batman": { img_mobile: "", img_desktop: "", yt_hu: "mqqft2x_Aa4", yt_en: "mqqft2x_Aa4" }
+      "batman": {
+        img_mobile: "https://cdgalaxis.hu/termekkepek/nagy/dig/dig-batman-the-telltale-series.jpg",
+        img_desktop: "https://cs4.pikabu.ru/post_img/big/2016/08/22/10/1471883329179746003.png",
+        yt_hu: "mqqft2x_Aa4",
+        yt_en: "mqqft2x_Aa4"
+      },
+      "oppenheimer": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "uYPbbksJxIg",
+        yt_en: "uYPbbksJxIg"
+      },
+      "bear": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "y-cqqAJIXhs",
+        yt_en: "y-cqqAJIXhs"
+      },
+      "dune-2": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "Way9Dexny3w",
+        yt_en: "Way9Dexny3w"
+      },
+      "foundation": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "X4QYV5GTz7c",
+        yt_en: "X4QYV5GTz7c"
+      },
+      "ted-lasso": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "3u7EIiohs6U",
+        yt_en: "3u7EIiohs6U"
+      },
+      "top-gun-maverick": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "giXco2jaZ_4",
+        yt_en: "giXco2jaZ_4"
+      },
+      "stranger-things": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "yQEondeGvKo",
+        yt_en: "yQEondeGvKo"
+      },
+      "inside-out-2": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "LEjhY15eCx0",
+        yt_en: "LEjhY15eCx0"
+      },
+      "loki": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "nW948Va-l10",
+        yt_en: "nW948Va-l10"
+      }
     };
 
     const SEEDS = {
       drama: [
-        { hu: "Oppenheimer", en: "Oppenheimer", yt_hu: "uYPbbksJxIg", yt_en: "uYPbbksJxIg", year: 2023, runtime_hu: "3 óra 00 perc", runtime_en: "3h 00m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
-        { hu: "A mackó", en: "The Bear", yt_hu: "y-cqqAJIXhs", yt_en: "y-cqqAJIXhs", year: 2025, runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "oppenheimer", hu: "Oppenheimer", en: "Oppenheimer", yt_hu: "uYPbbksJxIg", yt_en: "uYPbbksJxIg", year: 2023, runtime_hu: "3 óra 00 perc", runtime_en: "3h 00m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
+        { key: "bear", hu: "A mackó", en: "The Bear", yt_hu: "y-cqqAJIXhs", yt_en: "y-cqqAJIXhs", year: 2025, runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       scifi_fantasy: [
-        { hu: "Dűne: Második rész", en: "Dune: Part Two", yt_hu: "Way9Dexny3w", yt_en: "Way9Dexny3w", year: 2024, runtime_hu: "2 óra 46 perc", runtime_en: "2h 46m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
-        { hu: "Alapítvány", en: "Foundation", yt_hu: "X4QYV5GTz7c", yt_en: "X4QYV5GTz7c", year: 2025, runtime_hu: "55 perc", runtime_en: "55m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "dune-2", hu: "Dűne: Második rész", en: "Dune: Part Two", yt_hu: "Way9Dexny3w", yt_en: "Way9Dexny3w", year: 2024, runtime_hu: "2 óra 46 perc", runtime_en: "2h 46m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
+        { key: "foundation", hu: "Alapítvány", en: "Foundation", yt_hu: "X4QYV5GTz7c", yt_en: "X4QYV5GTz7c", year: 2025, runtime_hu: "55 perc", runtime_en: "55m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       comedy: [
-        { hu: "Ted Lasso", en: "Ted Lasso", yt_hu: "3u7EIiohs6U", yt_en: "3u7EIiohs6U", year: 2023, runtime_hu: "35 perc", runtime_en: "35m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "ted-lasso", hu: "Ted Lasso", en: "Ted Lasso", yt_hu: "3u7EIiohs6U", yt_en: "3u7EIiohs6U", year: 2023, runtime_hu: "35 perc", runtime_en: "35m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       action: [
-        { hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", year: 2022, runtime_hu: "2 óra 11 perc", runtime_en: "2h 11m", rated_hu: "12+", rated_en: "12", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "top-gun-maverick", hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", year: 2022, runtime_hu: "2 óra 11 perc", runtime_en: "2h 11m", rated_hu: "12+", rated_en: "12", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       horror: [
-        { hu: "Stranger Things", en: "Stranger Things", yt_hu: "yQEondeGvKo", yt_en: "yQEondeGvKo", year: 2025, runtime_hu: "1 óra 15 perc", runtime_en: "1h 15m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "stranger-things", hu: "Stranger Things", en: "Stranger Things", yt_hu: "yQEondeGvKo", yt_en: "yQEondeGvKo", year: 2025, runtime_hu: "1 óra 15 perc", runtime_en: "1h 15m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       family: [
-        { hu: "Agymanók 2.", en: "Inside Out 2", yt_hu: "LEjhY15eCx0", yt_en: "LEjhY15eCx0", year: 2024, runtime_hu: "1 óra 36 perc", runtime_en: "1h 36m", rated_hu: "6+", rated_en: "6", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "inside-out-2", hu: "Agymanók 2.", en: "Inside Out 2", yt_hu: "LEjhY15eCx0", yt_en: "LEjhY15eCx0", year: 2024, runtime_hu: "1 óra 36 perc", runtime_en: "1h 36m", rated_hu: "6+", rated_en: "6", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       adult_animation: [
-        { hu: "Loki", en: "Loki", yt_hu: "nW948Va-l10", yt_en: "nW948Va-l10", year: 2023, runtime_hu: "48 perc", runtime_en: "48m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
+        { key: "loki", hu: "Loki", en: "Loki", yt_hu: "nW948Va-l10", yt_en: "nW948Va-l10", year: 2023, runtime_hu: "48 perc", runtime_en: "48m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
       ],
       crime: [
         { key: "batman", hu: "Batman", en: "The Batman", yt_hu: "mqqft2x_Aa4", yt_en: "mqqft2x_Aa4", year: 2022, runtime_hu: "2 óra 56 perc", runtime_en: "2h 56m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
@@ -622,8 +688,8 @@
           yt_en: ov.yt_en || s.yt_en,
           desc_hu: `Rövid ismertető: ${titleHu} a(z) ${plat.name} kínálatában. Magyar szinkronnal és felirattal elérhető.`,
           desc_en: `Overview: ${titleEn} on ${plat.name}. Original audio and subtitle tracks available.`,
-          img_mobile: ov.img_mobile || makePosterDataUri(titleHu, plat.name),
-          img_desktop: ov.img_desktop || makePosterDataUri(titleHu, plat.name)
+          img_mobile: (ov.img_mobile && ov.img_mobile.trim()) || makePosterDataUri(titleHu, plat.name),
+          img_desktop: (ov.img_desktop && ov.img_desktop.trim()) || makePosterDataUri(titleHu, plat.name)
         };
       });
     }
