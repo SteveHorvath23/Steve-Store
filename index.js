@@ -1,19 +1,33 @@
-const KATEGORIAK = {
-  noi: ["Női kabát", "Női nadrág"],
-  ferfi: ["Férfi blézer", "Férfi pulóver"]
-};
+const WEDDING_DATE = new Date("2027-08-21T16:30:00+02:00").getTime();
 
-function mutatKategoriat(kategoria) {
-  const lista = document.getElementById("kategoria-lista");
-  const gombok = document.querySelectorAll(".steve-kategoriak button");
-  if (!lista || !KATEGORIAK[kategoria]) return;
+function updateCountdown() {
+  const el = document.getElementById("countdown");
+  if (!el) return;
 
-  gombok.forEach((b) => b.classList.toggle("aktiv", b.dataset.kategoria === kategoria));
-  lista.innerHTML = KATEGORIAK[kategoria].map((nev) => `<p>${nev}</p>`).join("");
+  const diff = Math.max(0, WEDDING_DATE - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  el.innerHTML = `
+    <div class="countdown-box"><strong>${days}</strong><span>nap</span></div>
+    <div class="countdown-box"><strong>${hours}</strong><span>óra</span></div>
+    <div class="countdown-box"><strong>${minutes}</strong><span>perc</span></div>
+  `;
 }
 
-document.querySelectorAll(".steve-kategoriak button").forEach((b) => {
-  b.addEventListener("click", () => mutatKategoriat(b.dataset.kategoria));
-});
+updateCountdown();
+setInterval(updateCountdown, 60000);
 
-mutatKategoriat("noi");
+const form = document.getElementById("rsvp-form");
+const statusEl = document.getElementById("rsvp-status");
+
+if (form && statusEl) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    statusEl.textContent = `Köszönjük, ${name}! Visszajelzésedet rögzítettük.`;
+    form.reset();
+  });
+}
