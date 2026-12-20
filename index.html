@@ -15,7 +15,6 @@
       --ink: #f5f5f7;
       --muted: #9a9aa6;
       --accent: #e50914;
-      --accent-hover: #ff1f2b;
       --glass: rgba(7, 7, 9, 0.72);
       --border: rgba(255, 255, 255, 0.09);
       --radius-sm: 10px;
@@ -41,8 +40,72 @@
       overflow-x: hidden;
     }
 
+    body.loading {
+      overflow: hidden;
+    }
+
     button, input {
       font-family: inherit;
+    }
+
+    /* ==================== BETÖLTŐKÉPERNYŐ ==================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #14141d 0%, #060608 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-brand {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+      animation: pulseBrand 1.6s ease-in-out infinite;
+    }
+
+    .loader-brand span {
+      color: var(--accent);
+    }
+
+    .loader-bar-wrap {
+      width: min(220px, 60vw);
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e50914, #ffffff);
+      transition: width 0.25s ease;
+    }
+
+    .loader-text {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes pulseBrand {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(0.98); }
     }
 
     /* ==================== FEJLÉC ==================== */
@@ -117,12 +180,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
     }
 
     .search-box input {
@@ -246,21 +303,21 @@
       overflow: hidden;
     }
 
-    .hero-video {
+    .hero-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.72;
+      opacity: 0.65;
     }
 
     .hero-gradient {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to top, var(--bg) 0%, rgba(7, 7, 9, 0.65) 36%, rgba(7, 7, 9, 0.15) 75%, rgba(7, 7, 9, 0.6) 100%),
-        linear-gradient(to right, rgba(7, 7, 9, 0.88) 0%, rgba(7, 7, 9, 0.35) 55%, rgba(7, 7, 9, 0) 100%);
+        linear-gradient(to top, var(--bg) 0%, rgba(7, 7, 9, 0.68) 38%, rgba(7, 7, 9, 0.18) 75%, rgba(7, 7, 9, 0.62) 100%),
+        linear-gradient(to right, rgba(7, 7, 9, 0.9) 0%, rgba(7, 7, 9, 0.35) 55%, rgba(7, 7, 9, 0) 100%);
     }
 
     .hero-content {
@@ -300,7 +357,7 @@
 
     .hero-desc {
       max-width: 560px;
-      color: rgba(245, 245, 247, 0.82);
+      color: rgba(245, 245, 247, 0.84);
       font-size: clamp(0.98rem, 1.8vw, 1.12rem);
       margin: 0 0 26px;
     }
@@ -312,17 +369,18 @@
       flex-wrap: wrap;
     }
 
-    .btn-play, .btn-list {
+    .btn-play, .btn-list, .btn-watch {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
+      padding: 13px 24px;
       border-radius: var(--radius-sm);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       border: 0;
+      text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -333,6 +391,16 @@
 
     .btn-play:hover {
       background: rgba(255, 255, 255, 0.88);
+      transform: scale(1.02);
+    }
+
+    .btn-watch {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-watch:hover {
+      background: #ff1f2b;
       transform: scale(1.02);
     }
 
@@ -415,6 +483,20 @@
       display: block;
     }
 
+    .movie-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(7, 7, 9, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
     .movie-info {
       padding: 12px 14px 14px;
     }
@@ -448,7 +530,7 @@
       padding: 16px 0;
     }
 
-    /* ==================== VIDEÓLEJÁTSZÓ MODÁL ==================== */
+    /* ==================== ELŐZETES MODÁL (YOUTUBE) ==================== */
     .modal {
       position: fixed;
       inset: 0;
@@ -457,7 +539,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -467,7 +549,7 @@
     }
 
     .modal-card {
-      width: min(880px, 96vw);
+      width: min(900px, 96vw);
       max-height: 92vh;
       overflow-y: auto;
       border-radius: var(--radius-lg);
@@ -479,24 +561,32 @@
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 5;
       width: 38px;
       height: 38px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(7, 7, 9, 0.78);
+      background: rgba(7, 7, 9, 0.84);
       color: #fff;
       font-size: 1.35rem;
       cursor: pointer;
     }
 
-    .modal-video {
+    .video-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
-      display: block;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .modal-body {
@@ -526,7 +616,13 @@
     .modal-desc {
       color: rgba(245, 245, 247, 0.86);
       font-size: 0.98rem;
-      margin: 0 0 20px;
+      margin: 0 0 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     /* ==================== LÁBLÉC ==================== */
@@ -589,7 +685,6 @@
       gap: 10px;
     }
 
-    /* ==================== MOBIL ==================== */
     @media (max-width: 900px) {
       .desktop-nav, .search-box {
         display: none;
@@ -609,8 +704,18 @@
     }
   </style>
 </head>
-<body>
+<body class="loading">
 
+  <!-- BETÖLTŐKÉPERNYŐ -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="loader-brand">STEVE<span>+</span></div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+    <div class="loader-text" id="loaderText">Betöltés...</div>
+  </div>
+
+  <!-- FEJLÉC -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <div class="nav-left">
@@ -618,7 +723,7 @@
         <nav class="desktop-nav">
           <a href="#top" class="active" data-i18n="nav_home">Kezdőlap</a>
           <a href="#trending" data-i18n="nav_movies">Filmek</a>
-          <a href="#scifi" data-i18n="nav_series">Sorozatok</a>
+          <a href="#series" data-i18n="nav_series">Sorozatok</a>
           <a href="#mylist" data-i18n="nav_list">Saját listám</a>
         </nav>
       </div>
@@ -641,39 +746,38 @@
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <a href="#top" class="mobile-link" data-i18n="nav_home">Kezdőlap</a>
       <a href="#trending" class="mobile-link" data-i18n="nav_movies">Filmek</a>
-      <a href="#scifi" class="mobile-link" data-i18n="nav_series">Sorozatok</a>
+      <a href="#series" class="mobile-link" data-i18n="nav_series">Sorozatok</a>
       <a href="#mylist" class="mobile-link" data-i18n="nav_list">Saját listám</a>
       <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés filmek között...">
     </div>
   </header>
 
   <main id="top">
-    <!-- KIEMELT FILM (HERO) -->
+    <!-- KIEMELT FILM -->
     <section class="hero">
-      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80">
-        <source src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4" type="video/mp4">
-      </video>
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1800&q=85" alt="Dune: Part Two">
       <div class="hero-gradient"></div>
 
       <div class="hero-content">
         <div class="hero-meta">
-          <span data-i18n="hero_tag">STEVE+ EREDETI</span>
+          <span data-i18n="hero_tag">KIEMELT ELŐZETES</span>
           <span class="badge-4k">4K HDR</span>
-          <span>2026</span>
-          <span>2ó 14p</span>
+          <span>2024</span>
+          <span>2ó 46p</span>
         </div>
-        <h1>A Horizont Túloldalán</h1>
+        <h1>Dűne: Második rész</h1>
         <p class="hero-desc" data-i18n="hero_desc">
-          Amikor egy mélyűri kutatóhajó elveszíti a kapcsolatot a Földdel, a legénységnek egy ismeretlen bolygón kell megküzdenie a túlélésért és az emberiség jövőjéért.
+          Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn-play" id="heroPlayBtn">▶ <span data-i18n="btn_play">Lejátszás</span></button>
+          <button type="button" class="btn-play" id="heroPlayBtn">▶ <span data-i18n="btn_trailer">Előzetes lejátszása</span></button>
+          <a class="btn-watch" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_apple">Megtekintés: Apple TV</a>
           <button type="button" class="btn-list" id="heroListBtn">+ <span data-i18n="btn_add">Listámra teszem</span></button>
         </div>
       </div>
     </section>
 
-    <!-- FILMKATALÓGUS -->
+    <!-- KATALÓGUS -->
     <div class="catalog">
       <section class="row-section" id="searchResultsSection" style="display:none;">
         <div class="row-header">
@@ -691,23 +795,16 @@
 
       <section class="row-section" id="trending">
         <div class="row-header">
-          <h2 data-i18n="row_trending">Most felkapott</h2>
+          <h2 data-i18n="row_trending">Most felkapott előzetesek</h2>
         </div>
         <div class="row-track" id="trendingRow"></div>
       </section>
 
-      <section class="row-section" id="scifi">
+      <section class="row-section" id="series">
         <div class="row-header">
-          <h2 data-i18n="row_scifi">Sci-Fi &amp; Akció</h2>
+          <h2 data-i18n="row_series">Sorozatok &amp; Sci-Fi</h2>
         </div>
-        <div class="row-track" id="scifiRow"></div>
-      </section>
-
-      <section class="row-section" id="drama">
-        <div class="row-header">
-          <h2 data-i18n="row_drama">Dráma &amp; Thriller</h2>
-        </div>
-        <div class="row-track" id="dramaRow"></div>
+        <div class="row-track" id="seriesRow"></div>
       </section>
     </div>
   </main>
@@ -718,13 +815,12 @@
       <div class="footer-grid">
         <div>
           <a href="#top" class="brand">STEVE<span>+</span></a>
-          <p data-i18n="foot_desc">Modern streaming felület látványterv — filmek és sorozatok bárhol, bármikor.</p>
+          <p data-i18n="foot_desc">Modern streaming felület előzetesekkel és közvetlen átirányítással a hivatalos platformokra.</p>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot_browse">Böngészés</h4>
-          <a href="#trending" data-i18n="row_trending">Most felkapott</a>
-          <a href="#scifi" data-i18n="row_scifi">Sci-Fi &amp; Akció</a>
-          <a href="#drama" data-i18n="row_drama">Dráma &amp; Thriller</a>
+          <a href="#trending" data-i18n="row_trending">Most felkapott előzetesek</a>
+          <a href="#series" data-i18n="row_series">Sorozatok &amp; Sci-Fi</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot_info">Információ</h4>
@@ -739,20 +835,25 @@
     </div>
   </footer>
 
-  <!-- VIDEÓLEJÁTSZÓ MODÁL -->
+  <!-- ELŐZETES MODÁL -->
   <div class="modal" id="playerModal" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <video id="modalVideo" class="modal-video" controls playsinline></video>
+      <div class="video-wrap">
+        <iframe id="modalFrame" src="" title="Movie Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
       <div class="modal-body">
         <div class="modal-top">
           <div>
             <h3 id="modalTitle"></h3>
             <div class="modal-meta" id="modalMeta"></div>
           </div>
-          <button type="button" class="btn-list" id="modalListBtn">+ <span data-i18n="btn_add">Listámra teszem</span></button>
         </div>
         <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <a id="modalWatchBtn" class="btn-watch" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="btn-list" id="modalListBtn"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -760,146 +861,156 @@
   <script>
     const MOVIES = [
       {
-        id: "horizont",
-        title_hu: "A Horizont Túloldalán",
-        title_en: "Beyond the Horizon",
-        category: "scifi",
-        trending: true,
-        year: 2026,
-        duration: "2ó 14p",
+        id: "dune-2",
+        title_hu: "Dűne: Második rész",
+        title_en: "Dune: Part Two",
+        category: "trending",
+        year: 2024,
+        duration: "2ó 46p",
         rating: "98%",
+        platform: "Apple TV",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "Way9Dexny3w",
         genre_hu: "Sci-Fi · Kaland",
         genre_en: "Sci-Fi · Adventure",
-        desc_hu: "Amikor egy mélyűri kutatóhajó elveszíti a kapcsolatot a Földdel, a legénységnek egy ismeretlen bolygón kell megküzdenie a túlélésért.",
-        desc_en: "When a deep-space vessel loses contact with Earth, the crew must survive on an uncharted world.",
-        img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4"
+        desc_hu: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
+        desc_en: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+        img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80"
       },
       {
-        id: "ejszakai-futam",
-        title_hu: "Éjszakai Futam",
-        title_en: "Midnight Run",
-        category: "scifi",
-        trending: true,
-        year: 2026,
-        duration: "1ó 52p",
+        id: "oppenheimer",
+        title_hu: "Oppenheimer",
+        title_en: "Oppenheimer",
+        category: "trending",
+        year: 2023,
+        duration: "3ó 00p",
+        rating: "96%",
+        platform: "Apple TV",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "uYPbbksJxIg",
+        genre_hu: "Dráma · Történelmi",
+        genre_en: "Drama · History",
+        desc_hu: "J. Robert Oppenheimer amerikai tudós története és szerepe az atombomba kifejlesztésében.",
+        desc_en: "The story of American scientist J. Robert Oppenheimer and his role in developing the atomic bomb.",
+        img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "deadpool-wolverine",
+        title_hu: "Deadpool & Rozsomák",
+        title_en: "Deadpool & Wolverine",
+        category: "trending",
+        year: 2024,
+        duration: "2ó 08p",
         rating: "94%",
-        genre_hu: "Akció · Thriller",
-        genre_en: "Action · Thriller",
-        desc_hu: "Egy volt pilóta utolsó éjszakai küldetést vállal Tokió neonfényes utcáin, hogy kiszabadítsa a testvérét.",
-        desc_en: "A former driver takes on one last nocturnal mission through neon-lit Tokyo to rescue his brother.",
-        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4"
+        platform: "Disney+",
+        watchUrl: "https://www.disneyplus.com/",
+        youtubeId: "73_1biulkYk",
+        genre_hu: "Akció · Vígjáték",
+        genre_en: "Action · Comedy",
+        desc_hu: "Deadpool összefog a vonakodó Rozsomákkal, hogy megmentsék saját univerzumukat.",
+        desc_en: "Deadpool teams up with a reluctant Wolverine to save their universe.",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"
       },
       {
-        id: "jeges-csend",
-        title_hu: "Jeges Csend",
-        title_en: "Arctic Silence",
-        category: "drama",
-        trending: true,
-        year: 2025,
-        duration: "2ó 04p",
-        rating: "91%",
-        genre_hu: "Dráma · Rejtély",
-        genre_en: "Drama · Mystery",
-        desc_hu: "Izland elszigetelt partvidékén egy eltűnt kutató naplója régi titkokat hoz a felszínre.",
-        desc_en: "Along Iceland's remote coast, a missing scientist's journal uncovers long-buried secrets.",
-        img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/2169880/2169880-hd_1920_1080_30fps.mp4"
-      },
-      {
-        id: "utolso-jel",
-        title_hu: "Az Utolsó Jel",
-        title_en: "The Last Signal",
-        category: "scifi",
-        trending: true,
-        year: 2026,
-        duration: "1ó 48p",
+        id: "stranger-things",
+        title_hu: "Stranger Things",
+        title_en: "Stranger Things",
+        category: "series",
+        year: 2022,
+        duration: "4 évad",
         rating: "95%",
-        genre_hu: "Sci-Fi",
-        genre_en: "Sci-Fi",
-        desc_hu: "Egy rádiócsillagász különös, ismétlődő üzenetet fog az űrből, amely megváltoztatja a történelem menetét.",
-        desc_en: "A radio astronomer detects a repeating message from deep space that reshapes human history.",
-        img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4"
+        platform: "Netflix",
+        watchUrl: "https://www.netflix.com/",
+        youtubeId: "yQEondeGvKo",
+        genre_hu: "Sci-Fi · Sorozat",
+        genre_en: "Sci-Fi · Series",
+        desc_hu: "Egy kisvárosban rejtélyes eltűnések, titkos kísérletek és természetfeletti erők borzolják a kedélyeket.",
+        desc_en: "A young boy's disappearance uncovers secret experiments and terrifying supernatural forces.",
+        img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80"
       },
       {
-        id: "arnyekok-varosa",
-        title_hu: "Árnyékok Városa",
-        title_en: "City of Shadows",
-        category: "drama",
-        trending: false,
+        id: "severance",
+        title_hu: "Különválás (Severance)",
+        title_en: "Severance",
+        category: "series",
         year: 2025,
-        duration: "2ó 10p",
-        rating: "92%",
-        genre_hu: "Thriller · Krimi",
-        genre_en: "Thriller · Crime",
-        desc_hu: "Egy nyugdíjazott nyomozó visszatér utolsó ügyéhez egy esős, éjszakai metropoliszban.",
-        desc_en: "A retired detective returns for one final case inside a rain-soaked metropolis.",
-        img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/2169880/2169880-hd_1920_1080_30fps.mp4"
+        duration: "2 évad",
+        rating: "97%",
+        platform: "Apple TV+",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "xEQP4VVuyrY",
+        genre_hu: "Thriller · Sorozat",
+        genre_en: "Thriller · Series",
+        desc_hu: "Egy cég alkalmazottainál műtéti úton választják szét a munkahelyi és a magánéleti emlékeiket.",
+        desc_en: "Employees undergo a surgical procedure dividing their work and personal memories.",
+        img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=80"
       },
       {
-        id: "nyari-alkony",
-        title_hu: "Nyári Alkony",
-        title_en: "Summer Dusk",
-        category: "drama",
-        trending: false,
-        year: 2026,
-        duration: "1ó 56p",
-        rating: "89%",
-        genre_hu: "Dráma",
-        genre_en: "Drama",
-        desc_hu: "Két testvér tíz év után először találkozik a családi tóparti házban, ahol minden emlékkel szembe kell nézniük.",
-        desc_en: "Two siblings reunite at their family lakehouse after ten years to confront shared memories.",
-        img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80",
-        video: "https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4"
+        id: "interstellar",
+        title_hu: "Csillagok között",
+        title_en: "Interstellar",
+        category: "series",
+        year: 2014,
+        duration: "2ó 49p",
+        rating: "96%",
+        platform: "Netflix",
+        watchUrl: "https://www.netflix.com/",
+        youtubeId: "zSWdZVtXT7E",
+        genre_hu: "Sci-Fi · Dráma",
+        genre_en: "Sci-Fi · Drama",
+        desc_hu: "Felfedezők egy csapata féregjáraton át utazik az űrben, hogy új otthont találjon az emberiségnek.",
+        desc_en: "A team of explorers travel through a wormhole in space to ensure humanity's survival.",
+        img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80"
       }
     ];
 
     const I18N = {
       hu: {
+        loading: "Betöltés...",
         nav_home: "Kezdőlap",
         nav_movies: "Filmek",
         nav_series: "Sorozatok",
         nav_list: "Saját listám",
         search_ph: "Keresés filmek között...",
-        hero_tag: "STEVE+ EREDETI",
-        hero_desc: "Amikor egy mélyűri kutatóhajó elveszíti a kapcsolatot a Földdel, a legénységnek egy ismeretlen bolygón kell megküzdenie a túlélésért és az emberiség jövőjéért.",
-        btn_play: "Lejátszás",
+        hero_tag: "KIEMELT ELŐZETES",
+        hero_desc: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
+        btn_trailer: "Előzetes lejátszása",
+        btn_open_apple: "Megtekintés: Apple TV",
+        btn_watch_on: "Megtekintés itt: {platform} ↗",
         btn_add: "Listámra teszem",
         btn_added: "A listámon van",
         row_search: "Keresési találatok",
         row_list: "Saját listám",
-        row_trending: "Most felkapott",
-        row_scifi: "Sci-Fi & Akció",
-        row_drama: "Dráma & Thriller",
+        row_trending: "Most felkapott előzetesek",
+        row_series: "Sorozatok & Sci-Fi",
         empty_list: "Még nem adtál hozzá filmet a saját listádhoz. Kattints egy filmre a mentéshez.",
         empty_search: "Nincs találat erre a keresésre.",
-        foot_desc: "Modern streaming felület látványterv — filmek és sorozatok bárhol, bármikor.",
+        foot_desc: "Modern streaming felület előzetesekkel és közvetlen átirányítással a hivatalos platformokra.",
         foot_browse: "Böngészés",
         foot_info: "Információ",
         foot_top: "Vissza a tetejére ↑"
       },
       en: {
+        loading: "Loading...",
         nav_home: "Home",
         nav_movies: "Movies",
         nav_series: "Series",
         nav_list: "My List",
         search_ph: "Search movies...",
-        hero_tag: "STEVE+ ORIGINAL",
-        hero_desc: "When a deep-space vessel loses contact with Earth, the crew must survive on an uncharted world to protect humanity's future.",
-        btn_play: "Play",
+        hero_tag: "FEATURED TRAILER",
+        hero_desc: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+        btn_trailer: "Play Trailer",
+        btn_open_apple: "Watch on Apple TV",
+        btn_watch_on: "Watch on {platform} ↗",
         btn_add: "Add to My List",
         btn_added: "In My List",
         row_search: "Search Results",
         row_list: "My List",
-        row_trending: "Trending Now",
-        row_scifi: "Sci-Fi & Action",
-        row_drama: "Drama & Thriller",
+        row_trending: "Trending Trailers",
+        row_series: "Series & Sci-Fi",
         empty_list: "Your list is empty. Open any movie to save it here.",
         empty_search: "No movies found for this search.",
-        foot_desc: "Modern streaming interface prototype — movies and series anywhere, anytime.",
+        foot_desc: "Modern streaming interface with real trailers and direct links to official platforms.",
         foot_browse: "Browse",
         foot_info: "Information",
         foot_top: "Back to top ↑"
@@ -907,14 +1018,44 @@
     };
 
     let currentLang = "hu";
-    let myList = ["horizont"];
+    let myList = ["dune-2"];
     let activeMovie = null;
 
+    // ==================== BETÖLTŐKÉPERNYŐ LOGIKA ====================
+    (function initPreloader() {
+      const preloader = document.getElementById("preloader");
+      const bar = document.getElementById("loaderBar");
+      let progress = 15;
+      bar.style.width = progress + "%";
+
+      const tick = setInterval(() => {
+        if (progress < 85) {
+          progress += Math.random() * 18;
+          bar.style.width = Math.min(85, progress) + "%";
+        }
+      }, 180);
+
+      const finish = () => {
+        clearInterval(tick);
+        bar.style.width = "100%";
+        setTimeout(() => {
+          preloader.classList.add("hidden");
+          document.body.classList.remove("loading");
+        }, 350);
+      };
+
+      window.addEventListener("load", finish);
+      // Biztonsági időkorlát, ha egy külső kép lassú lenne
+      setTimeout(finish, 2600);
+    })();
+
+    // ==================== KATALÓGUS ====================
     function cardHTML(movie) {
       const title = currentLang === "hu" ? movie.title_hu : movie.title_en;
       const genre = currentLang === "hu" ? movie.genre_hu : movie.genre_en;
       return `
         <article class="movie-card" data-id="${movie.id}">
+          <span class="movie-badge">${movie.platform}</span>
           <img src="${movie.img}" alt="${title}" loading="lazy">
           <div class="movie-info">
             <h3 class="movie-title">${title}</h3>
@@ -936,26 +1077,24 @@
     function renderRows() {
       const t = I18N[currentLang];
       const trendingRow = document.getElementById("trendingRow");
-      const scifiRow = document.getElementById("scifiRow");
-      const dramaRow = document.getElementById("dramaRow");
+      const seriesRow = document.getElementById("seriesRow");
       const mylistRow = document.getElementById("mylistRow");
 
-      trendingRow.innerHTML = MOVIES.filter((m) => m.trending).map(cardHTML).join("");
-      scifiRow.innerHTML = MOVIES.filter((m) => m.category === "scifi").map(cardHTML).join("");
-      dramaRow.innerHTML = MOVIES.filter((m) => m.category === "drama").map(cardHTML).join("");
+      trendingRow.innerHTML = MOVIES.filter((m) => m.category === "trending").map(cardHTML).join("");
+      seriesRow.innerHTML = MOVIES.filter((m) => m.category === "series").map(cardHTML).join("");
 
       const saved = MOVIES.filter((m) => myList.includes(m.id));
       mylistRow.innerHTML = saved.length
         ? saved.map(cardHTML).join("")
         : `<p class="empty-msg">${t.empty_list}</p>`;
 
-      [trendingRow, scifiRow, dramaRow, mylistRow].forEach(bindCards);
+      [trendingRow, seriesRow, mylistRow].forEach(bindCards);
       updateListButtons();
     }
 
     function updateListButtons() {
       const t = I18N[currentLang];
-      const heroInList = myList.includes("horizont");
+      const heroInList = myList.includes("dune-2");
       document.getElementById("heroListBtn").textContent = (heroInList ? "✓ " : "+ ") + (heroInList ? t.btn_added : t.btn_add);
 
       if (activeMovie) {
@@ -977,26 +1116,28 @@
       const movie = MOVIES.find((m) => m.id === movieId);
       if (!movie) return;
       activeMovie = movie;
+      const t = I18N[currentLang];
       const modal = document.getElementById("playerModal");
-      const video = document.getElementById("modalVideo");
+      const frame = document.getElementById("modalFrame");
 
       document.getElementById("modalTitle").textContent = currentLang === "hu" ? movie.title_hu : movie.title_en;
-      document.getElementById("modalMeta").textContent = `${movie.year} · ${movie.duration} · ${movie.rating}`;
+      document.getElementById("modalMeta").textContent = `${movie.year} · ${movie.duration} · ${movie.rating} · ${movie.platform}`;
       document.getElementById("modalDesc").textContent = currentLang === "hu" ? movie.desc_hu : movie.desc_en;
 
-      video.src = movie.video;
+      const watchBtn = document.getElementById("modalWatchBtn");
+      watchBtn.href = movie.watchUrl;
+      watchBtn.textContent = t.btn_watch_on.replace("{platform}", movie.platform);
+
+      frame.src = `https://www.youtube.com/embed/${movie.youtubeId}?autoplay=1&rel=0`;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       updateListButtons();
-      video.play().catch(() => {});
     }
 
     function closeModal() {
       const modal = document.getElementById("playerModal");
-      const video = document.getElementById("modalVideo");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
+      const frame = document.getElementById("modalFrame");
+      frame.src = "";
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     }
@@ -1013,7 +1154,8 @@
         m.title_hu.toLowerCase().includes(q) ||
         m.title_en.toLowerCase().includes(q) ||
         m.genre_hu.toLowerCase().includes(q) ||
-        m.genre_en.toLowerCase().includes(q)
+        m.genre_en.toLowerCase().includes(q) ||
+        m.platform.toLowerCase().includes(q)
       );
       section.style.display = "block";
       row.innerHTML = matches.length
@@ -1026,6 +1168,7 @@
       currentLang = lang;
       document.documentElement.lang = lang;
       const t = I18N[lang];
+      document.getElementById("loaderText").textContent = t.loading;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
       });
@@ -1038,13 +1181,12 @@
       renderRows();
     }
 
-    // Eseménykezelők
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal("horizont"));
-    document.getElementById("heroListBtn").addEventListener("click", () => toggleList("horizont"));
+    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal("dune-2"));
+    document.getElementById("heroListBtn").addEventListener("click", () => toggleList("dune-2"));
     document.getElementById("modalListBtn").addEventListener("click", () => {
       if (activeMovie) toggleList(activeMovie.id);
     });
