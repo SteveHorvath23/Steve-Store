@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-  <title>Eszter &amp; Dávid — 2027</title>
+  <title>Eszter &amp; Dávid — The Premiere 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-tinted: #f2eee8;
-      --ink: #171717;
-      --muted: #5f5b56;
-      --accent: #2c3531;
-      --accent-hover: #1f2623;
-      --border: rgba(23, 23, 23, 0.08);
-      --glass: rgba(250, 248, 245, 0.78);
+      --bg: #08080a;
+      --bg-soft: #101014;
+      --surface: #16161c;
+      --gold: #d6b274;
+      --gold-light: #f0d7a3;
+      --champagne: #efe5d5;
+      --ink: #f7f4ee;
+      --muted: #a6a095;
+      --border: rgba(214, 178, 116, 0.2);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --glass: rgba(8, 8, 10, 0.68);
       --radius-sm: 12px;
       --radius-md: 18px;
-      --radius-lg: 26px;
-      --shadow-soft: 0 18px 50px rgba(23, 23, 23, 0.05);
+      --radius-lg: 24px;
     }
 
     *, *::before, *::after {
@@ -42,28 +43,34 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .brand-monogram {
-      font-family: "Cormorant Garamond", Georgia, serif;
+    h1, h2, .brand-monogram, .cinema-label {
+      font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
       font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 9vw, 5.8rem);
-      line-height: 0.98;
-      margin: 0.4rem 0 1rem;
-    }
-
-    h2 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      line-height: 1.08;
-      margin: 0.35rem 0 0.85rem;
+      letter-spacing: 0.06em;
     }
 
     h3 {
-      font-size: 1.55rem;
-      line-height: 1.2;
-      margin: 0 0 0.5rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin: 0 0 0.4rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+      line-height: 1.02;
+      margin: 0.4rem 0 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f0d7a3 48%, #c9a15a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0.35rem 0 0.85rem;
+      color: var(--champagne);
     }
 
     p {
@@ -71,26 +78,26 @@
     }
 
     .container {
-      width: min(1080px, 90vw);
+      width: min(1160px, 90vw);
       margin: 0 auto;
     }
 
     .narrow {
-      width: min(680px, 90vw);
+      width: min(700px, 90vw);
     }
 
     .eyebrow {
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--gold);
     }
 
     .lead {
       color: var(--muted);
-      font-size: clamp(1rem, 2vw, 1.12rem);
-      max-width: 600px;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      max-width: 620px;
     }
 
     .center {
@@ -101,6 +108,7 @@
       margin: 0 auto;
     }
 
+    /* ==================== SÖTÉT ÜVEGES FEJLÉC ==================== */
     .glass-header {
       position: fixed;
       top: 0;
@@ -110,18 +118,18 @@
       background: var(--glass);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.25s ease, box-shadow 0.25s ease;
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .glass-header.scrolled {
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      background: rgba(8, 8, 10, 0.9);
+      border-bottom-color: var(--border);
     }
 
     .header-inner {
-      width: min(1160px, 92vw);
-      height: 64px;
+      width: min(1240px, 92vw);
+      height: 68px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -131,53 +139,84 @@
 
     .brand {
       text-decoration: none;
-      color: var(--ink);
+      color: var(--gold-light);
       flex-shrink: 0;
     }
 
     .brand-monogram {
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.14em;
     }
 
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .desktop-nav a {
       text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
+      color: rgba(247, 244, 238, 0.78);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       transition: color 0.2s ease;
     }
 
     .desktop-nav a:hover {
-      color: var(--ink);
+      color: var(--gold-light);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    /* Nyelvválasztó */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0b0b0d;
     }
 
     .header-cta {
       text-decoration: none;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0d;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: background 0.2s ease, transform 0.2s ease;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .header-cta:hover {
-      background: var(--accent-hover);
       transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(214, 178, 116, 0.3);
     }
 
     .menu-toggle {
@@ -187,7 +226,7 @@
       padding: 0;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
       flex-direction: column;
       align-items: center;
@@ -199,7 +238,7 @@
       display: block;
       width: 18px;
       height: 1.5px;
-      background: var(--ink);
+      background: var(--gold-light);
       transition: transform 0.25s ease;
     }
 
@@ -215,10 +254,8 @@
       display: none;
       flex-direction: column;
       padding: 12px 20px 24px;
-      border-top: 1px solid var(--border);
-      background: rgba(250, 248, 245, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-soft);
+      background: rgba(8, 8, 10, 0.97);
     }
 
     .mobile-menu.open {
@@ -228,72 +265,80 @@
     .mobile-link {
       text-decoration: none;
       color: var(--ink);
-      font-size: 1.05rem;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       padding: 14px 4px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .mobile-link.mobile-cta {
       margin-top: 16px;
       border-bottom: 0;
       text-align: center;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0d;
       border-radius: 999px;
       padding: 13px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
+    /* ==================== HOLLYWOODI VIDEÓS HERO ==================== */
     .hero {
       position: relative;
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 110px 20px 72px;
+      padding: 112px 20px 72px;
       overflow: hidden;
       text-align: center;
     }
 
-    .hero-glow {
+    .hero-video {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.65;
-      pointer-events: none;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      filter: contrast(1.08) saturate(0.85);
     }
 
-    .hero-glow-1 {
-      width: min(560px, 85vw);
-      height: min(560px, 85vw);
-      top: -120px;
-      left: -120px;
-      background: #dfd3c3;
-    }
-
-    .hero-glow-2 {
-      width: min(520px, 80vw);
-      height: min(520px, 80vw);
-      bottom: -140px;
-      right: -120px;
-      background: #c7d1c9;
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(8, 8, 10, 0.25) 0%, rgba(8, 8, 10, 0.85) 85%),
+        linear-gradient(to bottom, rgba(8, 8, 10, 0.65) 0%, rgba(8, 8, 10, 0.2) 45%, var(--bg) 100%);
     }
 
     .hero-content {
       position: relative;
-      z-index: 1;
-      max-width: 760px;
+      z-index: 2;
+      max-width: 860px;
     }
 
-    .amp {
-      font-style: italic;
-      font-weight: 400;
-      opacity: 0.85;
+    .cinema-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.7rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
 
     .hero-subtitle {
-      color: var(--muted);
-      font-size: clamp(1rem, 2.2vw, 1.18rem);
-      max-width: 520px;
+      color: rgba(247, 244, 238, 0.82);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      max-width: 620px;
       margin: 0 auto 30px;
     }
 
@@ -306,26 +351,26 @@
     }
 
     .countdown-box {
-      min-width: 82px;
+      min-width: 86px;
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(16, 16, 20, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
     }
 
     .countdown-box strong {
       display: block;
-      font-size: 1.55rem;
-      font-weight: 600;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
       line-height: 1.1;
     }
 
     .countdown-box span {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -333,7 +378,7 @@
     .hero-buttons {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -341,81 +386,156 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 28px;
+      padding: 14px 30px;
       border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
+      border: 0;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0d;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(214, 178, 116, 0.32);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--ink);
-      border-color: var(--border);
     }
 
     .btn-secondary:hover {
-      background: #fff;
-      transform: translateY(-1px);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
     }
 
     .full-width {
       width: 100%;
     }
 
+    /* ==================== SZEKCIÓK ==================== */
     .section {
-      padding: clamp(68px, 9vw, 118px) 0;
+      padding: clamp(72px, 9vw, 120px) 0;
     }
 
-    .section-tinted {
-      background: var(--surface-tinted);
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .section-head {
-      margin-bottom: 40px;
+      margin-bottom: 42px;
     }
 
-    .story-grid {
+    /* ==================== VIDEÓS ELŐZETES ==================== */
+    .video-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==================== GALÉRIA ==================== */
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
-    .glass-card {
-      padding: 30px;
-      border-radius: var(--radius-lg);
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
       background: var(--surface);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter 0.4s ease;
+      filter: contrast(1.04) brightness(0.92);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: contrast(1.08) brightness(1);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 18px 16px;
+      background: linear-gradient(to top, rgba(8, 8, 10, 0.85), transparent);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--champagne);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 980px);
+      max-height: 86vh;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
     }
 
-    .card-num {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 14px;
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(16, 16, 20, 0.85);
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      cursor: pointer;
     }
 
-    .glass-card p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
+    /* ==================== MENETREND ==================== */
     .timeline {
       display: grid;
       gap: 14px;
@@ -423,22 +543,22 @@
 
     .timeline-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 110px 1fr;
       gap: 20px;
       align-items: center;
     }
 
     .timeline-time {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold);
     }
 
     .timeline-card {
       padding: 22px 26px;
       border-radius: var(--radius-md);
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
     }
 
     .timeline-card p {
@@ -446,77 +566,61 @@
       font-size: 0.95rem;
     }
 
-    .venue-layout {
+    /* ==================== HELYSZÍN ==================== */
+    .venue-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
+      gap: 28px;
+      align-items: stretch;
     }
 
-    .info-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .info-item {
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .info-item span {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-    }
-
-    .venue-visual {
-      padding: 36px;
+    .venue-photo {
       border-radius: var(--radius-lg);
-      background: var(--accent);
-      color: #f6f4f0;
-      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 320px;
     }
 
-    .venue-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      margin-bottom: 16px;
+    .venue-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .venue-visual p {
-      color: rgba(246, 244, 240, 0.82);
-      margin-bottom: 24px;
-    }
-
-    .palette-dots {
-      display: flex;
-      gap: 10px;
-    }
-
-    .palette-dots span {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .rsvp-card {
-      display: grid;
-      gap: 18px;
-      padding: clamp(24px, 5vw, 40px);
+    .venue-card {
+      padding: 36px;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .info-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== RSVP ==================== */
+    .rsvp-card {
+      display: grid;
+      gap: 18px;
+      padding: clamp(24px, 5vw, 42px);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
 
     .form-row {
@@ -528,53 +632,53 @@
     .rsvp-card label {
       display: grid;
       gap: 7px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--champagne);
     }
 
     input, select, textarea {
       width: 100%;
       padding: 13px 15px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(23, 23, 23, 0.14);
-      background: #fcfbf9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0d0d11;
       color: var(--ink);
       font-family: inherit;
       font-size: 16px;
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      background: #fff;
+      border-color: var(--gold);
     }
 
     .status-msg {
       text-align: center;
-      min-height: 22px;
-      color: var(--accent);
+      min-height: 24px;
+      color: var(--gold-light);
       font-weight: 500;
-      font-size: 0.94rem;
     }
 
+    /* ==================== LÁBLÉC ==================== */
     .site-footer {
-      background: var(--surface-tinted);
-      border-top: 1px solid var(--border);
-      padding: 56px 0 32px;
+      background: #060608;
+      border-top: 1px solid var(--border-soft);
+      padding: 58px 0 32px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr;
       gap: 32px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .footer-brand .brand-monogram {
       display: block;
-      font-size: 1.7rem;
+      font-size: 1.5rem;
+      color: var(--gold-light);
       margin-bottom: 10px;
     }
 
@@ -591,41 +695,41 @@
 
     .footer-col h4 {
       margin: 0 0 4px;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--muted);
+      color: var(--gold);
     }
 
     .footer-col a {
       text-decoration: none;
-      color: var(--ink);
+      color: rgba(247, 244, 238, 0.8);
       font-size: 0.92rem;
-      transition: opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     .footer-col a:hover {
-      opacity: 0.65;
+      color: var(--gold-light);
     }
 
     .footer-bottom {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       padding-top: 24px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       flex-wrap: wrap;
     }
 
     .back-to-top {
+      color: var(--gold-light);
       text-decoration: none;
-      color: var(--ink);
-      font-weight: 500;
     }
 
-    @media (max-width: 860px) {
+    /* ==================== MOBIL NÉZET ==================== */
+    @media (max-width: 900px) {
       .desktop-nav, .header-cta {
         display: none;
       }
@@ -634,8 +738,11 @@
         display: flex;
       }
 
-      .story-grid,
-      .venue-layout,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .venue-grid,
       .form-row,
       .footer-grid {
         grid-template-columns: 1fr;
@@ -646,18 +753,14 @@
         gap: 6px;
       }
 
-      .countdown-box {
-        min-width: 72px;
-        padding: 12px 10px;
-      }
-
       .hero-buttons a {
         width: 100%;
       }
+    }
 
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
+    @media (max-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -666,20 +769,24 @@
 
   <header class="glass-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand" aria-label="Kezdőlap">
+      <a href="#top" class="brand" aria-label="Home">
         <span class="brand-monogram">E &amp; D</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Főmenü">
-        <a href="#story">Történetünk</a>
-        <a href="#schedule">Menetrend</a>
-        <a href="#venue">Helyszín</a>
-        <a href="#details">Hasznos infók</a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#film" data-i18n="nav_film">Film</a>
+        <a href="#gallery" data-i18n="nav_gallery">Galéria</a>
+        <a href="#schedule" data-i18n="nav_schedule">Menetrend</a>
+        <a href="#venue" data-i18n="nav_venue">Helyszín</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#rsvp" class="header-cta">Visszajelzés</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menü megnyitása" aria-expanded="false">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="hu">HU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#rsvp" class="header-cta" data-i18n="nav_rsvp">Visszajelzés</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
@@ -687,209 +794,197 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <a href="#story" class="mobile-link">Történetünk</a>
-      <a href="#schedule" class="mobile-link">Menetrend</a>
-      <a href="#venue" class="mobile-link">Helyszín</a>
-      <a href="#details" class="mobile-link">Hasznos infók</a>
-      <a href="#rsvp" class="mobile-link mobile-cta">Visszajelzés küldése</a>
+      <a href="#film" class="mobile-link" data-i18n="nav_film">Film</a>
+      <a href="#gallery" class="mobile-link" data-i18n="nav_gallery">Galéria</a>
+      <a href="#schedule" class="mobile-link" data-i18n="nav_schedule">Menetrend</a>
+      <a href="#venue" class="mobile-link" data-i18n="nav_venue">Helyszín</a>
+      <a href="#rsvp" class="mobile-link mobile-cta" data-i18n="nav_rsvp">Visszajelzés</a>
     </div>
   </header>
 
   <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero-glow hero-glow-1"></div>
-      <div class="hero-glow hero-glow-2"></div>
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+
       <div class="hero-content">
-        <p class="eyebrow">2027. AUGUSZTUS 21. · BALATONFÜRED</p>
-        <h1>Eszter <span class="amp">&amp;</span> Dávid</h1>
-        <p class="hero-subtitle">Szeretettel hívunk, hogy együtt ünnepeljük közös életünk kezdetét a Balaton partján.</p>
+        <div class="cinema-badge" data-i18n="hero_badge">2027. AUGUSZTUS 21. · BALATONFÜRED</div>
+        <h1>Eszter &amp; Dávid</h1>
+        <p class="hero-subtitle" data-i18n="hero_sub">Egy felejthetetlen este kezdete, ahol a történetünk filmvászonra lép.</p>
         <div id="countdown" class="countdown" aria-live="polite"></div>
         <div class="hero-buttons">
-          <a href="#rsvp" class="btn-primary">Visszajelzés küldése</a>
-          <a href="#schedule" class="btn-secondary">Program megtekintése</a>
+          <a href="#rsvp" class="btn-primary" data-i18n="hero_cta">Visszajelzés küldése</a>
+          <a href="#film" class="btn-secondary" data-i18n="hero_trailer">Előzetes megtekintése</a>
         </div>
       </div>
     </section>
 
-    <section id="story" class="section">
+    <!-- VIDEÓS ELŐZETES -->
+    <section id="film" class="section section-soft">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">TÖRTÉNETÜNK</p>
-          <h2>Két út, egy közös irány</h2>
-          <p class="lead">
-            Egy csendes őszi kávézásból indult minden, ami azóta közös utazásokká,
-            vasárnapi reggelikké és egy életre szóló ígéretekké nőtte ki magát.
-          </p>
+        <div class="section-head center">
+          <p class="eyebrow" data-i18n="film_eyebrow">HIVATALOS ELŐZETES</p>
+          <h2 data-i18n="film_title">A mi történetünk mozgásban</h2>
+          <p class="lead" data-i18n="film_lead">Indítsd el a rövidfilmet, és hangolódj velünk az év legfontosabb estéjére.</p>
         </div>
 
-        <div class="story-grid">
-          <article class="glass-card">
-            <span class="card-num">01</span>
-            <h3>Az első találkozás</h3>
-            <p>2022 októberében, egy esős péntek délutánon ültünk le egy kávéra — végül zárásig ott maradtunk.</p>
-          </article>
-          <article class="glass-card">
-            <span class="card-num">02</span>
-            <h3>Az első közös út</h3>
-            <p>Toscana dombjai között rájöttünk, hogy ugyanúgy szeretjük a nyugalmat, a jó ételeket és a spontán terveket.</p>
-          </article>
-          <article class="glass-card">
-            <span class="card-num">03</span>
-            <h3>Az eljegyzés</h3>
-            <p>2026 nyarán, naplementekor a Balaton partján elhangzott az a bizonyos igen.</p>
-          </article>
+        <div class="video-frame">
+          <video controls playsinline poster="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80">
+            <source src="https://videos.pexels.com/video-files/3015510/3015510-hd_1920_1080_24fps.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
-    <section id="schedule" class="section section-tinted">
+    <!-- FOTÓGALÉRIA -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow" data-i18n="gal_eyebrow">GALÉRIA</p>
+          <h2 data-i18n="gal_title">Pillanatok a premier előtt</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Wedding couple">
+            <div class="gallery-caption" data-i18n="gal_1">Az első tánc</div>
+          </div>
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" alt="Champagne celebration">
+            <div class="gallery-caption" data-i18n="gal_2">Koccintás naplementekor</div>
+          </div>
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Wedding venue">
+            <div class="gallery-caption" data-i18n="gal_3">A helyszín</div>
+          </div>
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80" alt="Wedding rings">
+            <div class="gallery-caption" data-i18n="gal_4">A gyűrűk</div>
+          </div>
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80" alt="Holding hands">
+            <div class="gallery-caption" data-i18n="gal_5">Kéz a kézben</div>
+          </div>
+          <div class="gallery-item" data-full="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=85">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Reception dinner">
+            <div class="gallery-caption" data-i18n="gal_6">Ünnepi vacsora</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENETREND -->
+    <section id="schedule" class="section section-soft">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">MENETREND</p>
-          <h2>A nagy nap pillanatai</h2>
+          <p class="eyebrow" data-i18n="sch_eyebrow">FORGATÓKÖNYV</p>
+          <h2 data-i18n="sch_title">Az este programja</h2>
         </div>
 
         <div class="timeline">
           <div class="timeline-row">
             <div class="timeline-time">15:30</div>
             <div class="timeline-card">
-              <h3>Érkezés &amp; welcome drink</h3>
-              <p>Hűsítő koccintás a kertben, akusztikus gitárzene mellett.</p>
+              <h3 data-i18n="sch_1_t">Érkezés &amp; Vörös szőnyeg</h3>
+              <p data-i18n="sch_1_d">Welcome drink a teraszon, vonósnégyessel és fotózással.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-time">16:30</div>
             <div class="timeline-card">
-              <h3>Szertartás</h3>
-              <p>Fogadalomtétel a vízparti pavilonban.</p>
+              <h3 data-i18n="sch_2_t">Szertartás</h3>
+              <p data-i18n="sch_2_d">Fogadalomtétel a vízparti pavilonnál, naplementében.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-time">18:30</div>
             <div class="timeline-card">
-              <h3>Ünnepi vacsora</h3>
-              <p>Szezonális fogások, balatoni borok és pohárköszöntők.</p>
+              <h3 data-i18n="sch_3_t">Gálavacsora</h3>
+              <p data-i18n="sch_3_d">Ötfogásos vacsora, balatoni borokkal és pohárköszöntőkkel.</p>
             </div>
           </div>
           <div class="timeline-row">
             <div class="timeline-time">21:00</div>
             <div class="timeline-card">
-              <h3>Nyitótánc &amp; mulatság</h3>
-              <p>Torta, zene és hajnalig tartó ünneplés a csillagok alatt.</p>
+              <h3 data-i18n="sch_4_t">Afterparty</h3>
+              <p data-i18n="sch_4_d">Nyitótánc, torta és hajnalig tartó ünneplés.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- HELYSZÍN -->
     <section id="venue" class="section">
       <div class="container">
-        <div class="venue-layout">
-          <div class="venue-text">
-            <p class="eyebrow">HELYSZÍN</p>
-            <h2>Villa Lucia, Balatonfüred</h2>
-            <p class="lead">
-              A Tagore sétány közvetlen közelében, ősfás parkkal és közvetlen panorámával a tóra.
-            </p>
-            <div class="info-list">
-              <div class="info-item">
-                <span>Cím</span>
-                <strong>8230 Balatonfüred, Tagore sétány 12.</strong>
-              </div>
-              <div class="info-item">
-                <span>Parkolás</span>
-                <strong>Zárt vendégparkoló a bejárat mellett</strong>
-              </div>
-              <div class="info-item">
-                <span>Megközelítés</span>
-                <strong>10 perc séta a vasútállomástól</strong>
-              </div>
-            </div>
+        <div class="venue-grid">
+          <div class="venue-photo">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85" alt="Villa Lucia">
           </div>
-
-          <div class="venue-visual">
-            <div class="venue-badge">Dress Code</div>
-            <h3>Nyári elegancia</h3>
-            <p>Földszínek, pasztell árnyalatok, len és selyem anyagok. A szertartás füves területen lesz, ezért kényelmes cipőt ajánlunk.</p>
-            <div class="palette-dots" aria-label="Ajánlott színek">
-              <span style="background:#efe8de" title="Elefántcsont"></span>
-              <span style="background:#d6c7b2" title="Homok"></span>
-              <span style="background:#9ca89e" title="Zsálya"></span>
-              <span style="background:#6f7d72" title="Eukaliptusz"></span>
-              <span style="background:#2c3531" title="Mélyzöld"></span>
+          <div class="venue-card">
+            <p class="eyebrow" data-i18n="ven_eyebrow">HELYSZÍN &amp; DRESS CODE</p>
+            <h2>Villa Lucia</h2>
+            <div class="info-item">
+              <span data-i18n="ven_addr_l">Cím</span>
+              <strong>8230 Balatonfüred, Tagore sétány 12.</strong>
+            </div>
+            <div class="info-item">
+              <span data-i18n="ven_park_l">Parkolás</span>
+              <strong data-i18n="ven_park_v">Zárt vendégparkoló a bejáratnál</strong>
+            </div>
+            <div class="info-item" style="border-bottom:0; padding-bottom:0;">
+              <span data-i18n="ven_dress_l">Dress Code</span>
+              <strong data-i18n="ven_dress_v">Black Tie Optional — Fekete, arany és pezsgő árnyalatok</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="details" class="section section-tinted">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">HASZNOS INFORMÁCIÓK</p>
-          <h2>Minden, amire szükséged lehet</h2>
-        </div>
-
-        <div class="story-grid">
-          <article class="glass-card">
-            <h3>Szállás</h3>
-            <p>A közeli butikhotelben kedvezményes szobákat tartunk fenn vendégeinknek. A részleteket a visszajelzés után küldjük el.</p>
-          </article>
-          <article class="glass-card">
-            <h3>Ajándékötlet</h3>
-            <p>Számunkra a legnagyobb ajándék, ha velünk ünnepeltek. Ha mégis kedveskednétek, egy kis hozzájárulást a nászutunkhoz nagy örömmel fogadunk.</p>
-          </article>
-          <article class="glass-card">
-            <h3>Gyerekek</h3>
-            <p>Szeretnénk, hogy mindenki felszabadultan ünnepelhessen, ezért a vacsorára és az esti bulira felnőtt rendezvényként készülünk.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="rsvp" class="section">
+    <!-- RSVP -->
+    <section id="rsvp" class="section section-soft">
       <div class="container narrow">
         <div class="section-head center">
-          <p class="eyebrow">VISSZAJELZÉS</p>
-          <h2>Ott leszel velünk?</h2>
-          <p class="lead">Kérjük, jelezz vissza 2027. június 15-ig, hogy a legjobb élményt készíthessük elő neked.</p>
+          <p class="eyebrow">RSVP</p>
+          <h2 data-i18n="rsvp_title">Visszajelzés</h2>
+          <p class="lead" data-i18n="rsvp_lead">Kérjük, jelezz vissza 2027. június 15-ig, hogy fenntarthassuk a helyed.</p>
         </div>
 
         <form id="rsvp-form" class="rsvp-card">
           <div class="form-row">
             <label>
-              <span>Teljes név</span>
+              <span data-i18n="form_name">Teljes név</span>
               <input type="text" name="name" required placeholder="Kovács Anna">
             </label>
             <label>
-              <span>E-mail cím</span>
+              <span data-i18n="form_email">E-mail cím</span>
               <input type="email" name="email" required placeholder="anna@pelda.hu">
             </label>
           </div>
-
           <div class="form-row">
             <label>
-              <span>Részt veszel az esküvőn?</span>
+              <span data-i18n="form_attend">Részt veszel?</span>
               <select name="attendance">
-                <option value="igen">Igen, örömmel ott leszek</option>
-                <option value="nem">Sajnos nem tudok részt venni</option>
+                <option value="yes" data-i18n="form_yes">Igen, ott leszek</option>
+                <option value="no" data-i18n="form_no">Sajnos nem tudok jönni</option>
               </select>
             </label>
             <label>
-              <span>Vendégek száma</span>
+              <span data-i18n="form_guests">Vendégek száma</span>
               <select name="guests">
-                <option value="1">1 fő</option>
-                <option value="2">2 fő</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
               </select>
             </label>
           </div>
-
           <label>
-            <span>Ételallergia vagy megjegyzés</span>
-            <textarea name="notes" rows="3" placeholder="Pl. gluténmentes, vegetáriánus menü, kísérő neve..."></textarea>
+            <span data-i18n="form_notes">Ételallergia / megjegyzés</span>
+            <textarea name="notes" rows="3" data-i18n-placeholder="form_notes_ph" placeholder="Pl. gluténmentes menü, kísérő neve..."></textarea>
           </label>
-
-          <button type="submit" class="btn-primary full-width">Visszajelzés elküldése</button>
+          <button type="submit" class="btn-primary full-width" data-i18n="form_submit">Visszajelzés elküldése</button>
           <p id="rsvp-status" class="status-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -901,47 +996,191 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <span class="brand-monogram">Eszter &amp; Dávid</span>
-          <p>2027. augusztus 21. · Balatonfüred<br>Villa Lucia</p>
+          <p data-i18n="foot_date">2027. augusztus 21. · Balatonfüred · Villa Lucia</p>
         </div>
-
         <div class="footer-col">
-          <h4>Navigáció</h4>
-          <a href="#story">Történetünk</a>
-          <a href="#schedule">Menetrend</a>
-          <a href="#venue">Helyszín</a>
-          <a href="#details">Hasznos infók</a>
+          <h4 data-i18n="foot_nav">Navigáció</h4>
+          <a href="#film" data-i18n="nav_film">Film</a>
+          <a href="#gallery" data-i18n="nav_gallery">Galéria</a>
+          <a href="#schedule" data-i18n="nav_schedule">Menetrend</a>
+          <a href="#venue" data-i18n="nav_venue">Helyszín</a>
         </div>
-
         <div class="footer-col">
-          <h4>Kapcsolat</h4>
+          <h4 data-i18n="foot_contact">Kapcsolat</h4>
           <a href="mailto:eskuvo@eszterdavid.hu">eskuvo@eszterdavid.hu</a>
           <a href="tel:+36301234567">+36 30 123 4567</a>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <span>© 2027 Eszter &amp; Dávid. Minden jog fenntartva.</span>
-        <a href="#top" class="back-to-top">Vissza a tetejére ↑</a>
+        <span>© 2027 Eszter &amp; Dávid</span>
+        <a href="#top" class="back-to-top" data-i18n="foot_top">Vissza a tetejére ↑</a>
       </div>
     </div>
   </footer>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
   <script>
+    const I18N = {
+      hu: {
+        nav_film: "Film",
+        nav_gallery: "Galéria",
+        nav_schedule: "Menetrend",
+        nav_venue: "Helyszín",
+        nav_rsvp: "Visszajelzés",
+        hero_badge: "2027. AUGUSZTUS 21. · BALATONFÜRED",
+        hero_sub: "Egy felejthetetlen este kezdete, ahol a történetünk filmvászonra lép.",
+        hero_cta: "Visszajelzés küldése",
+        hero_trailer: "Előzetes megtekintése",
+        cd_days: "nap",
+        cd_hours: "óra",
+        cd_mins: "perc",
+        film_eyebrow: "HIVATALOS ELŐZETES",
+        film_title: "A mi történetünk mozgásban",
+        film_lead: "Indítsd el a rövidfilmet, és hangolódj velünk az év legfontosabb estéjére.",
+        gal_eyebrow: "GALÉRIA",
+        gal_title: "Pillanatok a premier előtt",
+        gal_1: "Az első tánc",
+        gal_2: "Koccintás naplementekor",
+        gal_3: "A helyszín",
+        gal_4: "A gyűrűk",
+        gal_5: "Kéz a kézben",
+        gal_6: "Ünnepi vacsora",
+        sch_eyebrow: "FORGATÓKÖNYV",
+        sch_title: "Az este programja",
+        sch_1_t: "Érkezés & Vörös szőnyeg",
+        sch_1_d: "Welcome drink a teraszon, vonósnégyessel és fotózással.",
+        sch_2_t: "Szertartás",
+        sch_2_d: "Fogadalomtétel a vízparti pavilonnál, naplementében.",
+        sch_3_t: "Gálavacsora",
+        sch_3_d: "Ötfogásos vacsora, balatoni borokkal és pohárköszöntőkkel.",
+        sch_4_t: "Afterparty",
+        sch_4_d: "Nyitótánc, torta és hajnalig tartó ünneplés.",
+        ven_eyebrow: "HELYSZÍN & DRESS CODE",
+        ven_addr_l: "Cím",
+        ven_park_l: "Parkolás",
+        ven_park_v: "Zárt vendégparkoló a bejáratnál",
+        ven_dress_l: "Dress Code",
+        ven_dress_v: "Black Tie Optional — Fekete, arany és pezsgő árnyalatok",
+        rsvp_title: "Visszajelzés",
+        rsvp_lead: "Kérjük, jelezz vissza 2027. június 15-ig, hogy fenntarthassuk a helyed.",
+        form_name: "Teljes név",
+        form_email: "E-mail cím",
+        form_attend: "Részt veszel?",
+        form_yes: "Igen, ott leszek",
+        form_no: "Sajnos nem tudok jönni",
+        form_guests: "Vendégek száma",
+        form_notes: "Ételallergia / megjegyzés",
+        form_notes_ph: "Pl. gluténmentes menü, kísérő neve...",
+        form_submit: "Visszajelzés elküldése",
+        rsvp_ok: "Köszönjük, {name}! Visszajelzésedet rögzítettük.",
+        foot_date: "2027. augusztus 21. · Balatonfüred · Villa Lucia",
+        foot_nav: "Navigáció",
+        foot_contact: "Kapcsolat",
+        foot_top: "Vissza a tetejére ↑"
+      },
+      en: {
+        nav_film: "Film",
+        nav_gallery: "Gallery",
+        nav_schedule: "Schedule",
+        nav_venue: "Venue",
+        nav_rsvp: "RSVP",
+        hero_badge: "AUGUST 21, 2027 · BALATONFÜRED",
+        hero_sub: "The beginning of an unforgettable night where our story meets the big screen.",
+        hero_cta: "Send RSVP",
+        hero_trailer: "Watch Trailer",
+        cd_days: "days",
+        cd_hours: "hours",
+        cd_mins: "mins",
+        film_eyebrow: "OFFICIAL TRAILER",
+        film_title: "Our Story in Motion",
+        film_lead: "Press play and get ready for the premiere evening of our lives.",
+        gal_eyebrow: "GALLERY",
+        gal_title: "Moments Before the Premiere",
+        gal_1: "The First Dance",
+        gal_2: "Sunset Toast",
+        gal_3: "The Venue",
+        gal_4: "The Rings",
+        gal_5: "Hand in Hand",
+        gal_6: "Gala Dinner",
+        sch_eyebrow: "SCRIPT",
+        sch_title: "Order of Events",
+        sch_1_t: "Arrival & Red Carpet",
+        sch_1_d: "Welcome drinks on the terrace with string quartet and portraits.",
+        sch_2_t: "Ceremony",
+        sch_2_d: "Vows by the lakeside pavilion at golden hour.",
+        sch_3_t: "Gala Dinner",
+        sch_3_d: "Five-course seasonal dinner, local wines, and toasts.",
+        sch_4_t: "Afterparty",
+        sch_4_d: "First dance, cake cutting, and dancing until dawn.",
+        ven_eyebrow: "VENUE & DRESS CODE",
+        ven_addr_l: "Address",
+        ven_park_l: "Parking",
+        ven_park_v: "Private guest parking at the entrance",
+        ven_dress_l: "Dress Code",
+        ven_dress_v: "Black Tie Optional — Black, gold & champagne tones",
+        rsvp_title: "RSVP",
+        rsvp_lead: "Please confirm your attendance by June 15, 2027.",
+        form_name: "Full Name",
+        form_email: "Email Address",
+        form_attend: "Will you attend?",
+        form_yes: "Yes, I will be there",
+        form_no: "Regretfully decline",
+        form_guests: "Number of Guests",
+        form_notes: "Dietary Notes / Message",
+        form_notes_ph: "E.g. gluten-free menu, plus-one name...",
+        form_submit: "Submit RSVP",
+        rsvp_ok: "Thank you, {name}! Your RSVP has been recorded.",
+        foot_date: "August 21, 2027 · Balatonfüred · Villa Lucia",
+        foot_nav: "Navigation",
+        foot_contact: "Contact",
+        foot_top: "Back to top ↑"
+      }
+    };
+
+    let currentLang = "hu";
     const WEDDING_DATE = new Date("2027-08-21T16:30:00+02:00").getTime();
 
     function updateCountdown() {
       const el = document.getElementById("countdown");
       if (!el) return;
+      const t = I18N[currentLang];
       const diff = Math.max(0, WEDDING_DATE - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       el.innerHTML = `
-        <div class="countdown-box"><strong>${days}</strong><span>nap</span></div>
-        <div class="countdown-box"><strong>${hours}</strong><span>óra</span></div>
-        <div class="countdown-box"><strong>${minutes}</strong><span>perc</span></div>
+        <div class="countdown-box"><strong>${days}</strong><span>${t.cd_days}</span></div>
+        <div class="countdown-box"><strong>${hours}</strong><span>${t.cd_hours}</span></div>
+        <div class="countdown-box"><strong>${minutes}</strong><span>${t.cd_mins}</span></div>
       `;
     }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      updateCountdown();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
 
     updateCountdown();
     setInterval(updateCountdown, 60000);
@@ -971,13 +1210,38 @@
       });
     }
 
+    // Lightbox galéria
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        lightboxImg.src = item.dataset.full;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    };
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // RSVP
     const rsvpForm = document.getElementById("rsvp-form");
     const rsvpStatus = document.getElementById("rsvp-status");
     if (rsvpForm && rsvpStatus) {
       rsvpForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = String(new FormData(rsvpForm).get("name") || "").trim();
-        rsvpStatus.textContent = `Köszönjük, ${name}! Visszajelzésedet rögzítettük.`;
+        rsvpStatus.textContent = I18N[currentLang].rsvp_ok.replace("{name}", name);
         rsvpForm.reset();
       });
     }
