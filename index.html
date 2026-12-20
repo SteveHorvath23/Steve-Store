@@ -3,23 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-  <title>STEVE+ — Streaming</title>
+  <title>STEVE TV+ — Liquid Glass</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070709;
-      --bg-elevated: #111116;
-      --surface: #181820;
+      --bg: #000000;
+      --bg-deep: #07070b;
       --ink: #f5f5f7;
-      --muted: #9a9aa6;
-      --accent: #e50914;
-      --glass: rgba(7, 7, 9, 0.72);
-      --border: rgba(255, 255, 255, 0.09);
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --muted: rgba(245, 245, 247, 0.62);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-strong: rgba(20, 20, 26, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.28);
+      --accent: #ffffff;
+      --accent-dark: #0a0a0d;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     *, *::before, *::after {
@@ -33,10 +37,15 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(72, 118, 255, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(182, 92, 255, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(45, 195, 255, 0.10), transparent 42%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      line-height: 1.48;
       overflow-x: hidden;
     }
 
@@ -48,225 +57,273 @@
       font-family: inherit;
     }
 
-    /* ==================== BETÖLTŐKÉPERNYŐ ==================== */
+    /* ==================== LIQUID GLASS BETÖLTŐKÉPERNYŐ ==================== */
     .preloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #14141d 0%, #060608 75%);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(70, 120, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(180, 90, 255, 0.18), transparent 45%),
+        #030306;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      padding: 20px;
+      transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
     }
 
     .preloader.hidden {
       opacity: 0;
       visibility: hidden;
+      transform: scale(1.03);
       pointer-events: none;
     }
 
-    .loader-brand {
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: #fff;
-      animation: pulseBrand 1.6s ease-in-out infinite;
+    .loader-glass {
+      width: min(360px, 90vw);
+      padding: 40px 32px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: saturate(200%) blur(32px);
+      -webkit-backdrop-filter: saturate(200%) blur(32px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
     }
 
-    .loader-brand span {
-      color: var(--accent);
+    .loader-brand {
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: applePulse 2s ease-in-out infinite;
+    }
+
+    .loader-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     .loader-bar-wrap {
-      width: min(220px, 60vw);
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .loader-bar {
       width: 0%;
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #e50914, #ffffff);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), #ffffff, rgba(160,210,255,0.95));
       transition: width 0.25s ease;
     }
 
-    .loader-text {
+    .loader-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
       font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--muted);
+      letter-spacing: 0.04em;
     }
 
-    @keyframes pulseBrand {
+    @keyframes applePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.72; transform: scale(0.98); }
+      50% { opacity: 0.78; transform: scale(0.985); }
     }
 
-    /* ==================== FEJLÉC ==================== */
-    .navbar {
+    /* ==================== LEBEGŐ LIQUID GLASS FEJLÉC ==================== */
+    .navbar-wrap {
       position: fixed;
-      top: 0;
+      top: 14px;
       left: 0;
       right: 0;
       z-index: 100;
-      background: linear-gradient(to bottom, rgba(7, 7, 9, 0.9), rgba(7, 7, 9, 0));
-      transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
-      border-bottom: 1px solid transparent;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      width: min(1320px, 100%);
+      border-radius: var(--radius-pill);
+      background: rgba(24, 24, 32, 0.48);
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .navbar.scrolled {
-      background: var(--glass);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom-color: var(--border);
+      background: rgba(16, 16, 22, 0.72);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .nav-inner {
-      width: min(1400px, 94vw);
-      height: 66px;
-      margin: 0 auto;
+      height: 58px;
+      padding: 0 18px 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .brand {
       text-decoration: none;
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 700;
       letter-spacing: -0.03em;
       color: #fff;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .brand span {
-      color: var(--accent);
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 6px;
     }
 
     .desktop-nav a {
       text-decoration: none;
       color: rgba(245, 245, 247, 0.78);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      transition: color 0.2s ease;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .desktop-nav a:hover, .desktop-nav a.active {
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .search-box input {
-      width: 210px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      width: 195px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       font-size: 16px;
       outline: none;
-      transition: width 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      transition: width 0.25s ease, background 0.25s ease;
     }
 
     .search-box input::placeholder {
       color: rgba(255, 255, 255, 0.55);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .search-box input:focus {
-      width: 250px;
-      background: rgba(24, 24, 32, 0.95);
-      border-color: rgba(255, 255, 255, 0.35);
+      width: 240px;
+      background: rgba(255, 255, 255, 0.15);
     }
 
     .lang-switch {
       display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .lang-btn {
       border: 0;
       background: transparent;
-      color: var(--muted);
-      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
 
     .lang-btn.active {
       background: #fff;
-      color: #070709;
+      color: #000;
     }
 
     .menu-toggle {
       display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
       cursor: pointer;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       padding: 0;
     }
 
     .menu-toggle span {
       display: block;
-      width: 18px;
+      width: 16px;
       height: 1.5px;
       background: #fff;
       transition: transform 0.25s ease;
     }
 
     .menu-toggle.open span:first-child {
-      transform: translateY(3.75px) rotate(45deg);
+      transform: translateY(3.25px) rotate(45deg);
     }
 
     .menu-toggle.open span:last-child {
-      transform: translateY(-3.75px) rotate(-45deg);
+      transform: translateY(-3.25px) rotate(-45deg);
     }
 
     .mobile-menu {
       display: none;
       flex-direction: column;
-      gap: 10px;
-      padding: 14px 18px 22px;
-      background: rgba(12, 12, 16, 0.98);
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      padding: 12px 18px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .mobile-menu.open {
@@ -275,31 +332,32 @@
 
     .mobile-menu a {
       text-decoration: none;
-      color: var(--ink);
-      font-size: 1rem;
+      color: #fff;
+      font-size: 0.96rem;
       font-weight: 500;
-      padding: 10px 4px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .mobile-search {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
       font-size: 16px;
       margin-top: 6px;
     }
 
-    /* ==================== HERO ==================== */
+    /* ==================== APPLE TV+ HERO ==================== */
     .hero {
       position: relative;
-      min-height: 86svh;
+      min-height: 90svh;
       display: flex;
       align-items: flex-end;
-      padding: 120px 0 72px;
+      padding: 130px 0 74px;
       overflow: hidden;
     }
 
@@ -309,148 +367,161 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
+      opacity: 0.72;
+      filter: contrast(1.06) saturate(1.08);
     }
 
     .hero-gradient {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to top, var(--bg) 0%, rgba(7, 7, 9, 0.68) 38%, rgba(7, 7, 9, 0.18) 75%, rgba(7, 7, 9, 0.62) 100%),
-        linear-gradient(to right, rgba(7, 7, 9, 0.9) 0%, rgba(7, 7, 9, 0.35) 55%, rgba(7, 7, 9, 0) 100%);
+        linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.62) 38%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.45) 100%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%);
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      width: min(1400px, 94vw);
+      width: min(1320px, 92vw);
       margin: 0 auto;
+    }
+
+    .hero-glass-panel {
+      max-width: 650px;
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: var(--radius-lg);
+      background: rgba(18, 18, 24, 0.36);
+      backdrop-filter: saturate(190%) blur(24px);
+      -webkit-backdrop-filter: saturate(190%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-glass);
     }
 
     .hero-meta {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .badge-4k {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 0.68rem;
+    .chip {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.03;
-      margin: 0 0 14px;
-      max-width: 720px;
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      margin: 0 0 12px;
     }
 
     .hero-desc {
-      max-width: 560px;
       color: rgba(245, 245, 247, 0.84);
-      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
-      margin: 0 0 26px;
+      font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+      margin: 0 0 22px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .btn-play, .btn-list, .btn-watch {
+    .btn-primary, .btn-glass {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
-      border: 0;
       text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .btn-play {
+    .btn-primary {
       background: #fff;
-      color: #070709;
+      color: #000;
     }
 
-    .btn-play:hover {
-      background: rgba(255, 255, 255, 0.88);
-      transform: scale(1.02);
+    .btn-primary:hover {
+      transform: scale(1.03);
+      background: rgba(255, 255, 255, 0.9);
     }
 
-    .btn-watch {
-      background: var(--accent);
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
-    .btn-watch:hover {
-      background: #ff1f2b;
-      transform: scale(1.02);
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.03);
     }
 
-    .btn-list {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .btn-list:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    /* ==================== FILMSOROK ==================== */
+    /* ==================== KATALÓGUS ==================== */
     .catalog {
       position: relative;
       z-index: 3;
-      margin-top: -18px;
-      padding-bottom: 64px;
+      padding: 20px 0 80px;
       display: grid;
-      gap: 38px;
+      gap: 44px;
     }
 
     .row-section {
-      width: min(1400px, 94vw);
+      width: min(1320px, 92vw);
       margin: 0 auto;
     }
 
     .row-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .row-header h2 {
       margin: 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+    }
+
+    .row-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
     }
 
     .row-track {
       display: grid;
       grid-auto-flow: column;
-      grid-auto-columns: minmax(220px, 24%);
-      gap: 14px;
+      grid-auto-columns: minmax(225px, 23.5%);
+      gap: 16px;
       overflow-x: auto;
-      padding: 6px 2px 14px;
+      padding: 6px 2px 16px;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
     }
@@ -463,17 +534,18 @@
       position: relative;
       border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       cursor: pointer;
       scroll-snap-align: start;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .movie-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transform: translateY(-5px) scale(1.025);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .movie-card img {
@@ -481,28 +553,31 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
+      background: #14141c;
     }
 
     .movie-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(7, 7, 9, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 12, 18, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.66rem;
       font-weight: 600;
       color: #fff;
-      backdrop-filter: blur(8px);
     }
 
     .movie-info {
       padding: 12px 14px 14px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.2));
     }
 
     .movie-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       margin: 0 0 4px;
       white-space: nowrap;
@@ -511,7 +586,7 @@
     }
 
     .movie-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -520,17 +595,17 @@
     }
 
     .rating {
-      color: #46d369;
+      color: #6ee7a2;
       font-weight: 600;
     }
 
     .empty-msg {
       color: var(--muted);
       font-size: 0.94rem;
-      padding: 16px 0;
+      padding: 12px 0;
     }
 
-    /* ==================== ELŐZETES MODÁL (YOUTUBE) ==================== */
+    /* ==================== LIQUID GLASS MODÁL ==================== */
     .modal {
       position: fixed;
       inset: 0;
@@ -539,9 +614,9 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
 
     .modal.open {
@@ -549,13 +624,15 @@
     }
 
     .modal-card {
-      width: min(900px, 96vw);
+      width: min(920px, 96vw);
       max-height: 92vh;
       overflow-y: auto;
       border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      background: rgba(20, 20, 28, 0.78);
+      backdrop-filter: saturate(200%) blur(32px);
+      -webkit-backdrop-filter: saturate(200%) blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-glass);
       position: relative;
     }
 
@@ -567,8 +644,9 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(7, 7, 9, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(12, 12, 16, 0.68);
+      backdrop-filter: blur(12px);
       color: #fff;
       font-size: 1.35rem;
       cursor: pointer;
@@ -593,61 +671,53 @@
       padding: 24px 26px 28px;
     }
 
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
     .modal-body h3 {
       margin: 0;
       font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
     }
 
     .modal-meta {
       color: var(--muted);
       font-size: 0.88rem;
-      margin-top: 4px;
+      margin: 6px 0 14px;
     }
 
     .modal-desc {
       color: rgba(245, 245, 247, 0.86);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin: 0 0 22px;
     }
 
     .modal-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    /* ==================== LÁBLÉC ==================== */
+    /* ==================== LIQUID GLASS LÁBLÉC ==================== */
     .footer {
-      border-top: 1px solid var(--border);
-      background: #050507;
-      padding: 46px 0 32px;
-    }
-
-    .footer-inner {
-      width: min(1400px, 94vw);
-      margin: 0 auto;
+      width: min(1320px, 92vw);
+      margin: 0 auto 32px;
+      padding: 36px 28px 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 30px;
-      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .footer p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin: 8px 0 0;
     }
 
@@ -659,7 +729,7 @@
 
     .footer-col h4 {
       margin: 0 0 4px;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -668,16 +738,12 @@
     .footer-col a {
       text-decoration: none;
       color: rgba(245, 245, 247, 0.82);
-      font-size: 0.9rem;
-    }
-
-    .footer-col a:hover {
-      color: #fff;
+      font-size: 0.88rem;
     }
 
     .footer-bottom {
-      padding-top: 20px;
-      font-size: 0.82rem;
+      padding-top: 18px;
+      font-size: 0.8rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -685,13 +751,17 @@
       gap: 10px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .desktop-nav, .search-box {
         display: none;
       }
 
       .menu-toggle {
         display: flex;
+      }
+
+      .navbar {
+        border-radius: 24px;
       }
 
       .row-track {
@@ -706,82 +776,94 @@
 </head>
 <body class="loading">
 
-  <!-- BETÖLTŐKÉPERNYŐ -->
+  <!-- HOSSZABB, LÁTVÁNYOS LIQUID GLASS BETÖLTŐKÉPERNYŐ -->
   <div class="preloader" id="preloader" aria-live="polite">
-    <div class="loader-brand">STEVE<span>+</span></div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar" id="loaderBar"></div>
+    <div class="loader-glass">
+      <div class="loader-brand">STEVE <span class="loader-pill">tv+</span></div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loaderText">Könyvtár előkészítése…</span>
+        <span id="loaderPct">0%</span>
+      </div>
     </div>
-    <div class="loader-text" id="loaderText">Betöltés...</div>
   </div>
 
-  <!-- FEJLÉC -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <a href="#top" class="brand">STEVE<span>+</span></a>
-        <nav class="desktop-nav">
-          <a href="#top" class="active" data-i18n="nav_home">Kezdőlap</a>
-          <a href="#trending" data-i18n="nav_movies">Filmek</a>
-          <a href="#series" data-i18n="nav_series">Sorozatok</a>
-          <a href="#mylist" data-i18n="nav_list">Saját listám</a>
-        </nav>
+  <!-- LEBEGŐ LIQUID GLASS FEJLÉC -->
+  <div class="navbar-wrap">
+    <header class="navbar" id="navbar">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="#top" class="brand">STEVE <span class="brand-tag">tv+</span></a>
+          <nav class="desktop-nav">
+            <a href="#top" class="active" data-i18n="nav_home">Kezdőlap</a>
+            <a href="#trending" data-i18n="nav_trending">Felkapott</a>
+            <a href="#series" data-i18n="nav_series">Sorozatok</a>
+            <a href="#scifi" data-i18n="nav_scifi">Sci-Fi &amp; Akció</a>
+            <a href="#mylist" data-i18n="nav_list">Saját listám</a>
+          </nav>
+        </div>
+
+        <div class="nav-right">
+          <div class="search-box">
+            <input type="search" id="searchInput" data-i18n-placeholder="search_ph" placeholder="Keresés…">
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="hu">HU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
 
-      <div class="nav-right">
-        <div class="search-box">
-          <input type="search" id="searchInput" data-i18n-placeholder="search_ph" placeholder="Keresés filmek között...">
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="hu">HU</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#top" class="mobile-link" data-i18n="nav_home">Kezdőlap</a>
+        <a href="#trending" class="mobile-link" data-i18n="nav_trending">Felkapott</a>
+        <a href="#series" class="mobile-link" data-i18n="nav_series">Sorozatok</a>
+        <a href="#scifi" class="mobile-link" data-i18n="nav_scifi">Sci-Fi &amp; Akció</a>
+        <a href="#mylist" class="mobile-link" data-i18n="nav_list">Saját listám</a>
+        <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés…">
       </div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <a href="#top" class="mobile-link" data-i18n="nav_home">Kezdőlap</a>
-      <a href="#trending" class="mobile-link" data-i18n="nav_movies">Filmek</a>
-      <a href="#series" class="mobile-link" data-i18n="nav_series">Sorozatok</a>
-      <a href="#mylist" class="mobile-link" data-i18n="nav_list">Saját listám</a>
-      <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés filmek között...">
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main id="top">
-    <!-- KIEMELT FILM -->
+    <!-- HERO -->
     <section class="hero">
-      <img class="hero-bg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1800&q=85" alt="Dune: Part Two">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1800&q=85" alt="Dűne: Második rész">
       <div class="hero-gradient"></div>
 
-      <div class="hero-content">
-        <div class="hero-meta">
-          <span data-i18n="hero_tag">KIEMELT ELŐZETES</span>
-          <span class="badge-4k">4K HDR</span>
-          <span>2024</span>
-          <span>2ó 46p</span>
-        </div>
-        <h1>Dűne: Második rész</h1>
-        <p class="hero-desc" data-i18n="hero_desc">
-          Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn-play" id="heroPlayBtn">▶ <span data-i18n="btn_trailer">Előzetes lejátszása</span></button>
-          <a class="btn-watch" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_apple">Megtekintés: Apple TV</a>
-          <button type="button" class="btn-list" id="heroListBtn">+ <span data-i18n="btn_add">Listámra teszem</span></button>
+      <div class="hero-inner">
+        <div class="hero-glass-panel">
+          <div class="hero-meta">
+            <span class="chip" data-i18n="hero_tag">KIEMELT</span>
+            <span class="chip">4K Dolby Vision</span>
+            <span>2024</span>
+            <span>2ó 46p</span>
+          </div>
+          <h1>Dűne: Második rész</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="heroPlayBtn">▶ <span data-i18n="btn_trailer">Előzetes</span></button>
+            <a class="btn-glass" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_apple">Apple TV ↗</a>
+            <button type="button" class="btn-glass" id="heroListBtn">+ <span data-i18n="btn_add">Listámra</span></button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- KATALÓGUS -->
+    <!-- FILMKATALÓGUS -->
     <div class="catalog">
       <section class="row-section" id="searchResultsSection" style="display:none;">
         <div class="row-header">
           <h2 data-i18n="row_search">Keresési találatok</h2>
+          <span class="row-count" id="searchCount">0</span>
         </div>
         <div class="row-track" id="searchRow"></div>
       </section>
@@ -789,49 +871,59 @@
       <section class="row-section" id="mylist">
         <div class="row-header">
           <h2 data-i18n="row_list">Saját listám</h2>
+          <span class="row-count" id="listCount">1</span>
         </div>
         <div class="row-track" id="mylistRow"></div>
       </section>
 
       <section class="row-section" id="trending">
         <div class="row-header">
-          <h2 data-i18n="row_trending">Most felkapott előzetesek</h2>
+          <h2 data-i18n="row_trending">Most felkapott</h2>
+          <span class="row-count">75</span>
         </div>
         <div class="row-track" id="trendingRow"></div>
       </section>
 
       <section class="row-section" id="series">
         <div class="row-header">
-          <h2 data-i18n="row_series">Sorozatok &amp; Sci-Fi</h2>
+          <h2 data-i18n="row_series">Sorozatok &amp; Dráma</h2>
+          <span class="row-count">75</span>
         </div>
         <div class="row-track" id="seriesRow"></div>
+      </section>
+
+      <section class="row-section" id="scifi">
+        <div class="row-header">
+          <h2 data-i18n="row_scifi">Sci-Fi &amp; Akció</h2>
+          <span class="row-count">75</span>
+        </div>
+        <div class="row-track" id="scifiRow"></div>
       </section>
     </div>
   </main>
 
-  <!-- LÁBLÉC -->
+  <!-- LIQUID GLASS LÁBLÉC -->
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand">STEVE<span>+</span></a>
-          <p data-i18n="foot_desc">Modern streaming felület előzetesekkel és közvetlen átirányítással a hivatalos platformokra.</p>
-        </div>
-        <div class="footer-col">
-          <h4 data-i18n="foot_browse">Böngészés</h4>
-          <a href="#trending" data-i18n="row_trending">Most felkapott előzetesek</a>
-          <a href="#series" data-i18n="row_series">Sorozatok &amp; Sci-Fi</a>
-        </div>
-        <div class="footer-col">
-          <h4 data-i18n="foot_info">Információ</h4>
-          <a href="#mylist" data-i18n="nav_list">Saját listám</a>
-          <a href="#top" data-i18n="foot_top">Vissza a tetejére ↑</a>
-        </div>
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand">STEVE <span class="brand-tag">tv+</span></a>
+        <p data-i18n="foot_desc">Apple TV+ ihlette liquid glass streaming felület valós előzetesekkel és hivatalos platform átirányítással.</p>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 STEVE+</span>
-        <span>4K · Dolby Vision · Spatial Audio</span>
+      <div class="footer-col">
+        <h4 data-i18n="foot_browse">Kategóriák</h4>
+        <a href="#trending" data-i18n="row_trending">Most felkapott</a>
+        <a href="#series" data-i18n="row_series">Sorozatok &amp; Dráma</a>
+        <a href="#scifi" data-i18n="row_scifi">Sci-Fi &amp; Akció</a>
       </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot_info">Információ</h4>
+        <a href="#mylist" data-i18n="nav_list">Saját listám</a>
+        <a href="#top" data-i18n="foot_top">Vissza a tetejére ↑</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STEVE tv+</span>
+      <span>4K · Dolby Vision · Spatial Audio · 225 Titles</span>
     </div>
   </footer>
 
@@ -843,216 +935,218 @@
         <iframe id="modalFrame" src="" title="Movie Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="modal-body">
-        <div class="modal-top">
-          <div>
-            <h3 id="modalTitle"></h3>
-            <div class="modal-meta" id="modalMeta"></div>
-          </div>
-        </div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-meta" id="modalMeta"></div>
         <p class="modal-desc" id="modalDesc"></p>
         <div class="modal-actions">
-          <a id="modalWatchBtn" class="btn-watch" href="#" target="_blank" rel="noopener noreferrer"></a>
-          <button type="button" class="btn-list" id="modalListBtn"></button>
+          <a id="modalWatchBtn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="btn-glass" id="modalListBtn"></button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const MOVIES = [
-      {
-        id: "dune-2",
-        title_hu: "Dűne: Második rész",
-        title_en: "Dune: Part Two",
-        category: "trending",
-        year: 2024,
-        duration: "2ó 46p",
-        rating: "98%",
-        platform: "Apple TV",
-        watchUrl: "https://tv.apple.com/",
-        youtubeId: "Way9Dexny3w",
-        genre_hu: "Sci-Fi · Kaland",
-        genre_en: "Sci-Fi · Adventure",
-        desc_hu: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
-        desc_en: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
-        img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "oppenheimer",
-        title_hu: "Oppenheimer",
-        title_en: "Oppenheimer",
-        category: "trending",
-        year: 2023,
-        duration: "3ó 00p",
-        rating: "96%",
-        platform: "Apple TV",
-        watchUrl: "https://tv.apple.com/",
-        youtubeId: "uYPbbksJxIg",
-        genre_hu: "Dráma · Történelmi",
-        genre_en: "Drama · History",
-        desc_hu: "J. Robert Oppenheimer amerikai tudós története és szerepe az atombomba kifejlesztésében.",
-        desc_en: "The story of American scientist J. Robert Oppenheimer and his role in developing the atomic bomb.",
-        img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "deadpool-wolverine",
-        title_hu: "Deadpool & Rozsomák",
-        title_en: "Deadpool & Wolverine",
-        category: "trending",
-        year: 2024,
-        duration: "2ó 08p",
-        rating: "94%",
-        platform: "Disney+",
-        watchUrl: "https://www.disneyplus.com/",
-        youtubeId: "73_1biulkYk",
-        genre_hu: "Akció · Vígjáték",
-        genre_en: "Action · Comedy",
-        desc_hu: "Deadpool összefog a vonakodó Rozsomákkal, hogy megmentsék saját univerzumukat.",
-        desc_en: "Deadpool teams up with a reluctant Wolverine to save their universe.",
-        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "stranger-things",
-        title_hu: "Stranger Things",
-        title_en: "Stranger Things",
-        category: "series",
-        year: 2022,
-        duration: "4 évad",
-        rating: "95%",
-        platform: "Netflix",
-        watchUrl: "https://www.netflix.com/",
-        youtubeId: "yQEondeGvKo",
-        genre_hu: "Sci-Fi · Sorozat",
-        genre_en: "Sci-Fi · Series",
-        desc_hu: "Egy kisvárosban rejtélyes eltűnések, titkos kísérletek és természetfeletti erők borzolják a kedélyeket.",
-        desc_en: "A young boy's disappearance uncovers secret experiments and terrifying supernatural forces.",
-        img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "severance",
-        title_hu: "Különválás (Severance)",
-        title_en: "Severance",
-        category: "series",
-        year: 2025,
-        duration: "2 évad",
-        rating: "97%",
-        platform: "Apple TV+",
-        watchUrl: "https://tv.apple.com/",
-        youtubeId: "xEQP4VVuyrY",
-        genre_hu: "Thriller · Sorozat",
-        genre_en: "Thriller · Series",
-        desc_hu: "Egy cég alkalmazottainál műtéti úton választják szét a munkahelyi és a magánéleti emlékeiket.",
-        desc_en: "Employees undergo a surgical procedure dividing their work and personal memories.",
-        img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "interstellar",
-        title_hu: "Csillagok között",
-        title_en: "Interstellar",
-        category: "series",
-        year: 2014,
-        duration: "2ó 49p",
-        rating: "96%",
-        platform: "Netflix",
-        watchUrl: "https://www.netflix.com/",
-        youtubeId: "zSWdZVtXT7E",
-        genre_hu: "Sci-Fi · Dráma",
-        genre_en: "Sci-Fi · Drama",
-        desc_hu: "Felfedezők egy csapata féregjáraton át utazik az űrben, hogy új otthont találjon az emberiségnek.",
-        desc_en: "A team of explorers travel through a wormhole in space to ensure humanity's survival.",
-        img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80"
+    // Változatos, megbízható borítóképek
+    const COVERS = [
+      "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=700&q=75"
+    ];
+
+    // Valós, népszerű film- és sorozatcímek YouTube előzetessel
+    const SEEDS = {
+      trending: [
+        { hu: "Dűne: Második rész", en: "Dune: Part Two", yt: "Way9Dexny3w", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Oppenheimer", en: "Oppenheimer", yt: "uYPbbksJxIg", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Deadpool & Rozsomák", en: "Deadpool & Wolverine", yt: "73_1biulkYk", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Batman", en: "The Batman", yt: "mqqft2x_Aa4", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Joker", en: "Joker", yt: "zAGVQLHvwOY", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt: "giXco2jaZ_4", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Avatar: A víz útja", en: "Avatar: The Way of Water", yt: "d9MyW72ELq0", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Gladiátor II", en: "Gladiator II", yt: "4rgYUipGJNo", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "John Wick 4", en: "John Wick: Chapter 4", yt: "qEVUtrk8_B4", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Barbie", en: "Barbie", yt: "pBk4NYhWNMM", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Szegény párák", en: "Poor Things", yt: "RlbR5N6veqw", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Agymanók 2.", en: "Inside Out 2", yt: "LEjhY15eCx0", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Megfojtott virágok", en: "Killers of the Flower Moon", yt: "EP34Yoxs3FQ", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Napóleon", en: "Napoleon", yt: "OAZWXUkrjPc", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Eredet", en: "Inception", yt: "YoHD9XEInc0", p: "Netflix", url: "https://www.netflix.com/" }
+      ],
+      series: [
+        { hu: "Különválás (Severance)", en: "Severance", yt: "xEQP4VVuyrY", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Stranger Things", en: "Stranger Things", yt: "yQEondeGvKo", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Ted Lasso", en: "Ted Lasso", yt: "3u7EIiohs6U", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "A sógun", en: "Shōgun", yt: "yAN5uspO_hk", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "A mackó", en: "The Bear", yt: "y-cqqAJIXhs", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Siló", en: "Silo", yt: "8ZYhuvIv1pA", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Utolsó befutók", en: "Slow Horses", yt: "O9ZJChzPn0U", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Sötét anyag", en: "Dark Matter", yt: "j6ucGt_Xp14", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "A korona", en: "The Crown", yt: "JWtnJjn6ng0", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Wednesday", en: "Wednesday", yt: "Di310WS8zLk", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Fekete tükör", en: "Black Mirror", yt: "5jY1ecibLYo", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Andor", en: "Andor", yt: "cKOegEuCcfw", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "A Mandalorian", en: "The Mandalorian", yt: "aOC8E8z_ifw", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Loki", en: "Loki", yt: "nW948Va-l10", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Alapítvány", en: "Foundation", yt: "X4QYV5GTz7c", p: "Apple TV+", url: "https://tv.apple.com/" }
+      ],
+      scifi: [
+        { hu: "Csillagok között", en: "Interstellar", yt: "zSWdZVtXT7E", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Szárnyas fejvadász 2049", en: "Blade Runner 2049", yt: "gCcx85zbxz4", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Mátrix", en: "The Matrix", yt: "vKQi3bBA1y8", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Mentőexpedíció", en: "The Martian", yt: "ej3ioOneTy8", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Érkezés", en: "Arrival", yt: "tFMo3UJ4B4g", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Gravitáció", en: "Gravity", yt: "OiTiKOy59o4", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Tenet", en: "Tenet", yt: "LdOM0x0XDMo", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Ex Machina", en: "Ex Machina", yt: "EoQuVnKhxaM", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Mad Max: A harag útja", en: "Mad Max: Fury Road", yt: "hEJnMQG9ev8", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "A holnap határa", en: "Edge of Tomorrow", yt: "vw61gCe2oqI", p: "Apple TV+", url: "https://tv.apple.com/" },
+        { hu: "Ready Player One", en: "Ready Player One", yt: "cSp1dM2Vj48", p: "Netflix", url: "https://www.netflix.com/" },
+        { hu: "Zsivány Egyes", en: "Rogue One", yt: "frdj1zb9sMY", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Bosszúállók: Végjáték", en: "Avengers: Endgame", yt: "TcMBFSGVi1c", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "A galaxis őrzői 3.", en: "Guardians of the Galaxy Vol. 3", yt: "u3V5KDHRQvk", p: "Disney+", url: "https://www.disneyplus.com/" },
+        { hu: "Dűne", en: "Dune", yt: "8g18jFHCLXk", p: "Apple TV+", url: "https://tv.apple.com/" }
+      ]
+    };
+
+    const SUB_HU = ["", " — Rendezői változat", " — 4K Remaster", " — Különkiadás", " — Bővített kiadás"];
+    const SUB_EN = ["", " — Director's Cut", " — 4K Remaster", " — Special Edition", " — Extended Edition"];
+
+    // 75 film kategóriánként = 225 tétel
+    function buildCategory(catKey, targetCount = 75) {
+      const seeds = SEEDS[catKey];
+      const list = [];
+      for (let i = 0; i < targetCount; i++) {
+        const s = seeds[i % seeds.length];
+        const round = Math.floor(i / seeds.length);
+        const year = 2026 - ((i * 3) % 12);
+        const rating = (88 + ((i * 7) % 11)) + "%";
+        list.push({
+          id: `${catKey}-${i + 1}`,
+          category: catKey,
+          title_hu: s.hu + SUB_HU[round % SUB_HU.length],
+          title_en: s.en + SUB_EN[round % SUB_EN.length],
+          year,
+          duration: catKey === "series" ? `${1 + (i % 4)} évad` : `${1 + (i % 2)}ó ${35 + (i % 24)}p`,
+          rating,
+          platform: s.p,
+          watchUrl: s.url,
+          youtubeId: s.yt,
+          desc_hu: `Valós előzetes és részletes információk ehhez a címhez (${s.p}). Kattints a gombra a hivatalos megtekintéshez.`,
+          desc_en: `Official trailer and details for this title on ${s.p}. Use the button below to watch on the official platform.`,
+          img: COVERS[(i + catKey.length * 3) % COVERS.length]
+        });
       }
+      return list;
+    }
+
+    const MOVIES = [
+      ...buildCategory("trending", 75),
+      ...buildCategory("series", 75),
+      ...buildCategory("scifi", 75)
     ];
 
     const I18N = {
       hu: {
-        loading: "Betöltés...",
+        loading: "Könyvtár előkészítése…",
         nav_home: "Kezdőlap",
-        nav_movies: "Filmek",
+        nav_trending: "Felkapott",
         nav_series: "Sorozatok",
+        nav_scifi: "Sci-Fi & Akció",
         nav_list: "Saját listám",
-        search_ph: "Keresés filmek között...",
-        hero_tag: "KIEMELT ELŐZETES",
+        search_ph: "Keresés…",
+        hero_tag: "KIEMELT",
         hero_desc: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
-        btn_trailer: "Előzetes lejátszása",
-        btn_open_apple: "Megtekintés: Apple TV",
+        btn_trailer: "Előzetes",
+        btn_open_apple: "Apple TV ↗",
         btn_watch_on: "Megtekintés itt: {platform} ↗",
-        btn_add: "Listámra teszem",
-        btn_added: "A listámon van",
+        btn_add: "Listámra",
+        btn_added: "Listámon",
         row_search: "Keresési találatok",
         row_list: "Saját listám",
-        row_trending: "Most felkapott előzetesek",
-        row_series: "Sorozatok & Sci-Fi",
-        empty_list: "Még nem adtál hozzá filmet a saját listádhoz. Kattints egy filmre a mentéshez.",
+        row_trending: "Most felkapott",
+        row_series: "Sorozatok & Dráma",
+        row_scifi: "Sci-Fi & Akció",
+        empty_list: "Még nincs mentett film. Kattints bármelyik filmre a hozzáadáshoz.",
         empty_search: "Nincs találat erre a keresésre.",
-        foot_desc: "Modern streaming felület előzetesekkel és közvetlen átirányítással a hivatalos platformokra.",
-        foot_browse: "Böngészés",
+        foot_desc: "Apple TV+ ihlette liquid glass streaming felület valós előzetesekkel és hivatalos platform átirányítással.",
+        foot_browse: "Kategóriák",
         foot_info: "Információ",
         foot_top: "Vissza a tetejére ↑"
       },
       en: {
-        loading: "Loading...",
+        loading: "Preparing library…",
         nav_home: "Home",
-        nav_movies: "Movies",
+        nav_trending: "Trending",
         nav_series: "Series",
+        nav_scifi: "Sci-Fi & Action",
         nav_list: "My List",
-        search_ph: "Search movies...",
-        hero_tag: "FEATURED TRAILER",
+        search_ph: "Search…",
+        hero_tag: "FEATURED",
         hero_desc: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
-        btn_trailer: "Play Trailer",
-        btn_open_apple: "Watch on Apple TV",
+        btn_trailer: "Trailer",
+        btn_open_apple: "Apple TV ↗",
         btn_watch_on: "Watch on {platform} ↗",
-        btn_add: "Add to My List",
-        btn_added: "In My List",
+        btn_add: "My List",
+        btn_added: "Saved",
         row_search: "Search Results",
         row_list: "My List",
-        row_trending: "Trending Trailers",
-        row_series: "Series & Sci-Fi",
-        empty_list: "Your list is empty. Open any movie to save it here.",
-        empty_search: "No movies found for this search.",
-        foot_desc: "Modern streaming interface with real trailers and direct links to official platforms.",
-        foot_browse: "Browse",
+        row_trending: "Trending Now",
+        row_series: "Series & Drama",
+        row_scifi: "Sci-Fi & Action",
+        empty_list: "No saved titles yet. Open any card to add it here.",
+        empty_search: "No titles found for this search.",
+        foot_desc: "Apple TV+ inspired liquid glass interface with real trailers and direct official links.",
+        foot_browse: "Categories",
         foot_info: "Information",
         foot_top: "Back to top ↑"
       }
     };
 
     let currentLang = "hu";
-    let myList = ["dune-2"];
+    let myList = ["trending-1"];
     let activeMovie = null;
 
-    // ==================== BETÖLTŐKÉPERNYŐ LOGIKA ====================
+    // ==================== HOSSZABB BETÖLTŐKÉPERNYŐ (~4.2 MP) ====================
     (function initPreloader() {
       const preloader = document.getElementById("preloader");
       const bar = document.getElementById("loaderBar");
-      let progress = 15;
-      bar.style.width = progress + "%";
+      const pctEl = document.getElementById("loaderPct");
+      const duration = 4200;
+      const start = performance.now();
 
-      const tick = setInterval(() => {
-        if (progress < 85) {
-          progress += Math.random() * 18;
-          bar.style.width = Math.min(85, progress) + "%";
+      function frame(now) {
+        const ratio = Math.min(1, (now - start) / duration);
+        // Sima gyorsítás-lassítás
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        const pct = Math.round(eased * 100);
+        bar.style.width = pct + "%";
+        pctEl.textContent = pct + "%";
+
+        if (ratio < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          setTimeout(() => {
+            preloader.classList.add("hidden");
+            document.body.classList.remove("loading");
+          }, 260);
         }
-      }, 180);
-
-      const finish = () => {
-        clearInterval(tick);
-        bar.style.width = "100%";
-        setTimeout(() => {
-          preloader.classList.add("hidden");
-          document.body.classList.remove("loading");
-        }, 350);
-      };
-
-      window.addEventListener("load", finish);
-      // Biztonsági időkorlát, ha egy külső kép lassú lenne
-      setTimeout(finish, 2600);
+      }
+      requestAnimationFrame(frame);
     })();
 
-    // ==================== KATALÓGUS ====================
+    // ==================== RENDERELÉS ====================
     function cardHTML(movie) {
       const title = currentLang === "hu" ? movie.title_hu : movie.title_en;
-      const genre = currentLang === "hu" ? movie.genre_hu : movie.genre_en;
       return `
         <article class="movie-card" data-id="${movie.id}">
           <span class="movie-badge">${movie.platform}</span>
@@ -1060,7 +1154,7 @@
           <div class="movie-info">
             <h3 class="movie-title">${title}</h3>
             <div class="movie-meta">
-              <span>${genre}</span>
+              <span>${movie.year} · ${movie.duration}</span>
               <span class="rating">${movie.rating}</span>
             </div>
           </div>
@@ -1078,37 +1172,38 @@
       const t = I18N[currentLang];
       const trendingRow = document.getElementById("trendingRow");
       const seriesRow = document.getElementById("seriesRow");
+      const scifiRow = document.getElementById("scifiRow");
       const mylistRow = document.getElementById("mylistRow");
 
       trendingRow.innerHTML = MOVIES.filter((m) => m.category === "trending").map(cardHTML).join("");
       seriesRow.innerHTML = MOVIES.filter((m) => m.category === "series").map(cardHTML).join("");
+      scifiRow.innerHTML = MOVIES.filter((m) => m.category === "scifi").map(cardHTML).join("");
 
       const saved = MOVIES.filter((m) => myList.includes(m.id));
+      document.getElementById("listCount").textContent = saved.length;
       mylistRow.innerHTML = saved.length
         ? saved.map(cardHTML).join("")
         : `<p class="empty-msg">${t.empty_list}</p>`;
 
-      [trendingRow, seriesRow, mylistRow].forEach(bindCards);
+      [trendingRow, seriesRow, scifiRow, mylistRow].forEach(bindCards);
       updateListButtons();
     }
 
     function updateListButtons() {
       const t = I18N[currentLang];
-      const heroInList = myList.includes("dune-2");
-      document.getElementById("heroListBtn").textContent = (heroInList ? "✓ " : "+ ") + (heroInList ? t.btn_added : t.btn_add);
+      const heroSaved = myList.includes("trending-1");
+      document.getElementById("heroListBtn").textContent = (heroSaved ? "✓ " : "+ ") + (heroSaved ? t.btn_added : t.btn_add);
 
       if (activeMovie) {
-        const inList = myList.includes(activeMovie.id);
-        document.getElementById("modalListBtn").textContent = (inList ? "✓ " : "+ ") + (inList ? t.btn_added : t.btn_add);
+        const saved = myList.includes(activeMovie.id);
+        document.getElementById("modalListBtn").textContent = (saved ? "✓ " : "+ ") + (saved ? t.btn_added : t.btn_add);
       }
     }
 
     function toggleList(movieId) {
-      if (myList.includes(movieId)) {
-        myList = myList.filter((id) => id !== movieId);
-      } else {
-        myList.push(movieId);
-      }
+      myList = myList.includes(movieId)
+        ? myList.filter((id) => id !== movieId)
+        : [...myList, movieId];
       renderRows();
     }
 
@@ -1117,8 +1212,6 @@
       if (!movie) return;
       activeMovie = movie;
       const t = I18N[currentLang];
-      const modal = document.getElementById("playerModal");
-      const frame = document.getElementById("modalFrame");
 
       document.getElementById("modalTitle").textContent = currentLang === "hu" ? movie.title_hu : movie.title_en;
       document.getElementById("modalMeta").textContent = `${movie.year} · ${movie.duration} · ${movie.rating} · ${movie.platform}`;
@@ -1128,7 +1221,8 @@
       watchBtn.href = movie.watchUrl;
       watchBtn.textContent = t.btn_watch_on.replace("{platform}", movie.platform);
 
-      frame.src = `https://www.youtube.com/embed/${movie.youtubeId}?autoplay=1&rel=0`;
+      document.getElementById("modalFrame").src = `https://www.youtube.com/embed/${movie.youtubeId}?autoplay=1&rel=0`;
+      const modal = document.getElementById("playerModal");
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       updateListButtons();
@@ -1136,8 +1230,7 @@
 
     function closeModal() {
       const modal = document.getElementById("playerModal");
-      const frame = document.getElementById("modalFrame");
-      frame.src = "";
+      document.getElementById("modalFrame").src = "";
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     }
@@ -1153,13 +1246,12 @@
       const matches = MOVIES.filter((m) =>
         m.title_hu.toLowerCase().includes(q) ||
         m.title_en.toLowerCase().includes(q) ||
-        m.genre_hu.toLowerCase().includes(q) ||
-        m.genre_en.toLowerCase().includes(q) ||
         m.platform.toLowerCase().includes(q)
       );
+      document.getElementById("searchCount").textContent = matches.length;
       section.style.display = "block";
       row.innerHTML = matches.length
-        ? matches.map(cardHTML).join("")
+        ? matches.slice(0, 60).map(cardHTML).join("")
         : `<p class="empty-msg">${I18N[currentLang].empty_search}</p>`;
       bindCards(row);
     }
@@ -1185,8 +1277,8 @@
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal("dune-2"));
-    document.getElementById("heroListBtn").addEventListener("click", () => toggleList("dune-2"));
+    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal("trending-1"));
+    document.getElementById("heroListBtn").addEventListener("click", () => toggleList("trending-1"));
     document.getElementById("modalListBtn").addEventListener("click", () => {
       if (activeMovie) toggleList(activeMovie.id);
     });
@@ -1199,7 +1291,7 @@
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
 
     window.addEventListener("scroll", () => {
-      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 12);
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 18);
     });
 
     const menuToggle = document.getElementById("menuToggle");
