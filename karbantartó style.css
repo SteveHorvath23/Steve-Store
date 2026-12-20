@@ -1,18 +1,16 @@
-/* KATEGÓRIA: KARBANTARTÓ (CSS) */
+/* KATEGÓRIA: KARBANTARTÓ (CSS) — fehér minimalista megjelenés */
 .maintenance-overlay {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100dvh;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
+    background-color: #ffffff;
     z-index: 9500;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 24px;
+    padding: 32px 24px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -35,13 +33,14 @@
     background: transparent;
     color: #141416;
     font-size: 22px;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    z-index: 9600;
+    line-height: 1;
+    cursor: default;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: default;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 9600;
 }
 
 .maintenance-close-btn:hover,
@@ -65,6 +64,7 @@
     height: 102px;
     width: auto;
     max-width: min(380px, 88vw);
+    display: block;
     margin-bottom: 18px;
     object-fit: contain;
 }
@@ -74,16 +74,16 @@
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #71717a;
+    color: #86868b;
     margin-bottom: 26px;
 }
 
 .maintenance-bar-wrap {
     width: 240px;
     height: 3px;
-    background: #e5e5ea;
-    border-radius: 999px;
+    background-color: #e5e5ea;
     overflow: hidden;
+    border-radius: 999px;
     margin-bottom: 22px;
     position: relative;
 }
@@ -94,7 +94,7 @@
     left: -40%;
     width: 40%;
     height: 100%;
-    background: #141416;
+    background-color: #141416;
     border-radius: 999px;
     animation: indeterminateSlide 1.8s ease-in-out infinite;
 }
@@ -111,7 +111,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.75;
-    color: #52525b;
+    color: #5c5c63;
     min-height: 46px;
     transition: opacity 0.35s ease;
 }
