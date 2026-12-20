@@ -120,6 +120,7 @@
     .row-count { font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--muted); }
     .row-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(175px, 19%); gap: 16px; overflow-x: auto; padding: 6px 2px 16px; scrollbar-width: none; }
     .row-track::-webkit-scrollbar { display: none; }
+    .empty-note { color: var(--muted); font-size: 0.92rem; padding: 12px 0; }
     .category-fullscreen { min-height: 100svh; padding: 104px 0 96px; width: min(1320px, 92vw); margin: 0 auto; }
     .category-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 22px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.06); backdrop-filter: blur(24px); border: 1px solid var(--glass-border); margin-bottom: 24px; }
     .fullscreen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 18px; }
@@ -133,203 +134,34 @@
     .rating { color: #6ee7a2; font-weight: 600; }
 
     /* ==================== KÜLÖN FILM / SOROZAT ADATLAP OLDAL ==================== */
-    .detail-page {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: none;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      background: #000;
-      padding-bottom: 64px;
-    }
+    .detail-page { position: fixed; inset: 0; z-index: 300; display: none; overflow-y: auto; overscroll-behavior: contain; background: #000; padding-bottom: 64px; }
     .detail-page.open { display: block; }
-
-    .detail-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 16px 18px;
-      pointer-events: none;
-    }
-    .icon-glass-btn {
-      pointer-events: auto;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(28, 28, 36, 0.68);
-      backdrop-filter: saturate(200%) blur(24px);
-      -webkit-backdrop-filter: saturate(200%) blur(24px);
-      color: #fff;
-      font-size: 1.45rem;
-      line-height: 1;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .detail-hero {
-      position: relative;
-      margin-top: -76px;
-      min-height: 74svh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-    .detail-hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-    }
-    .detail-hero-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.24) 62%, rgba(0,0,0,0.45) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 25%);
-    }
-    .detail-hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(760px, 92vw);
-      margin: 0 auto;
-      padding: 120px 0 22px;
-      text-align: center;
-    }
-    .detail-logo-title {
-      font-size: clamp(2.4rem, 7.5vw, 4.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin: 0 0 12px;
-      text-shadow: 0 12px 36px rgba(0,0,0,0.75);
-    }
-    .detail-subtitle-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      font-size: 0.95rem;
-      color: rgba(245,245,247,0.86);
-      margin-bottom: 20px;
-    }
-    .detail-cta-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .detail-play-btn {
-      flex: 1;
-      max-width: 420px;
-      height: 54px;
-      border-radius: var(--radius-pill);
-      border: 0;
-      background: #fff;
-      color: #000;
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .detail-plus-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(20px);
-      color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
+    .detail-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-start; padding: 16px 18px; pointer-events: none; }
+    .icon-glass-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(28, 28, 36, 0.68); backdrop-filter: saturate(200%) blur(24px); -webkit-backdrop-filter: saturate(200%) blur(24px); color: #fff; font-size: 1.45rem; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+    .detail-hero { position: relative; margin-top: -76px; min-height: 74svh; display: flex; align-items: flex-end; overflow: hidden; }
+    .detail-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .detail-hero-vignette { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.24) 62%, rgba(0,0,0,0.45) 100%), linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 25%); }
+    .detail-hero-content { position: relative; z-index: 2; width: min(760px, 92vw); margin: 0 auto; padding: 120px 0 22px; text-align: center; }
+    .detail-logo-title { font-size: clamp(2.4rem, 7.5vw, 4.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 12px; text-shadow: 0 12px 36px rgba(0,0,0,0.75); }
+    .detail-subtitle-line { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; color: rgba(245,245,247,0.86); margin-bottom: 20px; }
+    .detail-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
+    .detail-play-btn { flex: 1; max-width: 420px; height: 54px; border-radius: var(--radius-pill); border: 0; background: #fff; color: #000; font-size: 1.05rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .detail-plus-btn { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); backdrop-filter: blur(20px); color: #fff; font-size: 1.5rem; cursor: pointer; }
     .detail-plus-btn.saved { background: #fff; color: #000; }
+    .detail-synopsis-wrap { max-width: 660px; margin: 0 auto 14px; font-size: 0.95rem; line-height: 1.52; color: rgba(245,245,247,0.86); }
+    .detail-more-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: var(--radius-pill); cursor: pointer; margin-left: 6px; }
+    .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+    .tech-tag { padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); font-weight: 700; color: #fff; font-size: 0.7rem; }
 
-    .detail-synopsis-wrap {
-      max-width: 660px;
-      margin: 0 auto 14px;
-      font-size: 0.95rem;
-      line-height: 1.52;
-      color: rgba(245,245,247,0.86);
-    }
-    .detail-more-btn {
-      border: 0;
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      margin-left: 6px;
-    }
-    .detail-badges {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .tech-tag {
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.35);
-      font-weight: 700;
-      color: #fff;
-      font-size: 0.7rem;
-    }
-
-    .detail-player-box {
-      display: none;
-      width: min(860px, 92vw);
-      margin: 16px auto 28px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      background: #000;
-      box-shadow: var(--shadow-glass);
-    }
+    .detail-player-box { display: none; width: min(860px, 92vw); margin: 16px auto 28px; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); background: #000; box-shadow: var(--shadow-glass); }
     .detail-player-box.open { display: block; }
     .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .detail-player-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background: rgba(20,20,28,0.92);
-      font-size: 0.84rem;
-    }
+    .detail-player-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: rgba(20,20,28,0.92); font-size: 0.84rem; }
 
-    .detail-sections {
-      width: min(760px, 92vw);
-      margin: 28px auto 0;
-      display: grid;
-      gap: 30px;
-    }
+    .detail-sections { width: min(760px, 92vw); margin: 28px auto 0; display: grid; gap: 30px; }
     .detail-section h3 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 700; }
-    .about-card {
-      padding: 20px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-    }
+    .about-card { padding: 20px; border-radius: 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); }
     .about-genre { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 10px; font-weight: 700; }
     .info-stack { display: grid; gap: 15px; }
     .info-label { font-size: 0.82rem; color: var(--muted); }
@@ -409,10 +241,10 @@
           <div class="hero-meta">
             <span class="chip" data-i18n="hero_tag">ÚJDONSÁG</span>
             <span class="chip">4K Dolby Vision</span>
-            <span id="heroYear">2026</span>
-            <span id="heroPlatform">Apple TV+</span>
+            <span id="heroYear">2022</span>
+            <span id="heroPlatform">Paramount+</span>
           </div>
-          <h1 id="heroTitle">Dűne: Második rész</h1>
+          <h1 id="heroTitle">Top Gun: Maverick</h1>
           <p class="hero-desc" id="heroDesc"></p>
           <div class="hero-actions">
             <button type="button" class="btn-primary" id="heroPlayBtn">▶ <span data-i18n="btn_play">Lejátszás</span></button>
@@ -426,14 +258,14 @@
     <div class="catalog">
       <section id="searchSection" style="display:none;"><div class="row-header"><h2 data-i18n="row_search">Keresési találatok</h2><span class="row-count" id="searchCount">0</span></div><div class="row-track" id="searchRow"></div></section>
       <section id="mylistSection" style="display:none;"><div class="row-header"><h2 data-i18n="row_list">Saját listám</h2><span class="row-count" id="listCount">0</span></div><div class="row-track" id="mylistRow"></div></section>
-      <section><div class="row-header"><h2 data-i18n="row_new">Újdonságok</h2><span class="row-count">24</span></div><div class="row-track" id="newRow"></div></section>
-      <section><div class="row-header"><h2 data-i18n="row_soon">Hamarosan érkeznek</h2><span class="row-count">24</span></div><div class="row-track" id="soonRow"></div></section>
+      <section><div class="row-header"><h2 data-i18n="row_new">Újdonságok</h2><span class="row-count" id="newCount">0</span></div><div class="row-track" id="newRow"></div></section>
+      <section><div class="row-header"><h2 data-i18n="row_soon">Hamarosan érkeznek</h2><span class="row-count" id="soonCount">0</span></div><div class="row-track" id="soonRow"></div></section>
     </div>
   </main>
 
   <section id="categoryView" class="category-fullscreen" style="display:none;">
     <div class="category-top-bar">
-      <div><h2 id="categoryTitle" style="margin:0;"></h2><span class="row-count" id="categoryCount">50</span></div>
+      <div><h2 id="categoryTitle" style="margin:0;"></h2><span class="row-count" id="categoryCount">0</span></div>
       <button type="button" class="btn-glass" data-view="home" data-i18n="btn_back_home">← Vissza a főoldalra</button>
     </div>
     <div class="fullscreen-grid" id="categoryGrid"></div>
@@ -529,172 +361,52 @@
   </footer>
 
   <script>
-    const TMDB_API_KEY = "";
-
-    const PLATFORMS = [
-      { name: "Apple TV+", url: "https://tv.apple.com/" },
-      { name: "Netflix", url: "https://www.netflix.com/" },
-      { name: "Disney+", url: "https://www.disneyplus.com/" },
-      { name: "HBO Max", url: "https://www.max.com/" },
-      { name: "Paramount+", url: "https://www.paramountplus.com/" }
-    ];
-
-    /* ==================== KÜLÖN MOBIL & PC BORÍTÓKÉPEK (ITT SZERKESZD!) ====================
-       Minden film/sorozat külön kaphat:
-       - img_mobile : telefonos nézet borítóképe
-       - img_desktop: PC / széles nézet borítóképe
-       - yt_hu      : magyar előzetes YouTube ID
-       - yt_en      : angol előzetes YouTube ID
+    /* ==================== KÉZI KATALÓGUS KATEGÓRIÁNKÉNT ====================
+       Kizárólag az itt felsorolt címek jelennek meg az adott kategóriában.
+       tagType: "new" (Újdonságok) | "soon" (Hamarosan) | "catalog"
     */
-    const MEDIA_OVERRIDES = {
-      "batman": {
-        img_mobile: "https://cdgalaxis.hu/termekkepek/nagy/dig/dig-batman-the-telltale-series.jpg",
-        img_desktop: "https://cs4.pikabu.ru/post_img/big/2016/08/22/10/1471883329179746003.png",
-        yt_hu: "mqqft2x_Aa4",
-        yt_en: "mqqft2x_Aa4"
-      },
-      "oppenheimer": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "uYPbbksJxIg",
-        yt_en: "uYPbbksJxIg"
-      },
-      "bear": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "y-cqqAJIXhs",
-        yt_en: "y-cqqAJIXhs"
-      },
-      "dune-2": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "Way9Dexny3w",
-        yt_en: "Way9Dexny3w"
-      },
-      "foundation": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "X4QYV5GTz7c",
-        yt_en: "X4QYV5GTz7c"
-      },
-      "ted-lasso": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "3u7EIiohs6U",
-        yt_en: "3u7EIiohs6U"
-      },
-      "top-gun-maverick": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "giXco2jaZ_4",
-        yt_en: "giXco2jaZ_4"
-      },
-      "stranger-things": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "yQEondeGvKo",
-        yt_en: "yQEondeGvKo"
-      },
-      "inside-out-2": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "LEjhY15eCx0",
-        yt_en: "LEjhY15eCx0"
-      },
-      "loki": {
-        img_mobile: "",
-        img_desktop: "",
-        yt_hu: "nW948Va-l10",
-        yt_en: "nW948Va-l10"
-      }
-    };
-
-    const SEEDS = {
-      drama: [
-        { key: "oppenheimer", hu: "Oppenheimer", en: "Oppenheimer", yt_hu: "uYPbbksJxIg", yt_en: "uYPbbksJxIg", year: 2023, runtime_hu: "3 óra 00 perc", runtime_en: "3h 00m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
-        { key: "bear", hu: "A mackó", en: "The Bear", yt_hu: "y-cqqAJIXhs", yt_en: "y-cqqAJIXhs", year: 2025, runtime_hu: "45 perc", runtime_en: "45m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      scifi_fantasy: [
-        { key: "dune-2", hu: "Dűne: Második rész", en: "Dune: Part Two", yt_hu: "Way9Dexny3w", yt_en: "Way9Dexny3w", year: 2024, runtime_hu: "2 óra 46 perc", runtime_en: "2h 46m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" },
-        { key: "foundation", hu: "Alapítvány", en: "Foundation", yt_hu: "X4QYV5GTz7c", yt_en: "X4QYV5GTz7c", year: 2025, runtime_hu: "55 perc", runtime_en: "55m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      comedy: [
-        { key: "ted-lasso", hu: "Ted Lasso", en: "Ted Lasso", yt_hu: "3u7EIiohs6U", yt_en: "3u7EIiohs6U", year: 2023, runtime_hu: "35 perc", runtime_en: "35m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
+    const CATALOG_BY_CATEGORY = {
       action: [
-        { key: "top-gun-maverick", hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", year: 2022, runtime_hu: "2 óra 11 perc", runtime_en: "2h 11m", rated_hu: "12+", rated_en: "12", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      horror: [
-        { key: "stranger-things", hu: "Stranger Things", en: "Stranger Things", yt_hu: "yQEondeGvKo", yt_en: "yQEondeGvKo", year: 2025, runtime_hu: "1 óra 15 perc", runtime_en: "1h 15m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      family: [
-        { key: "inside-out-2", hu: "Agymanók 2.", en: "Inside Out 2", yt_hu: "LEjhY15eCx0", yt_en: "LEjhY15eCx0", year: 2024, runtime_hu: "1 óra 36 perc", runtime_en: "1h 36m", rated_hu: "6+", rated_en: "6", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      adult_animation: [
-        { key: "loki", hu: "Loki", en: "Loki", yt_hu: "nW948Va-l10", yt_en: "nW948Va-l10", year: 2023, runtime_hu: "48 perc", runtime_en: "48m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ],
-      crime: [
-        { key: "batman", hu: "Batman", en: "The Batman", yt_hu: "mqqft2x_Aa4", yt_en: "mqqft2x_Aa4", year: 2022, runtime_hu: "2 óra 56 perc", runtime_en: "2h 56m", rated_hu: "16+", rated_en: "16", region_hu: "Egyesült Államok", region_en: "United States", orig_hu: "Angol", orig_en: "English" }
-      ]
-    };
-
-    const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
-
-    function makePosterDataUri(title, platform) {
-      const safeTitle = String(title).replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#222a44"/><stop offset="100%" stop-color="#08090f"/></linearGradient></defs>
-        <rect width="600" height="900" fill="url(#g)"/>
-        <circle cx="480" cy="180" r="220" fill="#5c85ff" opacity="0.24"/>
-        <text x="42" y="92" fill="#b7c3e6" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">${platform}</text>
-        <text x="42" y="795" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="800">${safeTitle.slice(0, 20)}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function makeCategory(cat, count = 50) {
-      const seeds = SEEDS[cat];
-      return Array.from({ length: count }, (_, i) => {
-        const s = seeds[i % seeds.length];
-        const plat = PLATFORMS[(i + cat.length) % PLATFORMS.length];
-        const tagType = i < 3 ? "new" : (i < 6 ? "soon" : "catalog");
-        const titleHu = i < seeds.length ? s.hu : `${s.hu} ${i + 1}`;
-        const titleEn = i < seeds.length ? s.en : `${s.en} ${i + 1}`;
-        const ov = (s.key && MEDIA_OVERRIDES[s.key]) || {};
-
-        return {
-          id: `${cat}-${i + 1}`,
-          category: cat,
-          tagType,
-          title_hu: titleHu,
-          title_en: titleEn,
-          year: tagType === "soon" ? 2027 : s.year,
-          runtime_hu: s.runtime_hu,
-          runtime_en: s.runtime_en,
-          rated_hu: s.rated_hu,
-          rated_en: s.rated_en,
-          region_hu: s.region_hu,
-          region_en: s.region_en,
-          orig_hu: s.orig_hu,
-          orig_en: s.orig_en,
+        {
+          id: "top-gun-maverick",
+          tagType: "new",
+          title_hu: "Top Gun: Maverick",
+          title_en: "Top Gun: Maverick",
+          img_mobile: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
+          img_desktop: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
+          yt_hu: "giXco2jaZ_4",
+          yt_en: "giXco2jaZ_4",
+          year: 2022,
+          rating: "96%",
+          platform: "Paramount+",
+          runtime_hu: "2 óra 11 perc",
+          runtime_en: "2h 11m",
+          rated_hu: "12+",
+          rated_en: "12",
+          region_hu: "Egyesült Államok",
+          region_en: "United States",
+          orig_hu: "Angol",
+          orig_en: "English",
           audio_hu: "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1)",
           audio_en: "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)",
           subs_hu: "Magyar, Angol, Német, Francia, Spanyol",
           subs_en: "Hungarian (SDH), English (CC, SDH), German (SDH), French (SDH), Spanish (SDH)",
-          rating: (89 + (i % 10)) + "%",
-          platform: plat.name,
-          watchUrl: plat.url,
-          yt_hu: ov.yt_hu || s.yt_hu,
-          yt_en: ov.yt_en || s.yt_en,
-          desc_hu: `Rövid ismertető: ${titleHu} a(z) ${plat.name} kínálatában. Magyar szinkronnal és felirattal elérhető.`,
-          desc_en: `Overview: ${titleEn} on ${plat.name}. Original audio and subtitle tracks available.`,
-          img_mobile: (ov.img_mobile && ov.img_mobile.trim()) || makePosterDataUri(titleHu, plat.name),
-          img_desktop: (ov.img_desktop && ov.img_desktop.trim()) || makePosterDataUri(titleHu, plat.name)
-        };
-      });
-    }
+          desc_hu: "Pete „Maverick” Mitchell több mint harminc év után visszatér a haditengerészet elit pilótái közé, hogy egy lehetetlennek tűnő küldetésre képezze ki a következő generációt.",
+          desc_en: "After more than thirty years of service as one of the Navy's top aviators, Pete Mitchell trains a detachment of graduates for a specialized mission."
+        }
+      ],
+      drama: [],
+      scifi_fantasy: [],
+      comedy: [],
+      horror: [],
+      family: [],
+      adult_animation: [],
+      crime: []
+    };
 
-    const MOVIES = Object.keys(SEEDS).flatMap((k) => makeCategory(k, 50));
+    const MOVIES = Object.entries(CATALOG_BY_CATEGORY).flatMap(([category, items]) =>
+      (items || []).map((item) => ({ ...item, category }))
+    );
 
     const I18N = {
       hu: {
@@ -705,6 +417,7 @@
         btn_add: "Listámra", btn_added: "Listámon", btn_back_home: "← Vissza a főoldalra",
         btn_more: "BŐVEBBEN", btn_less: "KEVESEBB", trailer_label: "Előzetes",
         row_search: "Keresési találatok", row_list: "Saját listám", row_new: "Újdonságok", row_soon: "Hamarosan érkeznek",
+        empty_cat: "Ebben a kategóriában még nincs felvett cím.",
         about_title: "Leírás", sec_info: "Információ", lbl_released: "Megjelenés", lbl_runtime: "Játékidő",
         lbl_rated: "Korhatár", lbl_region: "Származás", lbl_orig_audio: "Eredeti hang", lbl_audio: "Szinkron és hangok",
         lbl_subs: "Feliratok", lbl_acc: "Akadálymentesség",
@@ -719,6 +432,7 @@
         btn_add: "My List", btn_added: "Saved", btn_back_home: "← Back to Home",
         btn_more: "MORE", btn_less: "LESS", trailer_label: "Trailer",
         row_search: "Search Results", row_list: "My List", row_new: "New Releases", row_soon: "Coming Soon",
+        empty_cat: "No titles added to this category yet.",
         about_title: "About", sec_info: "Information", lbl_released: "Released", lbl_runtime: "Run Time",
         lbl_rated: "Rated", lbl_region: "Region of Origin", lbl_orig_audio: "Original Audio", lbl_audio: "Audio",
         lbl_subs: "Subtitles", lbl_acc: "Accessibility",
@@ -734,16 +448,32 @@
     let savedScrollY = 0;
     let synopsisExpanded = false;
 
-    const heroPool = MOVIES.filter((m) => m.id.endsWith("-1"));
-    const activeHero = heroPool[Math.floor(Math.random() * heroPool.length)];
+    const activeHero = MOVIES[0] || {
+      id: "top-gun-maverick",
+      category: "action",
+      title_hu: "Top Gun: Maverick",
+      title_en: "Top Gun: Maverick",
+      img_mobile: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
+      img_desktop: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
+      yt_hu: "giXco2jaZ_4",
+      yt_en: "giXco2jaZ_4",
+      year: 2022,
+      rating: "96%",
+      platform: "Paramount+",
+      desc_hu: "",
+      desc_en: ""
+    };
 
+    const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
     const getPoster = (m) => isMobileViewport() ? (m.img_mobile || m.img_desktop) : (m.img_desktop || m.img_mobile);
     const getTrailerId = (m) => currentLang === "hu" ? (m.yt_hu || m.yt_en) : (m.yt_en || m.yt_hu);
     const buildEmbed = (ytId) => `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1`;
 
     function renderHero() {
       const yt = getTrailerId(activeHero);
-      document.getElementById("heroVideoFrame").src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&disablekb=1&playsinline=1&rel=0`;
+      document.getElementById("heroVideoFrame").src = yt
+        ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&disablekb=1&playsinline=1&rel=0`
+        : "";
       document.getElementById("heroTitle").textContent = currentLang === "hu" ? activeHero.title_hu : activeHero.title_en;
       document.getElementById("heroDesc").textContent = currentLang === "hu" ? activeHero.desc_hu : activeHero.desc_en;
       document.getElementById("heroYear").textContent = activeHero.year;
@@ -755,14 +485,14 @@
       const bar = document.getElementById("loaderBar");
       const pct = document.getElementById("loaderPct");
       const start = performance.now();
-      const duration = 3000;
+      const duration = 1200;
       function tick(now) {
         const r = Math.min(1, (now - start) / duration);
         const val = Math.round((1 - Math.pow(1 - r, 3)) * 100);
         bar.style.width = val + "%";
         pct.textContent = val + "%";
         if (r < 1) requestAnimationFrame(tick);
-        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 200);
+        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 150);
       }
       requestAnimationFrame(tick);
     })();
@@ -782,13 +512,20 @@
       mySec.style.display = saved.length ? "block" : "none";
       document.getElementById("listCount").textContent = saved.length;
       document.getElementById("mylistRow").innerHTML = saved.map(cardHTML).join("");
-      document.getElementById("newRow").innerHTML = MOVIES.filter((m) => m.tagType === "new").slice(0, 24).map(cardHTML).join("");
-      document.getElementById("soonRow").innerHTML = MOVIES.filter((m) => m.tagType === "soon").slice(0, 24).map(cardHTML).join("");
+
+      const newItems = MOVIES.filter((m) => m.tagType === "new");
+      const soonItems = MOVIES.filter((m) => m.tagType === "soon");
+      document.getElementById("newCount").textContent = newItems.length;
+      document.getElementById("soonCount").textContent = soonItems.length;
+      document.getElementById("newRow").innerHTML = newItems.map(cardHTML).join("");
+      document.getElementById("soonRow").innerHTML = soonItems.map(cardHTML).join("");
+
       [document.getElementById("mylistRow"), document.getElementById("newRow"), document.getElementById("soonRow")].forEach(bindCards);
     }
 
     function startDetailPlayer(m) {
       const yt = getTrailerId(m);
+      if (!yt) return;
       const t = I18N[currentLang];
       const box = document.getElementById("detailPlayerBox");
       const title = currentLang === "hu" ? m.title_hu : m.title_en;
@@ -868,7 +605,6 @@
       page.setAttribute("aria-hidden", "false");
       page.scrollTop = 0;
       document.body.classList.add("in-detail", "detail-lock");
-      enrichWithTmdb(m);
     }
 
     function closeDetailPage() {
@@ -878,21 +614,6 @@
       page.setAttribute("aria-hidden", "true");
       document.body.classList.remove("in-detail", "detail-lock");
       window.scrollTo(0, savedScrollY);
-    }
-
-    async function enrichWithTmdb(m) {
-      if (!TMDB_API_KEY) return;
-      try {
-        const q = encodeURIComponent(m.title_en.replace(/ \d+$/, ""));
-        const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${q}`);
-        const data = await res.json();
-        const hit = (data.results || []).find((r) => r.poster_path);
-        if (!hit) return;
-        const posterUrl = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
-        if (!m.img_desktop.startsWith("http")) m.img_desktop = posterUrl;
-        if (!m.img_mobile.startsWith("http")) m.img_mobile = posterUrl;
-        document.getElementById("detailHeroImg").src = getPoster(m);
-      } catch (_) {}
     }
 
     function setView(view) {
@@ -914,8 +635,12 @@
         const items = MOVIES.filter((m) => m.category === view);
         document.getElementById("categoryCount").textContent = items.length;
         const grid = document.getElementById("categoryGrid");
-        grid.innerHTML = items.map(cardHTML).join("");
-        bindCards(grid);
+        if (!items.length) {
+          grid.innerHTML = `<p class="empty-note">${t.empty_cat}</p>`;
+        } else {
+          grid.innerHTML = items.map(cardHTML).join("");
+          bindCards(grid);
+        }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -928,7 +653,7 @@
       document.getElementById("searchCount").textContent = matches.length;
       sec.style.display = "block";
       const row = document.getElementById("searchRow");
-      row.innerHTML = matches.slice(0, 50).map(cardHTML).join("");
+      row.innerHTML = matches.map(cardHTML).join("");
       bindCards(row);
     }
 
