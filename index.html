@@ -16,7 +16,7 @@
       --radius-md: 18px;
       --radius-lg: 26px;
       --radius-pill: 999px;
-      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -25,8 +25,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 12% 10%, rgba(72, 118, 255, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(182, 92, 255, 0.14), transparent 34%),
+        radial-gradient(circle at 12% 10%, rgba(72, 118, 255, 0.2), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(182, 92, 255, 0.16), transparent 36%),
         var(--bg);
       background-attachment: fixed;
       color: var(--ink);
@@ -37,60 +37,115 @@
     body.loading { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    /* ==================== BETÖLTŐ ==================== */
+    /* ==================== MODERN LIQUID GLASS BETÖLTŐ ==================== */
     .preloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 30% 30%, rgba(70, 120, 255, 0.22), transparent 45%), #030306;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(88, 138, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(196, 102, 255, 0.2), transparent 48%),
+        #040408;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      padding: 24px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease, transform 0.7s ease;
     }
-    .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader.hidden { opacity: 0; visibility: hidden; transform: scale(1.04); pointer-events: none; }
 
     .loader-glass {
-      width: min(360px, 90vw);
-      padding: 38px 30px;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: saturate(200%) blur(32px);
-      -webkit-backdrop-filter: saturate(200%) blur(32px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-glass);
+      position: relative;
+      width: min(350px, 90vw);
+      padding: 44px 32px 36px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      backdrop-filter: saturate(210%) blur(38px);
+      -webkit-backdrop-filter: saturate(210%) blur(38px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.32);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      gap: 24px;
       text-align: center;
     }
 
-    .loader-brand { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.04em; }
-    .loader-pill {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+    .loader-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .loader-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(from 0deg, rgba(255,255,255,0.95), rgba(120,180,255,0.6), rgba(196,102,255,0.4), transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinRing 1.35s linear infinite;
+    }
+    .loader-ring-core {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 0 28px rgba(120, 180, 255, 0.25);
     }
 
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+
+    .loader-brand {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .loader-pill {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .loader-progress-box { width: 100%; display: flex; flex-direction: column; gap: 9px; }
     .loader-bar-wrap {
       width: 100%;
-      height: 5px;
+      height: 6px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
     }
     .loader-bar {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.6), #fff);
-      transition: width 0.2s ease;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #9ec5ff, #ffffff, #e2b8ff);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+      transition: width 0.18s ease;
     }
-    .loader-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+    .loader-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
-    /* ==================== FEJLÉC ==================== */
+    /* ==================== FEJLÉC + SIMA LEGÖRDÜLŐ MENÜ ==================== */
     .navbar-wrap {
       position: fixed;
       top: 14px;
@@ -106,12 +161,13 @@
     .navbar {
       pointer-events: auto;
       width: min(1320px, 100%);
-      border-radius: var(--radius-pill);
-      background: rgba(20, 20, 28, 0.56);
-      backdrop-filter: saturate(200%) blur(28px);
-      -webkit-backdrop-filter: saturate(200%) blur(28px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      border-radius: 28px;
+      background: rgba(18, 18, 26, 0.62);
+      backdrop-filter: saturate(210%) blur(30px);
+      -webkit-backdrop-filter: saturate(210%) blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      overflow: hidden;
     }
 
     .nav-inner {
@@ -125,7 +181,8 @@
 
     .nav-left { display: flex; align-items: center; gap: 18px; }
     .brand {
-      text-decoration: none;
+      border: 0;
+      background: none;
       color: #fff;
       font-weight: 700;
       font-size: 1.12rem;
@@ -133,6 +190,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      padding: 0;
       flex-shrink: 0;
     }
     .brand-tag {
@@ -153,9 +212,10 @@
       padding: 7px 13px;
       border-radius: var(--radius-pill);
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .desktop-nav button:hover, .desktop-nav button.active {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       color: #fff;
     }
 
@@ -204,36 +264,63 @@
       gap: 5px;
       padding: 0;
     }
-    .menu-toggle span { display: block; width: 16px; height: 1.5px; background: #fff; }
+    .menu-toggle span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: #fff;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .menu-toggle.open span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    .menu-toggle.open span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
-    .mobile-menu {
-      display: none;
+    /* Animált legördülő menü */
+    .mobile-menu-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    .mobile-menu-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .mobile-menu-inner {
+      overflow: hidden;
+      display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 12px 16px 18px;
+      gap: 8px;
+      padding: 0 16px;
+      transition: padding 0.34s ease;
+    }
+    .mobile-menu-wrap.open .mobile-menu-inner {
+      padding: 8px 16px 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu button {
+    .mobile-menu-inner button {
       text-align: left;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 500;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.06);
       cursor: pointer;
     }
+    .mobile-menu-inner button.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
     .mobile-search {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
       font-size: 16px;
-      margin-top: 4px;
+      outline: none;
     }
 
     /* ==================== LEÁLLÍTHATATLAN NÉMA HERO VIDEÓ ==================== */
@@ -246,13 +333,7 @@
       overflow: hidden;
     }
 
-    .hero-video-wrap {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
+    .hero-video-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .hero-video-wrap iframe {
       position: absolute;
       top: 50%;
@@ -264,7 +345,6 @@
       pointer-events: none;
     }
 
-    /* Átlátszó réteg: nem lehet megállítani vagy megnyomni a videót */
     .hero-lock-shield {
       position: absolute;
       inset: 0;
@@ -275,13 +355,7 @@
         linear-gradient(to right, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
     }
 
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: min(1320px, 92vw);
-      margin: 0 auto;
-    }
-
+    .hero-inner { position: relative; z-index: 2; width: min(1320px, 92vw); margin: 0 auto; }
     .hero-glass-panel {
       max-width: 640px;
       padding: clamp(22px, 4vw, 36px);
@@ -334,11 +408,11 @@
       gap: 16px;
       overflow-x: auto;
       padding: 6px 2px 16px;
+      scroll-snap-type: x mandatory;
       scrollbar-width: none;
     }
     .row-track::-webkit-scrollbar { display: none; }
 
-    /* TELJES KÉPERNYŐS KATEGÓRIA RÁCS */
     .category-fullscreen {
       min-height: 100svh;
       padding: 104px 0 80px;
@@ -376,15 +450,7 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
     .movie-card:hover { transform: translateY(-5px) scale(1.02); border-color: rgba(255, 255, 255, 0.34); }
-
-    /* FŐ BORÍTÓKÉP A CÍM FELETT (ÁLLÓ POSZTER) */
-    .movie-card img {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      display: block;
-      background: #14141c;
-    }
+    .movie-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #14141c; }
 
     .movie-badge {
       position: absolute;
@@ -471,24 +537,29 @@
 </head>
 <body class="loading">
 
-  <!-- BETÖLTŐ -->
+  <!-- MODERN LIQUID GLASS BETÖLTŐ -->
   <div class="preloader" id="preloader">
     <div class="loader-glass">
+      <div class="loader-ring">
+        <div class="loader-ring-core">▶</div>
+      </div>
       <div class="loader-brand">STEVE <span class="loader-pill">tv+</span></div>
-      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
-      <div class="loader-meta">
-        <span id="loaderText">Könyvtár előkészítése…</span>
-        <span id="loaderPct">0%</span>
+      <div class="loader-progress-box">
+        <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+        <div class="loader-meta">
+          <span id="loaderText">Könyvtár előkészítése…</span>
+          <span id="loaderPct">0%</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- FEJLÉC -->
+  <!-- FEJLÉC + SIMA LEGÖRDÜLŐ MENÜ -->
   <div class="navbar-wrap">
     <header class="navbar">
       <div class="nav-inner">
         <div class="nav-left">
-          <button type="button" class="brand" style="background:none;border:0;cursor:pointer;padding:0;" data-view="home">STEVE <span class="brand-tag">tv+</span></button>
+          <button type="button" class="brand" data-view="home">STEVE <span class="brand-tag">tv+</span></button>
           <nav class="desktop-nav">
             <button type="button" class="active" data-view="home" data-i18n="nav_home">Kezdőlap</button>
             <button type="button" data-view="trending" data-i18n="nav_trending">Felkapott</button>
@@ -505,23 +576,25 @@
             <button type="button" class="lang-btn active" data-lang="hu">HU</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
-          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
             <span></span><span></span>
           </button>
         </div>
       </div>
 
-      <div class="mobile-menu" id="mobileMenu">
-        <button type="button" data-view="home" data-i18n="nav_home">Kezdőlap</button>
-        <button type="button" data-view="trending" data-i18n="nav_trending">Felkapott</button>
-        <button type="button" data-view="series" data-i18n="nav_series">Sorozatok &amp; Dráma</button>
-        <button type="button" data-view="scifi" data-i18n="nav_scifi">Sci-Fi &amp; Akció</button>
-        <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés…">
+      <div class="mobile-menu-wrap" id="mobileMenuWrap" aria-hidden="true">
+        <div class="mobile-menu-inner">
+          <button type="button" class="active" data-view="home" data-i18n="nav_home">Kezdőlap</button>
+          <button type="button" data-view="trending" data-i18n="nav_trending">Felkapott</button>
+          <button type="button" data-view="series" data-i18n="nav_series">Sorozatok &amp; Dráma</button>
+          <button type="button" data-view="scifi" data-i18n="nav_scifi">Sci-Fi &amp; Akció</button>
+          <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés…">
+        </div>
       </div>
     </header>
   </div>
 
-  <!-- FŐOLDAL (KEZDŐLAP: CSAK ÚJDONSÁGOK + HAMAROSAN ÉRKEZNEK + SAJÁT LISTÁM) -->
+  <!-- FŐOLDAL -->
   <main id="homeView">
     <section class="hero">
       <div class="hero-video-wrap">
@@ -628,7 +701,6 @@
   </div>
 
   <script>
-    // Álló (2:3) poszter-borítóképek a cím felett
     const POSTERS = [
       "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&h=900&q=80",
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&h=900&q=80",
@@ -741,7 +813,6 @@
     let myList = [];
     let activeMovie = null;
 
-    // Hosszabb liquid glass betöltő (~4.2 mp)
     (function initPreloader() {
       const preloader = document.getElementById("preloader");
       const bar = document.getElementById("loaderBar");
@@ -756,7 +827,7 @@
         bar.style.width = val + "%";
         pct.textContent = val + "%";
         if (r < 1) requestAnimationFrame(tick);
-        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 250);
+        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 260);
       }
       requestAnimationFrame(tick);
     })();
@@ -797,14 +868,24 @@
       [document.getElementById("mylistRow"), document.getElementById("newRow"), document.getElementById("soonRow")].forEach(bindCards);
     }
 
+    function closeMobileMenu() {
+      document.getElementById("mobileMenuWrap").classList.remove("open");
+      document.getElementById("mobileMenuWrap").setAttribute("aria-hidden", "true");
+      const toggle = document.getElementById("menuToggle");
+      toggle.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
     function setView(view) {
       currentView = view;
       const homeView = document.getElementById("homeView");
       const catView = document.getElementById("categoryView");
       const t = I18N[currentLang];
 
-      document.querySelectorAll(".desktop-nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-      document.getElementById("mobileMenu").classList.remove("open");
+      document.querySelectorAll(".desktop-nav button, .mobile-menu-inner button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      closeMobileMenu();
 
       if (view === "home") {
         homeView.style.display = "block";
@@ -894,7 +975,15 @@
     document.getElementById("playerModal").addEventListener("click", (e) => { if (e.target.id === "playerModal") closeModal(); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
-    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenu").classList.toggle("open"));
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const wrap = document.getElementById("mobileMenuWrap");
+      const toggle = document.getElementById("menuToggle");
+      const isOpen = wrap.classList.toggle("open");
+      toggle.classList.toggle("open", isOpen);
+      wrap.setAttribute("aria-hidden", String(!isOpen));
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
     renderHome();
     updateListBtns();
