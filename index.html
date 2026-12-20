@@ -1,6 +1,137 @@
-<div class="steve-kategoriak">
-  <button type="button" data-kategoria="noi" class="aktiv">Női</button>
-  <button type="button" data-kategoria="ferfi">Férfi</button>
-</div>
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eszter &amp; Dávid — Esküvő</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="glass-nav">
+    <a href="#top" class="brand">E &amp; D</a>
+    <nav class="nav-links">
+      <a href="#story">Történetünk</a>
+      <a href="#schedule">Menetrend</a>
+      <a href="#venue">Helyszín</a>
+      <a href="#rsvp" class="nav-cta">Visszajelzés</a>
+    </nav>
+  </header>
 
-<div id="kategoria-lista"></div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-card">
+        <p class="eyebrow">2027. AUGUSZTUS 21. · BALATONFÜRED</p>
+        <h1>Eszter &amp; Dávid</h1>
+        <p class="subtitle">Örömmel várunk közös életünk első napján.</p>
+        <div id="countdown" class="countdown" aria-live="polite"></div>
+        <a href="#rsvp" class="btn-primary">Visszajelzés küldése</a>
+      </div>
+    </section>
+
+    <section id="story" class="section container">
+      <p class="eyebrow">TÖRTÉNETÜNK</p>
+      <h2>Két út, egy közös irány</h2>
+      <p class="lead">
+        Egy véletlen őszi kávézásból indult minden, ami azóta közös utazásokká,
+        vasárnapi reggelikké és egy életre szóló ígéretekké alakult.
+      </p>
+    </section>
+
+    <section id="schedule" class="section soft-bg">
+      <div class="container">
+        <p class="eyebrow">MENETREND</p>
+        <h2>A nap íve</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="time">15:30</span>
+            <div>
+              <h3>Érkezés &amp; welcome drink</h3>
+              <p>Koccintás a parkban, akusztikus zenével.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="time">16:30</span>
+            <div>
+              <h3>Szertartás</h3>
+              <p>Fogadalomtétel a vízparti pavilonnál.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="time">18:30</span>
+            <div>
+              <h3>Vacsora</h3>
+              <p>Szezonális fogások és pohárköszöntők.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="time">21:00</span>
+            <div>
+              <h3>Nyitótánc &amp; buli</h3>
+              <p>Zene, tánc és hajnalig tartó ünneplés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="venue" class="section container">
+      <div class="venue-grid">
+        <div>
+          <p class="eyebrow">HELYSZÍN &amp; DRESS CODE</p>
+          <h2>Villa Lucia, Balatonfüred</h2>
+          <p class="lead">
+            Elegáns, nyári letisztultság: földszínek, len, selyem és kényelmes cipő a fűre.
+          </p>
+        </div>
+        <div class="venue-box">
+          <p><strong>Cím:</strong> Tagore sétány 12., 8230 Balatonfüred</p>
+          <p><strong>Parkolás:</strong> Sorompós vendégparkoló a bejáratnál</p>
+          <p><strong>Szállás:</strong> Foglalási kód a visszaigazolás után</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="section soft-bg">
+      <div class="container narrow">
+        <p class="eyebrow">RSVP</p>
+        <h2>Visszajelzés</h2>
+        <form id="rsvp-form" class="rsvp-form">
+          <label>
+            Teljes név
+            <input type="text" name="name" required placeholder="Kovács Anna">
+          </label>
+          <label>
+            E-mail cím
+            <input type="email" name="email" required placeholder="anna@pelda.hu">
+          </label>
+          <label>
+            Részt veszel?
+            <select name="attendance">
+              <option value="igen">Igen, ott leszek</option>
+              <option value="nem">Sajnos nem tudok részt venni</option>
+            </select>
+          </label>
+          <label>
+            Ételallergia / megjegyzés
+            <textarea name="notes" rows="3" placeholder="Pl. vegetáriánus menü, plusz 1 fő"></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Elküldöm a választ</button>
+          <p id="rsvp-status" class="status-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass-footer">
+    <div class="container footer-row">
+      <span>Eszter &amp; Dávid · 2027</span>
+      <a href="#top">Vissza a tetejére</a>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
