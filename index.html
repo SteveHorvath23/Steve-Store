@@ -34,7 +34,11 @@
       overflow-x: hidden;
     }
 
-    body.loading { overflow: hidden; }
+    body.loading,
+    body.modal-open {
+      overflow: hidden;
+    }
+
     button, input { font-family: inherit; }
 
     /* ==================== MODERN LIQUID GLASS BETÖLTŐ ==================== */
@@ -231,9 +235,17 @@
     .rating { color: #6ee7a2; font-weight: 600; }
 
     /* ==================== MODÁL ==================== */
-    .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(22px); }
+    .modal {
+      position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(22px);
+      overscroll-behavior: contain;
+    }
     .modal.open { display: flex; }
-    .modal-card { width: min(920px, 96vw); max-height: 92vh; overflow-y: auto; border-radius: var(--radius-lg); background: rgba(20, 20, 28, 0.85); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass); position: relative; }
+    .modal-card {
+      width: min(920px, 96vw); max-height: 92vh; overflow-y: auto; border-radius: var(--radius-lg);
+      background: rgba(20, 20, 28, 0.85); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);
+      position: relative; overscroll-behavior: contain;
+    }
     .modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(12, 12, 16, 0.75); color: #fff; font-size: 1.35rem; cursor: pointer; }
     .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -325,7 +337,8 @@
     <section class="hero">
       <div class="hero-video-wrap">
         <iframe
-          src="https://www.youtube.com/embed/Way9Dexny3w?autoplay=1&mute=1&controls=0&loop=1&playlist=Way9Dexny3w&disablekb=1&modestbranding=1&playsinline=1&rel=0"
+          id="heroVideoFrame"
+          src=""
           title="Hero Trailer"
           allow="autoplay; encrypted-media"
           tabindex="-1"></iframe>
@@ -337,15 +350,16 @@
           <div class="hero-meta">
             <span class="chip" data-i18n="hero_tag">ÚJDONSÁG</span>
             <span class="chip">4K Dolby Vision</span>
-            <span>2026</span>
+            <span id="heroYear">2026</span>
+            <span id="heroPlatform">Apple TV+</span>
           </div>
-          <h1>Dűne: Második rész</h1>
-          <p class="hero-desc" data-i18n="hero_desc">
+          <h1 id="heroTitle">Dűne: Második rész</h1>
+          <p class="hero-desc" id="heroDesc">
             Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn-primary" id="heroPlayBtn">▶ <span data-i18n="btn_trailer">Előzetes</span></button>
-            <a class="btn-glass" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_apple">Apple TV ↗</a>
+            <a class="btn-glass" id="heroWatchLink" href="https://tv.apple.com/" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_apple">Apple TV ↗</a>
             <button type="button" class="btn-glass" id="heroListBtn">+ <span data-i18n="btn_add">Listámra</span></button>
           </div>
         </div>
@@ -438,6 +452,86 @@
       "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&h=900&q=80"
     ];
 
+    const HERO_ROTATION = [
+      {
+        id: "scifi_fantasy-1",
+        title_hu: "Dűne: Második rész",
+        title_en: "Dune: Part Two",
+        desc_hu: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
+        desc_en: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
+        year: 2026,
+        platform: "Apple TV+",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "Way9Dexny3w"
+      },
+      {
+        id: "drama-1",
+        title_hu: "Oppenheimer",
+        title_en: "Oppenheimer",
+        desc_hu: "Az elméleti fizikus története, aki kulcsszerepet játszott az atomkorszak hajnalán, és szembenézett döntéseinek súlyával.",
+        desc_en: "The story of the theoretical physicist behind the dawn of the atomic age and the weight of his choices.",
+        year: 2024,
+        platform: "Apple TV+",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "uYPbbksJxIg"
+      },
+      {
+        id: "comedy-1",
+        title_hu: "Ted Lasso",
+        title_en: "Ted Lasso",
+        desc_hu: "Egy amerikai futballedzőt szerződtetnek egy angol labdarúgóklub élére, ahol derűvel és makacssággal írja át a szabályokat.",
+        desc_en: "An American college football coach is hired to manage an English soccer club with optimism and grit.",
+        year: 2025,
+        platform: "Apple TV+",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "3u7EIiohs6U"
+      },
+      {
+        id: "action-1",
+        title_hu: "Top Gun: Maverick",
+        title_en: "Top Gun: Maverick",
+        desc_hu: "Harminc év szolgálat után Maverick visszatér a legveszélyesebb kiképzőküldetésre, ahol a múltja is utoléri.",
+        desc_en: "After more than thirty years of service, Maverick returns for a high-stakes mission that tests every limit.",
+        year: 2024,
+        platform: "Apple TV+",
+        watchUrl: "https://tv.apple.com/",
+        youtubeId: "giXco2jaZ_4"
+      },
+      {
+        id: "horror-1",
+        title_hu: "Stranger Things",
+        title_en: "Stranger Things",
+        desc_hu: "Egy kisvárosban eltűnik egy fiú, és megnyílik egy átjáró a Túloldalra, ahol semmi sem az, aminek látszik.",
+        desc_en: "A boy vanishes in a small town, uncovering a secret portal to the Upside Down.",
+        year: 2025,
+        platform: "Netflix",
+        watchUrl: "https://www.netflix.com/",
+        youtubeId: "yQEondeGvKo"
+      },
+      {
+        id: "family-1",
+        title_hu: "Agymanók 2.",
+        title_en: "Inside Out 2",
+        desc_hu: "Riley tinédzser lesz, a fejében lévő irányítóközpontban pedig új érzelmek veszik át a stafétát.",
+        desc_en: "Riley enters adolescence and brand-new emotions move into Headquarters.",
+        year: 2025,
+        platform: "Disney+",
+        watchUrl: "https://www.disneyplus.com/",
+        youtubeId: "LEjhY15eCx0"
+      },
+      {
+        id: "crime-1",
+        title_hu: "Batman",
+        title_en: "The Batman",
+        desc_hu: "Gotham sötét utcáin egy sorozatgyilkos rejtvényei hajszolják bele a lovagot a város korrupciójának mélyére.",
+        desc_en: "A sadistic killer's riddles draw Batman into an investigation exposing Gotham's corruption.",
+        year: 2024,
+        platform: "Netflix",
+        watchUrl: "https://www.netflix.com/",
+        youtubeId: "mqqft2x_Aa4"
+      }
+    ];
+
     const SEEDS = {
       drama: [
         { hu: "Oppenheimer", en: "Oppenheimer", yt: "uYPbbksJxIg", p: "Apple TV+", url: "https://tv.apple.com/" },
@@ -521,9 +615,8 @@
         cat_crime: "Krimi",
         search_ph: "Keresés…",
         hero_tag: "ÚJDONSÁG",
-        hero_desc: "Paul Atreides egyesül Chanival és a fremenekkel, miközben bosszút esküszik azok ellen, akik elpusztították a családját.",
         btn_trailer: "Előzetes",
-        btn_open_apple: "Apple TV ↗",
+        btn_open_apple: "Megnyitás ↗",
         btn_add: "Listámra",
         btn_added: "Listámon",
         btn_back_home: "← Vissza a főoldalra",
@@ -546,9 +639,8 @@
         cat_crime: "Crime",
         search_ph: "Search…",
         hero_tag: "NEW RELEASE",
-        hero_desc: "Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.",
         btn_trailer: "Trailer",
-        btn_open_apple: "Apple TV ↗",
+        btn_open_apple: "Open ↗",
         btn_add: "My List",
         btn_added: "Saved",
         btn_back_home: "← Back to Home",
@@ -564,6 +656,22 @@
     let currentView = "home";
     let myList = [];
     let activeMovie = null;
+    let savedScrollY = 0;
+
+    // Frissítésenként más Hero videó és szöveg
+    const heroIndex = Math.floor(Math.random() * HERO_ROTATION.length);
+    const activeHero = HERO_ROTATION[heroIndex];
+
+    function renderHero() {
+      const frame = document.getElementById("heroVideoFrame");
+      const yt = activeHero.youtubeId;
+      frame.src = `https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&disablekb=1&modestbranding=1&playsinline=1&rel=0`;
+      document.getElementById("heroTitle").textContent = currentLang === "hu" ? activeHero.title_hu : activeHero.title_en;
+      document.getElementById("heroDesc").textContent = currentLang === "hu" ? activeHero.desc_hu : activeHero.desc_en;
+      document.getElementById("heroYear").textContent = activeHero.year;
+      document.getElementById("heroPlatform").textContent = activeHero.platform;
+      document.getElementById("heroWatchLink").href = activeHero.watchUrl;
+    }
 
     (function initPreloader() {
       const preloader = document.getElementById("preloader");
@@ -665,7 +773,7 @@
 
     function updateListBtns() {
       const t = I18N[currentLang];
-      const hSaved = myList.includes("scifi_fantasy-1");
+      const hSaved = myList.includes(activeHero.id);
       document.getElementById("heroListBtn").textContent = (hSaved ? "✓ " : "+ ") + (hSaved ? t.btn_added : t.btn_add);
       if (activeMovie) {
         const mSaved = myList.includes(activeMovie.id);
@@ -679,25 +787,57 @@
       if (currentView === "home") renderHome();
     }
 
+    function lockBackgroundScroll() {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      document.body.classList.add("modal-open");
+    }
+
+    function unlockBackgroundScroll() {
+      document.body.classList.remove("modal-open");
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.body.style.paddingRight = "";
+      window.scrollTo(0, savedScrollY);
+    }
+
     function openModal(id) {
-      const m = MOVIES.find((x) => x.id === id);
+      const m = MOVIES.find((x) => x.id === id) || (id === activeHero.id ? activeHero : null);
       if (!m) return;
       activeMovie = m;
       const t = I18N[currentLang];
       document.getElementById("modalTitle").textContent = currentLang === "hu" ? m.title_hu : m.title_en;
-      document.getElementById("modalMeta").textContent = `${m.year} · ${m.rating} · ${m.platform}`;
-      document.getElementById("modalDesc").textContent = currentLang === "hu" ? m.desc_hu : m.desc_en;
+      document.getElementById("modalMeta").textContent = `${m.year}${m.rating ? ` · ${m.rating}` : ""} · ${m.platform}`;
+      document.getElementById("modalDesc").textContent = (currentLang === "hu" ? m.desc_hu : m.desc_en) || "";
       const watchBtn = document.getElementById("modalWatchBtn");
       watchBtn.href = m.watchUrl;
       watchBtn.textContent = t.watch_on.replace("{platform}", m.platform);
       document.getElementById("modalFrame").src = `https://www.youtube.com/embed/${m.youtubeId}?autoplay=1&rel=0`;
-      document.getElementById("playerModal").classList.add("open");
+      const modal = document.getElementById("playerModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      lockBackgroundScroll();
       updateListBtns();
     }
 
     function closeModal() {
+      const modal = document.getElementById("playerModal");
+      if (!modal.classList.contains("open")) return;
       document.getElementById("modalFrame").src = "";
-      document.getElementById("playerModal").classList.remove("open");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      unlockBackgroundScroll();
     }
 
     function runSearch(q) {
@@ -720,17 +860,19 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (t[el.dataset.i18nPlaceholder]) el.placeholder = t[el.dataset.i18nPlaceholder]; });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      renderHero();
       updateListBtns();
       setView(currentView);
     }
 
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal("scifi_fantasy-1"));
-    document.getElementById("heroListBtn").addEventListener("click", () => toggleList("scifi_fantasy-1"));
+    document.getElementById("heroPlayBtn").addEventListener("click", () => openModal(activeHero.id));
+    document.getElementById("heroListBtn").addEventListener("click", () => toggleList(activeHero.id));
     document.getElementById("modalListBtn").addEventListener("click", () => activeMovie && toggleList(activeMovie.id));
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("playerModal").addEventListener("click", (e) => { if (e.target.id === "playerModal") closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
 
@@ -743,6 +885,7 @@
       toggle.setAttribute("aria-expanded", String(isOpen));
     });
 
+    renderHero();
     renderHome();
     updateListBtns();
   </script>
