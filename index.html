@@ -315,7 +315,6 @@
   </div>
 
   <script>
-    // Opcionális TMDb API kulcs: ha megadod, élőben tölti a hivatalos posztereket és színészi arcképeket
     const TMDB_API_KEY = "";
 
     const PLATFORMS = [
@@ -326,36 +325,55 @@
       { name: "Paramount+", url: "https://www.paramountplus.com/" }
     ];
 
+    // Saját képek és előzetesek felülírása filmkulcs szerint (külön mobil és PC borítókép, 1 kép / szereplő)
+    const MEDIA_OVERRIDES = {
+      "batman": {
+        img_mobile: "",
+        img_desktop: "",
+        yt_hu: "mqqft2x_Aa4",
+        yt_en: "mqqft2x_Aa4",
+        cast: [
+          { name: "Robert Pattinson", role: "Bruce Wayne", photo: "" },
+          { name: "Zoë Kravitz", role: "Selina Kyle", photo: "" },
+          { name: "Paul Dano", role: "Riddler", photo: "" }
+        ]
+      }
+    };
+
     const SEEDS = {
       drama: [
-        { hu: "Oppenheimer", en: "Oppenheimer", yt_hu: "uYPbbksJxIg", yt_en: "uYPbbksJxIg", year: 2023, rated: "16", region: "USA / UK", orig: "English", cast: [["Cillian Murphy", "J. Robert Oppenheimer"], ["Emily Blunt", "Kitty Oppenheimer"], ["Robert Downey Jr.", "Lewis Strauss"]] },
-        { hu: "A mackó", en: "The Bear", yt_hu: "y-cqqAJIXhs", yt_en: "y-cqqAJIXhs", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Jeremy Allen White", "Carmen Berzatto"], ["Ayo Edebiri", "Sydney Adamu"], ["Ebon Moss-Bachrach", "Richie"]] }
+        { hu: "Oppenheimer", en: "Oppenheimer", yt_hu: "uYPbbksJxIg", yt_en: "uYPbbksJxIg", year: 2023, rated: "16", region: "USA / UK", orig: "English", cast: [["Cillian Murphy", "J. Robert Oppenheimer", ""], ["Emily Blunt", "Kitty Oppenheimer", ""], ["Robert Downey Jr.", "Lewis Strauss", ""]] },
+        { hu: "A mackó", en: "The Bear", yt_hu: "y-cqqAJIXhs", yt_en: "y-cqqAJIXhs", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Jeremy Allen White", "Carmen Berzatto", ""], ["Ayo Edebiri", "Sydney Adamu", ""], ["Ebon Moss-Bachrach", "Richie", ""]] }
       ],
       scifi_fantasy: [
-        { hu: "Dűne: Második rész", en: "Dune: Part Two", yt_hu: "Way9Dexny3w", yt_en: "Way9Dexny3w", year: 2024, rated: "16", region: "USA", orig: "English", cast: [["Timothée Chalamet", "Paul Atreides"], ["Zendaya", "Chani"], ["Rebecca Ferguson", "Lady Jessica"]] },
-        { hu: "Alapítvány", en: "Foundation", yt_hu: "X4QYV5GTz7c", yt_en: "X4QYV5GTz7c", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Jared Harris", "Hari Seldon"], ["Lee Pace", "Brother Day"], ["Lou Llobell", "Gaal Dornick"]] }
+        { hu: "Dűne: Második rész", en: "Dune: Part Two", yt_hu: "Way9Dexny3w", yt_en: "Way9Dexny3w", year: 2024, rated: "16", region: "USA", orig: "English", cast: [["Timothée Chalamet", "Paul Atreides", ""], ["Zendaya", "Chani", ""], ["Rebecca Ferguson", "Lady Jessica", ""]] },
+        { hu: "Alapítvány", en: "Foundation", yt_hu: "X4QYV5GTz7c", yt_en: "X4QYV5GTz7c", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Jared Harris", "Hari Seldon", ""], ["Lee Pace", "Brother Day", ""], ["Lou Llobell", "Gaal Dornick", ""]] }
       ],
       comedy: [
-        { hu: "Ted Lasso", en: "Ted Lasso", yt_hu: "3u7EIiohs6U", yt_en: "3u7EIiohs6U", year: 2023, rated: "16", region: "USA / UK", orig: "English", cast: [["Jason Sudeikis", "Ted Lasso"], ["Hannah Waddingham", "Rebecca Welton"], ["Brett Goldstein", "Roy Kent"]] }
+        { hu: "Ted Lasso", en: "Ted Lasso", yt_hu: "3u7EIiohs6U", yt_en: "3u7EIiohs6U", year: 2023, rated: "16", region: "USA / UK", orig: "English", cast: [["Jason Sudeikis", "Ted Lasso", ""], ["Hannah Waddingham", "Rebecca Welton", ""], ["Brett Goldstein", "Roy Kent", ""]] }
       ],
       action: [
-        { hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", year: 2022, rated: "12", region: "USA", orig: "English", cast: [["Tom Cruise", "Pete Maverick"], ["Miles Teller", "Rooster"], ["Jennifer Connelly", "Penny Benjamin"]] }
+        { hu: "Top Gun: Maverick", en: "Top Gun: Maverick", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", year: 2022, rated: "12", region: "USA", orig: "English", cast: [["Tom Cruise", "Pete Maverick", ""], ["Miles Teller", "Rooster", ""], ["Jennifer Connelly", "Penny Benjamin", ""]] }
       ],
       horror: [
-        { hu: "Stranger Things", en: "Stranger Things", yt_hu: "yQEondeGvKo", yt_en: "yQEondeGvKo", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Millie Bobby Brown", "Eleven"], ["Finn Wolfhard", "Mike Wheeler"], ["David Harbour", "Jim Hopper"]] }
+        { hu: "Stranger Things", en: "Stranger Things", yt_hu: "yQEondeGvKo", yt_en: "yQEondeGvKo", year: 2025, rated: "16", region: "USA", orig: "English", cast: [["Millie Bobby Brown", "Eleven", ""], ["Finn Wolfhard", "Mike Wheeler", ""], ["David Harbour", "Jim Hopper", ""]] }
       ],
       family: [
-        { hu: "Agymanók 2.", en: "Inside Out 2", yt_hu: "LEjhY15eCx0", yt_en: "LEjhY15eCx0", year: 2024, rated: "6", region: "USA", orig: "English", cast: [["Maya Hawke", "Anxiety"], ["Amy Poehler", "Joy"], ["Phyllis Smith", "Sadness"]] }
+        { hu: "Agymanók 2.", en: "Inside Out 2", yt_hu: "LEjhY15eCx0", yt_en: "LEjhY15eCx0", year: 2024, rated: "6", region: "USA", orig: "English", cast: [["Maya Hawke", "Anxiety", ""], ["Amy Poehler", "Joy", ""], ["Phyllis Smith", "Sadness", ""]] }
       ],
       adult_animation: [
-        { hu: "Loki", en: "Loki", yt_hu: "nW948Va-l10", yt_en: "nW948Va-l10", year: 2023, rated: "16", region: "USA", orig: "English", cast: [["Tom Hiddleston", "Loki"], ["Owen Wilson", "Mobius"], ["Sophia Di Martino", "Sylvie"]] }
+        { hu: "Loki", en: "Loki", yt_hu: "nW948Va-l10", yt_en: "nW948Va-l10", year: 2023, rated: "16", region: "USA", orig: "English", cast: [["Tom Hiddleston", "Loki", ""], ["Owen Wilson", "Mobius", ""], ["Sophia Di Martino", "Sylvie", ""]] }
       ],
       crime: [
-        { hu: "Batman", en: "The Batman", yt_hu: "mqqft2x_Aa4", yt_en: "mqqft2x_Aa4", year: 2022, rated: "16", region: "USA", orig: "English", cast: [["Robert Pattinson", "Bruce Wayne"], ["Zoë Kravitz", "Selina Kyle"], ["Paul Dano", "Riddler"]] }
+        { key: "batman", hu: "Batman", en: "The Batman", yt_hu: "mqqft2x_Aa4", yt_en: "mqqft2x_Aa4", year: 2022, rated: "16", region: "USA", orig: "English", cast: [["Robert Pattinson", "Bruce Wayne", ""], ["Zoë Kravitz", "Selina Kyle", ""], ["Paul Dano", "Riddler", ""]] }
       ]
     };
 
-    function makePosterDataUri(title, platform) {
+    function isMobileViewport() {
+      return window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+    }
+
+    function makePosterDataUri(title, platform, modeLabel) {
       const safeTitle = String(title).replace(/[<>&"]/g, "");
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b2238"/><stop offset="100%" stop-color="#090a10"/></linearGradient></defs>
@@ -363,7 +381,7 @@
         <circle cx="320" cy="110" r="130" fill="#4f7cff" opacity="0.22"/>
         <text x="28" y="64" fill="#a8b4d6" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">${platform}</text>
         <text x="28" y="515" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">${safeTitle.slice(0, 22)}</text>
-        <text x="28" y="548" fill="#8f97b0" font-family="Inter,Arial,sans-serif" font-size="16">STEVE tv+ · 4K HDR</text>
+        <text x="28" y="548" fill="#8f97b0" font-family="Inter,Arial,sans-serif" font-size="16">STEVE tv+ · ${modeLabel}</text>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -378,7 +396,6 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // Kategóriánként 50 cím (8 × 50 = 400)
     function makeCategory(cat, count = 50) {
       const seeds = SEEDS[cat];
       return Array.from({ length: count }, (_, i) => {
@@ -387,6 +404,11 @@
         const tagType = i < 3 ? "new" : (i < 6 ? "soon" : "catalog");
         const titleHu = i < seeds.length ? s.hu : `${s.hu} #${i + 1}`;
         const titleEn = i < seeds.length ? s.en : `${s.en} #${i + 1}`;
+        const ov = (s.key && MEDIA_OVERRIDES[s.key]) || {};
+        const cast = Array.isArray(ov.cast) && ov.cast.length
+          ? ov.cast.map((c) => [c.name, c.role || "", c.photo || ""])
+          : s.cast;
+
         return {
           id: `${cat}-${i + 1}`,
           category: cat,
@@ -397,18 +419,19 @@
           rated: s.rated,
           region: s.region,
           origAudio: s.orig,
-          audio_hu: "Magyar (Dolby Atmos), Angol (Dolby Atmos)",
-          audio_en: "English (Dolby Atmos), Hungarian (Dolby Atmos)",
+          audio_hu: "Magyar szinkron (Dolby Atmos), Angol (Dolby Atmos)",
+          audio_en: "English / Original Audio (Dolby Atmos)",
           subs: "Magyar, Angol, Német, Francia, Spanyol",
-          cast: s.cast,
+          cast,
           rating: (89 + (i % 10)) + "%",
           platform: plat.name,
           watchUrl: plat.url,
-          yt_hu: s.yt_hu,
-          yt_en: s.yt_en,
-          desc_hu: `Rövid ismertető: ${titleHu} a(z) ${plat.name} kínálatában. Elérhető szinkron és felirat az adatlap szerint.`,
-          desc_en: `Overview: ${titleEn} on ${plat.name}. Audio and subtitle tracks listed below.`,
-          img: makePosterDataUri(titleHu, plat.name)
+          yt_hu: ov.yt_hu || s.yt_hu,
+          yt_en: ov.yt_en || s.yt_en,
+          desc_hu: `Rövid ismertető: ${titleHu} a(z) ${plat.name} kínálatában. Magyar szinkronnal és felirattal.`,
+          desc_en: `Overview: ${titleEn} on ${plat.name}. Original / English audio release.`,
+          img_mobile: ov.img_mobile || makePosterDataUri(titleHu, plat.name, "MOBILE"),
+          img_desktop: ov.img_desktop || makePosterDataUri(titleHu, plat.name, "PC 4K")
         };
       });
     }
@@ -453,11 +476,15 @@
     const heroPool = MOVIES.filter((m) => m.id.endsWith("-1"));
     const activeHero = heroPool[Math.floor(Math.random() * heroPool.length)];
 
+    function getPosterForViewport(m) {
+      return isMobileViewport() ? (m.img_mobile || m.img_desktop) : (m.img_desktop || m.img_mobile);
+    }
+
     function getTrailerId(m) {
       return currentLang === "hu" ? (m.yt_hu || m.yt_en) : (m.yt_en || m.yt_hu);
     }
 
-    function buildNoCookieEmbed(ytId, muted = true) {
+    function buildNoCookieEmbed(ytId, muted = false) {
       return `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&modestbranding=1`;
     }
 
@@ -490,7 +517,8 @@
 
     function cardHTML(m) {
       const title = currentLang === "hu" ? m.title_hu : m.title_en;
-      return `<article class="movie-card" data-id="${m.id}"><span class="movie-badge">${m.platform}</span><img src="${m.img}" alt="${title}" loading="lazy"><div class="movie-info"><h3 class="movie-title">${title}</h3><div class="movie-meta"><span>${m.year}</span><span class="rating">${m.rating}</span></div></div></article>`;
+      const poster = getPosterForViewport(m);
+      return `<article class="movie-card" data-id="${m.id}"><span class="movie-badge">${m.platform}</span><img src="${poster}" alt="${title}" loading="lazy"><div class="movie-info"><h3 class="movie-title">${title}</h3><div class="movie-meta"><span>${m.year}</span><span class="rating">${m.rating}</span></div></div></article>`;
     }
 
     function bindCards(el) {
@@ -535,8 +563,10 @@
         const data = await res.json();
         const hit = (data.results || []).find((r) => r.poster_path);
         if (!hit) return;
-        m.img = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
-        document.getElementById("modalPoster").src = m.img;
+        const posterUrl = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
+        if (!m.img_desktop.startsWith("http")) m.img_desktop = posterUrl;
+        if (!m.img_mobile.startsWith("http")) m.img_mobile = posterUrl;
+        document.getElementById("modalPoster").src = getPosterForViewport(m);
         const type = hit.media_type === "tv" ? "tv" : "movie";
         const credRes = await fetch(`https://api.themoviedb.org/3/${type}/${hit.id}/credits?api_key=${TMDB_API_KEY}`);
         const cred = await credRes.json();
@@ -544,7 +574,7 @@
           m.cast = cred.cast.slice(0, 6).map((c) => [
             c.name,
             c.character || "",
-            c.profile_path ? `https://image.tmdb.org/t/p/w185${c.profile_path}` : makePortraitDataUri(c.name)
+            c.profile_path ? `https://image.tmdb.org/t/p/w185${c.profile_path}` : ""
           ]);
           renderCast(m);
         }
@@ -565,7 +595,7 @@
       const t = I18N[currentLang];
       const yt = getTrailerId(m);
 
-      document.getElementById("modalPoster").src = m.img;
+      document.getElementById("modalPoster").src = getPosterForViewport(m);
       document.getElementById("modalTitle").textContent = currentLang === "hu" ? m.title_hu : m.title_en;
       document.getElementById("modalMeta").textContent = `${m.year} · ${m.rating} · ${m.platform}`;
       document.getElementById("modalDesc").textContent = currentLang === "hu" ? m.desc_hu : m.desc_en;
@@ -583,7 +613,8 @@
       document.getElementById("modalWatchBtn").textContent = t.watch_on.replace("{platform}", m.platform);
       document.getElementById("modalYtFallback").href = `https://www.youtube.com/watch?v=${yt}`;
 
-      document.getElementById("modalFrame").src = buildNoCookieEmbed(yt, true);
+      // Kattintásra hangos indítás (mute=0)
+      document.getElementById("modalFrame").src = buildNoCookieEmbed(yt, false);
       const modal = document.getElementById("playerModal");
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -665,6 +696,9 @@
       renderHero();
       updateListBtns();
       setView(currentView);
+      if (activeMovie && document.getElementById("playerModal").classList.contains("open")) {
+        openModal(activeMovie.id);
+      }
     }
 
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
@@ -684,6 +718,14 @@
       toggle.classList.toggle("open", open);
       wrap.setAttribute("aria-hidden", String(!open));
       toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    window.addEventListener("resize", () => {
+      if (currentView === "home") renderHome();
+      else setView(currentView);
+      if (activeMovie && document.getElementById("playerModal").classList.contains("open")) {
+        document.getElementById("modalPoster").src = getPosterForViewport(activeMovie);
+      }
     });
 
     renderHero();
