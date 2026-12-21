@@ -295,6 +295,8 @@
   </style>
 </head>
 <body class="loading">
+  <audio id="splashDemoAudio" preload="auto" src="https://www.orangefreesounds.com/wp-content/uploads/MP3/Intro.mp3"></audio>
+
   <div class="preloader" id="preloader">
     <div class="splash-colors" aria-hidden="true">
       <div class="color-orb orb-1"></div><div class="color-orb orb-2"></div><div class="color-orb orb-3"></div><div class="color-orb orb-4"></div>
@@ -915,7 +917,7 @@
     });
     document.getElementById("detailListBtn").addEventListener("click", () => {
       if (!detailMovie) return;
-      myList = myList.includes(detailMovie.id) ? myList.filter((x) => x.id !== detailMovie.id) : [...myList, detailMovie.id];
+      myList = myList.includes(detailMovie.id) ? myList.filter((x) => x !== detailMovie.id) : [...myList, detailMovie.id];
       openDetail(detailMovie.id); renderHome();
     });
     document.getElementById("detailPlayBtn").addEventListener("click", () => {
@@ -933,16 +935,18 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 4600, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
+      const DURATION_MS = 4600;
+      const pre = document.getElementById("preloader");
+      const enterBtn = document.getElementById("splashEnterBtn");
+      const demoAudio = document.getElementById("splashDemoAudio");
       if (!pre || !enterBtn) return;
       let played = false;
 
-      function playIntroSound() {
+      function playFallbackSynth() {
         const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
         const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime;
 
-        // Szimfonikus szűrő + duzzadó csúcspont (Disney+ jellegű fényes ív)
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
         filter.frequency.setValueAtTime(1100, now);
@@ -951,9 +955,7 @@
         filter.Q.value = 0.85;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -3;
-        comp.knee.value = 24;
-        comp.ratio.value = 10;
+        comp.threshold.value = -3; comp.knee.value = 24; comp.ratio.value = 10;
 
         const boost = ctx.createGain();
         boost.gain.setValueAtTime(1.55, now);
@@ -964,91 +966,78 @@
         master.gain.setValueAtTime(1.0, now + 3.4);
         master.gain.exponentialRampToValueAtTime(0.0001, now + 4.55);
 
-        master.connect(filter);
-        filter.connect(comp);
-        comp.connect(boost);
-        boost.connect(ctx.destination);
+        master.connect(filter); filter.connect(comp); comp.connect(boost); boost.connect(ctx.destination);
 
-        // 1. Mély szimfonikus alap + emelkedő vonós/rézfúvós akkordok (C maj7 -> F maj7 -> G6 -> C maj9)
         const pads = [
           { t: 0.00, d: 4.45, v: 0.42, type: "sine", freqs: [65.41, 130.81] },
           { t: 0.05, d: 2.35, v: 0.30, type: "sawtooth", freqs: [130.81, 196.00, 246.94, 329.63] },
           { t: 1.55, d: 1.85, v: 0.34, type: "sawtooth", freqs: [174.61, 220.00, 261.63, 349.23] },
           { t: 2.45, d: 2.05, v: 0.44, type: "triangle", freqs: [196.00, 293.66, 392.00, 493.88, 587.33] }
         ];
-        pads.forEach((p) => {
-          p.freqs.forEach((f, idx) => {
-            const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = p.type;
-            osc.frequency.setValueAtTime(f, now + p.t);
-            osc.detune.setValueAtTime((idx % 2 === 0 ? -7 : 7), now + p.t);
-
-            g.gain.setValueAtTime(0.0001, now + p.t);
-            g.gain.linearRampToValueAtTime(p.v, now + p.t + 0.55);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + p.t + p.d);
-
-            osc.connect(g); g.connect(master);
-            osc.start(now + p.t); osc.stop(now + p.t + p.d + 0.08);
-          });
-        });
-
-        // 2. Csillogó harang / celesta arpeggio (a videó eleji fényes belépés)
-        const sparkles = [
-          { f: 523.25, t: 0.08, d: 1.1 },
-          { f: 659.25, t: 0.24, d: 1.1 },
-          { f: 783.99, t: 0.42, d: 1.2 },
-          { f: 987.77, t: 0.62, d: 1.3 },
-          { f: 1174.66, t: 0.85, d: 1.4 },
-          { f: 1567.98, t: 1.15, d: 1.7 }
-        ];
-        sparkles.forEach((s) => {
+        pads.forEach((p) => p.freqs.forEach((f, idx) => {
           const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(s.f, now + s.t);
-          g.gain.setValueAtTime(0.0001, now + s.t);
-          g.gain.linearRampToValueAtTime(0.45, now + s.t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + s.t + s.d);
+          osc.type = p.type; osc.frequency.setValueAtTime(f, now + p.t);
+          osc.detune.setValueAtTime((idx % 2 === 0 ? -7 : 7), now + p.t);
+          g.gain.setValueAtTime(0.0001, now + p.t);
+          g.gain.linearRampToValueAtTime(p.v, now + p.t + 0.55);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + p.t + p.d);
           osc.connect(g); g.connect(master);
-          osc.start(now + s.t); osc.stop(now + s.t + s.d + 0.06);
-        });
+          osc.start(now + p.t); osc.stop(now + p.t + p.d + 0.08);
+        }));
 
-        // 3. Felemelő fanfár-dallam (zongora + oktáv-részlet a csúcspontig és lezárásig)
         const fanfare = [
-          { f: 392.00, t: 1.25, d: 0.65, v: 0.72 }, // G4
-          { f: 523.25, t: 1.58, d: 0.75, v: 0.78 }, // C5
-          { f: 659.25, t: 1.96, d: 0.85, v: 0.84 }, // E5
-          { f: 783.99, t: 2.38, d: 1.20, v: 0.92 }, // G5 (fényes csúcs)
-          { f: 659.25, t: 2.86, d: 0.65, v: 0.76 }, // E5
-          { f: 880.00, t: 3.16, d: 1.35, v: 0.88 }  // A5 / lezáró ragyogás
+          { f: 392.00, t: 1.25, d: 0.65, v: 0.72 },
+          { f: 523.25, t: 1.58, d: 0.75, v: 0.78 },
+          { f: 659.25, t: 1.96, d: 0.85, v: 0.84 },
+          { f: 783.99, t: 2.38, d: 1.20, v: 0.92 },
+          { f: 659.25, t: 2.86, d: 0.65, v: 0.76 },
+          { f: 880.00, t: 3.16, d: 1.35, v: 0.88 }
         ];
         fanfare.forEach((n) => {
-          const osc = ctx.createOscillator(), oct = ctx.createOscillator();
-          const g = ctx.createGain(), og = ctx.createGain();
-          osc.type = "triangle";
-          oct.type = "sine";
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          oct.frequency.setValueAtTime(n.f * 2, now + n.t);
-
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(n.f, now + n.t);
           g.gain.setValueAtTime(0.0001, now + n.t);
           g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.05);
           g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-
-          og.gain.setValueAtTime(0.0001, now + n.t);
-          og.gain.linearRampToValueAtTime(n.v * 0.35, now + n.t + 0.03);
-          og.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.75);
-
           osc.connect(g); g.connect(master);
-          oct.connect(og); og.connect(master);
           osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.08);
-          oct.start(now + n.t); oct.stop(now + n.t + n.d + 0.08);
         });
 
         setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 180);
       }
 
+      function fadeOutAudio(audio) {
+        const startVol = audio.volume;
+        const steps = 16;
+        let i = 0;
+        const timer = setInterval(() => {
+          i++;
+          audio.volume = Math.max(0, startVol * (1 - i / steps));
+          if (i >= steps) {
+            clearInterval(timer);
+            audio.pause();
+            audio.currentTime = 0;
+          }
+        }, 60);
+      }
+
+      function playIntroSound() {
+        if (!demoAudio) { playFallbackSynth(); return; }
+        demoAudio.volume = 1.0;
+        demoAudio.currentTime = 0;
+        const p = demoAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            setTimeout(() => fadeOutAudio(demoAudio), Math.max(0, DURATION_MS - 1000));
+          }).catch(() => {
+            playFallbackSynth();
+          });
+        }
+      }
+
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
-        try { playIntroSound(); } catch (_) {}
+        try { playIntroSound(); } catch (_) { playFallbackSynth(); }
         setTimeout(() => { pre.classList.add("hidden"); document.body.classList.remove("loading"); }, DURATION_MS);
       }
       enterBtn.addEventListener("click", startSplash);
