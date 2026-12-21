@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -933,7 +933,7 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 3800, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
+      const DURATION_MS = 2800, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
       let played = false;
       function playIntroSound() {
@@ -943,96 +943,41 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1400, now);
-        filter.frequency.exponentialRampToValueAtTime(4200, now + 1.85);
-        filter.frequency.exponentialRampToValueAtTime(1500, now + 3.72);
-        filter.Q.value = 0.65;
-
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -3;
-        comp.knee.value = 24;
-        comp.ratio.value = 8;
+        filter.frequency.setValueAtTime(2200, now);
 
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(1.0, now + 0.25);
-        master.gain.setValueAtTime(1.0, now + 2.75);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.78);
+        master.gain.setValueAtTime(0.95, now);
 
         master.connect(filter);
-        filter.connect(comp);
-        comp.connect(ctx.destination);
+        filter.connect(ctx.destination);
 
-        // Mély Disney-basszus alap (F1, F2, C2)
-        [
-          { freq: 43.65, type: "sine", start: 0.0, dur: 3.65, peak: 0.72 },
-          { freq: 87.31, type: "sine", start: 0.04, dur: 3.6, peak: 0.78 },
-          { freq: 65.41, type: "triangle", start: 1.55, dur: 2.1, peak: 0.48 }
-        ].forEach((b) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = b.type;
-          osc.frequency.setValueAtTime(b.freq, now + b.start);
-          g.gain.setValueAtTime(0.0001, now + b.start);
-          g.gain.linearRampToValueAtTime(b.peak, now + b.start + 0.45);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + b.start + b.dur);
-          osc.connect(g); g.connect(master);
-          osc.start(now + b.start); osc.stop(now + b.start + b.dur + 0.06);
-        });
-
-        // Meleg vonós/rézfúvós akkordok (Fmaj7 -> Bbmaj7 -> C6 -> Fmaj9)
-        const chords = [
-          { t: 0.12, d: 1.55, v: 0.36, notes: [174.61, 220.00, 261.63, 329.63] },
-          { t: 1.15, d: 1.45, v: 0.34, notes: [174.61, 233.08, 293.66, 349.23] },
-          { t: 2.05, d: 1.65, v: 0.38, notes: [196.00, 261.63, 329.63, 440.00] }
-        ];
-        chords.forEach((c) => {
-          c.notes.forEach((f) => {
-            const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(f, now + c.t);
-            g.gain.setValueAtTime(0.0001, now + c.t);
-            g.gain.linearRampToValueAtTime(c.v, now + c.t + 0.35);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + c.t + c.d);
-            osc.connect(g); g.connect(master);
-            osc.start(now + c.t); osc.stop(now + c.t + c.d + 0.06);
-          });
-        });
-
-        // Klasszikus Disney-harangjáték / celesta motívum ("kívánság" ív)
+        // Rövid, egyhangú magyar népmese-hangulatú motívum (D pentaton / furulya jelleg)
         const melody = [
-          { f: 523.25, t: 0.16, d: 0.95, v: 0.62 }, // C5
-          { f: 698.46, t: 0.48, d: 1.05, v: 0.68 }, // F5
-          { f: 880.00, t: 0.84, d: 1.10, v: 0.64 }, // A5
-          { f: 783.99, t: 1.24, d: 0.92, v: 0.56 }, // G5
-          { f: 659.25, t: 1.56, d: 0.95, v: 0.54 }, // E5
-          { f: 587.33, t: 1.88, d: 0.88, v: 0.50 }, // D5
-          { f: 523.25, t: 2.18, d: 0.95, v: 0.55 }, // C5
-          { f: 440.00, t: 2.48, d: 0.92, v: 0.52 }, // A4
-          { f: 698.46, t: 2.78, d: 1.05, v: 0.66 }  // F5 (lezárás)
+          { f: 587.33, t: 0.15, d: 0.24 }, // D5
+          { f: 659.25, t: 0.42, d: 0.24 }, // E5
+          { f: 783.99, t: 0.69, d: 0.36 }, // G5
+          { f: 659.25, t: 1.08, d: 0.24 }, // E5
+          { f: 587.33, t: 1.35, d: 0.28 }, // D5
+          { f: 493.88, t: 1.66, d: 0.24 }, // B4
+          { f: 440.00, t: 1.93, d: 0.65 }  // A4 (lezárás)
         ];
+
         melody.forEach((n) => {
-          const osc = ctx.createOscillator(), bell = ctx.createOscillator(), g = ctx.createGain(), bg = ctx.createGain();
-          osc.type = "sine";
-          bell.type = "sine";
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle";
           osc.frequency.setValueAtTime(n.f, now + n.t);
-          bell.frequency.setValueAtTime(n.f * 2, now + n.t);
 
           g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.025);
+          g.gain.linearRampToValueAtTime(0.75, now + n.t + 0.03);
           g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
 
-          bg.gain.setValueAtTime(0.0001, now + n.t);
-          bg.gain.linearRampToValueAtTime(n.v * 0.24, now + n.t + 0.015);
-          bg.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.55);
-
-          osc.connect(g); g.connect(master);
-          bell.connect(bg); bg.connect(master);
-
-          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.06);
-          bell.start(now + n.t); bell.stop(now + n.t + n.d + 0.06);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.04);
         });
 
-        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 140);
+        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 120);
       }
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
