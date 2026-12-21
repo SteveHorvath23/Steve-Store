@@ -882,15 +882,15 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.16);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.18);
             }
           } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 550);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 600);
         }
       }
 
-      // Egyetlen tiszta, meleg, basszusban is jól hallható C2 hang (65.41 Hz + lágy C3 oktáv)
-      function playSingleBassNote() {
+      // Két kellemes, közép-magas hang: meleg C4 (261.63 Hz) + átfedő G4 (392.00 Hz)
+      function playTwoPleasantNotes() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
@@ -900,62 +900,56 @@
 
         const now = ctx.currentTime;
 
-        const bassBoost = ctx.createBiquadFilter();
-        bassBoost.type = "lowshelf";
-        bassBoost.frequency.value = 140;
-        bassBoost.gain.value = 9;
-
-        const warmthFilter = ctx.createBiquadFilter();
-        warmthFilter.type = "lowpass";
-        warmthFilter.frequency.setValueAtTime(1100, now);
-        warmthFilter.frequency.exponentialRampToValueAtTime(340, now + 4.9);
-        warmthFilter.Q.value = 0.8;
+        const softFilter = ctx.createBiquadFilter();
+        softFilter.type = "lowpass";
+        softFilter.frequency.setValueAtTime(1600, now);
+        softFilter.frequency.exponentialRampToValueAtTime(3600, now + 2.4);
+        softFilter.frequency.exponentialRampToValueAtTime(1800, now + 4.9);
+        softFilter.Q.value = 0.7;
 
         const limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -8;
-        limiter.knee.value = 10;
-        limiter.ratio.value = 6;
+        limiter.threshold.value = -9;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 5;
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.95, now + 0.18);
-        masterGain.gain.setValueAtTime(0.9, now + 3.6);
+        masterGain.gain.linearRampToValueAtTime(0.88, now + 0.25);
+        masterGain.gain.setValueAtTime(0.82, now + 3.7);
         masterGain.gain.exponentialRampToValueAtTime(0.001, now + 4.95);
 
-        bassBoost.connect(warmthFilter);
-        warmthFilter.connect(limiter);
+        softFilter.connect(limiter);
         limiter.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        // Fő basszus hang: C2 (65.41 Hz)
-        const baseOsc = ctx.createOscillator();
-        const baseGain = ctx.createGain();
-        baseOsc.type = "triangle";
-        baseOsc.frequency.setValueAtTime(65.41, now);
-        baseGain.gain.setValueAtTime(0.85, now);
-        baseOsc.connect(baseGain);
-        baseGain.connect(bassBoost);
+        function playNote(freq, start, dur, peakVol) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + start);
 
-        // Finom oktáv támogatás (130.81 Hz), hogy kis hangszórókon is tisztán szóljon
-        const overtoneOsc = ctx.createOscillator();
-        const overtoneGain = ctx.createGain();
-        overtoneOsc.type = "sine";
-        overtoneOsc.frequency.setValueAtTime(130.81, now);
-        overtoneGain.gain.setValueAtTime(0.28, now);
-        overtoneOsc.connect(overtoneGain);
-        overtoneGain.connect(bassBoost);
+          g.gain.setValueAtTime(0.0008, now + start);
+          g.gain.linearRampToValueAtTime(peakVol, now + start + 0.22);
+          g.gain.setValueAtTime(peakVol * 0.9, now + start + Math.max(0.4, dur - 0.8));
+          g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
 
-        baseOsc.start(now);
-        overtoneOsc.start(now);
-        baseOsc.stop(now + 5.0);
-        overtoneOsc.stop(now + 5.0);
+          osc.connect(g);
+          g.connect(softFilter);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.05);
+        }
+
+        // 1. hang: C4 (261.63 Hz)
+        playNote(261.63, 0.00, 3.35, 0.72);
+        // 2. hang: G4 (392.00 Hz)
+        playNote(392.00, 1.35, 3.55, 0.68);
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playSingleBassNote(); } catch (_) {}
+        try { playTwoPleasantNotes(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
