@@ -33,10 +33,10 @@
       background: #040508;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-colors { position: absolute; inset: -25%; pointer-events: none; filter: blur(72px); opacity: 0.78; transition: opacity 1s ease, filter 1.2s ease; }
+    .splash-colors { position: absolute; inset: -25%; pointer-events: none; filter: blur(72px); opacity: 0.78; transition: opacity 0.6s ease, filter 0.7s ease; }
     .preloader.playing .splash-colors { opacity: 1; filter: blur(60px); }
     .color-orb { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform, opacity; }
     .orb-1 { width: min(560px, 95vw); height: min(560px, 95vw); top: 10%; left: 12%; background: radial-gradient(circle, rgba(59, 130, 246, 0.58) 0%, transparent 65%); animation: orbDrift1 11s ease-in-out infinite alternate; }
@@ -49,14 +49,14 @@
     @keyframes orbDrift4 { 0% { transform: translate(0, 0) scale(0.95); opacity: 0.65; } 50% { transform: translate(22vw, -16vh) scale(1.2); opacity: 0.95; } 100% { transform: translate(10vw, 12vh) scale(1.05); opacity: 0.75; } }
     .splash-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, transparent 15%, rgba(4,5,8,0.68) 95%); }
     .splash-card { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 20px; }
-    .splash-logo-wrap { display: inline-flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(10px) scale(0.97); animation: splashFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .splash-logo-wrap { display: inline-flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(10px) scale(0.97); animation: splashFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .splash-wordmark { font-size: clamp(2.4rem, 9vw, 3.8rem); font-weight: 700; letter-spacing: -0.045em; color: #ffffff; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45); }
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
-    .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
+    .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 2.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
-    .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
+    .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
     .splash-enter-btn:active { transform: scale(0.97); }
     .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
@@ -861,7 +861,7 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 5300;
+      const DURATION_MS = 2600;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
@@ -882,14 +882,14 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.22);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.12);
             }
           } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 650);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 350);
         }
       }
 
-      // Tiszta, dallamos arpeggio + finom felhangok (zongora/csengettyű jelleg)
+      // Rövid, feszes, tiszta dallamív
       function playMelodyIntro() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -912,9 +912,9 @@
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.85, now + 0.15);
-        masterGain.gain.setValueAtTime(0.8, now + 3.8);
-        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 5.2);
+        masterGain.gain.linearRampToValueAtTime(0.85, now + 0.08);
+        masterGain.gain.setValueAtTime(0.8, now + 1.85);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 2.55);
 
         filter.connect(compressor);
         compressor.connect(masterGain);
@@ -933,10 +933,10 @@
 
           const overtoneGain = ctx.createGain();
           overtoneGain.gain.setValueAtTime(0.18, now + start);
-          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + start + Math.min(0.6, dur * 0.45));
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + start + Math.min(0.32, dur * 0.4));
 
           g.gain.setValueAtTime(0.0008, now + start);
-          g.gain.linearRampToValueAtTime(vol, now + start + 0.03);
+          g.gain.linearRampToValueAtTime(vol, now + start + 0.02);
           g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
 
           osc1.connect(g);
@@ -946,18 +946,17 @@
 
           osc1.start(now + start);
           osc2.start(now + start);
-          osc1.stop(now + start + dur + 0.05);
-          osc2.stop(now + start + dur + 0.05);
+          osc1.stop(now + start + dur + 0.04);
+          osc2.stop(now + start + dur + 0.04);
         }
 
-        // Cmaj9-szerű, barátságos dallamív
         const notes = [
-          { f: 523.25, t: 0.00, d: 1.9, v: 0.28 }, // C5
-          { f: 659.25, t: 0.32, d: 1.9, v: 0.26 }, // E5
-          { f: 783.99, t: 0.64, d: 2.1, v: 0.26 }, // G5
-          { f: 987.77, t: 1.02, d: 2.3, v: 0.24 }, // B5
-          { f: 1174.66, t: 1.48, d: 2.8, v: 0.22 }, // D6
-          { f: 1046.50, t: 2.15, d: 2.9, v: 0.26 }  // C6 lezárás
+          { f: 523.25, t: 0.00, d: 0.95, v: 0.28 }, // C5
+          { f: 659.25, t: 0.16, d: 0.95, v: 0.26 }, // E5
+          { f: 783.99, t: 0.32, d: 1.05, v: 0.26 }, // G5
+          { f: 987.77, t: 0.50, d: 1.15, v: 0.24 }, // B5
+          { f: 1174.66, t: 0.72, d: 1.35, v: 0.22 }, // D6
+          { f: 1046.50, t: 1.08, d: 1.40, v: 0.26 }  // C6 lezárás
         ];
 
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
