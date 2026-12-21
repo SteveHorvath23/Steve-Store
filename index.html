@@ -943,52 +943,52 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(920, now);
-        filter.frequency.exponentialRampToValueAtTime(2200, now + 1.9);
-        filter.frequency.exponentialRampToValueAtTime(780, now + 3.7);
-        filter.Q.value = 0.7;
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(4200, now + 1.85);
+        filter.frequency.exponentialRampToValueAtTime(1500, now + 3.72);
+        filter.Q.value = 0.65;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -4;
-        comp.knee.value = 22;
-        comp.ratio.value = 7;
+        comp.threshold.value = -3;
+        comp.knee.value = 24;
+        comp.ratio.value = 8;
 
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(1.0, now + 0.32);
-        master.gain.setValueAtTime(1.0, now + 2.55);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.76);
+        master.gain.exponentialRampToValueAtTime(1.0, now + 0.25);
+        master.gain.setValueAtTime(1.0, now + 2.75);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.78);
 
         master.connect(filter);
         filter.connect(comp);
         comp.connect(ctx.destination);
 
-        // Mély, nyugodt alapréteg (F1 / C2 / F2)
+        // Mély Disney-basszus alap (F1, F2, C2)
         [
-          { freq: 87.31, type: "sine", start: 0.0, dur: 3.65, peak: 0.85 },
-          { freq: 130.81, type: "sine", start: 0.06, dur: 3.55, peak: 0.62 },
-          { freq: 174.61, type: "triangle", start: 0.14, dur: 3.45, peak: 0.42 }
+          { freq: 43.65, type: "sine", start: 0.0, dur: 3.65, peak: 0.72 },
+          { freq: 87.31, type: "sine", start: 0.04, dur: 3.6, peak: 0.78 },
+          { freq: 65.41, type: "triangle", start: 1.55, dur: 2.1, peak: 0.48 }
         ].forEach((b) => {
           const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = b.type;
           osc.frequency.setValueAtTime(b.freq, now + b.start);
           g.gain.setValueAtTime(0.0001, now + b.start);
-          g.gain.linearRampToValueAtTime(b.peak, now + b.start + 0.55);
+          g.gain.linearRampToValueAtTime(b.peak, now + b.start + 0.45);
           g.gain.exponentialRampToValueAtTime(0.0001, now + b.start + b.dur);
           osc.connect(g); g.connect(master);
           osc.start(now + b.start); osc.stop(now + b.start + b.dur + 0.06);
         });
 
-        // Nyugodt, meleg akkord-lépések (Fmaj7 -> Bbmaj7 -> C6)
+        // Meleg vonós/rézfúvós akkordok (Fmaj7 -> Bbmaj7 -> C6 -> Fmaj9)
         const chords = [
-          { t: 0.25, d: 1.55, v: 0.45, notes: [261.63, 329.63, 392.00] },
-          { t: 1.25, d: 1.65, v: 0.42, notes: [233.08, 293.66, 349.23] },
-          { t: 2.15, d: 1.55, v: 0.44, notes: [261.63, 329.63, 440.00] }
+          { t: 0.12, d: 1.55, v: 0.36, notes: [174.61, 220.00, 261.63, 329.63] },
+          { t: 1.15, d: 1.45, v: 0.34, notes: [174.61, 233.08, 293.66, 349.23] },
+          { t: 2.05, d: 1.65, v: 0.38, notes: [196.00, 261.63, 329.63, 440.00] }
         ];
         chords.forEach((c) => {
           c.notes.forEach((f) => {
             const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = "sine";
+            osc.type = "triangle";
             osc.frequency.setValueAtTime(f, now + c.t);
             g.gain.setValueAtTime(0.0001, now + c.t);
             g.gain.linearRampToValueAtTime(c.v, now + c.t + 0.35);
@@ -996,6 +996,40 @@
             osc.connect(g); g.connect(master);
             osc.start(now + c.t); osc.stop(now + c.t + c.d + 0.06);
           });
+        });
+
+        // Klasszikus Disney-harangjáték / celesta motívum ("kívánság" ív)
+        const melody = [
+          { f: 523.25, t: 0.16, d: 0.95, v: 0.62 }, // C5
+          { f: 698.46, t: 0.48, d: 1.05, v: 0.68 }, // F5
+          { f: 880.00, t: 0.84, d: 1.10, v: 0.64 }, // A5
+          { f: 783.99, t: 1.24, d: 0.92, v: 0.56 }, // G5
+          { f: 659.25, t: 1.56, d: 0.95, v: 0.54 }, // E5
+          { f: 587.33, t: 1.88, d: 0.88, v: 0.50 }, // D5
+          { f: 523.25, t: 2.18, d: 0.95, v: 0.55 }, // C5
+          { f: 440.00, t: 2.48, d: 0.92, v: 0.52 }, // A4
+          { f: 698.46, t: 2.78, d: 1.05, v: 0.66 }  // F5 (lezárás)
+        ];
+        melody.forEach((n) => {
+          const osc = ctx.createOscillator(), bell = ctx.createOscillator(), g = ctx.createGain(), bg = ctx.createGain();
+          osc.type = "sine";
+          bell.type = "sine";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          bell.frequency.setValueAtTime(n.f * 2, now + n.t);
+
+          g.gain.setValueAtTime(0.0001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+          bg.gain.setValueAtTime(0.0001, now + n.t);
+          bg.gain.linearRampToValueAtTime(n.v * 0.24, now + n.t + 0.015);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.55);
+
+          osc.connect(g); g.connect(master);
+          bell.connect(bg); bg.connect(master);
+
+          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.06);
+          bell.start(now + n.t); bell.stop(now + n.t + n.d + 0.06);
         });
 
         setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 140);
