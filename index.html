@@ -223,8 +223,6 @@
   </style>
 </head>
 <body class="loading">
-  <audio id="splashIntroAudio" preload="auto" src="./splash-intro.mp3"></audio>
-
   <div class="preloader" id="preloader">
     <div class="splash-colors" aria-hidden="true">
       <div class="color-orb orb-1"></div><div class="color-orb orb-2"></div><div class="color-orb orb-3"></div><div class="color-orb orb-4"></div>
@@ -864,29 +862,18 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 5000;
-      const CLIP_START_SEC = 72.0; // Rövid részlet a generált zene crescendójából
       const QUIET_LEVEL = 0.05;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
-      const audioEl = document.getElementById("splashIntroAudio");
       if (!pre || !enterBtn) return;
 
       let played = false;
-      let rampTimer = null;
-      let stopTimer = null;
       let ctx = null;
       let masterGain = null;
+      let stopTimer = null;
 
       function stopSplashAudio() {
-        if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
         if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
-        if (audioEl) {
-          try {
-            audioEl.pause();
-            audioEl.currentTime = 0;
-            audioEl.volume = 0;
-          } catch (_) {}
-        }
         if (ctx && ctx.state !== "closed") {
           const currentCtx = ctx;
           const currentGain = masterGain;
@@ -896,83 +883,69 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.09);
             }
           } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 350);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 360);
         }
       }
 
-      function rampCurve(el) {
-        const upMs = Math.round(DURATION_MS * 0.45);
-        const downStartMs = Math.round(DURATION_MS * 0.72);
-        const downMs = DURATION_MS - downStartMs;
-        const start = performance.now();
-
-        el.volume = QUIET_LEVEL;
-        rampTimer = setInterval(() => {
-          const elapsed = performance.now() - start;
-          if (elapsed <= upMs) {
-            el.volume = Math.min(1, QUIET_LEVEL + (1 - QUIET_LEVEL) * (elapsed / upMs));
-          } else if (elapsed <= downStartMs) {
-            el.volume = 1;
-          } else if (elapsed < DURATION_MS) {
-            const p = (elapsed - downStartMs) / downMs;
-            el.volume = Math.max(QUIET_LEVEL, 1 - (1 - QUIET_LEVEL) * p);
-          } else {
-            el.volume = 0;
-            clearInterval(rampTimer);
-            rampTimer = null;
-          }
-        }, 50);
-      }
-
-      function playFallbackMelody() {
+      function playBassSplash() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
+
+        stopSplashAudio();
         ctx = new AudioCtx();
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
         const now = ctx.currentTime;
         const totalSec = DURATION_MS * 0.001;
-        const peakSec = totalSec * 0.5;
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1600, now);
-        filter.frequency.linearRampToValueAtTime(5200, now + peakSec);
-        filter.frequency.exponentialRampToValueAtTime(900, now + totalSec);
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(320, now);
+        lp.frequency.exponentialRampToValueAtTime(1650, now + totalSec * 0.52);
+        lp.frequency.exponentialRampToValueAtTime(280, now + totalSec);
+        lp.Q.value = 1.4;
+
+        const bassBoost = ctx.createBiquadFilter();
+        bassBoost.type = "lowshelf";
+        bassBoost.frequency.value = 140;
+        bassBoost.gain.value = 7.5;
+
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.ratio.value = 4;
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
-        masterGain.gain.linearRampToValueAtTime(1.0, now + peakSec);
+        masterGain.gain.linearRampToValueAtTime(1.0, now + totalSec * 0.52);
         masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
 
-        filter.connect(masterGain);
+        lp.connect(bassBoost);
+        bassBoost.connect(comp);
+        comp.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        // Rövid, filmes dallam-motívum (kb. 5 mp)
-        const motif = [
-          { f: 523.25, t: 0.00, d: 0.85, v: 0.24 }, // C5
-          { f: 659.25, t: 0.65, d: 0.90, v: 0.25 }, // E5
-          { f: 783.99, t: 1.35, d: 1.15, v: 0.28 }, // G5
-          { f: 987.77, t: 2.25, d: 1.00, v: 0.26 }, // B5
-          { f: 880.00, t: 3.00, d: 0.95, v: 0.22 }, // A5
-          { f: 783.99, t: 3.75, d: 1.20, v: 0.18 }  // G5 lezárás
+        // 3 hangból álló, mély basszusú motívum (C2 -> G2 -> Eb3)
+        const notes = [
+          { f: 65.41, t: 0.00, d: 2.1, v: 0.45, type: "sine" },
+          { f: 98.00, t: 0.85, d: 2.2, v: 0.34, type: "triangle" },
+          { f: 155.56, t: 1.85, d: 2.6, v: 0.28, type: "sine" }
         ];
 
-        motif.forEach((n) => {
+        notes.forEach((n) => {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = "triangle";
+          osc.type = n.type;
           osc.frequency.setValueAtTime(n.f, now + n.t);
           g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.12);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.25);
           g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
           osc.connect(g);
-          g.connect(filter);
+          g.connect(lp);
           osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.05);
+          osc.stop(now + n.t + n.d + 0.08);
         });
       }
 
@@ -980,31 +953,7 @@
         if (played) return;
         played = true;
         pre.classList.add("playing");
-
-        let fileStarted = false;
-        if (audioEl) {
-          try {
-            const seekToClip = () => {
-              const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
-              audioEl.currentTime = dur > CLIP_START_SEC + 5 ? CLIP_START_SEC : 0;
-            };
-            if (audioEl.readyState >= 1) seekToClip();
-            else audioEl.addEventListener("loadedmetadata", seekToClip, { once: true });
-
-            audioEl.volume = QUIET_LEVEL;
-            audioEl.play().then(() => {
-              fileStarted = true;
-              rampCurve(audioEl);
-            }).catch(() => {
-              if (!fileStarted) playFallbackMelody();
-            });
-          } catch (_) {
-            playFallbackMelody();
-          }
-        } else {
-          playFallbackMelody();
-        }
-
+        try { playBassSplash(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
