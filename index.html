@@ -889,7 +889,7 @@
         }
       }
 
-      // Rövid, feszes, tiszta dallamív
+      // Kellemes, közép-tartományú dallamív (nem csilingel túl magasan)
       function playMelodyIntro() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -902,8 +902,8 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(5200, now);
-        filter.Q.value = 0.6;
+        filter.frequency.setValueAtTime(2800, now);
+        filter.Q.value = 0.7;
 
         const compressor = ctx.createDynamicsCompressor();
         compressor.threshold.value = -12;
@@ -912,8 +912,8 @@
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.85, now + 0.08);
-        masterGain.gain.setValueAtTime(0.8, now + 1.85);
+        masterGain.gain.linearRampToValueAtTime(0.88, now + 0.08);
+        masterGain.gain.setValueAtTime(0.82, now + 1.85);
         masterGain.gain.exponentialRampToValueAtTime(0.001, now + 2.55);
 
         filter.connect(compressor);
@@ -929,11 +929,11 @@
           osc1.frequency.setValueAtTime(freq, now + start);
 
           osc2.type = "triangle";
-          osc2.frequency.setValueAtTime(freq * 2, now + start);
+          osc2.frequency.setValueAtTime(freq * 1.5, now + start);
 
           const overtoneGain = ctx.createGain();
-          overtoneGain.gain.setValueAtTime(0.18, now + start);
-          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + start + Math.min(0.32, dur * 0.4));
+          overtoneGain.gain.setValueAtTime(0.11, now + start);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + start + Math.min(0.28, dur * 0.35));
 
           g.gain.setValueAtTime(0.0008, now + start);
           g.gain.linearRampToValueAtTime(vol, now + start + 0.02);
@@ -951,12 +951,12 @@
         }
 
         const notes = [
-          { f: 523.25, t: 0.00, d: 0.95, v: 0.28 }, // C5
-          { f: 659.25, t: 0.16, d: 0.95, v: 0.26 }, // E5
-          { f: 783.99, t: 0.32, d: 1.05, v: 0.26 }, // G5
-          { f: 987.77, t: 0.50, d: 1.15, v: 0.24 }, // B5
-          { f: 1174.66, t: 0.72, d: 1.35, v: 0.22 }, // D6
-          { f: 1046.50, t: 1.08, d: 1.40, v: 0.26 }  // C6 lezárás
+          { f: 261.63, t: 0.00, d: 1.00, v: 0.32 }, // C4
+          { f: 329.63, t: 0.16, d: 1.00, v: 0.30 }, // E4
+          { f: 392.00, t: 0.32, d: 1.10, v: 0.30 }, // G4
+          { f: 493.88, t: 0.50, d: 1.20, v: 0.28 }, // B4
+          { f: 587.33, t: 0.72, d: 1.35, v: 0.26 }, // D5
+          { f: 523.25, t: 1.08, d: 1.45, v: 0.30 }  // C5 lezárás
         ];
 
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
