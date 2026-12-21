@@ -27,7 +27,7 @@
     body.loading, body.detail-lock { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    /* ==================== LETISZTULT, PRÉMIUM BETÖLTŐ ==================== */
+    /* ==================== LETISZTULT, PRÉMIUM BETÖLTŐ + SZÍNJÁTÉK ==================== */
     .preloader {
       position: fixed; inset: 0; z-index: 9999;
       background: #040508;
@@ -37,23 +37,73 @@
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .splash-aura {
-      position: absolute;
-      width: min(520px, 110vw);
-      height: min(520px, 110vw);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 38% 38%, rgba(96, 165, 250, 0.30), transparent 55%),
-        radial-gradient(circle at 65% 60%, rgba(192, 132, 252, 0.24), transparent 55%);
-      filter: blur(55px);
-      opacity: 0.55;
-      transform: scale(0.92);
-      transition: transform 2.4s ease, opacity 1.2s ease;
+    .splash-colors {
+      position: absolute; inset: -25%;
       pointer-events: none;
+      filter: blur(72px);
+      opacity: 0.78;
+      transition: opacity 1s ease, filter 1.2s ease;
     }
-    .preloader.playing .splash-aura {
-      transform: scale(1.22);
-      opacity: 0.95;
+    .preloader.playing .splash-colors {
+      opacity: 1;
+      filter: blur(60px);
+    }
+
+    .color-orb {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+    }
+    .orb-1 {
+      width: min(560px, 95vw); height: min(560px, 95vw);
+      top: 10%; left: 12%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.58) 0%, transparent 65%);
+      animation: orbDrift1 11s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: min(520px, 90vw); height: min(520px, 90vw);
+      bottom: 8%; right: 10%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.56) 0%, transparent 65%);
+      animation: orbDrift2 13s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: min(460px, 85vw); height: min(460px, 85vw);
+      top: 42%; left: 40%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.42) 0%, transparent 65%);
+      animation: orbDrift3 9.5s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: min(420px, 80vw); height: min(420px, 80vw);
+      bottom: 24%; left: 18%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.36) 0%, transparent 65%);
+      animation: orbDrift4 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDrift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18vw, 10vh) scale(1.18); }
+      100% { transform: translate(8vw, 22vh) scale(0.95); }
+    }
+    @keyframes orbDrift2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-16vw, -12vh) scale(1.22); }
+      100% { transform: translate(-6vw, -22vh) scale(0.92); }
+    }
+    @keyframes orbDrift3 {
+      0% { transform: translate(-12vw, 8vh) scale(0.9); opacity: 0.7; }
+      50% { transform: translate(14vw, -14vh) scale(1.25); opacity: 1; }
+      100% { transform: translate(-4vw, -18vh) scale(1); opacity: 0.8; }
+    }
+    @keyframes orbDrift4 {
+      0% { transform: translate(0, 0) scale(0.95); opacity: 0.65; }
+      50% { transform: translate(22vw, -16vh) scale(1.2); opacity: 0.95; }
+      100% { transform: translate(10vw, 12vh) scale(1.05); opacity: 0.75; }
+    }
+
+    .splash-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 15%, rgba(4,5,8,0.68) 95%);
     }
 
     .splash-card {
@@ -72,19 +122,20 @@
       font-weight: 700;
       letter-spacing: -0.045em;
       color: #ffffff;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
     }
     .splash-badge {
       font-size: 0.95rem; font-weight: 600;
       padding: 4px 12px; border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(20px);
       color: #f5f5f7;
     }
 
     .splash-line {
       width: 140px; height: 2px; border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
       opacity: 0;
       transition: opacity 0.3s ease;
@@ -92,7 +143,7 @@
     .preloader.playing .splash-line { opacity: 1; }
     .splash-line-fill {
       width: 0%; height: 100%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.4), #ffffff, rgba(167,139,250,0.9));
+      background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95));
       transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .preloader.playing .splash-line-fill { width: 100%; }
@@ -101,18 +152,18 @@
       margin-top: 10px;
       padding: 13px 34px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(24px);
       color: #ffffff;
       font-size: 0.95rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32);
       transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease;
     }
-    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.03); }
+    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
     .splash-enter-btn:active { transform: scale(0.97); }
     .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
 
@@ -246,7 +297,13 @@
 </head>
 <body class="loading">
   <div class="preloader" id="preloader">
-    <div class="splash-aura" aria-hidden="true"></div>
+    <div class="splash-colors" aria-hidden="true">
+      <div class="color-orb orb-1"></div>
+      <div class="color-orb orb-2"></div>
+      <div class="color-orb orb-3"></div>
+      <div class="color-orb orb-4"></div>
+    </div>
+    <div class="splash-vignette" aria-hidden="true"></div>
     <div class="splash-card">
       <div class="splash-logo-wrap">
         <span class="splash-wordmark">STEVE</span>
@@ -725,7 +782,6 @@
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
-    // Prémium betöltő + 100%-ban megszólaló Web Audio hangeffekt
     (function steveLiquidSplash() {
       const DURATION_MS = 3800;
       const pre = document.getElementById("preloader");
@@ -748,7 +804,6 @@
         master.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
         master.connect(ctx.destination);
 
-        // Lágy, mozis mély aláfestés + felcsengő harmónia
         const layers = [
           { freq: 110.0, type: "sine", start: 0.0, peak: 0.24, end: 3.65 },
           { freq: 220.0, type: "triangle", start: 0.15, peak: 0.12, end: 3.55 },
