@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -295,7 +295,7 @@
   </style>
 </head>
 <body class="loading">
-  <audio id="splashDemoAudio" preload="auto" src="https://www.orangefreesounds.com/wp-content/uploads/MP3/Intro.mp3"></audio>
+  <audio id="splashDemoAudio" preload="auto" loop crossorigin="anonymous" src="https://www.orangefreesounds.com/wp-content/uploads/MP3/Intro.mp3"></audio>
 
   <div class="preloader" id="preloader">
     <div class="splash-colors" aria-hidden="true">
@@ -935,110 +935,164 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 4600;
+      const DURATION_MS = 3500;
+      const QUIET_LEVEL = 0.08;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       const demoAudio = document.getElementById("splashDemoAudio");
       if (!pre || !enterBtn) return;
+
       let played = false;
+      let studioCtx = null;
+      let studioGain = null;
+      let studioActive = false;
 
-      function playFallbackSynth() {
-        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
-        const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
-        const now = ctx.currentTime;
+      function createStudioChain(ctx, sourceNode) {
+        const lowShelf = ctx.createBiquadFilter();
+        lowShelf.type = "lowshelf";
+        lowShelf.frequency.value = 180;
+        lowShelf.gain.value = 3.5;
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1100, now);
-        filter.frequency.exponentialRampToValueAtTime(5200, now + 2.6);
-        filter.frequency.exponentialRampToValueAtTime(2400, now + 4.5);
-        filter.Q.value = 0.85;
+        const highShelf = ctx.createBiquadFilter();
+        highShelf.type = "highshelf";
+        highShelf.frequency.value = 4200;
+        highShelf.gain.value = 3.0;
+
+        // Sztereó stúdió-visszhang (delay + feedback)
+        const delay = ctx.createDelay(1.0);
+        delay.delayTime.value = 0.24;
+        const fb = ctx.createGain();
+        fb.gain.value = 0.28;
+        const wet = ctx.createGain();
+        wet.gain.value = 0.24;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -3; comp.knee.value = 24; comp.ratio.value = 10;
-
-        const boost = ctx.createGain();
-        boost.gain.setValueAtTime(1.55, now);
+        comp.threshold.value = -10;
+        comp.knee.value = 22;
+        comp.ratio.value = 5;
 
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(1.0, now + 0.35);
-        master.gain.setValueAtTime(1.0, now + 3.4);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 4.55);
+        const now = ctx.currentTime;
+        const peakTime = DURATION_MS * 0.001 * 0.56;
+        const endFadeStart = DURATION_MS * 0.001 * 0.80;
+        const endTime = DURATION_MS * 0.001;
 
-        master.connect(filter); filter.connect(comp); comp.connect(boost); boost.connect(ctx.destination);
+        // Halk -> hangos -> újra halk (a végén QUIET_LEVEL szinten marad)
+        master.gain.setValueAtTime(0.06, now);
+        master.gain.linearRampToValueAtTime(1.0, now + peakTime);
+        master.gain.linearRampToValueAtTime(QUIET_LEVEL, now + endTime);
 
-        const pads = [
-          { t: 0.00, d: 4.45, v: 0.42, type: "sine", freqs: [65.41, 130.81] },
-          { t: 0.05, d: 2.35, v: 0.30, type: "sawtooth", freqs: [130.81, 196.00, 246.94, 329.63] },
-          { t: 1.55, d: 1.85, v: 0.34, type: "sawtooth", freqs: [174.61, 220.00, 261.63, 349.23] },
-          { t: 2.45, d: 2.05, v: 0.44, type: "triangle", freqs: [196.00, 293.66, 392.00, 493.88, 587.33] }
-        ];
-        pads.forEach((p) => p.freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = p.type; osc.frequency.setValueAtTime(f, now + p.t);
-          osc.detune.setValueAtTime((idx % 2 === 0 ? -7 : 7), now + p.t);
-          g.gain.setValueAtTime(0.0001, now + p.t);
-          g.gain.linearRampToValueAtTime(p.v, now + p.t + 0.55);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + p.t + p.d);
-          osc.connect(g); g.connect(master);
-          osc.start(now + p.t); osc.stop(now + p.t + p.d + 0.08);
-        }));
+        sourceNode.connect(lowShelf);
+        lowShelf.connect(highShelf);
+        highShelf.connect(comp);
 
-        const fanfare = [
-          { f: 392.00, t: 1.25, d: 0.65, v: 0.72 },
-          { f: 523.25, t: 1.58, d: 0.75, v: 0.78 },
-          { f: 659.25, t: 1.96, d: 0.85, v: 0.84 },
-          { f: 783.99, t: 2.38, d: 1.20, v: 0.92 },
-          { f: 659.25, t: 2.86, d: 0.65, v: 0.76 },
-          { f: 880.00, t: 3.16, d: 1.35, v: 0.88 }
-        ];
-        fanfare.forEach((n) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = "triangle"; osc.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.05);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-          osc.connect(g); g.connect(master);
-          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.08);
-        });
+        highShelf.connect(delay);
+        delay.connect(fb);
+        fb.connect(delay);
+        delay.connect(wet);
+        wet.connect(comp);
 
-        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 180);
+        comp.connect(master);
+        master.connect(ctx.destination);
+
+        // Biztonsági átmenet a lezárás pillanatában is halk szinten tartja
+        setTimeout(() => {
+          if (master && ctx.state === "running") {
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.setTargetAtTime(QUIET_LEVEL, ctx.currentTime, 0.12);
+          }
+        }, Math.max(0, endFadeStart * 1000));
+
+        return master;
       }
 
-      function fadeOutAudio(audio) {
-        const startVol = audio.volume;
-        const steps = 16;
+      function playStudioSynth() {
+        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+        const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        studioCtx = ctx;
+        studioActive = true;
+
+        const bus = ctx.createGain();
+        bus.gain.value = 1.0;
+        studioGain = createStudioChain(ctx, bus);
+
+        const now = ctx.currentTime;
+        const notes = [
+          { f: 261.63, t: 0.00, d: 3.4, v: 0.32, type: "sine" },
+          { f: 392.00, t: 0.12, d: 3.3, v: 0.28, type: "triangle" },
+          { f: 523.25, t: 0.35, d: 2.9, v: 0.42, type: "triangle" },
+          { f: 659.25, t: 0.95, d: 2.3, v: 0.48, type: "sine" },
+          { f: 783.99, t: 1.55, d: 1.8, v: 0.45, type: "sine" }
+        ];
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.35);
+          g.gain.setTargetAtTime(n.v * 0.14, now + n.t + 2.3, 0.35);
+          osc.connect(g); g.connect(bus);
+          osc.start(now + n.t);
+        });
+      }
+
+      function rampAudioVolume(audio, fromVol, toVol, ms) {
+        const steps = 18;
+        const stepMs = ms / steps;
         let i = 0;
-        const timer = setInterval(() => {
+        audio.volume = Math.max(0, Math.min(1, fromVol));
+        const iv = setInterval(() => {
           i++;
-          audio.volume = Math.max(0, startVol * (1 - i / steps));
-          if (i >= steps) {
-            clearInterval(timer);
-            audio.pause();
-            audio.currentTime = 0;
-          }
-        }, 60);
+          const t = i / steps;
+          audio.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * t));
+          if (i >= steps) clearInterval(iv);
+        }, stepMs);
       }
 
       function playIntroSound() {
-        if (!demoAudio) { playFallbackSynth(); return; }
-        demoAudio.volume = 1.0;
+        if (!demoAudio) { playStudioSynth(); return; }
         demoAudio.currentTime = 0;
+        demoAudio.volume = 0.06;
+
+        // Ha támogatott a Web Audio MediaElementSource, igazi stúdió EQ + delay ívet kap
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx && !studioActive) {
+            const ctx = new Ctx();
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            const src = ctx.createMediaElementSource(demoAudio);
+            studioCtx = ctx;
+            studioGain = createStudioChain(ctx, src);
+            studioActive = true;
+            demoAudio.volume = 1.0;
+            demoAudio.play().catch(() => {});
+            return;
+          }
+        } catch (_) {}
+
+        // Tartalék: sima HTMLAudio hangerő-ív (halk -> hangos -> újra halk)
         const p = demoAudio.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
-            setTimeout(() => fadeOutAudio(demoAudio), Math.max(0, DURATION_MS - 1000));
-          }).catch(() => {
-            playFallbackSynth();
-          });
+            const upMs = Math.round(DURATION_MS * 0.56);
+            const downMs = Math.round(DURATION_MS * 0.38);
+            rampAudioVolume(demoAudio, 0.06, 1.0, upMs);
+            setTimeout(() => rampAudioVolume(demoAudio, 1.0, QUIET_LEVEL, downMs), upMs);
+          }).catch(() => playStudioSynth());
         }
       }
 
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
-        try { playIntroSound(); } catch (_) { playFallbackSynth(); }
-        setTimeout(() => { pre.classList.add("hidden"); document.body.classList.remove("loading"); }, DURATION_MS);
+        try { playIntroSound(); } catch (_) { playStudioSynth(); }
+        setTimeout(() => {
+          pre.classList.add("hidden");
+          document.body.classList.remove("loading");
+          if (demoAudio && !studioActive) demoAudio.volume = QUIET_LEVEL;
+          if (studioGain && studioCtx && studioCtx.state === "running") {
+            studioGain.gain.setTargetAtTime(QUIET_LEVEL, studioCtx.currentTime, 0.12);
+          }
+        }, DURATION_MS);
       }
       enterBtn.addEventListener("click", startSplash);
       pre.addEventListener("click", (e) => { if (!played && e.target !== enterBtn) startSplash(); });
