@@ -88,17 +88,10 @@
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
-    /* ==================== KEZDŐLAP HERO (ANIMÁLT ÁTMENET) ==================== */
+    /* ==================== KEZDŐLAP HERO ==================== */
     .hero {
-      position: relative;
-      min-height: 92svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: calc(82px + env(safe-area-inset-top)) 0 28px;
-      overflow: hidden;
-      touch-action: pan-y;
-      background: #05060b;
+      position: relative; min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between;
+      padding: calc(82px + env(safe-area-inset-top)) 0 28px; overflow: hidden; touch-action: pan-y; background: #05060b;
     }
     .hero-video-wrap {
       position: absolute; inset: 0; pointer-events: none;
@@ -107,40 +100,25 @@
     }
     .hero-video-wrap.is-transitioning { opacity: 0.18; transform: scale(1.04); }
     .hero-video-wrap iframe {
-      position: absolute; top: 50%; left: 50%;
-      width: max(100%, 177.78vh); height: max(100%, 56.25vw);
+      position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw);
       transform: translate(-50%, -50%); border: 0;
     }
     .hero-lock-shield {
       position: absolute; inset: 0; z-index: 1;
-      background:
-        linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.14) 24%, rgba(0,0,0,0.18) 54%, rgba(0,0,0,0.94) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.14) 24%, rgba(0,0,0,0.18) 54%, rgba(0,0,0,0.94) 100%);
     }
-
-    .hero-top-row {
-      position: relative; z-index: 3;
-      width: min(1320px, 92vw); margin: 0 auto;
-      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
-      padding-top: 4px;
-    }
+    .hero-top-row { position: relative; z-index: 3; width: min(1320px, 92vw); margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 4px; }
     .hero-mute-btn {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(34, 34, 42, 0.72);
-      backdrop-filter: blur(20px);
-      color: #fff; cursor: pointer;
-      display: grid; place-items: center;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(34, 34, 42, 0.72); backdrop-filter: blur(20px); color: #fff; cursor: pointer;
+      display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
       transition: transform 0.16s ease, background 0.16s ease;
     }
     .hero-mute-btn:hover { background: rgba(60, 60, 74, 0.85); transform: scale(1.04); }
     .hero-mute-btn:active { transform: scale(0.95); }
     .hero-mute-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
     .hero-inner {
-      position: relative; z-index: 2;
-      width: min(760px, 92vw); margin: auto auto 0;
-      text-align: center;
+      position: relative; z-index: 2; width: min(760px, 92vw); margin: auto auto 0; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 12px;
       transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
@@ -149,70 +127,20 @@
     .hero-inner.slide-out-right { opacity: 0; transform: translateX(48px) scale(0.98); }
     .hero-inner.slide-prep-left { transition: none; opacity: 0; transform: translateX(48px) scale(0.98); }
     .hero-inner.slide-prep-right { transition: none; opacity: 0; transform: translateX(-48px) scale(0.98); }
-
-    .hero-pill-tag {
-      display: inline-flex; align-items: center;
-      padding: 5px 14px; border-radius: var(--radius-pill);
-      background: rgba(24, 24, 30, 0.76); border: 1px solid rgba(255,255,255,0.22);
-      backdrop-filter: blur(16px);
-      font-size: 0.78rem; font-weight: 600; color: #fff;
-    }
-    .hero-kicker {
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(245,245,247,0.82); margin-bottom: -6px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 7.5vw, 4.1rem);
-      font-weight: 900; letter-spacing: -0.04em; line-height: 0.98;
-      margin: 0; color: #fff; text-transform: uppercase;
-      text-shadow: 0 14px 36px rgba(0,0,0,0.85);
-    }
-    .hero-subtitle-meta {
-      display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center;
-      font-size: 0.92rem; color: rgba(245,245,247,0.9);
-    }
-    .tv-pill {
-      display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px;
-      border-radius: var(--radius-pill); background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.26); font-size: 0.74rem; font-weight: 700; color: #fff;
-    }
+    .hero-pill-tag { display: inline-flex; align-items: center; padding: 5px 14px; border-radius: var(--radius-pill); background: rgba(24, 24, 30, 0.76); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(16px); font-size: 0.78rem; font-weight: 600; color: #fff; }
+    .hero-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,245,247,0.82); margin-bottom: -6px; }
+    .hero h1 { font-size: clamp(2.1rem, 7.5vw, 4.1rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; margin: 0; color: #fff; text-transform: uppercase; text-shadow: 0 14px 36px rgba(0,0,0,0.85); }
+    .hero-subtitle-meta { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; font-size: 0.92rem; color: rgba(245,245,247,0.9); }
+    .tv-pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.26); font-size: 0.74rem; font-weight: 700; color: #fff; }
     .rated-mini { padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.42); font-size: 0.72rem; font-weight: 700; }
-
     .hero-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
-    .hero-play-cta {
-      min-width: 170px; height: 52px; padding: 0 32px;
-      border-radius: var(--radius-pill); border: 0;
-      background: #fff; color: #000; font-size: 1rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-    .hero-plus-cta {
-      width: 52px; height: 52px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(44, 44, 52, 0.76); backdrop-filter: blur(20px);
-      color: #fff; font-size: 1.5rem; cursor: pointer;
-    }
+    .hero-play-cta { min-width: 170px; height: 52px; padding: 0 32px; border-radius: var(--radius-pill); border: 0; background: #fff; color: #000; font-size: 1rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+    .hero-plus-cta { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(44, 44, 52, 0.76); backdrop-filter: blur(20px); color: #fff; font-size: 1.5rem; cursor: pointer; }
     .hero-plus-cta.saved { background: #fff; color: #000; }
-
-    /* ==================== TÖLTŐDŐ CSÍK A PONTOKBAN ==================== */
     .hero-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
-    .hero-dot {
-      position: relative;
-      width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0;
-      background: rgba(255,255,255,0.34); cursor: pointer; overflow: hidden;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
-    }
-    .hero-dot.active {
-      width: 44px;
-      background: rgba(255,255,255,0.26);
-    }
-    .hero-dot-fill {
-      position: absolute; inset: 0 auto 0 0;
-      width: 0%;
-      border-radius: inherit;
-      background: #ffffff;
-      pointer-events: none;
-    }
+    .hero-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,0.34); cursor: pointer; overflow: hidden; transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease; }
+    .hero-dot.active { width: 44px; background: rgba(255,255,255,0.26); }
+    .hero-dot-fill { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: inherit; background: #ffffff; pointer-events: none; }
 
     /* ==================== KATALÓGUS ==================== */
     .catalog { width: min(1320px, 92vw); margin: 0 auto; padding: 26px 0 96px; display: grid; gap: 36px; min-width: 0; }
@@ -936,7 +864,7 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 5000;
-      const CLIP_START_SEC = 72.0; // Rövid részlet a generált zene nagyzenekaros csúcspontjából
+      const CLIP_START_SEC = 72.0; // Rövid részlet a generált zene crescendójából
       const QUIET_LEVEL = 0.05;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
@@ -946,6 +874,8 @@
       let played = false;
       let rampTimer = null;
       let stopTimer = null;
+      let ctx = null;
+      let masterGain = null;
 
       function stopSplashAudio() {
         if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
@@ -956,6 +886,20 @@
             audioEl.currentTime = 0;
             audioEl.volume = 0;
           } catch (_) {}
+        }
+        if (ctx && ctx.state !== "closed") {
+          const currentCtx = ctx;
+          const currentGain = masterGain;
+          ctx = null;
+          masterGain = null;
+          try {
+            if (currentGain) {
+              const t = currentCtx.currentTime;
+              currentGain.gain.cancelScheduledValues(t);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
+            }
+          } catch (_) {}
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 350);
         }
       }
 
@@ -983,11 +927,61 @@
         }, 50);
       }
 
+      function playFallbackMelody() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+
+        const now = ctx.currentTime;
+        const totalSec = DURATION_MS * 0.001;
+        const peakSec = totalSec * 0.5;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1600, now);
+        filter.frequency.linearRampToValueAtTime(5200, now + peakSec);
+        filter.frequency.exponentialRampToValueAtTime(900, now + totalSec);
+
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
+        masterGain.gain.linearRampToValueAtTime(1.0, now + peakSec);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
+
+        filter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        // Rövid, filmes dallam-motívum (kb. 5 mp)
+        const motif = [
+          { f: 523.25, t: 0.00, d: 0.85, v: 0.24 }, // C5
+          { f: 659.25, t: 0.65, d: 0.90, v: 0.25 }, // E5
+          { f: 783.99, t: 1.35, d: 1.15, v: 0.28 }, // G5
+          { f: 987.77, t: 2.25, d: 1.00, v: 0.26 }, // B5
+          { f: 880.00, t: 3.00, d: 0.95, v: 0.22 }, // A5
+          { f: 783.99, t: 3.75, d: 1.20, v: 0.18 }  // G5 lezárás
+        ];
+
+        motif.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.0001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.12);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(g);
+          g.connect(filter);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
+        });
+      }
+
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
 
+        let fileStarted = false;
         if (audioEl) {
           try {
             const seekToClip = () => {
@@ -998,8 +992,17 @@
             else audioEl.addEventListener("loadedmetadata", seekToClip, { once: true });
 
             audioEl.volume = QUIET_LEVEL;
-            audioEl.play().then(() => rampCurve(audioEl)).catch(() => {});
-          } catch (_) {}
+            audioEl.play().then(() => {
+              fileStarted = true;
+              rampCurve(audioEl);
+            }).catch(() => {
+              if (!fileStarted) playFallbackMelody();
+            });
+          } catch (_) {
+            playFallbackMelody();
+          }
+        } else {
+          playFallbackMelody();
         }
 
         stopTimer = setTimeout(() => {
