@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.7s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -295,6 +295,8 @@
   </style>
 </head>
 <body class="loading">
+  <audio id="splashIntroAudio" preload="auto" src="./splash-intro.mp3"></audio>
+
   <div class="preloader" id="preloader">
     <div class="splash-colors" aria-hidden="true">
       <div class="color-orb orb-1"></div><div class="color-orb orb-2"></div><div class="color-orb orb-3"></div><div class="color-orb orb-4"></div>
@@ -933,132 +935,154 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 3500;
-      const QUIET_LEVEL = 0.06;
+      const DURATION_MS = 5000;
+      const QUIET_LEVEL = 0.05;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
+      const audioEl = document.getElementById("splashIntroAudio");
       if (!pre || !enterBtn) return;
 
       let played = false;
+      let rampTimer = null;
+      let stopTimer = null;
       let ctx = null;
       let masterGain = null;
-      let cleanupTimer = null;
 
-      function stopIntroAudio() {
-        if (cleanupTimer) {
-          clearTimeout(cleanupTimer);
-          cleanupTimer = null;
+      function clearTimers() {
+        if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
+        if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+      }
+
+      function stopAllIntroAudio() {
+        clearTimers();
+        if (audioEl) {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            audioEl.volume = 0;
+          } catch (_) {}
         }
         if (ctx && ctx.state !== "closed") {
           const currentCtx = ctx;
           const currentGain = masterGain;
           ctx = null;
           masterGain = null;
-
           try {
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setValueAtTime(Math.max(0.0001, currentGain.gain.value), t);
-              currentGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
             }
           } catch (_) {}
-
-          setTimeout(() => {
-            currentCtx.close().catch(() => {});
-          }, 420);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 350);
         }
       }
 
-      function playStudioIntro() {
+      function rampAudioCurve(el) {
+        const upMs = Math.round(DURATION_MS * 0.52);
+        const downStartMs = Math.round(DURATION_MS * 0.72);
+        const downMs = DURATION_MS - downStartMs;
+        const start = performance.now();
+
+        el.volume = QUIET_LEVEL;
+        rampTimer = setInterval(() => {
+          const elapsed = performance.now() - start;
+          if (elapsed <= upMs) {
+            const p = elapsed / upMs;
+            el.volume = Math.min(1, QUIET_LEVEL + (1 - QUIET_LEVEL) * p);
+          } else if (elapsed <= downStartMs) {
+            el.volume = 1;
+          } else if (elapsed < DURATION_MS) {
+            const p = (elapsed - downStartMs) / downMs;
+            el.volume = Math.max(QUIET_LEVEL, 1 - (1 - QUIET_LEVEL) * p);
+          } else {
+            el.volume = QUIET_LEVEL;
+            clearInterval(rampTimer);
+            rampTimer = null;
+          }
+        }, 50);
+      }
+
+      function playFallbackOrchestraSynth() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-
-        stopIntroAudio();
         ctx = new AudioCtx();
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
         const now = ctx.currentTime;
         const totalSec = DURATION_MS * 0.001;
-        const peakTime = totalSec * 0.55;
-        const fadeStart = totalSec * 0.78;
+        const peakSec = totalSec * 0.52;
+        const fadeSec = totalSec * 0.74;
 
-        const lowShelf = ctx.createBiquadFilter();
-        lowShelf.type = "lowshelf";
-        lowShelf.frequency.value = 180;
-        lowShelf.gain.value = 3.5;
-
-        const highShelf = ctx.createBiquadFilter();
-        highShelf.type = "highshelf";
-        highShelf.frequency.value = 3800;
-        highShelf.gain.value = 3.0;
-
-        const delay = ctx.createDelay(1.0);
-        delay.delayTime.value = 0.20;
-        const fb = ctx.createGain();
-        fb.gain.value = 0.18;
-        const wet = ctx.createGain();
-        wet.gain.value = 0.20;
-
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -9;
-        comp.knee.value = 20;
-        comp.ratio.value = 5;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.linearRampToValueAtTime(5200, now + peakSec);
+        filter.frequency.exponentialRampToValueAtTime(900, now + totalSec);
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
-        masterGain.gain.linearRampToValueAtTime(1.0, now + peakTime);
-        masterGain.gain.linearRampToValueAtTime(QUIET_LEVEL, now + fadeStart);
+        masterGain.gain.linearRampToValueAtTime(1.0, now + peakSec);
+        masterGain.gain.linearRampToValueAtTime(QUIET_LEVEL, now + fadeSec);
         masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
 
-        lowShelf.connect(highShelf);
-        highShelf.connect(comp);
-        highShelf.connect(delay);
-        delay.connect(fb);
-        fb.connect(delay);
-        delay.connect(wet);
-        wet.connect(comp);
-        comp.connect(masterGain);
+        filter.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        const voices = [
-          { f: 130.81, t: 0.00, d: 3.1, v: 0.30, type: "sine" },
-          { f: 196.00, t: 0.08, d: 3.0, v: 0.24, type: "triangle" },
-          { f: 261.63, t: 0.22, d: 2.85, v: 0.30, type: "triangle" },
-          { f: 392.00, t: 0.55, d: 2.5, v: 0.32, type: "triangle" },
-          { f: 523.25, t: 0.90, d: 2.15, v: 0.36, type: "sine" },
-          { f: 659.25, t: 1.35, d: 1.7, v: 0.32, type: "sine" },
-          { f: 783.99, t: 1.70, d: 1.35, v: 0.28, type: "sine" }
+        const chord = [
+          { f: 130.81, t: 0.00, d: 4.6, v: 0.28, type: "sine" },
+          { f: 196.00, t: 0.12, d: 4.5, v: 0.24, type: "triangle" },
+          { f: 261.63, t: 0.35, d: 4.2, v: 0.28, type: "triangle" },
+          { f: 392.00, t: 0.85, d: 3.7, v: 0.30, type: "triangle" },
+          { f: 523.25, t: 1.45, d: 3.1, v: 0.32, type: "sine" },
+          { f: 659.25, t: 2.10, d: 2.4, v: 0.28, type: "sine" }
         ];
 
-        voices.forEach((v) => {
+        chord.forEach((n) => {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = v.type;
-          osc.frequency.setValueAtTime(v.f, now + v.t);
-
-          g.gain.setValueAtTime(0.0001, now + v.t);
-          g.gain.linearRampToValueAtTime(v.v, now + v.t + 0.22);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + v.t + v.d);
-
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.0001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
           osc.connect(g);
-          g.connect(lowShelf);
-          osc.start(now + v.t);
-          osc.stop(now + v.t + v.d + 0.08);
+          g.connect(filter);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.08);
         });
-
-        cleanupTimer = setTimeout(stopIntroAudio, DURATION_MS + 120);
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playStudioIntro(); } catch (_) {}
-        setTimeout(() => {
+
+        let startedFile = false;
+        if (audioEl) {
+          try {
+            audioEl.currentTime = 0;
+            audioEl.volume = QUIET_LEVEL;
+            const p = audioEl.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                startedFile = true;
+                rampAudioCurve(audioEl);
+              }).catch(() => {
+                if (!startedFile) playFallbackOrchestraSynth();
+              });
+            }
+          } catch (_) {
+            playFallbackOrchestraSynth();
+          }
+        } else {
+          playFallbackOrchestraSynth();
+        }
+
+        stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
-          stopIntroAudio();
+          stopAllIntroAudio();
         }, DURATION_MS);
       }
 
