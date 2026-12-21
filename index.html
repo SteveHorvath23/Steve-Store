@@ -205,7 +205,7 @@
     @media (max-width: 1120px) {
       .desktop-nav, .search-box { display: none; }
       .menu-toggle { display: flex; }
-      .row-track { grid-auto-columns: minmax(136px, 38%); gap: 12px; }
+      .row-track { grid-auto-columns: minmax(112px, 30.5%); gap: 10px; }
     }
 
     @media (max-width: 768px) {
@@ -215,8 +215,12 @@
       .hero-desc { font-size: 0.78rem; -webkit-line-clamp: 2; margin-bottom: 10px; }
       .btn-primary, .btn-glass { padding: 8px 13px; font-size: 0.76rem; }
 
-      .row-track { grid-auto-columns: minmax(128px, 41%); gap: 10px; }
-      .fullscreen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .row-track { grid-auto-columns: minmax(104px, 29.5%); gap: 9px; padding-right: 18px; }
+      .movie-badge { top: 6px; left: 6px; padding: 2px 6px; font-size: 0.56rem; }
+      .movie-info { padding: 7px 8px 9px; }
+      .movie-title { font-size: 0.74rem; }
+      .movie-meta { font-size: 0.64rem; }
+      .fullscreen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
       .detail-hero { min-height: 92svh; }
       .detail-hero-vignette {
@@ -303,7 +307,6 @@
           <p class="hero-desc" id="heroDesc"></p>
           <div class="hero-actions">
             <button type="button" class="btn-primary" id="heroPlayBtn">▶ <span data-i18n="btn_play">Lejátszás</span></button>
-            <button type="button" class="btn-glass" id="heroDetailBtn" data-i18n="btn_details">Adatlap</button>
             <button type="button" class="btn-glass" id="heroListBtn">+ <span data-i18n="btn_add">Listámra</span></button>
           </div>
         </div>
@@ -556,7 +559,7 @@
         loading: "Könyvtár előkészítése…", nav_home: "Kezdőlap",
         cat_drama: "Dráma", cat_scifi_fantasy: "Fantasy és sci-fi", cat_comedy: "Vígjáték", cat_action: "Akció",
         cat_horror: "Horror", cat_family: "Családi és gyerek", cat_adult_animation: "Felnőtt animáció", cat_crime: "Krimi",
-        search_ph: "Keresés…", hero_tag: "ÚJDONSÁG", btn_play: "Lejátszás", btn_details: "Adatlap",
+        search_ph: "Keresés…", hero_tag: "ÚJDONSÁG", btn_play: "Lejátszás",
         btn_add: "Listámra", btn_added: "Listámon", btn_back_home: "← Vissza a főoldalra",
         btn_more: "BŐVEBBEN", btn_less: "KEVESEBB", trailer_label: "Előzetes",
         row_search: "Keresési találatok", row_list: "Saját listám", row_new: "Újdonságok", row_soon: "Hamarosan érkeznek",
@@ -571,7 +574,7 @@
         loading: "Preparing library…", nav_home: "Home",
         cat_drama: "Drama", cat_scifi_fantasy: "Fantasy & Sci-Fi", cat_comedy: "Comedy", cat_action: "Action",
         cat_horror: "Horror", cat_family: "Family & Kids", cat_adult_animation: "Adult Animation", cat_crime: "Crime",
-        search_ph: "Search…", hero_tag: "NEW RELEASE", btn_play: "Play", btn_details: "Details",
+        search_ph: "Search…", hero_tag: "NEW RELEASE", btn_play: "Play",
         btn_add: "My List", btn_added: "Saved", btn_back_home: "← Back to Home",
         btn_more: "MORE", btn_less: "LESS", trailer_label: "Trailer",
         row_search: "Search Results", row_list: "My List", row_new: "New Releases", row_soon: "Coming Soon",
@@ -805,7 +808,6 @@
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
     document.getElementById("heroPlayBtn").addEventListener("click", () => { openDetailPage(activeHero.id); startDetailPlayer(activeHero); });
-    document.getElementById("heroDetailBtn").addEventListener("click", () => openDetailPage(activeHero.id));
     document.getElementById("heroListBtn").addEventListener("click", () => {
       myList = myList.includes(activeHero.id) ? myList.filter((x) => x !== activeHero.id) : [...myList, activeHero.id];
       updateListUI(); renderHome();
