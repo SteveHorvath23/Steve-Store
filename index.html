@@ -23,14 +23,66 @@
     body.loading, body.detail-lock { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    .preloader { position: fixed; inset: 0; z-index: 9999; background: #040408; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease, visibility 0.6s ease; }
+    /* ==================== BETÖLTŐ (5,4 MP FÉNYÍV + HANG) ==================== */
+    .preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 62% 48%, rgba(92, 168, 196, 0.24), transparent 42%),
+                  linear-gradient(180deg, #0d151d 0%, #16222d 58%, #0a1016 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-glass { width: min(360px, 90vw); padding: 40px 28px 32px; border-radius: 34px; background: rgba(255,255,255,0.08); backdrop-filter: blur(36px); border: 1px solid rgba(255,255,255,0.22); box-shadow: var(--shadow-glass); display: flex; flex-direction: column; align-items: center; gap: 20px; }
-    .loader-brand { font-size: 1.8rem; font-weight: 700; }
-    .loader-pill { font-size: 0.72rem; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); }
-    .loader-bar-wrap { width: 100%; height: 6px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.1); overflow: hidden; }
-    .loader-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #9ec5ff, #fff, #e2b8ff); }
-    .loader-meta { width: 100%; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+    .steve-splash {
+      position: relative; width: min(340px, 86vw); height: 220px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .steve-glow {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(165, 226, 245, 0.42) 0%, rgba(165, 226, 245, 0) 70%);
+      opacity: 0; transform: scale(0.55) translateX(28px);
+      animation: steveGlowSweep 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    .steve-arc-svg { position: absolute; top: 22px; width: 290px; height: 110px; overflow: visible; }
+    .steve-arc-path {
+      stroke-dasharray: 340; stroke-dashoffset: 340;
+      animation: steveArcDraw 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .steve-wordmark {
+      position: relative; z-index: 2; margin-top: 22px;
+      font-size: clamp(2.2rem, 8vw, 3.1rem); font-weight: 800; letter-spacing: -0.04em;
+      color: #eef6fb; opacity: 0; filter: blur(8px); transform: scale(0.95);
+      animation: steveLogoReveal 5.4s ease forwards;
+    }
+    .steve-plus {
+      display: inline-block; font-size: 0.46em; vertical-align: super;
+      padding: 2px 8px; border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    }
+    .steve-sound-hint {
+      position: relative; z-index: 2; margin-top: 16px;
+      font-size: 0.76rem; color: rgba(238, 246, 251, 0.68);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .steve-sound-hint.visible { opacity: 1; }
+    @keyframes steveArcDraw {
+      0% { stroke-dashoffset: 340; opacity: 0.2; }
+      20% { opacity: 1; }
+      62% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.92; }
+    }
+    @keyframes steveGlowSweep {
+      0% { opacity: 0; transform: scale(0.5) translateX(48px); }
+      45% { opacity: 0.95; transform: scale(1.08) translateX(8px); }
+      82% { opacity: 0.35; transform: scale(1.25) translateX(-12px); }
+      100% { opacity: 0; transform: scale(1.3) translateX(-12px); }
+    }
+    @keyframes steveLogoReveal {
+      0%, 28% { opacity: 0; filter: blur(10px); transform: scale(0.95); }
+      64% { opacity: 1; filter: blur(0); transform: scale(1); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+    }
 
     .navbar-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
     body.in-detail .navbar-wrap { display: none; }
@@ -77,7 +129,6 @@
     .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .row-header h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
     .row-count { font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); color: var(--muted); }
-
     .row-track {
       display: flex; flex-direction: row; gap: 14px; overflow-x: auto; overflow-y: hidden;
       -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
@@ -97,19 +148,13 @@
     .movie-meta { font-size: 0.7rem; color: var(--muted); display: flex; justify-content: space-between; }
     .rating { color: #6ee7a2; font-weight: 600; }
 
-    /* ==================== RÉSZLETES ADATLAP (APPLE TV+ STÍLUS) ==================== */
     .detail-page { position: fixed; inset: 0; z-index: 300; display: none; overflow-y: auto; overscroll-behavior: contain; background: #000; padding-bottom: 72px; }
     .detail-page.open { display: block; }
     .detail-topbar { position: sticky; top: 0; z-index: 20; padding: 16px 18px; pointer-events: none; }
     .icon-glass-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(28,28,36,0.68); backdrop-filter: blur(22px); color: #fff; font-size: 1.45rem; cursor: pointer; display: grid; place-items: center; }
     .detail-hero { position: relative; margin-top: -76px; min-height: 78svh; display: flex; align-items: flex-end; overflow: hidden; }
     .detail-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .detail-hero-vignette {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(to top, #000 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0.42) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 24%);
-    }
+    .detail-hero-vignette { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0.42) 100%), linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 24%); }
     .detail-hero-content { position: relative; z-index: 2; width: min(760px, 92vw); margin: 0 auto; padding: 140px 0 24px; text-align: center; }
     .detail-logo-title { font-size: clamp(2.2rem, 7.2vw, 4.3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.03; margin: 0 0 12px; text-shadow: 0 12px 36px rgba(0,0,0,0.75); }
     .detail-subtitle-line { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; font-size: 0.96rem; color: rgba(245,245,247,0.88); margin-bottom: 18px; }
@@ -118,27 +163,22 @@
     .detail-play-btn { flex: 1; max-width: 420px; height: 54px; border-radius: var(--radius-pill); border: 0; background: #fff; color: #000; font-size: 1.05rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .detail-plus-btn { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); backdrop-filter: blur(20px); color: #fff; font-size: 1.5rem; cursor: pointer; }
     .detail-plus-btn.saved { background: #fff; color: #000; }
-
     .detail-synopsis-wrap { max-width: 660px; margin: 0 auto 14px; font-size: 0.96rem; line-height: 1.52; color: rgba(245,245,247,0.88); }
     .inline-more-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 9px; border-radius: var(--radius-pill); cursor: pointer; margin-left: 6px; vertical-align: middle; }
-
     .detail-badges { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; font-size: 0.84rem; color: rgba(245,245,247,0.84); }
     .rated-box, .tech-tag { padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.36); font-weight: 700; color: #fff; font-size: 0.72rem; line-height: 1.2; }
     .atmos-stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.95; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.03em; color: #fff; padding: 2px 4px; }
-
     .detail-player-box { display: none; width: min(860px, 92vw); margin: 16px auto 28px; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); background: #000; box-shadow: var(--shadow-glass); }
     .detail-player-box.open { display: block; }
     .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; }
     .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .detail-player-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(20,20,28,0.92); font-size: 0.86rem; }
-
     .detail-sections { width: min(760px, 92vw); margin: 28px auto 0; display: grid; gap: 30px; }
     .detail-section h3 { margin: 0 0 12px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
     .about-card { padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }
     .about-title { font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; }
     .about-genre { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
     .about-desc { color: rgba(245,245,247,0.88); line-height: 1.55; font-size: 0.94rem; }
-
     .info-stack { display: grid; gap: 15px; }
     .info-label { font-size: 0.84rem; color: var(--muted); }
     .info-val { font-size: 0.98rem; color: #fff; margin-top: 2px; line-height: 1.48; }
@@ -170,10 +210,20 @@
 </head>
 <body class="loading">
   <div class="preloader" id="preloader">
-    <div class="loader-glass">
-      <div class="loader-brand">STEVE <span class="loader-pill">tv+</span></div>
-      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
-      <div class="loader-meta"><span id="loaderText">Könyvtár előkészítése…</span><span id="loaderPct">0%</span></div>
+    <div class="steve-splash" id="steveSplash" role="button" tabindex="0" aria-label="Betöltés hanggal">
+      <div class="steve-glow"></div>
+      <svg class="steve-arc-svg" viewBox="0 0 320 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="steveArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6ee7ff" stop-opacity="0.15" />
+            <stop offset="50%" stop-color="#d8f3ff" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path class="steve-arc-path" d="M 34 94 C 78 24, 242 24, 286 94" fill="none" stroke="url(#steveArcGrad)" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <div class="steve-wordmark">STEVE <span class="steve-plus">tv+</span></div>
+      <div class="steve-sound-hint" id="steveSoundHint">Koppints a hanghoz</div>
     </div>
   </div>
 
@@ -253,27 +303,22 @@
     <div class="fullscreen-grid" id="categoryGrid"></div>
   </section>
 
-  <!-- RÉSZLETES FILM / SOROZAT ADATLAP -->
   <section class="detail-page" id="detailPage" aria-hidden="true">
     <div class="detail-topbar"><button type="button" class="icon-glass-btn" id="detailBackBtn">‹</button></div>
-
     <div class="detail-hero">
       <img id="detailHeroImg" class="detail-hero-bg" src="" alt="">
       <div class="detail-hero-vignette"></div>
       <div class="detail-hero-content">
         <h1 class="detail-logo-title" id="detailTitle"></h1>
         <div class="detail-subtitle-line" id="detailSubtitle"></div>
-
         <div class="detail-cta-row">
           <button type="button" class="detail-play-btn" id="detailPlayBtn">▶ <span id="detailPlayLabel">Lejátszás</span></button>
           <button type="button" class="detail-plus-btn" id="detailListBtn">+</button>
         </div>
-
         <div class="detail-synopsis-wrap">
           <span id="detailSynopsis"></span>
           <button type="button" class="inline-more-btn" id="detailMoreBtn">BŐVEBBEN</button>
         </div>
-
         <div class="detail-badges">
           <span id="detailYearRuntime"></span>
           <span class="rated-box" id="detailRated"></span>
@@ -286,7 +331,6 @@
         </div>
       </div>
     </div>
-
     <div class="detail-player-box" id="detailPlayerBox">
       <div class="video-wrap"><iframe id="detailPlayerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
       <div class="detail-player-bar">
@@ -297,7 +341,6 @@
         </div>
       </div>
     </div>
-
     <div class="detail-sections">
       <div class="detail-section">
         <h3 id="secAboutTitle">Leírás</h3>
@@ -307,7 +350,6 @@
           <div class="about-desc" id="aboutDesc"></div>
         </div>
       </div>
-
       <div class="detail-section">
         <h3 id="secInfoTitle">Információ</h3>
         <div class="info-stack">
@@ -320,30 +362,19 @@
           <div class="info-val muted" id="infoCopyright"></div>
         </div>
       </div>
-
       <div class="detail-section">
         <h3 id="secLangTitle">Nyelvek</h3>
         <div class="info-stack">
           <div><div class="info-label" id="lblOrigAudio">Eredeti hang</div><div class="info-val" id="infoOrigAudio"></div></div>
           <div><div class="info-label" id="lblAudio">Hangok</div><div class="info-val" id="infoAudio"></div></div>
-          <div>
-            <div class="info-label" id="lblSubs">Feliratok</div>
-            <div class="info-val" id="infoSubs"></div>
-          </div>
+          <div><div class="info-label" id="lblSubs">Feliratok</div><div class="info-val" id="infoSubs"></div></div>
         </div>
       </div>
-
       <div class="detail-section">
         <h3 id="secAccTitle">Akadálymentesség</h3>
         <div class="info-stack">
-          <div>
-            <div class="acc-badges"><span class="tech-tag">SDH</span></div>
-            <div class="info-val muted" id="infoSdh"></div>
-          </div>
-          <div>
-            <div class="acc-badges"><span class="tech-tag">AD</span></div>
-            <div class="info-val muted" id="infoAd"></div>
-          </div>
+          <div><div class="acc-badges"><span class="tech-tag">SDH</span></div><div class="info-val muted" id="infoSdh"></div></div>
+          <div><div class="acc-badges"><span class="tech-tag">AD</span></div><div class="info-val muted" id="infoAd"></div></div>
         </div>
       </div>
     </div>
@@ -361,10 +392,7 @@
 
   <div class="legal-modal" id="legalModal" aria-hidden="true">
     <div class="legal-dialog">
-      <div class="legal-top">
-        <h3 id="legalTitle"></h3>
-        <button type="button" class="btn-glass" id="legalCloseBtn">✕</button>
-      </div>
+      <div class="legal-top"><h3 id="legalTitle"></h3><button type="button" class="btn-glass" id="legalCloseBtn">✕</button></div>
       <div class="legal-body" id="legalBody"></div>
     </div>
   </div>
@@ -528,9 +556,7 @@
       document.getElementById("lblRated").textContent = t.rated;
       document.getElementById("infoRated").textContent = rated;
       document.getElementById("lblAdvisories").textContent = t.advisories;
-      document.getElementById("infoAdvisories").textContent = isHu
-        ? (m.advisories_hu || "Erőszak, nyelvezet, feszültség")
-        : (m.advisories_en || "Violence, Language, Tension");
+      document.getElementById("infoAdvisories").textContent = isHu ? (m.advisories_hu || "Erőszak, nyelvezet, feszültség") : (m.advisories_en || "Violence, Language, Tension");
       document.getElementById("lblRegion").textContent = t.region;
       document.getElementById("infoRegion").textContent = isHu ? (m.region_hu || "Egyesült Államok") : (m.region_en || "United States");
       document.getElementById("infoCopyright").textContent = m.copyright || `© ${m.year} ${m.platform} · Steve TV+`;
@@ -539,13 +565,9 @@
       document.getElementById("lblOrigAudio").textContent = t.origAudio;
       document.getElementById("infoOrigAudio").textContent = isHu ? (m.orig_hu || "Angol") : (m.orig_en || "English");
       document.getElementById("lblAudio").textContent = t.audio;
-      document.getElementById("infoAudio").textContent = isHu
-        ? (m.audio_hu || "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1, AAC, AD)")
-        : (m.audio_en || "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)");
+      document.getElementById("infoAudio").textContent = isHu ? (m.audio_hu || "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1, AAC, AD)") : (m.audio_en || "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)");
 
-      const baseSubs = isHu
-        ? (m.subs_hu || "Magyar (SDH), Angol (CC, SDH), Német (SDH)")
-        : (m.subs_en || "English (CC, SDH), Hungarian (SDH), German (SDH)");
+      const baseSubs = isHu ? (m.subs_hu || "Magyar (SDH), Angol (CC, SDH), Német (SDH)") : (m.subs_en || "English (CC, SDH), Hungarian (SDH), German (SDH)");
       const extraSubs = ", Arabic (SDH), Czech (SDH), Danish (SDH), French (SDH), Italian (SDH), Japanese (SDH), Korean (SDH), Polish (SDH), Portuguese (SDH), Spanish (SDH)";
       document.getElementById("lblSubs").textContent = t.subs;
       document.getElementById("infoSubs").innerHTML = `${baseSubs}${subsExpanded ? extraSubs : ""} <button type="button" class="inline-more-btn" id="subsMoreBtn">${subsExpanded ? t.less : t.more}</button>`;
@@ -653,16 +675,82 @@
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
-    (function loader() {
-      const bar = document.getElementById("loaderBar"), pct = document.getElementById("loaderPct"), pre = document.getElementById("preloader");
-      const start = performance.now();
-      function step(now) {
-        const p = Math.min(100, Math.round((now - start) / 700 * 100));
-        bar.style.width = p + "%"; pct.textContent = p + "%";
-        if (p < 100) requestAnimationFrame(step);
-        else { pre.classList.add("hidden"); document.body.classList.remove("loading"); }
+    (function steveIntroWithAudio() {
+      const DURATION_MS = 5445;
+      const pre = document.getElementById("preloader");
+      const splash = document.getElementById("steveSplash");
+      const hint = document.getElementById("steveSoundHint");
+      if (!pre || !splash) return;
+
+      let audioCtx = null, masterGain = null, stopped = false, startedAudio = false;
+
+      function stopIntroAudio() {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        try {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          setTimeout(() => { if (audioCtx && audioCtx.state !== "closed") audioCtx.close().catch(() => {}); }, 420);
+        } catch (_) {}
       }
-      requestAnimationFrame(step);
+
+      function playIntroChime() {
+        if (startedAudio || stopped) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 0.6);
+        masterGain.gain.setValueAtTime(0.28, audioCtx.currentTime + 4.3);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (DURATION_MS / 1000));
+        masterGain.connect(audioCtx.destination);
+
+        const notes = [
+          { freq: 220.0, start: 0.05, dur: 4.9 },
+          { freq: 329.63, start: 0.45, dur: 4.5 },
+          { freq: 440.0, start: 1.15, dur: 3.9 },
+          { freq: 523.25, start: 1.95, dur: 3.1 },
+          { freq: 659.25, start: 2.65, dur: 2.4 }
+        ];
+
+        notes.forEach((n) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, audioCtx.currentTime + n.start);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + n.start + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(audioCtx.currentTime + n.start);
+          osc.stop(audioCtx.currentTime + n.start + n.dur + 0.05);
+        });
+
+        startedAudio = true;
+        if (hint) hint.classList.remove("visible");
+      }
+
+      try {
+        playIntroChime();
+        setTimeout(() => { if (audioCtx && audioCtx.state === "suspended" && hint && !stopped) hint.classList.add("visible"); }, 350);
+      } catch (_) { if (hint) hint.classList.add("visible"); }
+
+      const unlockHandler = () => { if (!stopped) playIntroChime(); };
+      splash.addEventListener("pointerdown", unlockHandler, { once: true });
+      document.addEventListener("pointerdown", unlockHandler, { once: true });
+
+      setTimeout(() => {
+        stopped = true;
+        stopIntroAudio();
+        pre.classList.add("hidden");
+        document.body.classList.remove("loading");
+      }, DURATION_MS);
     })();
 
     renderHero();
