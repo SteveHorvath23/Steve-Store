@@ -889,19 +889,8 @@
         }
       }
 
-      // Enyhe, szellős telítés (nem bántó, nem durva torzítás)
-      function makeSoftDistortionCurve(amount = 5) {
-        const samples = 256;
-        const curve = new Float32Array(samples);
-        for (let i = 0; i < samples; i++) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = ((3 + amount) * x * 14 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
-        }
-        return curve;
-      }
-
-      // Közép-magas, tiszta és enyhén eltolt szignál (kevés mély, finom csillogás)
-      function playDistortedSwirl() {
+      // Tiszta, dallamos arpeggio + finom felhangok (zongora/csengettyű jelleg)
+      function playMelodyIntro() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
@@ -911,75 +900,74 @@
 
         const now = ctx.currentTime;
 
-        // Mélyvágó szűrő, hogy ne legyen dörgedelmes/mélyített
-        const highpass = ctx.createBiquadFilter();
-        highpass.type = "highpass";
-        highpass.frequency.setValueAtTime(240, now);
-        highpass.Q.value = 0.7;
-
-        const shaper = ctx.createWaveShaper();
-        shaper.curve = makeSoftDistortionCurve(5);
-        shaper.oversample = "2x";
-
-        const sweepFilter = ctx.createBiquadFilter();
-        sweepFilter.type = "lowpass";
-        sweepFilter.frequency.setValueAtTime(1400, now);
-        sweepFilter.frequency.exponentialRampToValueAtTime(4800, now + 2.8);
-        sweepFilter.frequency.exponentialRampToValueAtTime(2600, now + 5.2);
-        sweepFilter.Q.value = 0.9;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(5200, now);
+        filter.Q.value = 0.6;
 
         const compressor = ctx.createDynamicsCompressor();
-        compressor.threshold.value = -10;
-        compressor.knee.value = 12;
-        compressor.ratio.value = 4;
+        compressor.threshold.value = -12;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 3;
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.86, now + 0.45);
-        masterGain.gain.setValueAtTime(0.82, now + 4.0);
-        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 5.25);
+        masterGain.gain.linearRampToValueAtTime(0.85, now + 0.15);
+        masterGain.gain.setValueAtTime(0.8, now + 3.8);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 5.2);
 
-        highpass.connect(shaper);
-        shaper.connect(sweepFilter);
-        sweepFilter.connect(compressor);
+        filter.connect(compressor);
         compressor.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        function padVoice(freq, detuneCents, start, dur, vol, type, glideTo) {
-          const osc = ctx.createOscillator();
+        function chimeNote(freq, start, dur, vol) {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = type || "sine";
-          osc.frequency.setValueAtTime(freq, now + start);
-          osc.detune.setValueAtTime(detuneCents, now + start);
-          if (glideTo) {
-            osc.frequency.exponentialRampToValueAtTime(glideTo, now + start + dur * 0.85);
-          }
+
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now + start);
+
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 2, now + start);
+
+          const overtoneGain = ctx.createGain();
+          overtoneGain.gain.setValueAtTime(0.18, now + start);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + start + Math.min(0.6, dur * 0.45));
 
           g.gain.setValueAtTime(0.0008, now + start);
-          g.gain.linearRampToValueAtTime(vol, now + start + 0.35);
-          g.gain.setValueAtTime(vol * 0.88, now + start + Math.max(0.5, dur - 1.0));
+          g.gain.linearRampToValueAtTime(vol, now + start + 0.03);
           g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
 
-          osc.connect(g);
-          g.connect(highpass);
-          osc.start(now + start);
-          osc.stop(now + start + dur + 0.08);
+          osc1.connect(g);
+          osc2.connect(overtoneGain);
+          overtoneGain.connect(g);
+          g.connect(filter);
+
+          osc1.start(now + start);
+          osc2.start(now + start);
+          osc1.stop(now + start + dur + 0.05);
+          osc2.stop(now + start + dur + 0.05);
         }
 
-        // Közép-magas, tiszta alap + enyhe detune (nincs mély dörmögés)
-        padVoice(293.66, -16, 0.00, 4.8, 0.36, "triangle");
-        padVoice(440.00, +18, 0.20, 4.5, 0.30, "sine");
+        // Cmaj9-szerű, barátságos dallamív
+        const notes = [
+          { f: 523.25, t: 0.00, d: 1.9, v: 0.28 }, // C5
+          { f: 659.25, t: 0.32, d: 1.9, v: 0.26 }, // E5
+          { f: 783.99, t: 0.64, d: 2.1, v: 0.26 }, // G5
+          { f: 987.77, t: 1.02, d: 2.3, v: 0.24 }, // B5
+          { f: 1174.66, t: 1.48, d: 2.8, v: 0.22 }, // D6
+          { f: 1046.50, t: 2.15, d: 2.9, v: 0.26 }  // C6 lezárás
+        ];
 
-        // Finoman eltolt, ragyogó ív a végén
-        padVoice(587.33, +22, 1.95, 2.7, 0.28, "sine", 622.25);
-        padVoice(880.00, -18, 2.65, 2.2, 0.22, "sine", 932.33);
+        notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playDistortedSwirl(); } catch (_) {}
+        try { playMelodyIntro(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
