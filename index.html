@@ -862,7 +862,7 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 5000;
-      const QUIET_LEVEL = 0.05;
+      const QUIET_LEVEL = 0.35;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
@@ -883,7 +883,7 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.09);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
             }
           } catch (_) {}
           setTimeout(() => { currentCtx.close().catch(() => {}); }, 360);
@@ -903,35 +903,38 @@
 
         const lp = ctx.createBiquadFilter();
         lp.type = "lowpass";
-        lp.frequency.setValueAtTime(320, now);
-        lp.frequency.exponentialRampToValueAtTime(1650, now + totalSec * 0.52);
-        lp.frequency.exponentialRampToValueAtTime(280, now + totalSec);
-        lp.Q.value = 1.4;
+        lp.frequency.setValueAtTime(650, now);
+        lp.frequency.exponentialRampToValueAtTime(2600, now + totalSec * 0.45);
+        lp.frequency.exponentialRampToValueAtTime(420, now + totalSec);
+        lp.Q.value = 1.6;
 
         const bassBoost = ctx.createBiquadFilter();
         bassBoost.type = "lowshelf";
-        bassBoost.frequency.value = 140;
-        bassBoost.gain.value = 7.5;
+        bassBoost.frequency.value = 160;
+        bassBoost.gain.value = 12;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -14;
-        comp.ratio.value = 4;
+        comp.threshold.value = -10;
+        comp.knee.value = 12;
+        comp.ratio.value = 6;
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
-        masterGain.gain.linearRampToValueAtTime(1.0, now + totalSec * 0.52);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
+        masterGain.gain.linearRampToValueAtTime(2.6, now + totalSec * 0.35);
+        masterGain.gain.setValueAtTime(2.4, now + totalSec * 0.72);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + totalSec);
 
         lp.connect(bassBoost);
         bassBoost.connect(comp);
         comp.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        // 3 hangból álló, mély basszusú motívum (C2 -> G2 -> Eb3)
+        // 3 hangból álló, erőteljes basszusmotívum (C2 -> G2 -> Eb3) + oktáv réteg a hallhatóságért
         const notes = [
-          { f: 65.41, t: 0.00, d: 2.1, v: 0.45, type: "sine" },
-          { f: 98.00, t: 0.85, d: 2.2, v: 0.34, type: "triangle" },
-          { f: 155.56, t: 1.85, d: 2.6, v: 0.28, type: "sine" }
+          { f: 65.41, t: 0.00, d: 2.2, v: 0.85, type: "triangle" },
+          { f: 130.81, t: 0.00, d: 2.0, v: 0.35, type: "sine" },
+          { f: 98.00, t: 0.85, d: 2.3, v: 0.75, type: "sawtooth" },
+          { f: 155.56, t: 1.85, d: 2.7, v: 0.70, type: "triangle" }
         ];
 
         notes.forEach((n) => {
@@ -939,9 +942,9 @@
           const g = ctx.createGain();
           osc.type = n.type;
           osc.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.25);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          g.gain.setValueAtTime(0.05, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
           osc.connect(g);
           g.connect(lp);
           osc.start(now + n.t);
