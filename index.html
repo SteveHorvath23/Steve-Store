@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -915,7 +915,7 @@
     });
     document.getElementById("detailListBtn").addEventListener("click", () => {
       if (!detailMovie) return;
-      myList = myList.includes(detailMovie.id) ? myList.filter((x) => x !== detailMovie.id) : [...myList, detailMovie.id];
+      myList = myList.includes(detailMovie.id) ? myList.filter((x) => x.id !== detailMovie.id) : [...myList, detailMovie.id];
       openDetail(detailMovie.id); renderHome();
     });
     document.getElementById("detailPlayBtn").addEventListener("click", () => {
@@ -933,72 +933,95 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 3800, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
+      const DURATION_MS = 4600, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
       let played = false;
+
       function playIntroSound() {
         const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
         const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime;
 
+        // Szimfonikus szűrő + duzzadó csúcspont (Disney+ jellegű fényes ív)
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1500, now);
-        filter.frequency.exponentialRampToValueAtTime(4600, now + 1.9);
-        filter.frequency.exponentialRampToValueAtTime(1600, now + 3.74);
-        filter.Q.value = 0.7;
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(5200, now + 2.6);
+        filter.frequency.exponentialRampToValueAtTime(2400, now + 4.5);
+        filter.Q.value = 0.85;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -2;
-        comp.knee.value = 28;
+        comp.threshold.value = -3;
+        comp.knee.value = 24;
         comp.ratio.value = 10;
 
         const boost = ctx.createGain();
-        boost.gain.setValueAtTime(1.45, now);
+        boost.gain.setValueAtTime(1.55, now);
 
         const master = ctx.createGain();
         master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(1.0, now + 0.16);
-        master.gain.setValueAtTime(1.0, now + 2.95);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.78);
+        master.gain.exponentialRampToValueAtTime(1.0, now + 0.35);
+        master.gain.setValueAtTime(1.0, now + 3.4);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 4.55);
 
         master.connect(filter);
         filter.connect(comp);
         comp.connect(boost);
         boost.connect(ctx.destination);
 
-        // Szimfonikus alap és meleg akkordváltások (Fmaj7 -> Bbmaj7 -> C6 -> Fmaj9)
-        const symph = [
-          { t: 0.00, d: 3.65, v: 0.55, type: "sine", notes: [87.31, 130.81] },
-          { t: 0.08, d: 1.55, v: 0.42, type: "triangle", notes: [174.61, 220.00, 261.63, 329.63] },
-          { t: 1.15, d: 1.45, v: 0.42, type: "triangle", notes: [174.61, 233.08, 293.66, 349.23] },
-          { t: 2.10, d: 1.60, v: 0.46, type: "sawtooth", notes: [196.00, 261.63, 329.63, 440.00] }
+        // 1. Mély szimfonikus alap + emelkedő vonós/rézfúvós akkordok (C maj7 -> F maj7 -> G6 -> C maj9)
+        const pads = [
+          { t: 0.00, d: 4.45, v: 0.42, type: "sine", freqs: [65.41, 130.81] },
+          { t: 0.05, d: 2.35, v: 0.30, type: "sawtooth", freqs: [130.81, 196.00, 246.94, 329.63] },
+          { t: 1.55, d: 1.85, v: 0.34, type: "sawtooth", freqs: [174.61, 220.00, 261.63, 349.23] },
+          { t: 2.45, d: 2.05, v: 0.44, type: "triangle", freqs: [196.00, 293.66, 392.00, 493.88, 587.33] }
         ];
-        symph.forEach((s) => {
-          s.notes.forEach((f) => {
+        pads.forEach((p) => {
+          p.freqs.forEach((f, idx) => {
             const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = s.type;
-            osc.frequency.setValueAtTime(f, now + s.t);
-            g.gain.setValueAtTime(0.0001, now + s.t);
-            g.gain.linearRampToValueAtTime(s.v, now + s.t + 0.28);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + s.t + s.d);
+            osc.type = p.type;
+            osc.frequency.setValueAtTime(f, now + p.t);
+            osc.detune.setValueAtTime((idx % 2 === 0 ? -7 : 7), now + p.t);
+
+            g.gain.setValueAtTime(0.0001, now + p.t);
+            g.gain.linearRampToValueAtTime(p.v, now + p.t + 0.55);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.t + p.d);
+
             osc.connect(g); g.connect(master);
-            osc.start(now + s.t); osc.stop(now + s.t + s.d + 0.06);
+            osc.start(now + p.t); osc.stop(now + p.t + p.d + 0.08);
           });
         });
 
-        // Kellemes, íves zongoradallam (oktáv-felhanggal)
-        const piano = [
-          { f: 523.25, t: 0.12, d: 0.90, v: 0.85 }, // C5
-          { f: 659.25, t: 0.40, d: 0.92, v: 0.82 }, // E5
-          { f: 880.00, t: 0.72, d: 1.05, v: 0.88 }, // A5
-          { f: 783.99, t: 1.12, d: 0.88, v: 0.78 }, // G5
-          { f: 587.33, t: 1.44, d: 0.95, v: 0.80 }, // D5
-          { f: 698.46, t: 1.78, d: 0.95, v: 0.84 }, // F5
-          { f: 880.00, t: 2.12, d: 1.05, v: 0.86 }, // A5
-          { f: 1046.50, t: 2.48, d: 1.25, v: 0.82 } // C6 lezárás
+        // 2. Csillogó harang / celesta arpeggio (a videó eleji fényes belépés)
+        const sparkles = [
+          { f: 523.25, t: 0.08, d: 1.1 },
+          { f: 659.25, t: 0.24, d: 1.1 },
+          { f: 783.99, t: 0.42, d: 1.2 },
+          { f: 987.77, t: 0.62, d: 1.3 },
+          { f: 1174.66, t: 0.85, d: 1.4 },
+          { f: 1567.98, t: 1.15, d: 1.7 }
         ];
-        piano.forEach((n) => {
+        sparkles.forEach((s) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(s.f, now + s.t);
+          g.gain.setValueAtTime(0.0001, now + s.t);
+          g.gain.linearRampToValueAtTime(0.45, now + s.t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + s.t + s.d);
+          osc.connect(g); g.connect(master);
+          osc.start(now + s.t); osc.stop(now + s.t + s.d + 0.06);
+        });
+
+        // 3. Felemelő fanfár-dallam (zongora + oktáv-részlet a csúcspontig és lezárásig)
+        const fanfare = [
+          { f: 392.00, t: 1.25, d: 0.65, v: 0.72 }, // G4
+          { f: 523.25, t: 1.58, d: 0.75, v: 0.78 }, // C5
+          { f: 659.25, t: 1.96, d: 0.85, v: 0.84 }, // E5
+          { f: 783.99, t: 2.38, d: 1.20, v: 0.92 }, // G5 (fényes csúcs)
+          { f: 659.25, t: 2.86, d: 0.65, v: 0.76 }, // E5
+          { f: 880.00, t: 3.16, d: 1.35, v: 0.88 }  // A5 / lezáró ragyogás
+        ];
+        fanfare.forEach((n) => {
           const osc = ctx.createOscillator(), oct = ctx.createOscillator();
           const g = ctx.createGain(), og = ctx.createGain();
           osc.type = "triangle";
@@ -1007,21 +1030,22 @@
           oct.frequency.setValueAtTime(n.f * 2, now + n.t);
 
           g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.02);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.05);
           g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
 
           og.gain.setValueAtTime(0.0001, now + n.t);
-          og.gain.linearRampToValueAtTime(n.v * 0.28, now + n.t + 0.015);
-          og.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.6);
+          og.gain.linearRampToValueAtTime(n.v * 0.35, now + n.t + 0.03);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.75);
 
           osc.connect(g); g.connect(master);
           oct.connect(og); og.connect(master);
-          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.06);
-          oct.start(now + n.t); oct.stop(now + n.t + n.d + 0.06);
+          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.08);
+          oct.start(now + n.t); oct.stop(now + n.t + n.d + 0.08);
         });
 
-        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 140);
+        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 180);
       }
+
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
         try { playIntroSound(); } catch (_) {}
