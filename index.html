@@ -936,6 +936,7 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 5000;
+      const CLIP_START_SEC = 72.0; // Rövid részlet a generált zene nagyzenekaros csúcspontjából
       const QUIET_LEVEL = 0.05;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
@@ -945,16 +946,10 @@
       let played = false;
       let rampTimer = null;
       let stopTimer = null;
-      let ctx = null;
-      let masterGain = null;
 
-      function clearTimers() {
+      function stopSplashAudio() {
         if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
         if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
-      }
-
-      function stopAllIntroAudio() {
-        clearTimers();
         if (audioEl) {
           try {
             audioEl.pause();
@@ -962,24 +957,10 @@
             audioEl.volume = 0;
           } catch (_) {}
         }
-        if (ctx && ctx.state !== "closed") {
-          const currentCtx = ctx;
-          const currentGain = masterGain;
-          ctx = null;
-          masterGain = null;
-          try {
-            if (currentGain) {
-              const t = currentCtx.currentTime;
-              currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
-            }
-          } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 350);
-        }
       }
 
-      function rampAudioCurve(el) {
-        const upMs = Math.round(DURATION_MS * 0.52);
+      function rampCurve(el) {
+        const upMs = Math.round(DURATION_MS * 0.45);
         const downStartMs = Math.round(DURATION_MS * 0.72);
         const downMs = DURATION_MS - downStartMs;
         const start = performance.now();
@@ -988,69 +969,18 @@
         rampTimer = setInterval(() => {
           const elapsed = performance.now() - start;
           if (elapsed <= upMs) {
-            const p = elapsed / upMs;
-            el.volume = Math.min(1, QUIET_LEVEL + (1 - QUIET_LEVEL) * p);
+            el.volume = Math.min(1, QUIET_LEVEL + (1 - QUIET_LEVEL) * (elapsed / upMs));
           } else if (elapsed <= downStartMs) {
             el.volume = 1;
           } else if (elapsed < DURATION_MS) {
             const p = (elapsed - downStartMs) / downMs;
             el.volume = Math.max(QUIET_LEVEL, 1 - (1 - QUIET_LEVEL) * p);
           } else {
-            el.volume = QUIET_LEVEL;
+            el.volume = 0;
             clearInterval(rampTimer);
             rampTimer = null;
           }
         }, 50);
-      }
-
-      function playFallbackOrchestraSynth() {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        ctx = new AudioCtx();
-        if (ctx.state === "suspended") ctx.resume().catch(() => {});
-
-        const now = ctx.currentTime;
-        const totalSec = DURATION_MS * 0.001;
-        const peakSec = totalSec * 0.52;
-        const fadeSec = totalSec * 0.74;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1400, now);
-        filter.frequency.linearRampToValueAtTime(5200, now + peakSec);
-        filter.frequency.exponentialRampToValueAtTime(900, now + totalSec);
-
-        masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
-        masterGain.gain.linearRampToValueAtTime(1.0, now + peakSec);
-        masterGain.gain.linearRampToValueAtTime(QUIET_LEVEL, now + fadeSec);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
-
-        filter.connect(masterGain);
-        masterGain.connect(ctx.destination);
-
-        const chord = [
-          { f: 130.81, t: 0.00, d: 4.6, v: 0.28, type: "sine" },
-          { f: 196.00, t: 0.12, d: 4.5, v: 0.24, type: "triangle" },
-          { f: 261.63, t: 0.35, d: 4.2, v: 0.28, type: "triangle" },
-          { f: 392.00, t: 0.85, d: 3.7, v: 0.30, type: "triangle" },
-          { f: 523.25, t: 1.45, d: 3.1, v: 0.32, type: "sine" },
-          { f: 659.25, t: 2.10, d: 2.4, v: 0.28, type: "sine" }
-        ];
-
-        chord.forEach((n) => {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = n.type;
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.35);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-          osc.connect(g);
-          g.connect(filter);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.08);
-        });
       }
 
       function startSplash() {
@@ -1058,31 +988,24 @@
         played = true;
         pre.classList.add("playing");
 
-        let startedFile = false;
         if (audioEl) {
           try {
-            audioEl.currentTime = 0;
+            const seekToClip = () => {
+              const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+              audioEl.currentTime = dur > CLIP_START_SEC + 5 ? CLIP_START_SEC : 0;
+            };
+            if (audioEl.readyState >= 1) seekToClip();
+            else audioEl.addEventListener("loadedmetadata", seekToClip, { once: true });
+
             audioEl.volume = QUIET_LEVEL;
-            const p = audioEl.play();
-            if (p && typeof p.then === "function") {
-              p.then(() => {
-                startedFile = true;
-                rampAudioCurve(audioEl);
-              }).catch(() => {
-                if (!startedFile) playFallbackOrchestraSynth();
-              });
-            }
-          } catch (_) {
-            playFallbackOrchestraSynth();
-          }
-        } else {
-          playFallbackOrchestraSynth();
+            audioEl.play().then(() => rampCurve(audioEl)).catch(() => {});
+          } catch (_) {}
         }
 
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
-          stopAllIntroAudio();
+          stopSplashAudio();
         }, DURATION_MS);
       }
 
