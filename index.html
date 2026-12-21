@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -933,7 +933,7 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 2800, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
+      const DURATION_MS = 3800, pre = document.getElementById("preloader"), enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
       let played = false;
       function playIntroSound() {
@@ -943,41 +943,84 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(2200, now);
+        filter.frequency.setValueAtTime(1500, now);
+        filter.frequency.exponentialRampToValueAtTime(4600, now + 1.9);
+        filter.frequency.exponentialRampToValueAtTime(1600, now + 3.74);
+        filter.Q.value = 0.7;
+
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -2;
+        comp.knee.value = 28;
+        comp.ratio.value = 10;
+
+        const boost = ctx.createGain();
+        boost.gain.setValueAtTime(1.45, now);
 
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.95, now);
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(1.0, now + 0.16);
+        master.gain.setValueAtTime(1.0, now + 2.95);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.78);
 
         master.connect(filter);
-        filter.connect(ctx.destination);
+        filter.connect(comp);
+        comp.connect(boost);
+        boost.connect(ctx.destination);
 
-        // Rövid, egyhangú magyar népmese-hangulatú motívum (D pentaton / furulya jelleg)
-        const melody = [
-          { f: 587.33, t: 0.15, d: 0.24 }, // D5
-          { f: 659.25, t: 0.42, d: 0.24 }, // E5
-          { f: 783.99, t: 0.69, d: 0.36 }, // G5
-          { f: 659.25, t: 1.08, d: 0.24 }, // E5
-          { f: 587.33, t: 1.35, d: 0.28 }, // D5
-          { f: 493.88, t: 1.66, d: 0.24 }, // B4
-          { f: 440.00, t: 1.93, d: 0.65 }  // A4 (lezárás)
+        // Szimfonikus alap és meleg akkordváltások (Fmaj7 -> Bbmaj7 -> C6 -> Fmaj9)
+        const symph = [
+          { t: 0.00, d: 3.65, v: 0.55, type: "sine", notes: [87.31, 130.81] },
+          { t: 0.08, d: 1.55, v: 0.42, type: "triangle", notes: [174.61, 220.00, 261.63, 329.63] },
+          { t: 1.15, d: 1.45, v: 0.42, type: "triangle", notes: [174.61, 233.08, 293.66, 349.23] },
+          { t: 2.10, d: 1.60, v: 0.46, type: "sawtooth", notes: [196.00, 261.63, 329.63, 440.00] }
         ];
-
-        melody.forEach((n) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-
-          g.gain.setValueAtTime(0.0001, now + n.t);
-          g.gain.linearRampToValueAtTime(0.75, now + n.t + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-
-          osc.connect(g);
-          g.connect(master);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.04);
+        symph.forEach((s) => {
+          s.notes.forEach((f) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = s.type;
+            osc.frequency.setValueAtTime(f, now + s.t);
+            g.gain.setValueAtTime(0.0001, now + s.t);
+            g.gain.linearRampToValueAtTime(s.v, now + s.t + 0.28);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + s.t + s.d);
+            osc.connect(g); g.connect(master);
+            osc.start(now + s.t); osc.stop(now + s.t + s.d + 0.06);
+          });
         });
 
-        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 120);
+        // Kellemes, íves zongoradallam (oktáv-felhanggal)
+        const piano = [
+          { f: 523.25, t: 0.12, d: 0.90, v: 0.85 }, // C5
+          { f: 659.25, t: 0.40, d: 0.92, v: 0.82 }, // E5
+          { f: 880.00, t: 0.72, d: 1.05, v: 0.88 }, // A5
+          { f: 783.99, t: 1.12, d: 0.88, v: 0.78 }, // G5
+          { f: 587.33, t: 1.44, d: 0.95, v: 0.80 }, // D5
+          { f: 698.46, t: 1.78, d: 0.95, v: 0.84 }, // F5
+          { f: 880.00, t: 2.12, d: 1.05, v: 0.86 }, // A5
+          { f: 1046.50, t: 2.48, d: 1.25, v: 0.82 } // C6 lezárás
+        ];
+        piano.forEach((n) => {
+          const osc = ctx.createOscillator(), oct = ctx.createOscillator();
+          const g = ctx.createGain(), og = ctx.createGain();
+          osc.type = "triangle";
+          oct.type = "sine";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          oct.frequency.setValueAtTime(n.f * 2, now + n.t);
+
+          g.gain.setValueAtTime(0.0001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+          og.gain.setValueAtTime(0.0001, now + n.t);
+          og.gain.linearRampToValueAtTime(n.v * 0.28, now + n.t + 0.015);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.6);
+
+          osc.connect(g); g.connect(master);
+          oct.connect(og); og.connect(master);
+          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.06);
+          oct.start(now + n.t); oct.stop(now + n.t + n.d + 0.06);
+        });
+
+        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 140);
       }
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
