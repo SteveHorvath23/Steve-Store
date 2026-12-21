@@ -862,7 +862,6 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 5000;
-      const QUIET_LEVEL = 0.35;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
@@ -883,14 +882,15 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.08);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.14);
             }
           } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 360);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 550);
         }
       }
 
-      function playBassSplash() {
+      // Disney+/HBO Max ihletésű, telt és hangos szignál (mély drone + szimfonikus ív + csillogó akkord)
+      function playStudioFanfare() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
@@ -899,64 +899,73 @@
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
         const now = ctx.currentTime;
-        const totalSec = DURATION_MS * 0.001;
 
-        const lp = ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.frequency.setValueAtTime(650, now);
-        lp.frequency.exponentialRampToValueAtTime(2600, now + totalSec * 0.45);
-        lp.frequency.exponentialRampToValueAtTime(420, now + totalSec);
-        lp.Q.value = 1.6;
+        const subShelf = ctx.createBiquadFilter();
+        subShelf.type = "lowshelf";
+        subShelf.frequency.value = 150;
+        subShelf.gain.value = 11;
 
-        const bassBoost = ctx.createBiquadFilter();
-        bassBoost.type = "lowshelf";
-        bassBoost.frequency.value = 160;
-        bassBoost.gain.value = 12;
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = "lowpass";
+        airFilter.frequency.setValueAtTime(900, now);
+        airFilter.frequency.exponentialRampToValueAtTime(6800, now + 2.35);
+        airFilter.frequency.exponentialRampToValueAtTime(1400, now + 4.95);
+        airFilter.Q.value = 1.1;
 
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -10;
-        comp.knee.value = 12;
-        comp.ratio.value = 6;
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 8;
+        limiter.ratio.value = 10;
+        limiter.attack.value = 0.005;
+        limiter.release.value = 0.18;
 
         masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
-        masterGain.gain.linearRampToValueAtTime(2.6, now + totalSec * 0.35);
-        masterGain.gain.setValueAtTime(2.4, now + totalSec * 0.72);
-        masterGain.gain.exponentialRampToValueAtTime(0.001, now + totalSec);
+        masterGain.gain.setValueAtTime(0.95, now);
+        masterGain.gain.setValueAtTime(0.95, now + 4.15);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 4.98);
 
-        lp.connect(bassBoost);
-        bassBoost.connect(comp);
-        comp.connect(masterGain);
+        subShelf.connect(airFilter);
+        airFilter.connect(limiter);
+        limiter.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        // 3 hangból álló, erőteljes basszusmotívum (C2 -> G2 -> Eb3) + oktáv réteg a hallhatóságért
-        const notes = [
-          { f: 65.41, t: 0.00, d: 2.2, v: 0.85, type: "triangle" },
-          { f: 130.81, t: 0.00, d: 2.0, v: 0.35, type: "sine" },
-          { f: 98.00, t: 0.85, d: 2.3, v: 0.75, type: "sawtooth" },
-          { f: 155.56, t: 1.85, d: 2.7, v: 0.70, type: "triangle" }
-        ];
-
-        notes.forEach((n) => {
+        function tone(freq, start, dur, vol, type, slideTo) {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = n.type;
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          g.gain.setValueAtTime(0.05, now + n.t);
-          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.08);
-          g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.type = type || "triangle";
+          osc.frequency.setValueAtTime(freq, now + start);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + start + dur * 0.85);
+
+          g.gain.setValueAtTime(0.001, now + start);
+          g.gain.linearRampToValueAtTime(vol, now + start + 0.09);
+          g.gain.setValueAtTime(vol * 0.92, now + start + Math.max(0.12, dur - 0.35));
+          g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+
           osc.connect(g);
-          g.connect(lp);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.08);
-        });
+          g.connect(subShelf);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.05);
+        }
+
+        // 1) HBO Max-szerű mély, sötét-meleg alap (C1 + G1)
+        tone(32.70, 0.00, 3.8, 0.72, "sine");
+        tone(65.41, 0.00, 3.6, 0.42, "triangle");
+        tone(98.00, 0.35, 3.2, 0.26, "sawtooth");
+
+        // 2) Disney+-szerű felfelé ívelő, csillogó motívum (G4 -> C5 -> E5 -> G5 -> B5 -> C6)
+        tone(392.00, 0.95, 1.15, 0.34, "triangle");
+        tone(523.25, 1.48, 1.25, 0.40, "triangle");
+        tone(659.25, 1.98, 1.45, 0.44, "sine");
+        tone(783.99, 2.42, 1.95, 0.48, "triangle", 805);
+        tone(987.77, 2.75, 1.85, 0.32, "sine");
+        tone(1046.50, 3.05, 1.85, 0.36, "sine");
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playBassSplash(); } catch (_) {}
+        try { playStudioFanfare(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
