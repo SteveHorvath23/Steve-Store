@@ -57,6 +57,8 @@
     .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
+    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
+    .splash-enter-btn:active { transform: scale(0.97); }
     .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
     @keyframes splashFadeIn { to { opacity: 1; transform: translateY(0) scale(1); } }
 
@@ -86,7 +88,7 @@
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
-    /* ==================== KEZDŐLAP HERO (KÉPEN LÁTHATÓ STÍLUS) ==================== */
+    /* ==================== KEZDŐLAP HERO (ANIMÁLT ÁTMENET) ==================== */
     .hero {
       position: relative;
       min-height: 92svh;
@@ -96,8 +98,14 @@
       padding: calc(82px + env(safe-area-inset-top)) 0 28px;
       overflow: hidden;
       touch-action: pan-y;
+      background: #05060b;
     }
-    .hero-video-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .hero-video-wrap {
+      position: absolute; inset: 0; pointer-events: none;
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1; transform: scale(1);
+    }
+    .hero-video-wrap.is-transitioning { opacity: 0.18; transform: scale(1.04); }
     .hero-video-wrap iframe {
       position: absolute; top: 50%; left: 50%;
       width: max(100%, 177.78vh); height: max(100%, 56.25vw);
@@ -140,8 +148,14 @@
       width: min(760px, 92vw); margin: auto auto 0;
       text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 12px;
-      transition: transform 0.28s ease, opacity 0.28s ease;
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
     }
+    .hero-inner.slide-out-left { opacity: 0; transform: translateX(-48px) scale(0.98); }
+    .hero-inner.slide-out-right { opacity: 0; transform: translateX(48px) scale(0.98); }
+    .hero-inner.slide-prep-left { transition: none; opacity: 0; transform: translateX(48px) scale(0.98); }
+    .hero-inner.slide-prep-right { transition: none; opacity: 0; transform: translateX(-48px) scale(0.98); }
+
     .hero-pill-tag {
       display: inline-flex; align-items: center;
       padding: 5px 14px; border-radius: var(--radius-pill);
@@ -190,7 +204,7 @@
     .hero-dot {
       width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0;
       background: rgba(255,255,255,0.34); cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
+      transition: width 0.28s ease, background 0.28s ease;
     }
     .hero-dot.active { width: 22px; background: #fff; }
 
@@ -332,7 +346,7 @@
 
   <main id="homeView">
     <section class="hero" id="heroSection">
-      <div class="hero-video-wrap"><iframe id="heroVideoFrame" src="" title="Hero Trailer" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>
+      <div class="hero-video-wrap" id="heroVideoWrap"><iframe id="heroVideoFrame" src="" title="Hero Trailer" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>
       <div class="hero-lock-shield" aria-hidden="true"></div>
 
       <div class="hero-top-row">
@@ -352,7 +366,7 @@
       </div>
 
       <div class="hero-inner" id="heroContent">
-        <div class="hero-pill-tag" id="heroPillTag">Új rész minden szerdán</div>
+        <div class="hero-pill-tag" id="heroPillTag">Hamarosan érkezik</div>
         <div class="hero-kicker" id="heroKicker">STEVE ORIGINAL</div>
         <h1 id="heroTitle"></h1>
         <div class="hero-subtitle-meta">
@@ -511,7 +525,7 @@
       hu: {
         drama: "Dráma", scifi_fantasy: "Fantasy és sci-fi", comedy: "Vígjáték", action: "Akció",
         horror: "Horror", family: "Családi és gyerek", adult_animation: "Felnőtt animáció", crime: "Krimi",
-        type: "Film", play: "Lejátszás", more: "BŐVEBBEN", less: "KEVESEBB", pill: "Új rész minden szerdán",
+        type: "Film", play: "Lejátszás", more: "BŐVEBBEN", less: "KEVESEBB", pill: "Hamarosan érkezik",
         about: "Leírás", info: "Információ", studio: "Stúdió", released: "Megjelenés", runtime: "Játékidő",
         rated: "Korhatár", advisories: "Tartalmi figyelmeztetések", region: "Származás",
         languages: "Nyelvek", origAudio: "Eredeti hang", audio: "Hangok", subs: "Feliratok",
@@ -522,7 +536,7 @@
       en: {
         drama: "Drama", scifi_fantasy: "Fantasy & Sci-Fi", comedy: "Comedy", action: "Action",
         horror: "Horror", family: "Family & Kids", adult_animation: "Adult Animation", crime: "Crime",
-        type: "Movie", play: "Play", more: "MORE", less: "LESS", pill: "New Episode Every Wednesday",
+        type: "Movie", play: "Play", more: "MORE", less: "LESS", pill: "Coming Soon",
         about: "About", info: "Information", studio: "Studio", released: "Released", runtime: "Run Time",
         rated: "Rated", advisories: "Content Advisories", region: "Region of Origin",
         languages: "Languages", origAudio: "Original Audio", audio: "Audio", subs: "Subtitles",
@@ -539,12 +553,13 @@
       support: { title: "Támogatás", body: "Lejátszási vagy megjelenítési hiba esetén frissítsd az oldalt, és próbáld meg másik nyelvi (HU / EN) előzetessel." }
     };
 
+    const HERO_AUTO_MS = 12000;
     let currentLang = "hu", currentView = "home", myList = [], detailMovie = null, savedScrollY = 0, synopsisExpanded = false, subsExpanded = false;
-    let heroMuted = true, heroIndex = 0;
+    let heroMuted = true, heroIndex = 0, heroTimer = null, heroTransitioning = false;
 
-    const HERO_SLIDES = MOVIES.slice(0, 7);
+    const SOON_SLIDES = MOVIES.filter((m) => m.tagType === "soon");
     const fallbackSlide = { id: "fallback", category: "action", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", year: 2022, platform: "Paramount+", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", img_mobile: FALLBACK_IMG, img_desktop: FALLBACK_IMG, desc_hu: "", desc_en: "" };
-    const slides = HERO_SLIDES.length ? HERO_SLIDES : [fallbackSlide];
+    const slides = SOON_SLIDES.length ? SOON_SLIDES : (MOVIES.length ? MOVIES : [fallbackSlide]);
     const activeHero = () => slides[heroIndex % slides.length];
 
     const isMobile = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
@@ -569,11 +584,16 @@
     function renderHeroDots() {
       const dots = document.getElementById("heroDots");
       dots.innerHTML = slides.map((_, i) => `<button type="button" class="hero-dot ${i === heroIndex ? "active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
-      dots.querySelectorAll("[data-slide]").forEach((d) => d.addEventListener("click", () => { heroIndex = Number(d.dataset.slide); renderHero(); }));
+      dots.querySelectorAll("[data-slide]").forEach((d) => d.addEventListener("click", () => {
+        const target = Number(d.dataset.slide);
+        if (target === heroIndex) return;
+        const dir = target > heroIndex ? "next" : "prev";
+        goToHeroSlide(target, dir);
+        resetHeroAutoRotate();
+      }));
     }
 
-    function renderHero() {
-      const m = activeHero();
+    function applyHeroDom(m) {
       const t = LABELS[currentLang];
       const yt = getTrailer(m);
       const frame = document.getElementById("heroVideoFrame");
@@ -593,6 +613,51 @@
 
       syncMuteUi();
       renderHeroDots();
+    }
+
+    function goToHeroSlide(targetIndex, direction = "next") {
+      if (heroTransitioning) return;
+      heroTransitioning = true;
+
+      const content = document.getElementById("heroContent");
+      const videoWrap = document.getElementById("heroVideoWrap");
+
+      videoWrap.classList.add("is-transitioning");
+      content.classList.add(direction === "next" ? "slide-out-left" : "slide-out-right");
+
+      setTimeout(() => {
+        heroIndex = (targetIndex + slides.length) % slides.length;
+        applyHeroDom(activeHero());
+
+        content.classList.remove("slide-out-left", "slide-out-right");
+        content.classList.add(direction === "next" ? "slide-prep-left" : "slide-prep-right");
+        void content.offsetWidth;
+
+        content.classList.remove("slide-prep-left", "slide-prep-right");
+        videoWrap.classList.remove("is-transitioning");
+
+        setTimeout(() => { heroTransitioning = false; }, 440);
+      }, 260);
+    }
+
+    function stopHeroAutoRotate() {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    }
+
+    function startHeroAutoRotate() {
+      stopHeroAutoRotate();
+      if (slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
+      heroTimer = setInterval(() => {
+        goToHeroSlide((heroIndex + 1) % slides.length, "next");
+      }, HERO_AUTO_MS);
+    }
+
+    function resetHeroAutoRotate() {
+      startHeroAutoRotate();
+    }
+
+    function renderHero() {
+      applyHeroDom(activeHero());
     }
 
     function toggleHeroMute() {
@@ -643,6 +708,7 @@
       detailMovie = m;
       savedScrollY = window.scrollY || 0;
       synopsisExpanded = false; subsExpanded = false;
+      stopHeroAutoRotate();
       heroMuted = true; postYtCommand("mute"); syncMuteUi();
 
       const isHu = currentLang === "hu", t = LABELS[currentLang], catName = t[m.category] || m.category;
@@ -700,8 +766,9 @@
       currentView = view; const t = LABELS[currentLang];
       document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
       document.getElementById("mobileMenuWrap").classList.remove("open");
-      if (view === "home") { document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderHome(); }
+      if (view === "home") { document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderHome(); startHeroAutoRotate(); }
       else {
+        stopHeroAutoRotate();
         document.getElementById("homeView").style.display = "none"; document.getElementById("categoryView").style.display = "block";
         document.getElementById("categoryTitle").textContent = t[view] || view;
         const items = MOVIES.filter((m) => m.category === view);
@@ -721,7 +788,6 @@
 
     function openLegal(key) { const doc = LEGAL_DOCS[key]; if (!doc) return; document.getElementById("legalTitle").textContent = doc.title; document.getElementById("legalBody").textContent = doc.body; document.getElementById("legalModal").classList.add("open"); }
 
-    // Oldalra húzás (swipe) a hero körhintán
     (function bindHeroSwipe() {
       const hero = document.getElementById("heroSection");
       const content = document.getElementById("heroContent");
@@ -731,10 +797,11 @@
         startX = e.clientX; startY = e.clientY; tracking = true;
       });
       hero.addEventListener("pointermove", (e) => {
-        if (!tracking) return;
+        if (!tracking || heroTransitioning) return;
         const dx = e.clientX - startX, dy = e.clientY - startY;
         if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) {
-          content.style.transform = `translateX(${Math.max(-60, Math.min(60, dx * 0.35))}px)`;
+          content.style.transition = "none";
+          content.style.transform = `translateX(${Math.max(-64, Math.min(64, dx * 0.35))}px)`;
           content.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 420));
         }
       });
@@ -742,15 +809,24 @@
         if (!tracking) return;
         tracking = false;
         const dx = e.clientX - startX;
-        content.style.transform = ""; content.style.opacity = "";
+        content.style.transition = "";
+        content.style.transform = "";
+        content.style.opacity = "";
         if (Math.abs(dx) > 55) {
-          heroIndex = dx < 0 ? (heroIndex + 1) % slides.length : (heroIndex - 1 + slides.length) % slides.length;
-          renderHero();
+          const dir = dx < 0 ? "next" : "prev";
+          const nextIdx = dx < 0 ? (heroIndex + 1) % slides.length : (heroIndex - 1 + slides.length) % slides.length;
+          goToHeroSlide(nextIdx, dir);
+          resetHeroAutoRotate();
         }
       };
       hero.addEventListener("pointerup", finishSwipe);
       hero.addEventListener("pointercancel", finishSwipe);
     })();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHeroAutoRotate();
+      else startHeroAutoRotate();
+    });
 
     document.getElementById("heroMuteBtn").addEventListener("click", toggleHeroMute);
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
@@ -784,7 +860,7 @@
       document.getElementById("detailPlayerBox").classList.add("open");
     });
     document.getElementById("detailStopPlayerBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPlayerBox").classList.remove("open"); });
-    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); });
+    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); startHeroAutoRotate(); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
@@ -818,6 +894,7 @@
 
     renderHero();
     renderHome();
+    startHeroAutoRotate();
   </script>
 </body>
 </html>
