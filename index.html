@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#05060a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Steve TV+">
@@ -27,77 +27,97 @@
     body.loading, body.detail-lock { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    /* ==================== EGYEDI BETÖLTŐ (PRIZMA / HULLÁM) ==================== */
+    /* ==================== LETISZTULT, PRÉMIUM BETÖLTŐ ==================== */
     .preloader {
       position: fixed; inset: 0; z-index: 9999;
-      background:
-        radial-gradient(ellipse 70% 50% at 50% 25%, rgba(56, 189, 248, 0.18), transparent 60%),
-        radial-gradient(ellipse 60% 55% at 75% 80%, rgba(244, 114, 182, 0.14), transparent 60%),
-        #07090f;
+      background: #040508;
       display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      overflow: hidden;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .steve-prism-loader {
-      position: relative; width: min(320px, 84vw); padding: 36px 24px;
-      display: flex; flex-direction: column; align-items: center; gap: 22px;
-      user-select: none;
+
+    .splash-aura {
+      position: absolute;
+      width: min(520px, 110vw);
+      height: min(520px, 110vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 38%, rgba(96, 165, 250, 0.30), transparent 55%),
+        radial-gradient(circle at 65% 60%, rgba(192, 132, 252, 0.24), transparent 55%);
+      filter: blur(55px);
+      opacity: 0.55;
+      transform: scale(0.92);
+      transition: transform 2.4s ease, opacity 1.2s ease;
+      pointer-events: none;
     }
-    .prism-ring {
-      position: relative; width: 92px; height: 92px; border-radius: 28px;
-      background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(168,85,247,0.22));
-      border: 1px solid rgba(255,255,255,0.24);
-      display: grid; place-items: center;
-      box-shadow: 0 0 50px rgba(56,189,248,0.25), inset 0 1px 0 rgba(255,255,255,0.35);
-      animation: prismPulse 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .preloader.playing .splash-aura {
+      transform: scale(1.22);
+      opacity: 0.95;
     }
-    .prism-bars { display: flex; align-items: flex-end; gap: 5px; height: 34px; }
-    .prism-bars i {
-      display: block; width: 6px; height: 10px; border-radius: 999px;
-      background: linear-gradient(180deg, #e0f2fe, #38bdf8);
-      animation: barWave 1.1s ease-in-out infinite;
+
+    .splash-card {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 18px; padding: 20px;
     }
-    .prism-bars i:nth-child(2) { animation-delay: 0.14s; height: 22px; }
-    .prism-bars i:nth-child(3) { animation-delay: 0.28s; height: 32px; }
-    .prism-bars i:nth-child(4) { animation-delay: 0.42s; height: 18px; }
-    .prism-bars i:nth-child(5) { animation-delay: 0.56s; height: 12px; }
-    .prism-title {
-      font-size: clamp(1.75rem, 7vw, 2.35rem); font-weight: 800; letter-spacing: 0.14em;
-      text-transform: uppercase; color: #f8fafc;
-      opacity: 0; transform: translateY(10px);
-      animation: prismReveal 5.4s ease forwards;
+
+    .splash-logo-wrap {
+      display: inline-flex; align-items: center; gap: 10px;
+      opacity: 0; transform: translateY(10px) scale(0.97);
+      animation: splashFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .prism-sub {
-      font-size: 0.74rem; letter-spacing: 0.28em; text-transform: uppercase;
-      color: rgba(226, 232, 240, 0.58);
+    .splash-wordmark {
+      font-size: clamp(2.4rem, 9vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      color: #ffffff;
     }
-    .prism-track {
-      width: 180px; height: 3px; border-radius: 999px;
-      background: rgba(255,255,255,0.12); overflow: hidden;
+    .splash-badge {
+      font-size: 0.95rem; font-weight: 600;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(20px);
+      color: #f5f5f7;
     }
-    .prism-fill {
+
+    .splash-line {
+      width: 140px; height: 2px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .preloader.playing .splash-line { opacity: 1; }
+    .splash-line-fill {
       width: 0%; height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #e879f9);
-      animation: prismFill 5.4s linear forwards;
+      background: linear-gradient(90deg, rgba(255,255,255,0.4), #ffffff, rgba(167,139,250,0.9));
+      transition: width 3.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes prismPulse {
-      0% { transform: scale(0.84) rotate(-6deg); opacity: 0.4; }
-      35% { transform: scale(1.04) rotate(0deg); opacity: 1; }
-      85% { transform: scale(1) rotate(2deg); opacity: 1; }
-      100% { transform: scale(1.12) rotate(4deg); opacity: 0; }
+    .preloader.playing .splash-line-fill { width: 100%; }
+
+    .splash-enter-btn {
+      margin-top: 10px;
+      padding: 13px 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(24px);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease;
     }
-    @keyframes barWave {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
-      50% { transform: scaleY(1.15); opacity: 1; }
-    }
-    @keyframes prismReveal {
-      0% { opacity: 0; transform: translateY(14px); }
-      25% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes prismFill {
-      0% { width: 0%; }
-      100% { width: 100%; }
+    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.03); }
+    .splash-enter-btn:active { transform: scale(0.97); }
+    .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
+
+    @keyframes splashFadeIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .navbar-wrap { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
@@ -226,13 +246,14 @@
 </head>
 <body class="loading">
   <div class="preloader" id="preloader">
-    <div class="steve-prism-loader">
-      <div class="prism-ring">
-        <div class="prism-bars"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="splash-aura" aria-hidden="true"></div>
+    <div class="splash-card">
+      <div class="splash-logo-wrap">
+        <span class="splash-wordmark">STEVE</span>
+        <span class="splash-badge">tv+</span>
       </div>
-      <div class="prism-title">STEVE</div>
-      <div class="prism-sub">TV+ ENGINE</div>
-      <div class="prism-track"><div class="prism-fill"></div></div>
+      <div class="splash-line"><div class="splash-line-fill"></div></div>
+      <button type="button" class="splash-enter-btn" id="splashEnterBtn">Belépés</button>
     </div>
   </div>
 
@@ -408,9 +429,8 @@
 
   <script src="./movies.js"></script>
   <script>
-    // Dinamikus PWA manifest + iPhone touch ikon (külön fájl nélkül is működik)
     (function registerPwa() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#07090f"/><rect x="44" y="44" width="92" height="92" rx="24" fill="none" stroke="#38bdf8" stroke-width="6"/><path d="M68 112V76m16 36V64m16 48V72m16 40V84" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/></svg>`;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#040508"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="-apple-system,sans-serif" font-weight="700" font-size="44">tv+</text></svg>`;
       const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
       const appleLink = document.createElement("link");
       appleLink.rel = "apple-touch-icon";
@@ -418,12 +438,8 @@
       document.head.appendChild(appleLink);
 
       const manifest = {
-        name: "Steve TV+",
-        short_name: "Steve TV+",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#07090f",
-        theme_color: "#07090f",
+        name: "Steve TV+", short_name: "Steve TV+", start_url: "./", display: "standalone",
+        background_color: "#040508", theme_color: "#040508",
         icons: [{ src: iconUrl, sizes: "180x180", type: "image/svg+xml" }]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
@@ -709,59 +725,73 @@
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
-    (function stevePrismIntro() {
-      const DURATION_MS = 5400;
+    // Prémium betöltő + 100%-ban megszólaló Web Audio hangeffekt
+    (function steveLiquidSplash() {
+      const DURATION_MS = 3800;
       const pre = document.getElementById("preloader");
-      if (!pre) return;
+      const enterBtn = document.getElementById("splashEnterBtn");
+      if (!pre || !enterBtn) return;
 
-      let audioCtx = null, masterGain = null, stopped = false, started = false;
+      let played = false;
 
-      function startAudio() {
-        if (started || stopped) return;
+      function playIntroSound() {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
-        audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const ctx = new Ctx();
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
-        masterGain = audioCtx.createGain();
-        const now = audioCtx.currentTime;
-        masterGain.gain.setValueAtTime(0.0001, now);
-        masterGain.gain.exponentialRampToValueAtTime(0.25, now + 0.55);
-        masterGain.gain.setValueAtTime(0.25, now + 4.3);
-        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.38);
-        masterGain.connect(audioCtx.destination);
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(0.32, now + 0.35);
+        master.gain.setValueAtTime(0.32, now + 2.7);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
+        master.connect(ctx.destination);
 
-        const chord = [196.0, 293.66, 392.0, 493.88, 587.33];
-        chord.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = i % 2 === 0 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.35);
-          g.gain.setValueAtTime(0.0001, now + i * 0.35);
-          g.gain.exponentialRampToValueAtTime(0.14, now + i * 0.35 + 0.4);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 5.35);
+        // Lágy, mozis mély aláfestés + felcsengő harmónia
+        const layers = [
+          { freq: 110.0, type: "sine", start: 0.0, peak: 0.24, end: 3.65 },
+          { freq: 220.0, type: "triangle", start: 0.15, peak: 0.12, end: 3.55 },
+          { freq: 329.63, type: "sine", start: 0.45, peak: 0.14, end: 3.5 },
+          { freq: 440.0, type: "sine", start: 0.85, peak: 0.15, end: 3.45 },
+          { freq: 659.25, type: "sine", start: 1.25, peak: 0.11, end: 3.4 }
+        ];
+
+        layers.forEach((l) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = l.type;
+          osc.frequency.setValueAtTime(l.freq, now + l.start);
+          g.gain.setValueAtTime(0.0001, now + l.start);
+          g.gain.exponentialRampToValueAtTime(l.peak, now + l.start + 0.4);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + l.end);
           osc.connect(g);
-          g.connect(masterGain);
-          osc.start(now + i * 0.35);
-          osc.stop(now + 5.4);
+          g.connect(master);
+          osc.start(now + l.start);
+          osc.stop(now + l.end + 0.05);
         });
-        started = true;
+
+        setTimeout(() => {
+          if (ctx.state !== "closed") ctx.close().catch(() => {});
+        }, DURATION_MS + 100);
       }
 
-      try { startAudio(); } catch (_) {}
+      function startSplash() {
+        if (played) return;
+        played = true;
+        pre.classList.add("playing");
+        try { playIntroSound(); } catch (_) {}
 
-      const retryAudio = () => { if (!stopped && !started) startAudio(); };
-      window.addEventListener("pointerdown", retryAudio, { once: true });
-      window.addEventListener("keydown", retryAudio, { once: true });
+        setTimeout(() => {
+          pre.classList.add("hidden");
+          document.body.classList.remove("loading");
+        }, DURATION_MS);
+      }
 
-      setTimeout(() => {
-        stopped = true;
-        if (audioCtx && audioCtx.state !== "closed") {
-          audioCtx.close().catch(() => {});
-        }
-        pre.classList.add("hidden");
-        document.body.classList.remove("loading");
-      }, DURATION_MS);
+      enterBtn.addEventListener("click", startSplash);
+      pre.addEventListener("click", (e) => {
+        if (!played && e.target !== enterBtn) startSplash();
+      });
     })();
 
     renderHero();
