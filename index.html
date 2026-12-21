@@ -9,239 +9,117 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #000000;
-      --ink: #f5f5f7;
-      --muted: rgba(245, 245, 247, 0.66);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --radius-md: 18px;
-      --radius-lg: 26px;
-      --radius-pill: 999px;
-      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --bg: #000000; --ink: #f5f5f7; --muted: rgba(245, 245, 247, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.18); --radius-md: 18px; --radius-lg: 26px;
+      --radius-pill: 999px; --shadow-glass: 0 24px 60px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.24);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
-
     body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(72, 118, 255, 0.22), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(182, 92, 255, 0.18), transparent 36%),
-        var(--bg);
-      background-attachment: fixed;
-      color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      overflow-x: clip;
-      width: 100%;
+      margin: 0; color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 10%, rgba(72,118,255,0.22), transparent 38%), radial-gradient(circle at 88% 18%, rgba(182,92,255,0.18), transparent 36%), var(--bg);
+      background-attachment: fixed; overflow-x: clip;
     }
-
     body.loading, body.detail-lock { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    /* ==================== BETÖLTŐ ==================== */
-    .preloader {
-      position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 20% 25%, rgba(88, 138, 255, 0.24), transparent 45%), #040408;
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
-    }
+    .preloader { position: fixed; inset: 0; z-index: 9999; background: #040408; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease, visibility 0.6s ease; }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-glass {
-      width: min(360px, 90vw); padding: 42px 30px 34px; border-radius: 34px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
-      backdrop-filter: saturate(210%) blur(38px); -webkit-backdrop-filter: saturate(210%) blur(38px);
-      border: 1px solid rgba(255,255,255,0.22); box-shadow: var(--shadow-glass);
-      display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;
-    }
-    .loader-ring { position: relative; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; }
-    .loader-ring::before {
-      content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 3px;
-      background: conic-gradient(from 0deg, #fff, rgba(120,180,255,0.7), rgba(196,102,255,0.45), transparent 72%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude; animation: spinRing 1.35s linear infinite;
-    }
-    @keyframes spinRing { to { transform: rotate(360deg); } }
-    .loader-brand { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.04em; }
-    .loader-pill { font-size: 0.72rem; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.26); }
+    .loader-glass { width: min(360px, 90vw); padding: 40px 28px 32px; border-radius: 34px; background: rgba(255,255,255,0.08); backdrop-filter: blur(36px); border: 1px solid rgba(255,255,255,0.22); box-shadow: var(--shadow-glass); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .loader-brand { font-size: 1.8rem; font-weight: 700; }
+    .loader-pill { font-size: 0.72rem; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); }
     .loader-bar-wrap { width: 100%; height: 6px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.1); overflow: hidden; }
     .loader-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #9ec5ff, #fff, #e2b8ff); }
     .loader-meta { width: 100%; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
 
-    /* ==================== FEJLÉC ==================== */
     .navbar-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
     body.in-detail .navbar-wrap { display: none; }
-    .navbar {
-      pointer-events: auto; width: min(1380px, 100%); border-radius: 28px;
-      background: rgba(18, 18, 26, 0.72); backdrop-filter: saturate(210%) blur(30px); -webkit-backdrop-filter: saturate(210%) blur(30px);
-      border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 18px 46px rgba(0,0,0,0.55); overflow: hidden;
-    }
+    .navbar { pointer-events: auto; width: min(1380px, 100%); border-radius: 28px; background: rgba(18,18,26,0.72); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.2); overflow: hidden; }
     .nav-inner { height: 58px; padding: 0 16px 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .brand { border: 0; background: none; color: #fff; font-weight: 700; font-size: 1.1rem; cursor: pointer; padding: 0; flex-shrink: 0; }
-    .brand-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); }
+    .brand { border: 0; background: none; color: #fff; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+    .brand-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); }
     .desktop-nav { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
     .desktop-nav::-webkit-scrollbar { display: none; }
     .desktop-nav button { border: 0; background: transparent; color: rgba(245,245,247,0.78); font-size: 0.8rem; font-weight: 500; padding: 6px 10px; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap; }
-    .desktop-nav button:hover, .desktop-nav button.active { background: rgba(255,255,255,0.18); color: #fff; }
-    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .desktop-nav button.active, .desktop-nav button:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
     .search-box input { width: 155px; padding: 7px 13px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; outline: none; }
     .lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-pill); padding: 2px; background: rgba(255,255,255,0.08); }
     .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: var(--radius-pill); cursor: pointer; }
     .lang-btn.active { background: #fff; color: #000; }
-    .menu-toggle { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
-    .menu-toggle span { display: block; width: 16px; height: 1.5px; background: #fff; }
+    .menu-toggle { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .menu-toggle span { width: 16px; height: 1.5px; background: #fff; }
     .mobile-menu-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.34s ease, opacity 0.26s ease; }
     .mobile-menu-wrap.open { grid-template-rows: 1fr; opacity: 1; }
     .mobile-menu-inner { overflow: hidden; display: flex; flex-direction: column; gap: 7px; padding: 0 16px; }
     .mobile-menu-wrap.open .mobile-menu-inner { padding: 8px 16px 18px; border-top: 1px solid rgba(255,255,255,0.12); }
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
-    .mobile-menu-inner button.active { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.28); }
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
-    /* ==================== HERO ==================== */
-    .hero { position: relative; width: 100%; max-width: 100vw; min-height: 82svh; display: flex; align-items: flex-end; padding: 110px 0 42px; overflow: hidden; }
-    .hero-video-wrap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-    .hero-video-wrap iframe {
-      position: absolute; top: 50%; left: 50%;
-      width: max(100%, 177.78vh); height: max(100%, 56.25vw);
-      transform: translate(-50%, -50%); border: 0; pointer-events: none;
-    }
-    .hero-lock-shield {
-      position: absolute; inset: 0; z-index: 1; pointer-events: auto;
-      background:
-        linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.24) 36%, transparent 72%),
-        linear-gradient(to right, rgba(0,0,0,0.42) 0%, transparent 55%);
-    }
+    .hero { position: relative; min-height: 82svh; display: flex; align-items: flex-end; padding: 110px 0 42px; overflow: hidden; }
+    .hero-video-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .hero-video-wrap iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); transform: translate(-50%, -50%); border: 0; }
+    .hero-lock-shield { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,0.78), transparent 72%); }
     .hero-inner { position: relative; z-index: 2; width: min(1320px, 92vw); margin: 0 auto; }
-    .hero-glass-panel {
-      max-width: 470px;
-      padding: 18px 20px;
-      border-radius: 22px;
-      background: rgba(16, 16, 22, 0.34);
-      backdrop-filter: saturate(170%) blur(14px);
-      -webkit-backdrop-filter: saturate(170%) blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-    }
-    .hero-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.68rem; font-weight: 600; margin-bottom: 7px; }
-    .chip { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); }
-    .hero h1 { font-size: clamp(1.55rem, 3.2vw, 2.35rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; margin: 0 0 8px; }
-    .hero-desc { color: rgba(245,245,247,0.84); font-size: 0.84rem; line-height: 1.42; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-primary, .btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .hero-glass-panel { max-width: 470px; padding: 18px 20px; border-radius: 22px; background: rgba(16,16,22,0.34); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.16); }
+    .hero-meta { display: inline-flex; gap: 6px; flex-wrap: wrap; font-size: 0.68rem; font-weight: 600; margin-bottom: 7px; }
+    .chip { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.14); }
+    .hero h1 { font-size: clamp(1.55rem, 3.2vw, 2.35rem); margin: 0 0 8px; }
+    .hero-desc { color: rgba(245,245,247,0.84); font-size: 0.84rem; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-actions { display: flex; gap: 8px; }
+    .btn-primary, .btn-glass { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
     .btn-primary { background: #fff; color: #000; }
-    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.24); backdrop-filter: blur(14px); }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.24); }
 
-    /* ==================== KATALÓGUS ==================== */
-    .catalog { width: min(1320px, 92vw); margin: 0 auto; padding: 26px 0 96px; display: grid; gap: 36px; min-width: 0; }
-    .catalog > section { min-width: 0; }
-    .row-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .row-header h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 700; }
-    .row-count { font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--muted); flex-shrink: 0; }
-    .row-track {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(142px, 18.5%);
-      gap: 14px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x proximity;
-      padding: 4px 2px 14px;
-      scrollbar-width: none;
-    }
+    .catalog { width: min(1320px, 92vw); margin: 0 auto; padding: 26px 0 96px; display: grid; gap: 36px; }
+    .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .row-header h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
+    .row-count { font-size: 0.78rem; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); color: var(--muted); }
+    .row-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(142px, 18.5%); gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 12px; }
     .row-track::-webkit-scrollbar { display: none; }
-    .empty-note { color: var(--muted); font-size: 0.92rem; padding: 12px 0; }
     .category-fullscreen { min-height: 100svh; padding: 104px 0 96px; width: min(1320px, 92vw); margin: 0 auto; }
-    .category-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 22px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.06); backdrop-filter: blur(24px); border: 1px solid var(--glass-border); margin-bottom: 24px; }
+    .category-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 18px 22px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); margin-bottom: 24px; }
     .fullscreen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
-    .movie-card { scroll-snap-align: start; position: relative; border-radius: var(--radius-md); overflow: hidden; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease; }
-    .movie-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.34); }
-    .movie-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #14141c; }
-    .movie-badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(10,10,16,0.68); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.24); font-size: 0.62rem; font-weight: 600; }
+    .movie-card { position: relative; border-radius: var(--radius-md); overflow: hidden; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); cursor: pointer; }
+    .movie-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .movie-badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(10,10,16,0.68); font-size: 0.62rem; font-weight: 600; }
     .movie-info { padding: 9px 10px 11px; }
     .movie-title { font-size: 0.84rem; font-weight: 600; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .movie-meta { font-size: 0.7rem; color: var(--muted); display: flex; justify-content: space-between; }
     .rating { color: #6ee7a2; font-weight: 600; }
 
-    /* ==================== KÜLÖN FILM / SOROZAT ADATLAP OLDAL ==================== */
-    .detail-page { position: fixed; inset: 0; z-index: 300; display: none; overflow-y: auto; overscroll-behavior: contain; background: #000; padding-bottom: 64px; }
+    .detail-page { position: fixed; inset: 0; z-index: 300; display: none; overflow-y: auto; background: #000; padding-bottom: 64px; }
     .detail-page.open { display: block; }
-    .detail-topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-start; padding: 16px 18px; pointer-events: none; }
-    .icon-glass-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(28, 28, 36, 0.68); backdrop-filter: saturate(200%) blur(24px); -webkit-backdrop-filter: saturate(200%) blur(24px); color: #fff; font-size: 1.45rem; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+    .detail-topbar { position: sticky; top: 0; z-index: 20; padding: 16px 18px; }
+    .icon-glass-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.24); background: rgba(28,28,36,0.68); color: #fff; font-size: 1.45rem; cursor: pointer; }
     .detail-hero { position: relative; margin-top: -76px; min-height: 76svh; display: flex; align-items: flex-end; overflow: hidden; }
     .detail-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .detail-hero-vignette { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 28%, rgba(0,0,0,0.24) 62%, rgba(0,0,0,0.45) 100%), linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 25%); }
+    .detail-hero-vignette { position: absolute; inset: 0; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 32%, transparent 72%); }
     .detail-hero-content { position: relative; z-index: 2; width: min(760px, 92vw); margin: 0 auto; padding: 120px 0 22px; text-align: center; }
-    .detail-logo-title { font-size: clamp(2.4rem, 7.5vw, 4.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 12px; text-shadow: 0 12px 36px rgba(0,0,0,0.75); }
-    .detail-subtitle-line { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; color: rgba(245,245,247,0.86); margin-bottom: 20px; }
-    .detail-cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
-    .detail-play-btn { flex: 1; max-width: 420px; height: 54px; border-radius: var(--radius-pill); border: 0; background: #fff; color: #000; font-size: 1.05rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-    .detail-plus-btn { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); backdrop-filter: blur(20px); color: #fff; font-size: 1.5rem; cursor: pointer; }
+    .detail-logo-title { font-size: clamp(2.4rem, 7.5vw, 4.4rem); font-weight: 800; margin: 0 0 12px; }
+    .detail-cta-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+    .detail-play-btn { flex: 1; max-width: 420px; height: 54px; border-radius: var(--radius-pill); border: 0; background: #fff; color: #000; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+    .detail-plus-btn { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.5rem; cursor: pointer; }
     .detail-plus-btn.saved { background: #fff; color: #000; }
-    .detail-synopsis-wrap { max-width: 660px; margin: 0 auto 14px; font-size: 0.95rem; line-height: 1.52; color: rgba(245,245,247,0.86); }
-    .detail-more-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: var(--radius-pill); cursor: pointer; margin-left: 6px; }
-    .detail-badges { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
-    .tech-tag { padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); font-weight: 700; color: #fff; font-size: 0.7rem; }
-
-    .detail-player-box { display: none; width: min(860px, 92vw); margin: 16px auto 28px; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); background: #000; box-shadow: var(--shadow-glass); }
+    .detail-player-box { display: none; width: min(860px, 92vw); margin: 16px auto 28px; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); background: #000; }
     .detail-player-box.open { display: block; }
-    .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; }
     .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .detail-player-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: rgba(20,20,28,0.92); font-size: 0.84rem; }
-
-    .detail-sections { width: min(760px, 92vw); margin: 28px auto 0; display: grid; gap: 30px; }
-    .detail-section h3 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 700; }
+    .detail-player-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(20,20,28,0.92); }
+    .detail-sections { width: min(760px, 92vw); margin: 28px auto 0; display: grid; gap: 24px; }
     .about-card { padding: 20px; border-radius: 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); }
-    .about-genre { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 10px; font-weight: 700; }
-    .info-stack { display: grid; gap: 15px; }
-    .info-label { font-size: 0.82rem; color: var(--muted); }
-    .info-val { font-size: 0.96rem; color: #fff; margin-top: 3px; line-height: 1.48; }
-    .acc-badges { display: flex; gap: 8px; margin-bottom: 6px; }
 
     .footer { width: min(1320px, 92vw); margin: 0 auto 32px; padding: 26px 28px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); }
     .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted); }
 
-    @media (max-width: 1120px) {
-      .desktop-nav, .search-box { display: none; }
-      .menu-toggle { display: flex; }
-      .row-track { grid-auto-columns: minmax(112px, 30.5%); gap: 10px; }
-    }
-
-    @media (max-width: 768px) {
-      .hero { min-height: 76svh; padding: 92px 0 24px; }
-      .hero-glass-panel { width: 100%; max-width: 340px; margin: 0 auto; padding: 14px 16px; border-radius: 18px; }
-      .hero h1 { font-size: 1.38rem; }
-      .hero-desc { font-size: 0.78rem; -webkit-line-clamp: 2; margin-bottom: 10px; }
-      .btn-primary, .btn-glass { padding: 8px 13px; font-size: 0.76rem; }
-
-      .row-track { grid-auto-columns: minmax(104px, 29.5%); gap: 9px; padding-right: 18px; }
-      .movie-badge { top: 6px; left: 6px; padding: 2px 6px; font-size: 0.56rem; }
-      .movie-info { padding: 7px 8px 9px; }
-      .movie-title { font-size: 0.74rem; }
-      .movie-meta { font-size: 0.64rem; }
-      .fullscreen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-
-      .detail-hero { min-height: 92svh; }
-      .detail-hero-vignette {
-        background:
-          linear-gradient(to top, #000 0%, rgba(0,0,0,0.88) 42%, rgba(0,0,0,0.14) 76%, rgba(0,0,0,0.32) 100%),
-          linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, transparent 22%);
-      }
-      .detail-hero-content { padding: 46svh 0 24px; }
-      .detail-logo-title { font-size: clamp(2rem, 8.2vw, 2.85rem); margin-bottom: 8px; }
-      .detail-subtitle-line { margin-bottom: 14px; font-size: 0.88rem; }
-      .detail-play-btn { height: 48px; font-size: 0.96rem; }
-      .detail-plus-btn { width: 48px; height: 48px; }
-      .detail-synopsis-wrap { font-size: 0.88rem; }
-    }
+    @media (max-width: 1120px) { .desktop-nav, .search-box { display: none; } .menu-toggle { display: flex; } .row-track { grid-auto-columns: minmax(112px, 30.5%); gap: 10px; } }
+    @media (max-width: 768px) { .row-track { grid-auto-columns: minmax(104px, 29.5%); gap: 9px; padding-right: 18px; } .fullscreen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
   </style>
 </head>
 <body class="loading">
-
   <div class="preloader" id="preloader">
     <div class="loader-glass">
-      <div class="loader-ring">▶</div>
       <div class="loader-brand">STEVE <span class="loader-pill">tv+</span></div>
       <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
       <div class="loader-meta"><span id="loaderText">Könyvtár előkészítése…</span><span id="loaderPct">0%</span></div>
@@ -254,38 +132,38 @@
         <div class="nav-left">
           <button type="button" class="brand" data-view="home">STEVE <span class="brand-tag">tv+</span></button>
           <nav class="desktop-nav">
-            <button type="button" class="active" data-view="home" data-i18n="nav_home">Kezdőlap</button>
-            <button type="button" data-view="drama" data-i18n="cat_drama">Dráma</button>
-            <button type="button" data-view="scifi_fantasy" data-i18n="cat_scifi_fantasy">Fantasy és sci-fi</button>
-            <button type="button" data-view="comedy" data-i18n="cat_comedy">Vígjáték</button>
-            <button type="button" data-view="action" data-i18n="cat_action">Akció</button>
-            <button type="button" data-view="horror" data-i18n="cat_horror">Horror</button>
-            <button type="button" data-view="family" data-i18n="cat_family">Családi és gyerek</button>
-            <button type="button" data-view="adult_animation" data-i18n="cat_adult_animation">Felnőtt animáció</button>
-            <button type="button" data-view="crime" data-i18n="cat_crime">Krimi</button>
+            <button type="button" class="active" data-view="home">Kezdőlap</button>
+            <button type="button" data-view="drama">Dráma</button>
+            <button type="button" data-view="scifi_fantasy">Fantasy és sci-fi</button>
+            <button type="button" data-view="comedy">Vígjáték</button>
+            <button type="button" data-view="action">Akció</button>
+            <button type="button" data-view="horror">Horror</button>
+            <button type="button" data-view="family">Családi és gyerek</button>
+            <button type="button" data-view="adult_animation">Felnőtt animáció</button>
+            <button type="button" data-view="crime">Krimi</button>
           </nav>
         </div>
         <div class="nav-right">
-          <div class="search-box"><input type="search" id="searchInput" data-i18n-placeholder="search_ph" placeholder="Keresés…"></div>
+          <div class="search-box"><input type="search" id="searchInput" placeholder="Keresés…"></div>
           <div class="lang-switch">
             <button type="button" class="lang-btn active" data-lang="hu">HU</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
-          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span></button>
         </div>
       </div>
-      <div class="mobile-menu-wrap" id="mobileMenuWrap" aria-hidden="true">
+      <div class="mobile-menu-wrap" id="mobileMenuWrap">
         <div class="mobile-menu-inner">
-          <button type="button" class="active" data-view="home" data-i18n="nav_home">Kezdőlap</button>
-          <button type="button" data-view="drama" data-i18n="cat_drama">Dráma</button>
-          <button type="button" data-view="scifi_fantasy" data-i18n="cat_scifi_fantasy">Fantasy és sci-fi</button>
-          <button type="button" data-view="comedy" data-i18n="cat_comedy">Vígjáték</button>
-          <button type="button" data-view="action" data-i18n="cat_action">Akció</button>
-          <button type="button" data-view="horror" data-i18n="cat_horror">Horror</button>
-          <button type="button" data-view="family" data-i18n="cat_family">Családi és gyerek</button>
-          <button type="button" data-view="adult_animation" data-i18n="cat_adult_animation">Felnőtt animáció</button>
-          <button type="button" data-view="crime" data-i18n="cat_crime">Krimi</button>
-          <input type="search" id="mobileSearchInput" class="mobile-search" data-i18n-placeholder="search_ph" placeholder="Keresés…">
+          <button type="button" class="active" data-view="home">Kezdőlap</button>
+          <button type="button" data-view="drama">Dráma</button>
+          <button type="button" data-view="scifi_fantasy">Fantasy és sci-fi</button>
+          <button type="button" data-view="comedy">Vígjáték</button>
+          <button type="button" data-view="action">Akció</button>
+          <button type="button" data-view="horror">Horror</button>
+          <button type="button" data-view="family">Családi és gyerek</button>
+          <button type="button" data-view="adult_animation">Felnőtt animáció</button>
+          <button type="button" data-view="crime">Krimi</button>
+          <input type="search" id="mobileSearchInput" class="mobile-search" placeholder="Keresés…">
         </div>
       </div>
     </header>
@@ -297,499 +175,173 @@
       <div class="hero-lock-shield" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-glass-panel">
-          <div class="hero-meta">
-            <span class="chip" data-i18n="hero_tag">ÚJDONSÁG</span>
-            <span class="chip">4K Dolby Vision</span>
-            <span id="heroYear">2022</span>
-            <span id="heroPlatform">Paramount+</span>
-          </div>
-          <h1 id="heroTitle">Top Gun: Maverick</h1>
+          <div class="hero-meta"><span class="chip">ÚJDONSÁG</span><span class="chip">4K Dolby Vision</span><span id="heroYear"></span><span id="heroPlatform"></span></div>
+          <h1 id="heroTitle"></h1>
           <p class="hero-desc" id="heroDesc"></p>
           <div class="hero-actions">
-            <button type="button" class="btn-primary" id="heroPlayBtn">▶ <span data-i18n="btn_play">Lejátszás</span></button>
-            <button type="button" class="btn-glass" id="heroListBtn">+ <span data-i18n="btn_add">Listámra</span></button>
+            <button type="button" class="btn-primary" id="heroPlayBtn">▶ Lejátszás</button>
+            <button type="button" class="btn-glass" id="heroListBtn">+ Listámra</button>
           </div>
         </div>
       </div>
     </section>
 
     <div class="catalog">
-      <section id="searchSection" style="display:none;"><div class="row-header"><h2 data-i18n="row_search">Keresési találatok</h2><span class="row-count" id="searchCount">0</span></div><div class="row-track" id="searchRow"></div></section>
-      <section id="mylistSection" style="display:none;"><div class="row-header"><h2 data-i18n="row_list">Saját listám</h2><span class="row-count" id="listCount">0</span></div><div class="row-track" id="mylistRow"></div></section>
-      <section><div class="row-header"><h2 data-i18n="row_new">Újdonságok</h2><span class="row-count" id="newCount">0</span></div><div class="row-track" id="newRow"></div></section>
-      <section><div class="row-header"><h2 data-i18n="row_soon">Hamarosan érkeznek</h2><span class="row-count" id="soonCount">0</span></div><div class="row-track" id="soonRow"></div></section>
+      <section id="searchSection" style="display:none;"><div class="row-header"><h2>Keresési találatok</h2><span class="row-count" id="searchCount">0</span></div><div class="row-track" id="searchRow"></div></section>
+      <section id="mylistSection" style="display:none;"><div class="row-header"><h2>Saját listám</h2><span class="row-count" id="listCount">0</span></div><div class="row-track" id="mylistRow"></div></section>
+      <section><div class="row-header"><h2>Újdonságok</h2><span class="row-count" id="newCount">0</span></div><div class="row-track" id="newRow"></div></section>
+      <section><div class="row-header"><h2>Hamarosan érkeznek</h2><span class="row-count" id="soonCount">0</span></div><div class="row-track" id="soonRow"></div></section>
     </div>
   </main>
 
   <section id="categoryView" class="category-fullscreen" style="display:none;">
     <div class="category-top-bar">
       <div><h2 id="categoryTitle" style="margin:0;"></h2><span class="row-count" id="categoryCount">0</span></div>
-      <button type="button" class="btn-glass" data-view="home" data-i18n="btn_back_home">← Vissza a főoldalra</button>
+      <button type="button" class="btn-glass" data-view="home">← Vissza a főoldalra</button>
     </div>
     <div class="fullscreen-grid" id="categoryGrid"></div>
   </section>
 
-  <!-- KÜLÖN FILM / SOROZAT OLDAL -->
   <section class="detail-page" id="detailPage" aria-hidden="true">
-    <div class="detail-topbar">
-      <button type="button" class="icon-glass-btn" id="detailBackBtn" aria-label="Back">‹</button>
-    </div>
-
+    <div class="detail-topbar"><button type="button" class="icon-glass-btn" id="detailBackBtn">‹</button></div>
     <div class="detail-hero">
       <img id="detailHeroImg" class="detail-hero-bg" src="" alt="">
       <div class="detail-hero-vignette"></div>
       <div class="detail-hero-content">
         <h1 class="detail-logo-title" id="detailTitle"></h1>
-        <div class="detail-subtitle-line" id="detailSubtitle"></div>
+        <div id="detailSubtitle" style="margin-bottom:16px;color:var(--muted);"></div>
         <div class="detail-cta-row">
-          <button type="button" class="detail-play-btn" id="detailPlayBtn">▶ <span data-i18n="btn_play">Lejátszás</span></button>
-          <button type="button" class="detail-plus-btn" id="detailListBtn" aria-label="My list">+</button>
+          <button type="button" class="detail-play-btn" id="detailPlayBtn">▶ Lejátszás</button>
+          <button type="button" class="detail-plus-btn" id="detailListBtn">+</button>
         </div>
-        <div class="detail-synopsis-wrap">
-          <span id="detailSynopsis"></span>
-          <button type="button" class="detail-more-btn" id="detailMoreBtn" data-i18n="btn_more">BŐVEBBEN</button>
-        </div>
-        <div class="detail-badges">
-          <span id="detailYearRuntime"></span>
-          <span class="tech-tag" id="detailRated"></span>
-          <span class="tech-tag">4K</span>
-          <span class="tech-tag">Dolby Vision</span>
-          <span class="tech-tag">Dolby Atmos</span>
-          <span class="tech-tag">CC</span>
-          <span class="tech-tag">SDH</span>
-          <span class="tech-tag">AD</span>
-        </div>
+        <p id="detailSynopsis" style="max-width:660px;margin:0 auto;line-height:1.5;color:rgba(245,245,247,0.86);"></p>
       </div>
     </div>
-
     <div class="detail-player-box" id="detailPlayerBox">
-      <div class="video-wrap">
-        <iframe id="detailPlayerFrame" src="" title="Trailer Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
+      <div class="video-wrap"><iframe id="detailPlayerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
       <div class="detail-player-bar">
         <span id="detailPlayerLabel"></span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="detailYtDirect" class="btn-glass" style="padding:7px 14px;font-size:0.78rem;" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-          <button type="button" class="btn-glass" style="padding:7px 14px;font-size:0.78rem;" id="detailStopPlayerBtn">✕</button>
+        <div style="display:flex;gap:8px;">
+          <a id="detailYtDirect" class="btn-glass" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          <button type="button" class="btn-glass" id="detailStopPlayerBtn">✕</button>
         </div>
       </div>
     </div>
-
     <div class="detail-sections">
-      <div class="detail-section">
-        <h3 data-i18n="about_title">Leírás</h3>
-        <div class="about-card">
-          <div style="font-weight:700;font-size:1.1rem;" id="aboutTitle"></div>
-          <div class="about-genre" id="aboutGenre"></div>
-          <div id="aboutDesc" style="color:rgba(245,245,247,0.88);line-height:1.5;"></div>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h3 data-i18n="sec_info">Információ</h3>
-        <div class="info-stack">
-          <div><div class="info-label" data-i18n="lbl_released">Megjelenés</div><div class="info-val" id="infoReleased"></div></div>
-          <div><div class="info-label" data-i18n="lbl_runtime">Játékidő</div><div class="info-val" id="infoRuntime"></div></div>
-          <div><div class="info-label" data-i18n="lbl_rated">Korhatár</div><div class="info-val" id="infoRated"></div></div>
-          <div><div class="info-label" data-i18n="lbl_region">Származás</div><div class="info-val" id="infoRegion"></div></div>
-          <div><div class="info-label" data-i18n="lbl_orig_audio">Eredeti hang</div><div class="info-val" id="infoOrigAudio"></div></div>
-          <div><div class="info-label" data-i18n="lbl_audio">Szinkron és hangok</div><div class="info-val" id="infoAudio"></div></div>
-          <div><div class="info-label" data-i18n="lbl_subs">Feliratok</div><div class="info-val" id="infoSubs"></div></div>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h3 data-i18n="lbl_acc">Akadálymentesség</h3>
-        <div class="info-stack">
-          <div>
-            <div class="acc-badges"><span class="tech-tag">SDH</span></div>
-            <div class="info-val" style="color:var(--muted);" id="infoSdh"></div>
-          </div>
-          <div>
-            <div class="acc-badges"><span class="tech-tag">AD</span></div>
-            <div class="info-val" style="color:var(--muted);" id="infoAd"></div>
-          </div>
-        </div>
+      <div class="about-card">
+        <div id="aboutGenre" style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;"></div>
+        <div id="aboutDesc" style="margin-top:8px;line-height:1.5;"></div>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <div class="footer-bottom"><span>© 2026 STEVE tv+</span><span>Netflix · Disney+ · HBO Max · Apple TV+ · Paramount+</span></div>
+    <div class="footer-bottom"><span>© 2026 STEVE tv+</span><a href="./index1.html" style="color:var(--muted);">Katalógus áttekintő (index1.html)</a></div>
   </footer>
 
+  <script src="./movies.js"></script>
   <script>
-    const TOPGUN_POSTER = "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg";
-
-    // Kinyeri a YouTube ID-t teljes URL-ből (watch, youtu.be, shorts, embed) vagy közvetlen ID-ből.
-    function extractYouTubeId(input) {
-      if (!input) return "";
-      const raw = String(input).trim();
-      const match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      if (match) return match[1];
-      return /^[A-Za-z0-9_-]{11}$/.test(raw) ? raw : "";
-    }
-
-    // Képmező: ha YouTube linket/ID-t adsz meg, automatikusan hqdefault/maxresthumbnail-ra vált; egyébként URL.
-    function normalizeMediaUrl(input, fallback = TOPGUN_POSTER) {
-      if (!input) return fallback;
-      const raw = String(input).trim();
-      const ytId = extractYouTubeId(raw);
-      if (ytId) return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
-      return raw;
-    }
-
-    function makeMovie(opts) {
-      const ytHuRaw = opts.yt_hu ?? opts.video_hu ?? "https://www.youtube.com/watch?v=giXco2jaZ_4";
-      const ytEnRaw = opts.yt_en ?? opts.video_en ?? ytHuRaw;
-      const mobileRaw = opts.img_mobile ?? opts.phone_img ?? TOPGUN_POSTER;
-      const desktopRaw = opts.img_desktop ?? opts.pc_img ?? mobileRaw;
-
-      return {
-        id: opts.id,
-        tagType: opts.tagType || "new",
-        title_hu: opts.title_hu,
-        title_en: opts.title_en || opts.title_hu,
-        img_mobile: normalizeMediaUrl(mobileRaw, TOPGUN_POSTER),
-        img_desktop: normalizeMediaUrl(desktopRaw, TOPGUN_POSTER),
-        yt_hu: extractYouTubeId(ytHuRaw) || "giXco2jaZ_4",
-        yt_en: extractYouTubeId(ytEnRaw) || "giXco2jaZ_4",
-        year: opts.year || 2023,
-        rating: opts.rating || "91%",
-        platform: opts.platform || "Apple TV+",
-        runtime_hu: opts.runtime_hu || "2 óra 05 perc",
-        runtime_en: opts.runtime_en || "2h 05m",
-        rated_hu: opts.rated_hu || "12+",
-        rated_en: opts.rated_en || "12",
-        region_hu: "Egyesült Államok",
-        region_en: "United States",
-        orig_hu: "Angol",
-        orig_en: "English",
-        audio_hu: "Magyar (Dolby Atmos, 5.1), Angol (Dolby Atmos, 5.1)",
-        audio_en: "English (Dolby Atmos, 5.1, AAC, AD), Hungarian (5.1)",
-        subs_hu: "Magyar, Angol, Német, Francia, Spanyol",
-        subs_en: "Hungarian (SDH), English (CC, SDH), German (SDH), French (SDH), Spanish (SDH)",
-        desc_hu: opts.desc_hu,
-        desc_en: opts.desc_en || opts.desc_hu
-      };
-    }
-
-    // Minden egyes videónál külön szerkeszthető:
-    // img_mobile (telefonos kép), img_desktop (PC kép), yt_hu (magyar előzetes link), yt_en (angol előzetes link)
-    const CATALOG_BY_CATEGORY = {
-      action: [
-        makeMovie({ id: "top-gun-maverick", tagType: "new", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "96%", platform: "Paramount+", runtime_hu: "2 óra 11 perc", runtime_en: "2h 11m", desc_hu: "Pete „Maverick” Mitchell több mint harminc év után visszatér a haditengerészet elit pilótái közé, hogy egy lehetetlennek tűnő küldetésre képezze ki a következő generációt.", desc_en: "After more than thirty years of service as one of the Navy's top aviators, Pete Mitchell trains a detachment of graduates for a specialized mission." }),
-        makeMovie({ id: "mad-max-fury-road", tagType: "new", title_hu: "Mad Max: A harag útja", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2015, rating: "97%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Egy posztapokaliptikus sivatagban Max és Furiosa szökésben van egy zsarnok hadúr elől." }),
-        makeMovie({ id: "john-wick-4", tagType: "new", title_hu: "John Wick: 4. felvonás", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "94%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "John Wick új szövetségeseket talál, miközben a Felső Kör ellen harcol a szabadságáért." }),
-        makeMovie({ id: "mi-dead-reckoning", tagType: "new", title_hu: "Mission: Impossible – Leszámolás", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "96%", platform: "Paramount+", desc_hu: "Ethan Hunt és csapata egy veszélyes mesterséges intelligencia nyomába ered." }),
-        makeMovie({ id: "gladiator-2", tagType: "soon", title_hu: "Gladiátor II.", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "71%", platform: "Paramount+", rated_hu: "16+", rated_en: "16", desc_hu: "Lucius a római arénában küzd a birodalom jövőjéért és a múltja igazságáért." }),
-        makeMovie({ id: "the-dark-knight", tagType: "new", title_hu: "A sötét lovag", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2008, rating: "94%", platform: "HBO Max", desc_hu: "Batman és Gordon felügyelő szembeszáll a káoszt teremtő Jokerrel Gotham városában." }),
-        makeMovie({ id: "f1-movie", tagType: "soon", title_hu: "F1", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2025, rating: "89%", platform: "Apple TV+", desc_hu: "Egy visszatérő veterán pilóta mentorálja a Forma–1-es csapat fiatal tehetségét." }),
-        makeMovie({ id: "bullet-train", tagType: "soon", title_hu: "A gyilkos járat", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "76%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Öt bérgyilkos találkozik egy száguldó japán szuperexpresszen." }),
-        makeMovie({ id: "extraction-2", tagType: "soon", title_hu: "Tyler Rake: A kimenekítés 2.", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "80%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "A zsoldos újabb életveszélyes bevetésre indul egy börtönből." }),
-        makeMovie({ id: "edge-of-tomorrow", tagType: "soon", title_hu: "A holnap határa", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2014, rating: "91%", platform: "HBO Max", desc_hu: "Egy tiszt egyetlen nap időkurokjába ragad egy idegen invázió közepén." })
-      ],
-      drama: [
-        makeMovie({ id: "oppenheimer", tagType: "new", title_hu: "Oppenheimer", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "93%", platform: "HBO Max", desc_hu: "J. Robert Oppenheimer élete és a Manhattan-terv erkölcsi következményei." }),
-        makeMovie({ id: "severance", tagType: "new", title_hu: "Különválás", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "97%", platform: "Apple TV+", desc_hu: "Egy vállalat dolgozóinak munkahelyi és magánéleti emlékeit szétválasztják." }),
-        makeMovie({ id: "the-bear", tagType: "new", title_hu: "A mackó", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "99%", platform: "Disney+", desc_hu: "Egy csúcséttermi séf hazatér, hogy rendbe tegye családja kifőzdéjét." }),
-        makeMovie({ id: "succession", tagType: "new", title_hu: "Utódlás", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2018, rating: "95%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Egy médiabirodalom örökösei könyörtelen hatalmi harcot vívnak." }),
-        makeMovie({ id: "aftersun", tagType: "soon", title_hu: "Volt egyszer egy nyár", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "96%", platform: "Apple TV+", desc_hu: "Egy nő húsz évvel később idézi fel apjával töltött utolsó nyaralását." }),
-        makeMovie({ id: "past-lives", tagType: "soon", title_hu: "Előző életek", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "95%", platform: "Apple TV+", desc_hu: "Két gyerekkori barát évtizedekkel később újra találkozik New Yorkban." }),
-        makeMovie({ id: "whiplash", tagType: "new", title_hu: "Whiplash", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2014, rating: "94%", platform: "Netflix", desc_hu: "Egy ambiciózus dzsesszdobos könyörtelen tanár kezei alá kerül." }),
-        makeMovie({ id: "the-social-network", tagType: "soon", title_hu: "Social Network – A közösségi háló", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2010, rating: "96%", platform: "Netflix", desc_hu: "A Facebook születésének és az azt kísérő jogi csatáknak a története." }),
-        makeMovie({ id: "parasite", tagType: "soon", title_hu: "Élősködők", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2019, rating: "99%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Egy szegény család fokozatosan beszivárog egy gazdag házaspár életébe." }),
-        makeMovie({ id: "shogun", tagType: "soon", title_hu: "A sógun", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "99%", platform: "Disney+", rated_hu: "18+", rated_en: "18", desc_hu: "Politikai intrikák és háború a feudális Japán küszöbén." })
-      ],
-      scifi_fantasy: [
-        makeMovie({ id: "dune-part-two", tagType: "new", title_hu: "Dűne: Második rész", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "93%", platform: "HBO Max", desc_hu: "Paul Atreides szövetségre lép a fremenekkel, hogy bosszút álljon családjáért." }),
-        makeMovie({ id: "interstellar", tagType: "new", title_hu: "Csillagok között", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2014, rating: "88%", platform: "Paramount+", desc_hu: "Űrhajósok egy féreglyukon át keresnek új otthont az emberiségnek." }),
-        makeMovie({ id: "blade-runner-2049", tagType: "new", title_hu: "Szárnyas fejvadász 2049", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "88%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Egy új replikáns olyan titokra bukkan, amely felborítja a társadalmi rendet." }),
-        makeMovie({ id: "silo", tagType: "new", title_hu: "A siló", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "90%", platform: "Apple TV+", desc_hu: "Tízezer ember él egy földalatti silóban a mérgező külvilág elől elzárva." }),
-        makeMovie({ id: "foundation", tagType: "soon", title_hu: "Alapítvány", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2021, rating: "86%", platform: "Apple TV+", desc_hu: "Száműzött tudósok próbálják megmenteni a civilizáció tudását." }),
-        makeMovie({ id: "arrival", tagType: "soon", title_hu: "Érkezés", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2016, rating: "94%", platform: "Paramount+", desc_hu: "Egy nyelvész megpróbálja megfejteni a Földre érkező idegenek üzenetét." }),
-        makeMovie({ id: "lotr-fellowship", tagType: "soon", title_hu: "A Gyűrűk Ura: A Gyűrű szövetsége", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2001, rating: "92%", platform: "HBO Max", desc_hu: "Kilenc útitárs útnak indul, hogy elpusztítsa az Egy Gyűrűt." }),
-        makeMovie({ id: "andor", tagType: "soon", title_hu: "Andor", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "96%", platform: "Disney+", desc_hu: "A lázadás kibontakozása a Galaktikus Birodalom árnyékában." }),
-        makeMovie({ id: "dark", tagType: "soon", title_hu: "Sötét", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "95%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Generációkon átívelő időutazás rejtélye egy német kisvárosban." }),
-        makeMovie({ id: "tron-ares", tagType: "soon", title_hu: "Tron: Ares", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2025, rating: "84%", platform: "Disney+", desc_hu: "Egy kifinomult program kilép a digitális világból az emberiség közé." })
-      ],
-      comedy: [
-        makeMovie({ id: "ted-lasso", tagType: "new", title_hu: "Ted Lasso", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2020, rating: "93%", platform: "Apple TV+", desc_hu: "Egy amerikaifutball-edző átvesz egy angol labdarúgóklubot." }),
-        makeMovie({ id: "the-studio", tagType: "new", title_hu: "A stúdió", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2025, rating: "95%", platform: "Apple TV+", desc_hu: "Szatíra egy hollywoodi filmstúdió mindennapi káoszáról." }),
-        makeMovie({ id: "barbie", tagType: "new", title_hu: "Barbie", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "88%", platform: "HBO Max", desc_hu: "Barbie és Ken elhagyja Barbielandet, hogy megismerje a valódi világot." }),
-        makeMovie({ id: "glass-onion", tagType: "new", title_hu: "Tőrbe ejtve – Az üveghagyma", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "92%", platform: "Netflix", desc_hu: "Benoit Blanc egy techmilliárdos privát szigetén nyomoz." }),
-        makeMovie({ id: "palm-springs", tagType: "soon", title_hu: "Palm Springs", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2020, rating: "94%", platform: "Paramount+", desc_hu: "Két esküvői vendég ugyanabban a napban ragad." }),
-        makeMovie({ id: "game-night", tagType: "soon", title_hu: "Éjszakai játék", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2018, rating: "85%", platform: "HBO Max", desc_hu: "Egy baráti társasjáték-est váratlanul valódi bűnüggyé fajul." }),
-        makeMovie({ id: "the-menu", tagType: "soon", title_hu: "A menü", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "88%", platform: "Disney+", rated_hu: "16+", rated_en: "16", desc_hu: "Exkluzív vacsora egy távoli szigeten, ahol semmi sem az, aminek látszik." }),
-        makeMovie({ id: "shrinking", tagType: "soon", title_hu: "Direkt terápia", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "91%", platform: "Apple TV+", desc_hu: "Egy gyászoló pszichológus radikálisan őszinte módszerekhez nyúl." }),
-        makeMovie({ id: "superbad", tagType: "soon", title_hu: "Superbad", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2007, rating: "88%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Két végzős barát utolsó közös bulija az érettségi előtt." }),
-        makeMovie({ id: "only-murders", tagType: "soon", title_hu: "Gyilkos a házban", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2021, rating: "97%", platform: "Disney+", desc_hu: "Három szomszéd bűnügyi podcastot indít egy gyanús haláleset után." })
-      ],
-      horror: [
-        makeMovie({ id: "hereditary", tagType: "new", title_hu: "Örökség", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2018, rating: "90%", platform: "Apple TV+", rated_hu: "18+", rated_en: "18", desc_hu: "A nagymama halála után baljós családi titkok törnek felszínre." }),
-        makeMovie({ id: "get-out", tagType: "new", title_hu: "Tűnj el!", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "98%", platform: "Paramount+", rated_hu: "16+", rated_en: "16", desc_hu: "Egy fiatal férfi hétvégére utazik barátnője szüleihez, és rémálomba csöppen." }),
-        makeMovie({ id: "alien-romulus", tagType: "new", title_hu: "Alien: Romulus", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "80%", platform: "Disney+", rated_hu: "18+", rated_en: "18", desc_hu: "Fiatal űrkutatók egy elhagyatott űrállomáson szembesülnek a legrettegettebb ragadozóval." }),
-        makeMovie({ id: "a-quiet-place", tagType: "new", title_hu: "Hang nélkül", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2018, rating: "96%", platform: "Paramount+", rated_hu: "16+", rated_en: "16", desc_hu: "Egy családnak teljes csendben kell túlélnie a hangra vadászó lények világában." }),
-        makeMovie({ id: "talk-to-me", tagType: "soon", title_hu: "Beszélj hozzám!", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "94%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "Egy bebalzsamozott kéz segítségével megidézhető szellemekkel játszanak a fiatalok." }),
-        makeMovie({ id: "the-shining", tagType: "soon", title_hu: "Ragyogás", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 1980, rating: "84%", platform: "HBO Max", rated_hu: "18+", rated_en: "18", desc_hu: "Egy elszigetelt hegyi szálloda téli gondnoka fokozatosan elveszíti józan eszét." }),
-        makeMovie({ id: "midsommar", tagType: "soon", title_hu: "Fehér éjszakák", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2019, rating: "83%", platform: "Apple TV+", rated_hu: "18+", rated_en: "18", desc_hu: "Egy svéd nyári napfordulós fesztivál nappali fényben válik lidércnyomássá." }),
-        makeMovie({ id: "nosferatu-2024", tagType: "soon", title_hu: "Nosferatu", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "85%", platform: "HBO Max", rated_hu: "18+", rated_en: "18", desc_hu: "Gótikus rémtörténet egy kísérteties vámpírról és megszállottságáról." }),
-        makeMovie({ id: "sinners", tagType: "soon", title_hu: "Bűnösök", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2025, rating: "97%", platform: "HBO Max", rated_hu: "18+", rated_en: "18", desc_hu: "Ikertestvérek hazatérnek, hogy új életet kezdjenek, de sötét erőkkel találkoznak." }),
-        makeMovie({ id: "the-witch", tagType: "soon", title_hu: "A boszorkány", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2015, rating: "90%", platform: "Apple TV+", rated_hu: "16+", rated_en: "16", desc_hu: "Egy puritán család az erdő szélén küzd a gyanakvással és a természetfelettivel." })
-      ],
-      family: [
-        makeMovie({ id: "inside-out-2", tagType: "new", title_hu: "Agymanók 2.", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "91%", platform: "Disney+", rated_hu: "6+", rated_en: "PG", desc_hu: "Riley kamaszodásával új érzelmek érkeznek a központba." }),
-        makeMovie({ id: "spider-verse-2", tagType: "new", title_hu: "Pókember: A pókverzumon át", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "95%", platform: "Netflix", desc_hu: "Miles Morales multiverzumokon átívelő kalandba kezd." }),
-        makeMovie({ id: "coco", tagType: "new", title_hu: "Coco", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "97%", platform: "Disney+", desc_hu: "Miguel a Holtak Világába utazik, hogy felfedezze családja zenei múltját." }),
-        makeMovie({ id: "paddington-2", tagType: "new", title_hu: "Paddington 2.", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "99%", platform: "HBO Max", desc_hu: "A kedves kis medve egy ellopott könyv nyomába ered Londonban." }),
-        makeMovie({ id: "wall-e", tagType: "soon", title_hu: "WALL·E", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2008, rating: "95%", platform: "Disney+", desc_hu: "Egy magányos robot útnak indul a csillagok között." }),
-        makeMovie({ id: "the-wild-robot", tagType: "soon", title_hu: "Vad robot", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2024, rating: "97%", platform: "Paramount+", desc_hu: "Egy hajótörött robot alkalmazkodik a vadonhoz, és örökbe fogad egy kisfiókát." }),
-        makeMovie({ id: "toy-story-3", tagType: "soon", title_hu: "Toy Story 3.", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2010, rating: "98%", platform: "Disney+", desc_hu: "Andy főiskolára megy, a játékok pedig új kalandba keverednek." }),
-        makeMovie({ id: "how-to-train-dragon", tagType: "soon", title_hu: "Így neveld a sárkányodat", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2010, rating: "99%", platform: "Paramount+", desc_hu: "Egy fiatal viking összebarátkozik egy sebesült Éjfúriával." }),
-        makeMovie({ id: "spirited-away", tagType: "soon", title_hu: "Chihiro Szellemországban", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2001, rating: "96%", platform: "Netflix", desc_hu: "Chihiro egy varázslatos fürdőházban próbálja megmenteni szüleit." }),
-        makeMovie({ id: "soul", tagType: "soon", title_hu: "Lelki", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2020, rating: "95%", platform: "Disney+", desc_hu: "Egy zongoratanár lelke a nagy színpad előtt különös helyre kerül." })
-      ],
-      adult_animation: [
-        makeMovie({ id: "arcane", tagType: "new", title_hu: "Arcane", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2021, rating: "100%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Piltover és Zaun testvérpárjai a technológia és a hatalom peremén sodródnak." }),
-        makeMovie({ id: "bojack-horseman", tagType: "new", title_hu: "BoJack Horseman", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2014, rating: "93%", platform: "Netflix", rated_hu: "16+", rated_en: "16", desc_hu: "Egy egykori sitcom-sztár ló keresi önmagát Hollywoodban." }),
-        makeMovie({ id: "love-death-robots", tagType: "new", title_hu: "A szerelem, a halál és a robotok", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2019, rating: "88%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "Antológia-sorozat sci-fi, horror és fekete humor jegyében." }),
-        makeMovie({ id: "invincible", tagType: "new", title_hu: "Legyőzhetetlen", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2021, rating: "98%", platform: "Apple TV+", rated_hu: "18+", rated_en: "18", desc_hu: "Mark Grayson szupererőre tesz szert, de apja titka mindent megváltoztat." }),
-        makeMovie({ id: "cyberpunk-edgerunners", tagType: "soon", title_hu: "Cyberpunk: Edgerunners", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "96%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "Egy utcai fiú zsoldosként próbál túlélni Night Cityben." }),
-        makeMovie({ id: "pantheon", tagType: "soon", title_hu: "Pantheon", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "98%", platform: "Apple TV+", rated_hu: "16+", rated_en: "16", desc_hu: "Feltöltött emberi tudatok formálják át a jövőt." }),
-        makeMovie({ id: "rick-and-morty", tagType: "soon", title_hu: "Rick és Morty", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2013, rating: "91%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Egy cinikus tudós és unokája abszurd dimenziókat jár be." }),
-        makeMovie({ id: "archer", tagType: "soon", title_hu: "Archer", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2009, rating: "89%", platform: "Disney+", rated_hu: "16+", rated_en: "16", desc_hu: "Kémparódia a világ legkevésbé megbízható ügynökével." }),
-        makeMovie({ id: "blue-eye-samurai", tagType: "soon", title_hu: "Kékszemű szamuráj", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "98%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "Bosszúhadjárat az Edo-kori Japánban." }),
-        makeMovie({ id: "scavengers-reign", tagType: "soon", title_hu: "Dögkeselyűk uralma", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2023, rating: "100%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Hajótörött legénység küzd a túlélésért egy szürreális bolygón." })
-      ],
-      crime: [
-        makeMovie({ id: "se7en", tagType: "new", title_hu: "Hetedik", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 1995, rating: "83%", platform: "HBO Max", rated_hu: "18+", rated_en: "18", desc_hu: "Két nyomozó a hét főbűn mintájára elkövetett gyilkosságok után kutat." }),
-        makeMovie({ id: "zodiac", tagType: "new", title_hu: "Zodiákus", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2007, rating: "90%", platform: "Paramount+", rated_hu: "16+", rated_en: "16", desc_hu: "Évtizedes hajsza a San Franciscó-i sorozatgyilkos után." }),
-        makeMovie({ id: "heat", tagType: "new", title_hu: "Szemtől szemben", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 1995, rating: "88%", platform: "Disney+", rated_hu: "16+", rated_en: "16", desc_hu: "Mestermesteri bankrabló és egy megszállott nyomozó macska-egér játéka." }),
-        makeMovie({ id: "knives-out", tagType: "new", title_hu: "Tőrbe ejtve", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2019, rating: "97%", platform: "Netflix", desc_hu: "Egy különc detektív bogozza ki a gazdag család rejtélyes ügyét." }),
-        makeMovie({ id: "prisoners", tagType: "soon", title_hu: "Fogságban", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2013, rating: "81%", platform: "HBO Max", rated_hu: "16+", rated_en: "16", desc_hu: "Egy kétségbeesett apa saját kezébe veszi a nyomozást eltűnt lánya után." }),
-        makeMovie({ id: "true-detective-s1", tagType: "soon", title_hu: "A törvény nevében", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2014, rating: "91%", platform: "HBO Max", rated_hu: "18+", rated_en: "18", desc_hu: "Két nyomozó évtizedeken át üldöz egy rituális gyilkost Louisianában." }),
-        makeMovie({ id: "mindhunter", tagType: "soon", title_hu: "Mindhunter – Mit rejt a gyilkos agya", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2017, rating: "97%", platform: "Netflix", rated_hu: "18+", rated_en: "18", desc_hu: "FBI-ügynökök profilozzák a börtönben ülő sorozatgyilkosokat." }),
-        makeMovie({ id: "sicario", tagType: "soon", title_hu: "Sicario – A bérgyilkos", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2015, rating: "92%", platform: "Apple TV+", rated_hu: "18+", rated_en: "18", desc_hu: "Egy FBI-ügynököt bevonnak a határ menti kartellháborúba." }),
-        makeMovie({ id: "no-country-for-old-men", tagType: "soon", title_hu: "Nem vénnek való vidék", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2007, rating: "93%", platform: "Paramount+", rated_hu: "18+", rated_en: "18", desc_hu: "Egy táska pénz elindít egy megállíthatatlan hajszát a sivatagban." }),
-        makeMovie({ id: "slow-horses", tagType: "soon", title_hu: "Utolsó befutók", img_mobile: TOPGUN_POSTER, img_desktop: TOPGUN_POSTER, yt_hu: "https://www.youtube.com/watch?v=giXco2jaZ_4", yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4", year: 2022, rating: "97%", platform: "Apple TV+", rated_hu: "16+", rated_en: "16", desc_hu: "Száműzött MI5-ügynökök keverednek bele egy összeesküvésbe." })
-      ]
+    const FALLBACK_IMG = "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg";
+    const extractYouTubeId = (v) => {
+      if (!v) return "";
+      const m = String(v).trim().match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(String(v).trim()) ? String(v).trim() : "");
+    };
+    const normalizeImg = (v) => {
+      const id = extractYouTubeId(v);
+      return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : (v || FALLBACK_IMG);
     };
 
-    const MOVIES = Object.entries(CATALOG_BY_CATEGORY).flatMap(([category, items]) =>
-      (items || []).map((item) => ({ ...item, category }))
+    const CATALOG = window.STEVE_CATALOG || {};
+    const MOVIES = Object.entries(CATALOG).flatMap(([category, list]) =>
+      (list || []).map((m) => ({
+        ...m, category,
+        img_mobile: normalizeImg(m.img_mobile),
+        img_desktop: normalizeImg(m.img_desktop),
+        yt_hu: extractYouTubeId(m.yt_hu) || "giXco2jaZ_4",
+        yt_en: extractYouTubeId(m.yt_en || m.yt_hu) || "giXco2jaZ_4",
+        runtime_hu: m.runtime_hu || "2 óra 05 perc",
+        runtime_en: m.runtime_en || "2h 05m",
+        rated_hu: m.rated_hu || "12+",
+        rated_en: m.rated_en || "12"
+      }))
     );
 
-    const I18N = {
-      hu: {
-        loading: "Könyvtár előkészítése…", nav_home: "Kezdőlap",
-        cat_drama: "Dráma", cat_scifi_fantasy: "Fantasy és sci-fi", cat_comedy: "Vígjáték", cat_action: "Akció",
-        cat_horror: "Horror", cat_family: "Családi és gyerek", cat_adult_animation: "Felnőtt animáció", cat_crime: "Krimi",
-        search_ph: "Keresés…", hero_tag: "ÚJDONSÁG", btn_play: "Lejátszás",
-        btn_add: "Listámra", btn_added: "Listámon", btn_back_home: "← Vissza a főoldalra",
-        btn_more: "BŐVEBBEN", btn_less: "KEVESEBB", trailer_label: "Előzetes",
-        row_search: "Keresési találatok", row_list: "Saját listám", row_new: "Újdonságok", row_soon: "Hamarosan érkeznek",
-        empty_cat: "Ebben a kategóriában még nincs felvett cím.",
-        about_title: "Leírás", sec_info: "Információ", lbl_released: "Megjelenés", lbl_runtime: "Játékidő",
-        lbl_rated: "Korhatár", lbl_region: "Származás", lbl_orig_audio: "Eredeti hang", lbl_audio: "Szinkron és hangok",
-        lbl_subs: "Feliratok", lbl_acc: "Akadálymentesség",
-        sdh_desc: "Siketek és nagyothallók számára készült felirat az eredeti nyelven, kiegészítő hangjelzésekkel.",
-        ad_desc: "Audionarráció a képernyőn zajló események leírásával."
-      },
-      en: {
-        loading: "Preparing library…", nav_home: "Home",
-        cat_drama: "Drama", cat_scifi_fantasy: "Fantasy & Sci-Fi", cat_comedy: "Comedy", cat_action: "Action",
-        cat_horror: "Horror", cat_family: "Family & Kids", cat_adult_animation: "Adult Animation", cat_crime: "Crime",
-        search_ph: "Search…", hero_tag: "NEW RELEASE", btn_play: "Play",
-        btn_add: "My List", btn_added: "Saved", btn_back_home: "← Back to Home",
-        btn_more: "MORE", btn_less: "LESS", trailer_label: "Trailer",
-        row_search: "Search Results", row_list: "My List", row_new: "New Releases", row_soon: "Coming Soon",
-        empty_cat: "No titles added to this category yet.",
-        about_title: "About", sec_info: "Information", lbl_released: "Released", lbl_runtime: "Run Time",
-        lbl_rated: "Rated", lbl_region: "Region of Origin", lbl_orig_audio: "Original Audio", lbl_audio: "Audio",
-        lbl_subs: "Subtitles", lbl_acc: "Accessibility",
-        sdh_desc: "Subtitles for the deaf and hard of hearing (SDH) refer to subtitles in the original language with non-dialogue info.",
-        ad_desc: "Audio descriptions (AD) refer to a narration track describing what is happening onscreen."
-      }
+    const LABELS = {
+      drama: "Dráma", scifi_fantasy: "Fantasy és sci-fi", comedy: "Vígjáték", action: "Akció",
+      horror: "Horror", family: "Családi és gyerek", adult_animation: "Felnőtt animáció", crime: "Krimi"
     };
 
-    let currentLang = "hu";
-    let currentView = "home";
-    let myList = [];
-    let detailMovie = null;
-    let savedScrollY = 0;
-    let synopsisExpanded = false;
+    let currentLang = "hu", currentView = "home", myList = [], detailMovie = null, savedScrollY = 0;
+    const isMobile = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+    const getPoster = (m) => isMobile() ? m.img_mobile : m.img_desktop;
+    const getTrailer = (m) => currentLang === "hu" ? m.yt_hu : m.yt_en;
 
-    function pickRandomHero(excludeId = "") {
-      const pool = MOVIES.filter((m) => extractYouTubeId(currentLang === "hu" ? m.yt_hu : m.yt_en));
-      const candidates = pool.length > 1 && excludeId ? pool.filter((m) => m.id !== excludeId) : pool;
-      const list = candidates.length ? candidates : MOVIES;
-      const chosen = list[Math.floor(Math.random() * list.length)];
-      try { sessionStorage.setItem("steve_tv_last_hero", chosen.id); } catch (_) {}
-      return chosen;
-    }
-
-    const lastHeroId = (() => { try { return sessionStorage.getItem("steve_tv_last_hero") || ""; } catch (_) { return ""; } })();
-    let activeHero = pickRandomHero(lastHeroId);
-
-    const isMobileViewport = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
-    const getPoster = (m) => isMobileViewport() ? normalizeMediaUrl(m.img_mobile, TOPGUN_POSTER) : normalizeMediaUrl(m.img_desktop, TOPGUN_POSTER);
-    const getTrailerId = (m) => extractYouTubeId(currentLang === "hu" ? (m.yt_hu || m.yt_en) : (m.yt_en || m.yt_hu));
-    const buildEmbed = (ytId) => `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1`;
+    const lastHero = (() => { try { return sessionStorage.getItem("steve_tv_hero") || ""; } catch (_) { return ""; } })();
+    const pool = MOVIES.filter((m) => m.id !== lastHero);
+    let activeHero = (pool.length ? pool : MOVIES)[Math.floor(Math.random() * (pool.length ? pool.length : MOVIES.length))] || {
+      id: "fallback", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", year: 2022, platform: "Paramount+", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", img_mobile: FALLBACK_IMG, img_desktop: FALLBACK_IMG, desc_hu: "", desc_en: ""
+    };
+    try { sessionStorage.setItem("steve_tv_hero", activeHero.id); } catch (_) {}
 
     function renderHero() {
-      const yt = getTrailerId(activeHero);
-      document.getElementById("heroVideoFrame").src = yt
-        ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&disablekb=1&playsinline=1&rel=0`
-        : "";
+      const yt = getTrailer(activeHero);
+      document.getElementById("heroVideoFrame").src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&disablekb=1&playsinline=1&rel=0`;
       document.getElementById("heroTitle").textContent = currentLang === "hu" ? activeHero.title_hu : activeHero.title_en;
       document.getElementById("heroDesc").textContent = currentLang === "hu" ? activeHero.desc_hu : activeHero.desc_en;
       document.getElementById("heroYear").textContent = activeHero.year;
       document.getElementById("heroPlatform").textContent = activeHero.platform;
+      const saved = myList.includes(activeHero.id);
+      document.getElementById("heroListBtn").textContent = saved ? (currentLang === "hu" ? "✓ Listámon" : "✓ Saved") : (currentLang === "hu" ? "+ Listámra" : "+ My List");
     }
-
-    (function initPreloader() {
-      const preloader = document.getElementById("preloader");
-      const bar = document.getElementById("loaderBar");
-      const pct = document.getElementById("loaderPct");
-      const start = performance.now();
-      const duration = 1100;
-      function tick(now) {
-        const r = Math.min(1, (now - start) / duration);
-        const val = Math.round((1 - Math.pow(1 - r, 3)) * 100);
-        bar.style.width = val + "%";
-        pct.textContent = val + "%";
-        if (r < 1) requestAnimationFrame(tick);
-        else setTimeout(() => { preloader.classList.add("hidden"); document.body.classList.remove("loading"); }, 140);
-      }
-      requestAnimationFrame(tick);
-    })();
 
     function cardHTML(m) {
       const title = currentLang === "hu" ? m.title_hu : m.title_en;
       return `<article class="movie-card" data-id="${m.id}"><span class="movie-badge">${m.platform}</span><img src="${getPoster(m)}" alt="${title}" loading="lazy"><div class="movie-info"><h3 class="movie-title">${title}</h3><div class="movie-meta"><span>${m.year}</span><span class="rating">${m.rating}</span></div></div></article>`;
     }
 
-    function bindCards(el) {
-      el.querySelectorAll(".movie-card").forEach((c) => c.addEventListener("click", () => openDetailPage(c.dataset.id)));
-    }
+    function bindCards(el) { el.querySelectorAll(".movie-card").forEach((c) => c.addEventListener("click", () => openDetail(c.dataset.id))); }
 
     function renderHome() {
       const saved = MOVIES.filter((m) => myList.includes(m.id));
-      const mySec = document.getElementById("mylistSection");
-      mySec.style.display = saved.length ? "block" : "none";
+      document.getElementById("mylistSection").style.display = saved.length ? "block" : "none";
       document.getElementById("listCount").textContent = saved.length;
       document.getElementById("mylistRow").innerHTML = saved.map(cardHTML).join("");
 
-      const newItems = MOVIES.filter((m) => m.tagType === "new");
-      const soonItems = MOVIES.filter((m) => m.tagType === "soon");
-      document.getElementById("newCount").textContent = newItems.length;
-      document.getElementById("soonCount").textContent = soonItems.length;
-      document.getElementById("newRow").innerHTML = newItems.map(cardHTML).join("");
-      document.getElementById("soonRow").innerHTML = soonItems.map(cardHTML).join("");
-
+      const news = MOVIES.filter((m) => m.tagType === "new");
+      const soons = MOVIES.filter((m) => m.tagType === "soon");
+      document.getElementById("newCount").textContent = news.length;
+      document.getElementById("soonCount").textContent = soons.length;
+      document.getElementById("newRow").innerHTML = news.map(cardHTML).join("");
+      document.getElementById("soonRow").innerHTML = soons.map(cardHTML).join("");
       [document.getElementById("mylistRow"), document.getElementById("newRow"), document.getElementById("soonRow")].forEach(bindCards);
     }
 
-    function startDetailPlayer(m) {
-      const yt = getTrailerId(m);
-      if (!yt) return;
-      const t = I18N[currentLang];
-      const box = document.getElementById("detailPlayerBox");
-      const title = currentLang === "hu" ? m.title_hu : m.title_en;
-      document.getElementById("detailPlayerFrame").src = buildEmbed(yt);
-      document.getElementById("detailPlayerLabel").textContent = `${title} — ${t.trailer_label}`;
-      document.getElementById("detailYtDirect").href = `https://www.youtube.com/watch?v=${yt}`;
-      box.classList.add("open");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function stopDetailPlayer() {
-      document.getElementById("detailPlayerFrame").src = "";
-      document.getElementById("detailPlayerBox").classList.remove("open");
-    }
-
-    function updateListUI() {
-      const t = I18N[currentLang];
-      const hSaved = myList.includes(activeHero.id);
-      document.getElementById("heroListBtn").textContent = (hSaved ? "✓ " : "+ ") + (hSaved ? t.btn_added : t.btn_add);
-      if (detailMovie) {
-        const dSaved = myList.includes(detailMovie.id);
-        const btn = document.getElementById("detailListBtn");
-        btn.textContent = dSaved ? "✓" : "+";
-        btn.classList.toggle("saved", dSaved);
-      }
-    }
-
-    function openDetailPage(id) {
+    function openDetail(id) {
       const m = MOVIES.find((x) => x.id === id) || activeHero;
       detailMovie = m;
-      synopsisExpanded = false;
       savedScrollY = window.scrollY || 0;
-
       const isHu = currentLang === "hu";
-      const t = I18N[currentLang];
-      const title = isHu ? m.title_hu : m.title_en;
-      const catLabel = t[`cat_${m.category}`] || m.category;
-      const runtime = isHu ? m.runtime_hu : m.runtime_en;
-      const rated = isHu ? m.rated_hu : m.rated_en;
-      const fullDesc = isHu ? m.desc_hu : m.desc_en;
-
       document.getElementById("detailHeroImg").src = getPoster(m);
-      document.getElementById("detailTitle").textContent = title;
-      document.getElementById("detailSubtitle").innerHTML = `<span>${catLabel}</span> · <strong>${m.platform}</strong>`;
-
-      document.getElementById("detailSynopsis").textContent = fullDesc;
-      const moreBtn = document.getElementById("detailMoreBtn");
-      moreBtn.textContent = t.btn_more;
-      moreBtn.onclick = () => {
-        synopsisExpanded = !synopsisExpanded;
-        document.getElementById("detailSynopsis").textContent = synopsisExpanded ? `${fullDesc} ${t.sdh_desc}` : fullDesc;
-        moreBtn.textContent = synopsisExpanded ? t.btn_less : t.btn_more;
-      };
-
-      document.getElementById("detailYearRuntime").textContent = `${m.year} · ${runtime}`;
-      document.getElementById("detailRated").textContent = rated;
-
-      document.getElementById("aboutTitle").textContent = title;
-      document.getElementById("aboutGenre").textContent = `${catLabel} · ${m.platform}`;
-      document.getElementById("aboutDesc").textContent = fullDesc;
-
-      document.getElementById("infoReleased").textContent = m.year;
-      document.getElementById("infoRuntime").textContent = runtime;
-      document.getElementById("infoRated").textContent = rated;
-      document.getElementById("infoRegion").textContent = isHu ? m.region_hu : m.region_en;
-      document.getElementById("infoOrigAudio").textContent = isHu ? m.orig_hu : m.orig_en;
-      document.getElementById("infoAudio").textContent = isHu ? m.audio_hu : m.audio_en;
-      document.getElementById("infoSubs").textContent = isHu ? m.subs_hu : m.subs_en;
-      document.getElementById("infoSdh").textContent = t.sdh_desc;
-      document.getElementById("infoAd").textContent = t.ad_desc;
-
-      stopDetailPlayer();
-      updateListUI();
-
-      const page = document.getElementById("detailPage");
-      page.classList.add("open");
-      page.setAttribute("aria-hidden", "false");
-      page.scrollTop = 0;
+      document.getElementById("detailTitle").textContent = isHu ? m.title_hu : m.title_en;
+      document.getElementById("detailSubtitle").textContent = `${LABELS[m.category] || m.category} · ${m.platform} · ${m.year}`;
+      document.getElementById("detailSynopsis").textContent = isHu ? m.desc_hu : m.desc_en;
+      document.getElementById("aboutGenre").textContent = `${LABELS[m.category] || m.category} · ${m.platform}`;
+      document.getElementById("aboutDesc").textContent = isHu ? m.desc_hu : m.desc_en;
+      document.getElementById("detailPlayerFrame").src = "";
+      document.getElementById("detailPlayerBox").classList.remove("open");
+      const btn = document.getElementById("detailListBtn");
+      const saved = myList.includes(m.id);
+      btn.textContent = saved ? "✓" : "+";
+      btn.classList.toggle("saved", saved);
+      document.getElementById("detailPage").classList.add("open");
       document.body.classList.add("in-detail", "detail-lock");
-    }
-
-    function closeDetailPage() {
-      stopDetailPlayer();
-      const page = document.getElementById("detailPage");
-      page.classList.remove("open");
-      page.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("in-detail", "detail-lock");
-      window.scrollTo(0, savedScrollY);
     }
 
     function setView(view) {
       currentView = view;
-      const t = I18N[currentLang];
-      document.querySelectorAll(".desktop-nav button, .mobile-menu-inner button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+      document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
       document.getElementById("mobileMenuWrap").classList.remove("open");
-      document.getElementById("menuToggle").classList.remove("open");
-
       if (view === "home") {
         document.getElementById("homeView").style.display = "block";
         document.getElementById("categoryView").style.display = "none";
@@ -797,17 +349,12 @@
       } else {
         document.getElementById("homeView").style.display = "none";
         document.getElementById("categoryView").style.display = "block";
-        const labels = { drama: t.cat_drama, scifi_fantasy: t.cat_scifi_fantasy, comedy: t.cat_comedy, action: t.cat_action, horror: t.cat_horror, family: t.cat_family, adult_animation: t.cat_adult_animation, crime: t.cat_crime };
-        document.getElementById("categoryTitle").textContent = labels[view] || view;
+        document.getElementById("categoryTitle").textContent = LABELS[view] || view;
         const items = MOVIES.filter((m) => m.category === view);
         document.getElementById("categoryCount").textContent = items.length;
         const grid = document.getElementById("categoryGrid");
-        if (!items.length) {
-          grid.innerHTML = `<p class="empty-note">${t.empty_cat}</p>`;
-        } else {
-          grid.innerHTML = items.map(cardHTML).join("");
-          bindCards(grid);
-        }
+        grid.innerHTML = items.map(cardHTML).join("");
+        bindCards(grid);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -824,60 +371,60 @@
       bindCards(row);
     }
 
-    function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const t = I18N[lang];
-      document.getElementById("loaderText").textContent = t.loading;
-      document.querySelectorAll("[data-i18n]").forEach((el) => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (t[el.dataset.i18nPlaceholder]) el.placeholder = t[el.dataset.i18nPlaceholder]; });
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
-      renderHero();
-      updateListUI();
-      setView(currentView);
-      if (detailMovie && document.getElementById("detailPage").classList.contains("open")) {
-        openDetailPage(detailMovie.id);
-      }
-    }
-
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-    document.getElementById("heroPlayBtn").addEventListener("click", () => { openDetailPage(activeHero.id); startDetailPlayer(activeHero); });
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+      currentLang = b.dataset.lang;
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll(".lang-btn").forEach((x) => x.classList.toggle("active", x.dataset.lang === currentLang));
+      renderHero(); setView(currentView);
+      if (detailMovie && document.getElementById("detailPage").classList.contains("open")) openDetail(detailMovie.id);
+    }));
+    document.getElementById("heroPlayBtn").addEventListener("click", () => { openDetail(activeHero.id); document.getElementById("detailPlayBtn").click(); });
     document.getElementById("heroListBtn").addEventListener("click", () => {
       myList = myList.includes(activeHero.id) ? myList.filter((x) => x !== activeHero.id) : [...myList, activeHero.id];
-      updateListUI(); renderHome();
+      renderHero(); renderHome();
     });
     document.getElementById("detailListBtn").addEventListener("click", () => {
       if (!detailMovie) return;
       myList = myList.includes(detailMovie.id) ? myList.filter((x) => x !== detailMovie.id) : [...myList, detailMovie.id];
-      updateListUI(); renderHome();
+      openDetail(detailMovie.id); renderHome();
     });
-    document.getElementById("detailPlayBtn").addEventListener("click", () => detailMovie && startDetailPlayer(detailMovie));
-    document.getElementById("detailStopPlayerBtn").addEventListener("click", stopDetailPlayer);
-    document.getElementById("detailBackBtn").addEventListener("click", closeDetailPage);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("detailPage").classList.contains("open")) closeDetailPage(); });
+    document.getElementById("detailPlayBtn").addEventListener("click", () => {
+      if (!detailMovie) return;
+      const yt = getTrailer(detailMovie);
+      document.getElementById("detailPlayerFrame").src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=0&playsinline=1&rel=0`;
+      document.getElementById("detailPlayerLabel").textContent = `${currentLang === "hu" ? detailMovie.title_hu : detailMovie.title_en} (${currentLang.toUpperCase()})`;
+      document.getElementById("detailYtDirect").href = `https://www.youtube.com/watch?v=${yt}`;
+      document.getElementById("detailPlayerBox").classList.add("open");
+    });
+    document.getElementById("detailStopPlayerBtn").addEventListener("click", () => {
+      document.getElementById("detailPlayerFrame").src = "";
+      document.getElementById("detailPlayerBox").classList.remove("open");
+    });
+    document.getElementById("detailBackBtn").addEventListener("click", () => {
+      document.getElementById("detailPlayerFrame").src = "";
+      document.getElementById("detailPage").classList.remove("open");
+      document.body.classList.remove("in-detail", "detail-lock");
+      window.scrollTo(0, savedScrollY);
+    });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      const wrap = document.getElementById("mobileMenuWrap");
-      const toggle = document.getElementById("menuToggle");
-      const open = wrap.classList.toggle("open");
-      toggle.classList.toggle("open", open);
-      wrap.setAttribute("aria-hidden", String(!open));
-      toggle.setAttribute("aria-expanded", String(open));
-    });
+    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
-    window.addEventListener("resize", () => {
-      if (currentView === "home") renderHome();
-      else setView(currentView);
-      if (detailMovie && document.getElementById("detailPage").classList.contains("open")) {
-        document.getElementById("detailHeroImg").src = getPoster(detailMovie);
+    (function loader() {
+      const bar = document.getElementById("loaderBar"), pct = document.getElementById("loaderPct"), pre = document.getElementById("preloader");
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(100, Math.round((now - start) / 700 * 100));
+        bar.style.width = p + "%"; pct.textContent = p + "%";
+        if (p < 100) requestAnimationFrame(step);
+        else { pre.classList.add("hidden"); document.body.classList.remove("loading"); }
       }
-    });
+      requestAnimationFrame(step);
+    })();
 
     renderHero();
     renderHome();
-    updateListUI();
   </script>
 </body>
 </html>
