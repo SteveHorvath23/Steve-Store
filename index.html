@@ -934,7 +934,7 @@
 
     (function steveLiquidSplash() {
       const DURATION_MS = 3500;
-      const QUIET_LEVEL = 0.08;
+      const QUIET_LEVEL = 0.06;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
@@ -942,46 +942,74 @@
       let played = false;
       let ctx = null;
       let masterGain = null;
+      let cleanupTimer = null;
+
+      function stopIntroAudio() {
+        if (cleanupTimer) {
+          clearTimeout(cleanupTimer);
+          cleanupTimer = null;
+        }
+        if (ctx && ctx.state !== "closed") {
+          const currentCtx = ctx;
+          const currentGain = masterGain;
+          ctx = null;
+          masterGain = null;
+
+          try {
+            if (currentGain) {
+              const t = currentCtx.currentTime;
+              currentGain.gain.cancelScheduledValues(t);
+              currentGain.gain.setValueAtTime(Math.max(0.0001, currentGain.gain.value), t);
+              currentGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+            }
+          } catch (_) {}
+
+          setTimeout(() => {
+            currentCtx.close().catch(() => {});
+          }, 420);
+        }
+      }
 
       function playStudioIntro() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
+        stopIntroAudio();
         ctx = new AudioCtx();
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
         const now = ctx.currentTime;
-        const peakTime = DURATION_MS * 0.001 * 0.55;
-        const endTime = DURATION_MS * 0.001;
+        const totalSec = DURATION_MS * 0.001;
+        const peakTime = totalSec * 0.55;
+        const fadeStart = totalSec * 0.78;
 
-        // Stúdió EQ + sztereó visszhang + kompresszor
         const lowShelf = ctx.createBiquadFilter();
         lowShelf.type = "lowshelf";
         lowShelf.frequency.value = 180;
-        lowShelf.gain.value = 4.0;
+        lowShelf.gain.value = 3.5;
 
         const highShelf = ctx.createBiquadFilter();
         highShelf.type = "highshelf";
         highShelf.frequency.value = 3800;
-        highShelf.gain.value = 3.5;
+        highShelf.gain.value = 3.0;
 
         const delay = ctx.createDelay(1.0);
-        delay.delayTime.value = 0.22;
+        delay.delayTime.value = 0.20;
         const fb = ctx.createGain();
-        fb.gain.value = 0.26;
+        fb.gain.value = 0.18;
         const wet = ctx.createGain();
-        wet.gain.value = 0.25;
+        wet.gain.value = 0.20;
 
         const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -8;
+        comp.threshold.value = -9;
         comp.knee.value = 20;
-        comp.ratio.value = 6;
+        comp.ratio.value = 5;
 
         masterGain = ctx.createGain();
-        // Halk -> hangos -> újra halk (a végén QUIET_LEVEL szinten marad)
-        masterGain.gain.setValueAtTime(0.06, now);
-        masterGain.gain.linearRampToValueAtTime(1.15, now + peakTime);
-        masterGain.gain.linearRampToValueAtTime(QUIET_LEVEL, now + endTime);
+        masterGain.gain.setValueAtTime(QUIET_LEVEL, now);
+        masterGain.gain.linearRampToValueAtTime(1.0, now + peakTime);
+        masterGain.gain.linearRampToValueAtTime(QUIET_LEVEL, now + fadeStart);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + totalSec);
 
         lowShelf.connect(highShelf);
         highShelf.connect(comp);
@@ -993,15 +1021,14 @@
         comp.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        // Szimfonikus alap + zongora/harang akkordok
         const voices = [
-          { f: 130.81, t: 0.00, d: 3.45, v: 0.36, type: "sine" },
-          { f: 196.00, t: 0.08, d: 3.35, v: 0.28, type: "triangle" },
-          { f: 261.63, t: 0.22, d: 3.20, v: 0.34, type: "triangle" },
-          { f: 392.00, t: 0.55, d: 2.85, v: 0.36, type: "triangle" },
-          { f: 523.25, t: 0.90, d: 2.50, v: 0.42, type: "sine" },
-          { f: 659.25, t: 1.35, d: 2.05, v: 0.40, type: "sine" },
-          { f: 783.99, t: 1.75, d: 1.65, v: 0.38, type: "sine" }
+          { f: 130.81, t: 0.00, d: 3.1, v: 0.30, type: "sine" },
+          { f: 196.00, t: 0.08, d: 3.0, v: 0.24, type: "triangle" },
+          { f: 261.63, t: 0.22, d: 2.85, v: 0.30, type: "triangle" },
+          { f: 392.00, t: 0.55, d: 2.5, v: 0.32, type: "triangle" },
+          { f: 523.25, t: 0.90, d: 2.15, v: 0.36, type: "sine" },
+          { f: 659.25, t: 1.35, d: 1.7, v: 0.32, type: "sine" },
+          { f: 783.99, t: 1.70, d: 1.35, v: 0.28, type: "sine" }
         ];
 
         voices.forEach((v) => {
@@ -1010,14 +1037,17 @@
           osc.type = v.type;
           osc.frequency.setValueAtTime(v.f, now + v.t);
 
-          g.gain.setValueAtTime(0.001, now + v.t);
-          g.gain.linearRampToValueAtTime(v.v, now + v.t + 0.25);
-          g.gain.setTargetAtTime(v.v * 0.16, now + v.t + 2.2, 0.35);
+          g.gain.setValueAtTime(0.0001, now + v.t);
+          g.gain.linearRampToValueAtTime(v.v, now + v.t + 0.22);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + v.t + v.d);
 
           osc.connect(g);
           g.connect(lowShelf);
           osc.start(now + v.t);
+          osc.stop(now + v.t + v.d + 0.08);
         });
+
+        cleanupTimer = setTimeout(stopIntroAudio, DURATION_MS + 120);
       }
 
       function startSplash() {
@@ -1028,10 +1058,7 @@
         setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
-          if (masterGain && ctx && ctx.state === "running") {
-            masterGain.gain.cancelScheduledValues(ctx.currentTime);
-            masterGain.gain.setTargetAtTime(QUIET_LEVEL, ctx.currentTime, 0.12);
-          }
+          stopIntroAudio();
         }, DURATION_MS);
       }
 
