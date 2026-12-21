@@ -939,29 +939,80 @@
       function playIntroSound() {
         const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
         const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
-        const now = ctx.currentTime, master = ctx.createGain();
+        const now = ctx.currentTime;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1600, now);
+        filter.frequency.exponentialRampToValueAtTime(4800, now + 1.8);
+        filter.frequency.exponentialRampToValueAtTime(1900, now + 3.65);
+        filter.Q.value = 0.8;
+
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 18;
+        limiter.ratio.value = 6;
+
+        const master = ctx.createGain();
         master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(0.88, now + 0.25);
-        master.gain.setValueAtTime(0.88, now + 2.7);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
-        master.connect(ctx.destination);
+        master.gain.exponentialRampToValueAtTime(0.98, now + 0.22);
+        master.gain.setValueAtTime(0.98, now + 2.65);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.72);
+
+        master.connect(filter);
+        filter.connect(limiter);
+        limiter.connect(ctx.destination);
+
+        // Lágy akkordpad (Cmaj9 alap)
         [
-          { freq: 110, type: "sine", start: 0, peak: 0.65, end: 3.65 },
-          { freq: 220, type: "triangle", start: 0.12, peak: 0.42, end: 3.55 },
-          { freq: 329.63, type: "sine", start: 0.4, peak: 0.45, end: 3.5 },
-          { freq: 440, type: "triangle", start: 0.8, peak: 0.36, end: 3.45 },
-          { freq: 659.25, type: "sine", start: 1.2, peak: 0.3, end: 3.4 }
-        ].forEach((l) => {
+          { freq: 130.81, type: "sine", start: 0.0, dur: 3.55, peak: 0.42 },
+          { freq: 196.00, type: "triangle", start: 0.08, dur: 3.45, peak: 0.26 },
+          { freq: 293.66, type: "sine", start: 0.18, dur: 3.3, peak: 0.22 }
+        ].forEach((p) => {
           const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = l.type;
-          osc.frequency.setValueAtTime(l.freq, now + l.start);
-          g.gain.setValueAtTime(0.0001, now + l.start);
-          g.gain.exponentialRampToValueAtTime(l.peak, now + l.start + 0.35);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + l.end);
+          osc.type = p.type;
+          osc.frequency.setValueAtTime(p.freq, now + p.start);
+          g.gain.setValueAtTime(0.0001, now + p.start);
+          g.gain.linearRampToValueAtTime(p.peak, now + p.start + 0.45);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + p.start + p.dur);
           osc.connect(g); g.connect(master);
-          osc.start(now + l.start); osc.stop(now + l.end + 0.05);
+          osc.start(now + p.start); osc.stop(now + p.start + p.dur + 0.05);
         });
-        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 100);
+
+        // Dallamos, csillogó arpeggio
+        const notes = [
+          { f: 523.25, t: 0.14, d: 0.85, v: 0.56 }, // C5
+          { f: 659.25, t: 0.42, d: 0.88, v: 0.54 }, // E5
+          { f: 783.99, t: 0.70, d: 0.92, v: 0.56 }, // G5
+          { f: 987.77, t: 0.98, d: 1.05, v: 0.50 }, // B5
+          { f: 1174.66, t: 1.28, d: 1.15, v: 0.46 }, // D6
+          { f: 987.77, t: 1.62, d: 0.95, v: 0.44 }, // B5
+          { f: 783.99, t: 1.94, d: 1.35, v: 0.52 }  // G5 lecsengés
+        ];
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator(), over = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "triangle";
+          over.type = "sine";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          over.frequency.setValueAtTime(n.f * 2, now + n.t);
+
+          const overGain = ctx.createGain();
+          overGain.gain.setValueAtTime(0.18, now + n.t);
+
+          g.gain.setValueAtTime(0.0001, now + n.t);
+          g.gain.linearRampToValueAtTime(n.v, now + n.t + 0.045);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+          osc.connect(g);
+          over.connect(overGain);
+          overGain.connect(g);
+          g.connect(master);
+
+          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.05);
+          over.start(now + n.t); over.stop(now + n.t + n.d + 0.05);
+        });
+
+        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 120);
       }
       function startSplash() {
         if (played) return; played = true; pre.classList.add("playing");
