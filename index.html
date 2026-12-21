@@ -54,7 +54,7 @@
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
     .preloader.playing .splash-line { opacity: 1; }
-    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 4.9s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
     .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease; }
     .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
@@ -861,7 +861,7 @@
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
 
     (function steveLiquidSplash() {
-      const DURATION_MS = 5000;
+      const DURATION_MS = 5300;
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
@@ -882,15 +882,25 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.18);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.22);
             }
           } catch (_) {}
-          setTimeout(() => { currentCtx.close().catch(() => {}); }, 600);
+          setTimeout(() => { currentCtx.close().catch(() => {}); }, 650);
         }
       }
 
-      // Két kellemes, közép-magas hang: meleg C4 (261.63 Hz) + átfedő G4 (392.00 Hz)
-      function playTwoPleasantNotes() {
+      function makeSoftDistortionCurve(amount = 14) {
+        const samples = 256;
+        const curve = new Float32Array(samples);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      // Enyhén eltolt, szűrt és lágyan telített szignál (eltér a videó pontos hangnemétől)
+      function playDistortedSwirl() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
@@ -900,56 +910,69 @@
 
         const now = ctx.currentTime;
 
-        const softFilter = ctx.createBiquadFilter();
-        softFilter.type = "lowpass";
-        softFilter.frequency.setValueAtTime(1600, now);
-        softFilter.frequency.exponentialRampToValueAtTime(3600, now + 2.4);
-        softFilter.frequency.exponentialRampToValueAtTime(1800, now + 4.9);
-        softFilter.Q.value = 0.7;
+        const shaper = ctx.createWaveShaper();
+        shaper.curve = makeSoftDistortionCurve(16);
+        shaper.oversample = "2x";
 
-        const limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -9;
-        limiter.knee.value = 12;
-        limiter.ratio.value = 5;
+        const sweepFilter = ctx.createBiquadFilter();
+        sweepFilter.type = "lowpass";
+        sweepFilter.frequency.setValueAtTime(520, now);
+        sweepFilter.frequency.exponentialRampToValueAtTime(3900, now + 2.8);
+        sweepFilter.frequency.exponentialRampToValueAtTime(1250, now + 5.2);
+        sweepFilter.Q.value = 1.6;
+
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -8;
+        compressor.knee.value = 10;
+        compressor.ratio.value = 7;
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(0.88, now + 0.25);
-        masterGain.gain.setValueAtTime(0.82, now + 3.7);
-        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 4.95);
+        masterGain.gain.linearRampToValueAtTime(0.92, now + 0.55);
+        masterGain.gain.setValueAtTime(0.88, now + 4.0);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 5.25);
 
-        softFilter.connect(limiter);
-        limiter.connect(masterGain);
+        shaper.connect(sweepFilter);
+        sweepFilter.connect(compressor);
+        compressor.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        function playNote(freq, start, dur, peakVol) {
+        function padVoice(freq, detuneCents, start, dur, vol, type, glideTo) {
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = "sine";
+          osc.type = type || "triangle";
           osc.frequency.setValueAtTime(freq, now + start);
+          osc.detune.setValueAtTime(detuneCents, now + start);
+          if (glideTo) {
+            osc.frequency.exponentialRampToValueAtTime(glideTo, now + start + dur * 0.85);
+          }
 
           g.gain.setValueAtTime(0.0008, now + start);
-          g.gain.linearRampToValueAtTime(peakVol, now + start + 0.22);
-          g.gain.setValueAtTime(peakVol * 0.9, now + start + Math.max(0.4, dur - 0.8));
+          g.gain.linearRampToValueAtTime(vol, now + start + 0.45);
+          g.gain.setValueAtTime(vol * 0.85, now + start + Math.max(0.6, dur - 1.1));
           g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
 
           osc.connect(g);
-          g.connect(softFilter);
+          g.connect(shaper);
           osc.start(now + start);
-          osc.stop(now + start + dur + 0.05);
+          osc.stop(now + start + dur + 0.08);
         }
 
-        // 1. hang: C4 (261.63 Hz)
-        playNote(261.63, 0.00, 3.35, 0.72);
-        // 2. hang: G4 (392.00 Hz)
-        playNote(392.00, 1.35, 3.55, 0.68);
+        // Eltolt alap + lágy detune (szándékosan nem az eredeti hangnem)
+        padVoice(174.61, -28, 0.00, 4.9, 0.42, "sawtooth");
+        padVoice(261.63, +24, 0.15, 4.7, 0.34, "triangle");
+        padVoice(349.23, -18, 0.85, 3.8, 0.30, "sine");
+
+        // Felfelé ívelő, enyhén torzított csillogás a végén
+        padVoice(523.25, +35, 2.25, 2.4, 0.28, "triangle", 587.33);
+        padVoice(783.99, -30, 2.85, 2.1, 0.24, "sine", 830.61);
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playTwoPleasantNotes(); } catch (_) {}
+        try { playDistortedSwirl(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
