@@ -8,7 +8,7 @@ window.STEVE_CATALOG = {
       img_mobile: "https://m.media-amazon.com/images/S/pv-target-images/710bf19dcb07ae62d3c2b164961d814fa70e729a755888e1eb3ab6216d389bd8.jpg",
       img_desktop: "https://img.tvspielfilm.de/98/24/2d/63a02d6381896539452d2498.jpeg",
       yt_hu: "https://www.youtube.com/watch?v=HqsagXiW3WI",
-      yt_en: "https://www.youtube.com/watch?v=giXco2jaZ_4",
+      yt_en: "https://www.dropbox.com/scl/fi/jvpxgw2sbr8isj65b27q6/anastacia.mov?rlkey=3e0yzk863gdoyztcer3hsduuf&st=s66ca5ad&dl=0",
       year: 2022,
       rating: "96%",
       platform: "Paramount+",
