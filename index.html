@@ -882,15 +882,15 @@
             if (currentGain) {
               const t = currentCtx.currentTime;
               currentGain.gain.cancelScheduledValues(t);
-              currentGain.gain.setTargetAtTime(0.0001, t, 0.14);
+              currentGain.gain.setTargetAtTime(0.0001, t, 0.16);
             }
           } catch (_) {}
           setTimeout(() => { currentCtx.close().catch(() => {}); }, 550);
         }
       }
 
-      // Disney+/HBO Max ihletésű, telt és hangos szignál (mély drone + szimfonikus ív + csillogó akkord)
-      function playStudioFanfare() {
+      // Egyetlen tiszta, meleg, basszusban is jól hallható C2 hang (65.41 Hz + lágy C3 oktáv)
+      function playSingleBassNote() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
 
@@ -900,72 +900,62 @@
 
         const now = ctx.currentTime;
 
-        const subShelf = ctx.createBiquadFilter();
-        subShelf.type = "lowshelf";
-        subShelf.frequency.value = 150;
-        subShelf.gain.value = 11;
+        const bassBoost = ctx.createBiquadFilter();
+        bassBoost.type = "lowshelf";
+        bassBoost.frequency.value = 140;
+        bassBoost.gain.value = 9;
 
-        const airFilter = ctx.createBiquadFilter();
-        airFilter.type = "lowpass";
-        airFilter.frequency.setValueAtTime(900, now);
-        airFilter.frequency.exponentialRampToValueAtTime(6800, now + 2.35);
-        airFilter.frequency.exponentialRampToValueAtTime(1400, now + 4.95);
-        airFilter.Q.value = 1.1;
+        const warmthFilter = ctx.createBiquadFilter();
+        warmthFilter.type = "lowpass";
+        warmthFilter.frequency.setValueAtTime(1100, now);
+        warmthFilter.frequency.exponentialRampToValueAtTime(340, now + 4.9);
+        warmthFilter.Q.value = 0.8;
 
         const limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -6;
-        limiter.knee.value = 8;
-        limiter.ratio.value = 10;
-        limiter.attack.value = 0.005;
-        limiter.release.value = 0.18;
+        limiter.threshold.value = -8;
+        limiter.knee.value = 10;
+        limiter.ratio.value = 6;
 
         masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(0.95, now);
-        masterGain.gain.setValueAtTime(0.95, now + 4.15);
-        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 4.98);
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(0.95, now + 0.18);
+        masterGain.gain.setValueAtTime(0.9, now + 3.6);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + 4.95);
 
-        subShelf.connect(airFilter);
-        airFilter.connect(limiter);
+        bassBoost.connect(warmthFilter);
+        warmthFilter.connect(limiter);
         limiter.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        function tone(freq, start, dur, vol, type, slideTo) {
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = type || "triangle";
-          osc.frequency.setValueAtTime(freq, now + start);
-          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + start + dur * 0.85);
+        // Fő basszus hang: C2 (65.41 Hz)
+        const baseOsc = ctx.createOscillator();
+        const baseGain = ctx.createGain();
+        baseOsc.type = "triangle";
+        baseOsc.frequency.setValueAtTime(65.41, now);
+        baseGain.gain.setValueAtTime(0.85, now);
+        baseOsc.connect(baseGain);
+        baseGain.connect(bassBoost);
 
-          g.gain.setValueAtTime(0.001, now + start);
-          g.gain.linearRampToValueAtTime(vol, now + start + 0.09);
-          g.gain.setValueAtTime(vol * 0.92, now + start + Math.max(0.12, dur - 0.35));
-          g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
+        // Finom oktáv támogatás (130.81 Hz), hogy kis hangszórókon is tisztán szóljon
+        const overtoneOsc = ctx.createOscillator();
+        const overtoneGain = ctx.createGain();
+        overtoneOsc.type = "sine";
+        overtoneOsc.frequency.setValueAtTime(130.81, now);
+        overtoneGain.gain.setValueAtTime(0.28, now);
+        overtoneOsc.connect(overtoneGain);
+        overtoneGain.connect(bassBoost);
 
-          osc.connect(g);
-          g.connect(subShelf);
-          osc.start(now + start);
-          osc.stop(now + start + dur + 0.05);
-        }
-
-        // 1) HBO Max-szerű mély, sötét-meleg alap (C1 + G1)
-        tone(32.70, 0.00, 3.8, 0.72, "sine");
-        tone(65.41, 0.00, 3.6, 0.42, "triangle");
-        tone(98.00, 0.35, 3.2, 0.26, "sawtooth");
-
-        // 2) Disney+-szerű felfelé ívelő, csillogó motívum (G4 -> C5 -> E5 -> G5 -> B5 -> C6)
-        tone(392.00, 0.95, 1.15, 0.34, "triangle");
-        tone(523.25, 1.48, 1.25, 0.40, "triangle");
-        tone(659.25, 1.98, 1.45, 0.44, "sine");
-        tone(783.99, 2.42, 1.95, 0.48, "triangle", 805);
-        tone(987.77, 2.75, 1.85, 0.32, "sine");
-        tone(1046.50, 3.05, 1.85, 0.36, "sine");
+        baseOsc.start(now);
+        overtoneOsc.start(now);
+        baseOsc.stop(now + 5.0);
+        overtoneOsc.stop(now + 5.0);
       }
 
       function startSplash() {
         if (played) return;
         played = true;
         pre.classList.add("playing");
-        try { playStudioFanfare(); } catch (_) {}
+        try { playSingleBassNote(); } catch (_) {}
         stopTimer = setTimeout(() => {
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
