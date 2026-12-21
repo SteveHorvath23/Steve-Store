@@ -120,14 +120,8 @@
     .hero-top-row {
       position: relative; z-index: 3;
       width: min(1320px, 92vw); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
       padding-top: 4px;
-    }
-    .hero-brand-heading {
-      margin: 0;
-      font-size: clamp(1.55rem, 4.6vw, 2.25rem);
-      font-weight: 800; letter-spacing: -0.03em; color: #fff;
-      text-shadow: 0 6px 24px rgba(0,0,0,0.65);
     }
     .hero-mute-btn {
       width: 44px; height: 44px; border-radius: 50%;
@@ -200,13 +194,25 @@
     }
     .hero-plus-cta.saved { background: #fff; color: #000; }
 
+    /* ==================== TÖLTŐDŐ CSÍK A PONTokban ==================== */
     .hero-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
     .hero-dot {
-      width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0;
-      background: rgba(255,255,255,0.34); cursor: pointer;
-      transition: width 0.28s ease, background 0.28s ease;
+      position: relative;
+      width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0;
+      background: rgba(255,255,255,0.34); cursor: pointer; overflow: hidden;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
     }
-    .hero-dot.active { width: 22px; background: #fff; }
+    .hero-dot.active {
+      width: 44px;
+      background: rgba(255,255,255,0.26);
+    }
+    .hero-dot-fill {
+      position: absolute; inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: inherit;
+      background: #ffffff;
+      pointer-events: none;
+    }
 
     /* ==================== KATALÓGUS ==================== */
     .catalog { width: min(1320px, 92vw); margin: 0 auto; padding: 26px 0 96px; display: grid; gap: 36px; min-width: 0; }
@@ -350,7 +356,6 @@
       <div class="hero-lock-shield" aria-hidden="true"></div>
 
       <div class="hero-top-row">
-        <h2 class="hero-brand-heading">Steve TV</h2>
         <button type="button" class="hero-mute-btn" id="heroMuteBtn" aria-label="Hang ki/be" aria-pressed="false">
           <svg id="muteIconOff" viewBox="0 0 24 24">
             <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
@@ -556,7 +561,7 @@
     const HERO_AUTO_MS = 12000;
     const HERO_MAX_SLIDES = 6;
     let currentLang = "hu", currentView = "home", myList = [], detailMovie = null, savedScrollY = 0, synopsisExpanded = false, subsExpanded = false;
-    let heroMuted = true, heroIndex = 0, heroTimer = null, heroTransitioning = false;
+    let heroMuted = true, heroIndex = 0, heroTimer = null, heroRaf = null, heroCycleStart = 0, heroPausedElapsed = 0, heroTransitioning = false;
 
     const SOON_SLIDES = MOVIES.filter((m) => m.tagType === "soon").slice(0, HERO_MAX_SLIDES);
     const fallbackSlide = { id: "fallback", category: "action", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", year: 2022, platform: "Paramount+", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", img_mobile: FALLBACK_IMG, img_desktop: FALLBACK_IMG, desc_hu: "", desc_en: "" };
@@ -582,23 +587,31 @@
       onIcon.style.display = heroMuted ? "none" : "block";
     }
 
+    function setActiveDotProgress(pct) {
+      const activeFill = document.querySelector(".hero-dot.active .hero-dot-fill");
+      if (activeFill) activeFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    }
+
     function renderHeroDots() {
       const dots = document.getElementById("heroDots");
-      dots.innerHTML = slides.map((_, i) => `<button type="button" class="hero-dot ${i === heroIndex ? "active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
+      dots.innerHTML = slides.map((_, i) => {
+        const isActive = i === heroIndex;
+        return `<button type="button" class="hero-dot ${isActive ? "active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"><span class="hero-dot-fill" style="width:${isActive && !heroMuted ? "100%" : "0%"}"></span></button>`;
+      }).join("");
       dots.querySelectorAll("[data-slide]").forEach((d) => d.addEventListener("click", () => {
         const target = Number(d.dataset.slide);
         if (target === heroIndex) return;
         const dir = target > heroIndex ? "next" : "prev";
         goToHeroSlide(target, dir);
-        resetHeroAutoRotate();
       }));
     }
 
     function applyHeroDom(m) {
+      heroMuted = true; // Minden új tartalom alapértelmezetten hang nélkül indul
       const t = LABELS[currentLang];
       const yt = getTrailer(m);
       const frame = document.getElementById("heroVideoFrame");
-      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=${heroMuted ? 1 : 0}&controls=0&loop=0&disablekb=1&playsinline=1&rel=0`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=0&disablekb=1&playsinline=1&rel=0`;
 
       document.getElementById("heroPillTag").textContent = t.pill;
       document.getElementById("heroKicker").textContent = `${m.platform.toUpperCase()} ORIGINAL`;
@@ -616,9 +629,47 @@
       renderHeroDots();
     }
 
+    function stopHeroAutoRotate() {
+      if (heroTimer) { clearTimeout(heroTimer); heroTimer = null; }
+      if (heroRaf) { cancelAnimationFrame(heroRaf); heroRaf = null; }
+    }
+
+    function tickHeroProgress() {
+      if (!heroMuted || slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
+      const elapsed = performance.now() - heroCycleStart;
+      const pct = (elapsed / HERO_AUTO_MS) * 100;
+      setActiveDotProgress(pct);
+      if (elapsed < HERO_AUTO_MS) {
+        heroRaf = requestAnimationFrame(tickHeroProgress);
+      }
+    }
+
+    function syncHeroAutoRotate(resetProgress = false) {
+      stopHeroAutoRotate();
+      if (resetProgress) {
+        heroPausedElapsed = 0;
+        setActiveDotProgress(0);
+      }
+      if (!heroMuted) {
+        setActiveDotProgress(100);
+        return; // Hang bekapcsolásakor csak a videó vége után vált
+      }
+      if (slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
+
+      const remaining = Math.max(250, HERO_AUTO_MS - heroPausedElapsed);
+      heroCycleStart = performance.now() - heroPausedElapsed;
+      heroRaf = requestAnimationFrame(tickHeroProgress);
+      heroTimer = setTimeout(() => {
+        heroPausedElapsed = 0;
+        goToHeroSlide((heroIndex + 1) % slides.length, "next");
+      }, remaining);
+    }
+
     function goToHeroSlide(targetIndex, direction = "next") {
       if (heroTransitioning) return;
       heroTransitioning = true;
+      stopHeroAutoRotate();
+      heroPausedElapsed = 0;
 
       const content = document.getElementById("heroContent");
       const videoWrap = document.getElementById("heroVideoWrap");
@@ -639,26 +690,9 @@
 
         setTimeout(() => {
           heroTransitioning = false;
-          syncHeroAutoRotate();
+          syncHeroAutoRotate(true);
         }, 440);
       }, 260);
-    }
-
-    function stopHeroAutoRotate() {
-      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-    }
-
-    function syncHeroAutoRotate() {
-      stopHeroAutoRotate();
-      if (!heroMuted) return; // Hang bekapcsolásakor csak a videó vége után vált
-      if (slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
-      heroTimer = setInterval(() => {
-        goToHeroSlide((heroIndex + 1) % slides.length, "next");
-      }, HERO_AUTO_MS);
-    }
-
-    function resetHeroAutoRotate() {
-      syncHeroAutoRotate();
     }
 
     function renderHero() {
@@ -669,13 +703,16 @@
       heroMuted = !heroMuted;
       if (heroMuted) {
         postYtCommand("mute");
+        heroPausedElapsed = 0;
+        syncHeroAutoRotate(true);
       } else {
+        stopHeroAutoRotate();
         postYtCommand("unMute");
         postYtCommand("setVolume", [100]);
         postYtCommand("playVideo");
+        setActiveDotProgress(100);
       }
       syncMuteUi();
-      syncHeroAutoRotate();
     }
 
     // YouTube IFrame API események (videó vége = state 0)
@@ -844,7 +881,6 @@
           const dir = dx < 0 ? "next" : "prev";
           const nextIdx = dx < 0 ? (heroIndex + 1) % slides.length : (heroIndex - 1 + slides.length) % slides.length;
           goToHeroSlide(nextIdx, dir);
-          resetHeroAutoRotate();
         }
       };
       hero.addEventListener("pointerup", finishSwipe);
@@ -852,8 +888,12 @@
     })();
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopHeroAutoRotate();
-      else syncHeroAutoRotate();
+      if (document.hidden) {
+        if (heroMuted && heroCycleStart) heroPausedElapsed = Math.min(HERO_AUTO_MS, performance.now() - heroCycleStart);
+        stopHeroAutoRotate();
+      } else {
+        syncHeroAutoRotate();
+      }
     });
 
     document.getElementById("heroMuteBtn").addEventListener("click", toggleHeroMute);
@@ -865,7 +905,7 @@
     document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
       currentLang = b.dataset.lang; document.documentElement.lang = currentLang;
       document.querySelectorAll(".lang-btn").forEach((x) => x.classList.toggle("active", x.dataset.lang === currentLang));
-      renderHero(); setView(currentView);
+      renderHero(); setView(currentView); syncHeroAutoRotate(true);
       if (detailMovie && document.getElementById("detailPage").classList.contains("open")) openDetail(detailMovie.id);
     }));
     document.getElementById("heroPlayBtn").addEventListener("click", () => { openDetail(activeHero().id); document.getElementById("detailPlayBtn").click(); });
@@ -888,7 +928,7 @@
       document.getElementById("detailPlayerBox").classList.add("open");
     });
     document.getElementById("detailStopPlayerBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPlayerBox").classList.remove("open"); });
-    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); syncHeroAutoRotate(); });
+    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); syncHeroAutoRotate(true); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
@@ -922,7 +962,7 @@
 
     renderHero();
     renderHome();
-    syncHeroAutoRotate();
+    syncHeroAutoRotate(true);
   </script>
 </body>
 </html>
