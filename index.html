@@ -194,7 +194,7 @@
     }
     .hero-plus-cta.saved { background: #fff; color: #000; }
 
-    /* ==================== TÖLTŐDŐ CSÍK A PONTokban ==================== */
+    /* ==================== TÖLTŐDŐ CSÍK A PONTOKBAN ==================== */
     .hero-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
     .hero-dot {
       position: relative;
@@ -607,7 +607,7 @@
     }
 
     function applyHeroDom(m) {
-      heroMuted = true; // Minden új tartalom alapértelmezetten hang nélkül indul
+      heroMuted = true;
       const t = LABELS[currentLang];
       const yt = getTrailer(m);
       const frame = document.getElementById("heroVideoFrame");
@@ -652,7 +652,7 @@
       }
       if (!heroMuted) {
         setActiveDotProgress(100);
-        return; // Hang bekapcsolásakor csak a videó vége után vált
+        return;
       }
       if (slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
 
@@ -715,7 +715,6 @@
       syncMuteUi();
     }
 
-    // YouTube IFrame API események (videó vége = state 0)
     window.addEventListener("message", (event) => {
       if (!event.data) return;
       let data = event.data;
@@ -941,13 +940,26 @@
         const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
         const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime, master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, now); master.gain.exponentialRampToValueAtTime(0.32, now + 0.35);
-        master.gain.setValueAtTime(0.32, now + 2.7); master.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(0.88, now + 0.25);
+        master.gain.setValueAtTime(0.88, now + 2.7);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
         master.connect(ctx.destination);
-        [{ freq: 110, type: "sine", start: 0, peak: 0.24, end: 3.65 }, { freq: 220, type: "triangle", start: 0.15, peak: 0.12, end: 3.55 }, { freq: 329.63, type: "sine", start: 0.45, peak: 0.14, end: 3.5 }, { freq: 440, type: "sine", start: 0.85, peak: 0.15, end: 3.45 }, { freq: 659.25, type: "sine", start: 1.25, peak: 0.11, end: 3.4 }].forEach((l) => {
-          const osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = l.type; osc.frequency.setValueAtTime(l.freq, now + l.start);
-          g.gain.setValueAtTime(0.0001, now + l.start); g.gain.exponentialRampToValueAtTime(l.peak, now + l.start + 0.4); g.gain.exponentialRampToValueAtTime(0.0001, now + l.end);
-          osc.connect(g); g.connect(master); osc.start(now + l.start); osc.stop(now + l.end + 0.05);
+        [
+          { freq: 110, type: "sine", start: 0, peak: 0.65, end: 3.65 },
+          { freq: 220, type: "triangle", start: 0.12, peak: 0.42, end: 3.55 },
+          { freq: 329.63, type: "sine", start: 0.4, peak: 0.45, end: 3.5 },
+          { freq: 440, type: "triangle", start: 0.8, peak: 0.36, end: 3.45 },
+          { freq: 659.25, type: "sine", start: 1.2, peak: 0.3, end: 3.4 }
+        ].forEach((l) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = l.type;
+          osc.frequency.setValueAtTime(l.freq, now + l.start);
+          g.gain.setValueAtTime(0.0001, now + l.start);
+          g.gain.exponentialRampToValueAtTime(l.peak, now + l.start + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + l.end);
+          osc.connect(g); g.connect(master);
+          osc.start(now + l.start); osc.stop(now + l.end + 0.05);
         });
         setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, DURATION_MS + 100);
       }
