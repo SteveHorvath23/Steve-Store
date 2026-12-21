@@ -554,12 +554,13 @@
     };
 
     const HERO_AUTO_MS = 12000;
+    const HERO_MAX_SLIDES = 6;
     let currentLang = "hu", currentView = "home", myList = [], detailMovie = null, savedScrollY = 0, synopsisExpanded = false, subsExpanded = false;
     let heroMuted = true, heroIndex = 0, heroTimer = null, heroTransitioning = false;
 
-    const SOON_SLIDES = MOVIES.filter((m) => m.tagType === "soon");
+    const SOON_SLIDES = MOVIES.filter((m) => m.tagType === "soon").slice(0, HERO_MAX_SLIDES);
     const fallbackSlide = { id: "fallback", category: "action", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", year: 2022, platform: "Paramount+", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", img_mobile: FALLBACK_IMG, img_desktop: FALLBACK_IMG, desc_hu: "", desc_en: "" };
-    const slides = SOON_SLIDES.length ? SOON_SLIDES : (MOVIES.length ? MOVIES : [fallbackSlide]);
+    const slides = SOON_SLIDES.length ? SOON_SLIDES : (MOVIES.length ? MOVIES.slice(0, HERO_MAX_SLIDES) : [fallbackSlide]);
     const activeHero = () => slides[heroIndex % slides.length];
 
     const isMobile = () => window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
@@ -597,7 +598,7 @@
       const t = LABELS[currentLang];
       const yt = getTrailer(m);
       const frame = document.getElementById("heroVideoFrame");
-      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=${heroMuted ? 1 : 0}&controls=0&loop=1&playlist=${yt}&disablekb=1&playsinline=1&rel=0`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=${heroMuted ? 1 : 0}&controls=0&loop=0&disablekb=1&playsinline=1&rel=0`;
 
       document.getElementById("heroPillTag").textContent = t.pill;
       document.getElementById("heroKicker").textContent = `${m.platform.toUpperCase()} ORIGINAL`;
@@ -636,7 +637,10 @@
         content.classList.remove("slide-prep-left", "slide-prep-right");
         videoWrap.classList.remove("is-transitioning");
 
-        setTimeout(() => { heroTransitioning = false; }, 440);
+        setTimeout(() => {
+          heroTransitioning = false;
+          syncHeroAutoRotate();
+        }, 440);
       }, 260);
     }
 
@@ -644,8 +648,9 @@
       if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     }
 
-    function startHeroAutoRotate() {
+    function syncHeroAutoRotate() {
       stopHeroAutoRotate();
+      if (!heroMuted) return; // Hang bekapcsolásakor csak a videó vége után vált
       if (slides.length <= 1 || currentView !== "home" || document.body.classList.contains("in-detail") || document.hidden) return;
       heroTimer = setInterval(() => {
         goToHeroSlide((heroIndex + 1) % slides.length, "next");
@@ -653,7 +658,7 @@
     }
 
     function resetHeroAutoRotate() {
-      startHeroAutoRotate();
+      syncHeroAutoRotate();
     }
 
     function renderHero() {
@@ -670,7 +675,30 @@
         postYtCommand("playVideo");
       }
       syncMuteUi();
+      syncHeroAutoRotate();
     }
+
+    // YouTube IFrame API események (videó vége = state 0)
+    window.addEventListener("message", (event) => {
+      if (!event.data) return;
+      let data = event.data;
+      if (typeof data === "string") {
+        try { data = JSON.parse(data); } catch (_) { return; }
+      }
+      if (data && data.event === "onStateChange" && data.info === 0) {
+        if (!heroMuted && currentView === "home" && !document.body.classList.contains("in-detail")) {
+          goToHeroSlide((heroIndex + 1) % slides.length, "next");
+        }
+      }
+    });
+
+    const heroFrameEl = document.getElementById("heroVideoFrame");
+    heroFrameEl.addEventListener("load", () => {
+      const cw = heroFrameEl.contentWindow;
+      if (!cw) return;
+      cw.postMessage(JSON.stringify({ event: "listening" }), "*");
+      cw.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"] }), "*");
+    });
 
     function cardHTML(m) {
       const title = currentLang === "hu" ? m.title_hu : m.title_en;
@@ -766,7 +794,7 @@
       currentView = view; const t = LABELS[currentLang];
       document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
       document.getElementById("mobileMenuWrap").classList.remove("open");
-      if (view === "home") { document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderHome(); startHeroAutoRotate(); }
+      if (view === "home") { document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderHome(); syncHeroAutoRotate(); }
       else {
         stopHeroAutoRotate();
         document.getElementById("homeView").style.display = "none"; document.getElementById("categoryView").style.display = "block";
@@ -825,7 +853,7 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopHeroAutoRotate();
-      else startHeroAutoRotate();
+      else syncHeroAutoRotate();
     });
 
     document.getElementById("heroMuteBtn").addEventListener("click", toggleHeroMute);
@@ -860,7 +888,7 @@
       document.getElementById("detailPlayerBox").classList.add("open");
     });
     document.getElementById("detailStopPlayerBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPlayerBox").classList.remove("open"); });
-    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); startHeroAutoRotate(); });
+    document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); syncHeroAutoRotate(); });
     document.getElementById("searchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("mobileSearchInput").addEventListener("input", (e) => runSearch(e.target.value));
     document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
@@ -894,7 +922,7 @@
 
     renderHero();
     renderHome();
-    startHeroAutoRotate();
+    syncHeroAutoRotate();
   </script>
 </body>
 </html>
