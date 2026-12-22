@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Steve Studio — Weboldal Tervezés & Fejlesztés</title>
+    <title>Steve Store — Weboldal Tervezés & Fejlesztés</title>
+    <link rel="icon" type="image/svg+xml" href="steve.svg">
     <style>
         :root {
             --bg-color: #f5f5f7;
@@ -59,11 +60,15 @@
         }
 
         .logo {
-            font-size: 16px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
+            display: flex;
+            align-items: center;
             text-decoration: none;
+        }
+
+        .logo img {
+            height: 30px;
+            width: auto;
+            display: block;
         }
 
         nav a {
@@ -130,7 +135,7 @@
             transform: scale(1.02);
         }
 
-        /* Szolgáltatások / Bemutatkozás */
+        /* Látványtervek / Portfólió */
         .section {
             max-width: 1024px;
             margin: 0 auto;
@@ -145,7 +150,6 @@
             text-align: center;
         }
 
-        /* Látványtervek (Portfólió) Rács */
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -229,6 +233,7 @@
         footer {
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid rgba(0, 0, 0, 0.08);
             padding: 32px 24px;
             text-align: center;
@@ -246,7 +251,9 @@
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">stevestore.hu</a>
+            <a href="index.html" class="logo">
+                <img src="steve.svg" alt="Steve">
+            </a>
             <nav>
                 <a href="#munkaim">Látványtervek</a>
                 <a href="#kapcsolat">Kapcsolat</a>
@@ -263,16 +270,16 @@
 
     <section id="munkaim" class="section">
         <h2 class="section-title">Elkészített látványterveim</h2>
-        
+
         <div class="portfolio-grid">
 
-            <!-- 1. PROJEKT: A jelenlegi filmes oldalad (index1.html) -->
+            <!-- 1. PROJEKT: A jelenlegi filmes oldalad (index1.html + movies.js) -->
             <div class="project-card">
                 <div class="project-preview bg-movie">Filmes Portál</div>
                 <div class="project-content">
                     <span class="project-tag">Webalkalmazás • JS</span>
                     <h3 class="project-title">Filmes Látványterv</h3>
-                    <p class="project-desc">Interaktív filmes adatbázis és böngésző felület saját JavaScript (`movies.js`) adatkezeléssel.</p>
+                    <p class="project-desc">Interaktív filmes adatbázis és böngésző felület saját JavaScript (movies.js) adatkezeléssel.</p>
                     <a href="index1.html" class="project-link">Megnyitás →</a>
                 </div>
             </div>
@@ -284,8 +291,7 @@
                     <span class="project-tag">Webáruház látványterv</span>
                     <h3 class="project-title">Steve Store Ruházat</h3>
                     <p class="project-desc">Modern, divat-orientált webshop látványterv férfi, női és gyerek kategóriákkal és szimulált pénztárral.</p>
-                    <!-- Ha külön fájlba teszed, írd át a linket pl. store.html-re -->
-                    <a href="store.html" class="project-link">Hamarosan / Megnyitás →</a>
+                    <a href="store.html" class="project-link">Megnyitás →</a>
                 </div>
             </div>
 
@@ -296,8 +302,7 @@
                     <span class="project-tag">Esemény • Látványterv</span>
                     <h3 class="project-title">Modern Esküvői Oldal</h3>
                     <p class="project-desc">Elegáns, letisztult meghívó és eseményoldal látványterv visszaszámlálóval és programmal.</p>
-                    <!-- Ha külön fájlba teszed, írd át a linket pl. eskuvo.html-re -->
-                    <a href="eskuvo.html" class="project-link">Hamarosan / Megnyitás →</a>
+                    <a href="eskuvo.html" class="project-link">Megnyitás →</a>
                 </div>
             </div>
 
