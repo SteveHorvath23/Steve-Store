@@ -1,16 +1,9 @@
-// Időzített zárolási szabályok (ÉÉÉÉ-HH-NNTÓÓ:PP)
-// end: null esetén határozatlanul zárva marad a start után.
-window.STEVE_LOCK_SCHEDULE = [
-    {
-        enabled: false,
-        start: '2026-12-25T00:00',
-        end: '2026-12-25T23:59',
-        badge: 'Időzített zárolás',
-        message: 'Az Apple újdonságok szekció a megadott időpontban zárolva van.'
-    }
-];
-
+// Külső JSON alapú időzített zárolásfigyelő
+// A lock-schedule.json fájlt percenként frissíti gyorsítótár nélkül.
 (function () {
+    const JSON_URL = 'lock-schedule.json';
+    let cachedRules = [];
+
     function parseScheduleDate(value) {
         if (!value) return null;
         const d = new Date(value);
@@ -28,10 +21,8 @@ window.STEVE_LOCK_SCHEDULE = [
     }
 
     function getActiveLockRule(now) {
-        const list = Array.isArray(window.STEVE_LOCK_SCHEDULE) ? window.STEVE_LOCK_SCHEDULE : [];
         const nowMs = now.getTime();
-
-        for (const rule of list) {
+        for (const rule of cachedRules) {
             if (!rule || rule.enabled === false) continue;
             const startDate = parseScheduleDate(rule.start);
             if (!startDate) continue;
@@ -47,7 +38,27 @@ window.STEVE_LOCK_SCHEDULE = [
         return null;
     }
 
+    async function refreshRules() {
+        try {
+            const response = await fetch(`${JSON_URL}?t=${Date.now()}`, {
+                cache: 'no-store'
+            });
+            if (!response.ok) return cachedRules;
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                cachedRules = data;
+            }
+        } catch (_) {
+            // Hálózati hiba esetén a legutóbbi betöltött szabály marad érvényben
+        }
+        return cachedRules;
+    }
+
     window.SteveLockEngine = {
+        async sync() {
+            await refreshRules();
+            return this.check(new Date());
+        },
         check(now = new Date()) {
             const activeRule = getActiveLockRule(now);
             return {
