@@ -54,7 +54,7 @@
     }
     button, input { font-family: inherit; }
 
-    /* ==================== BETÖLTŐ + SZÍNJÁTÉK (TELJES KIJELZŐ) ==================== */
+    /* ==================== BETÖLTŐ + SZEZONÁLIS SZÍNJÁTÉK ==================== */
     .preloader {
       position: fixed;
       top: 0; right: 0; bottom: 0; left: 0;
@@ -68,7 +68,7 @@
         calc(env(safe-area-inset-bottom, 0px) + 24px)
         calc(env(safe-area-inset-left, 0px) + 24px);
       overflow: hidden; touch-action: none;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease, background 0.5s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-colors {
@@ -77,7 +77,7 @@
       transition: opacity 0.5s ease, filter 0.5s ease;
     }
     .preloader.playing .splash-colors { opacity: 1; filter: blur(52px) saturate(165%); }
-    .color-orb { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform, opacity; }
+    .color-orb { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform, opacity; transition: background 0.6s ease; }
     .orb-1 {
       width: min(620px, 110vw); height: min(620px, 110vw); top: 4%; left: 4%;
       background: radial-gradient(circle, rgba(37, 99, 235, 0.88) 0%, rgba(56, 189, 248, 0.35) 45%, transparent 70%);
@@ -98,6 +98,27 @@
       background: radial-gradient(circle, rgba(244, 63, 94, 0.72) 0%, rgba(251, 146, 60, 0.25) 48%, transparent 72%);
       animation: orbDrift4 6.4s ease-in-out infinite alternate;
     }
+
+    /* Karácsony: dec. 1. - dec. 26. */
+    .preloader.theme-christmas { background: #04100a; }
+    .preloader.theme-christmas .orb-1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.92) 0%, rgba(5, 150, 105, 0.38) 46%, transparent 72%); }
+    .preloader.theme-christmas .orb-2 { background: radial-gradient(circle, rgba(225, 29, 72, 0.9) 0%, rgba(190, 18, 60, 0.35) 48%, transparent 72%); }
+    .preloader.theme-christmas .orb-3 { background: radial-gradient(circle, rgba(250, 204, 21, 0.85) 0%, rgba(234, 179, 8, 0.28) 50%, transparent 72%); }
+    .preloader.theme-christmas .orb-4 { background: radial-gradient(circle, rgba(52, 211, 153, 0.78) 0%, rgba(251, 113, 133, 0.28) 48%, transparent 72%); }
+    .preloader.theme-christmas .splash-card { border-color: rgba(250, 204, 21, 0.28); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 40px rgba(16, 185, 129, 0.16); }
+    .preloader.theme-christmas .splash-badge { background: rgba(225, 29, 72, 0.28); border-color: rgba(250, 204, 21, 0.45); }
+    .preloader.theme-christmas .splash-line-fill { background: linear-gradient(90deg, #10b981, #facc15, #f43f5e); }
+
+    /* Újév: dec. 27. - jan. 1. */
+    .preloader.theme-newyear { background: #070610; }
+    .preloader.theme-newyear .orb-1 { background: radial-gradient(circle, rgba(250, 204, 21, 0.92) 0%, rgba(245, 158, 11, 0.38) 46%, transparent 72%); }
+    .preloader.theme-newyear .orb-2 { background: radial-gradient(circle, rgba(168, 85, 247, 0.9) 0%, rgba(99, 102, 241, 0.35) 48%, transparent 72%); }
+    .preloader.theme-newyear .orb-3 { background: radial-gradient(circle, rgba(34, 211, 238, 0.85) 0%, rgba(56, 189, 248, 0.28) 50%, transparent 72%); }
+    .preloader.theme-newyear .orb-4 { background: radial-gradient(circle, rgba(253, 224, 71, 0.78) 0%, rgba(244, 114, 182, 0.28) 48%, transparent 72%); }
+    .preloader.theme-newyear .splash-card { border-color: rgba(253, 224, 71, 0.32); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 44px rgba(250, 204, 21, 0.16); }
+    .preloader.theme-newyear .splash-badge { background: rgba(250, 204, 21, 0.22); border-color: rgba(253, 224, 71, 0.48); color: #fef08a; }
+    .preloader.theme-newyear .splash-line-fill { background: linear-gradient(90deg, #fde047, #ffffff, #22d3ee); }
+
     @keyframes orbDrift1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(22vw, 12vh) scale(1.22); } 100% { transform: translate(10vw, 24vh) scale(0.94); } }
     @keyframes orbDrift2 { 0% { transform: translate(0, 0) scale(1.06); } 50% { transform: translate(-20vw, -14vh) scale(1.25); } 100% { transform: translate(-8vw, -24vh) scale(0.92); } }
     @keyframes orbDrift3 { 0% { transform: translate(-16vw, 10vh) scale(0.9); opacity: 0.75; } 50% { transform: translate(18vw, -16vh) scale(1.28); opacity: 1; } 100% { transform: translate(-6vw, -20vh) scale(1.02); opacity: 0.85; } }
@@ -393,14 +414,14 @@
   </style>
 </head>
 <body class="loading">
-  <div class="preloader" id="preloader">
+  <div class="preloader" id="preloader" data-season="default">
     <div class="splash-colors" aria-hidden="true">
       <div class="color-orb orb-1"></div><div class="color-orb orb-2"></div><div class="color-orb orb-3"></div><div class="color-orb orb-4"></div>
     </div>
     <div class="splash-vignette" aria-hidden="true"></div>
     <div class="splash-card">
-      <div class="splash-logo-wrap"><span class="splash-wordmark">STEVE</span><span class="splash-badge">tv+</span></div>
-      <p class="splash-desc">Filmek, előzetesek és válogatott műfajok egy helyen — HU és EN nyelven, saját listával.</p>
+      <div class="splash-logo-wrap"><span class="splash-wordmark">STEVE</span><span class="splash-badge" id="splashBadge">tv+</span></div>
+      <p class="splash-desc" id="splashDesc">Filmek, előzetesek és válogatott műfajok egy helyen — HU és EN nyelven, saját listával.</p>
       <div class="splash-line"><div class="splash-line-fill"></div></div>
       <button type="button" class="splash-enter-btn" id="splashEnterBtn">Belépés</button>
     </div>
@@ -676,6 +697,42 @@
     const HERO_MAX_SLIDES = 6;
     let currentLang = "hu", currentView = "home", myList = [], detailMovie = null, savedScrollY = 0, synopsisExpanded = false, subsExpanded = false;
     let heroMuted = true, heroIndex = 0, heroTimer = null, heroRaf = null, heroCycleStart = 0, heroPausedElapsed = 0, heroTransitioning = false;
+    let activeSplashSeason = "default";
+
+    function getSeasonalSplashMode(now = new Date()) {
+      const month = now.getMonth() + 1; // 1..12
+      const day = now.getDate();       // 1..31
+      if (month === 12 && day >= 1 && day <= 26) return "christmas";
+      if ((month === 12 && day >= 27) || (month === 1 && day === 1)) return "newyear";
+      return "default";
+    }
+
+    function applySeasonalPreloader(force = false) {
+      const pre = document.getElementById("preloader");
+      const badge = document.getElementById("splashBadge");
+      const desc = document.getElementById("splashDesc");
+      if (!pre || !badge || !desc) return;
+
+      const mode = getSeasonalSplashMode(new Date());
+      if (!force && mode === activeSplashSeason) return;
+      activeSplashSeason = mode;
+
+      pre.classList.remove("theme-christmas", "theme-newyear");
+      pre.dataset.season = mode;
+
+      if (mode === "christmas") {
+        pre.classList.add("theme-christmas");
+        badge.textContent = "tv+ 🎄";
+        desc.textContent = "Karácsonyi kiadás (dec. 1–26.) — Filmek, előzetesek és válogatott műfajok HU és EN nyelven.";
+      } else if (mode === "newyear") {
+        pre.classList.add("theme-newyear");
+        badge.textContent = "tv+ ✨";
+        desc.textContent = "Újévi kiadás (dec. 27–jan. 1.) — Filmek, előzetesek és válogatott műfajok HU és EN nyelven.";
+      } else {
+        badge.textContent = "tv+";
+        desc.textContent = "Filmek, előzetesek és válogatott műfajok egy helyen — HU és EN nyelven, saját listával.";
+      }
+    }
 
     const SOON_SLIDES = MOVIES.filter((m) => m.tagType === "soon").slice(0, HERO_MAX_SLIDES);
     const fallbackSlide = { id: "fallback", category: "action", title_hu: "Top Gun: Maverick", title_en: "Top Gun: Maverick", year: 2022, platform: "Paramount+", yt_hu: "giXco2jaZ_4", yt_en: "giXco2jaZ_4", img_mobile: FALLBACK_IMG, img_desktop: FALLBACK_IMG, desc_hu: "", desc_en: "" };
@@ -1040,6 +1097,7 @@
         if (heroMuted && heroCycleStart) heroPausedElapsed = Math.min(HERO_AUTO_MS, performance.now() - heroCycleStart);
         stopHeroAutoRotate();
       } else {
+        applySeasonalPreloader();
         syncHeroAutoRotate();
       }
     });
@@ -1087,6 +1145,10 @@
       const pre = document.getElementById("preloader");
       const enterBtn = document.getElementById("splashEnterBtn");
       if (!pre || !enterBtn) return;
+
+      applySeasonalPreloader(true);
+      const seasonTimer = setInterval(() => applySeasonalPreloader(false), 60000);
+      window.addEventListener("focus", () => applySeasonalPreloader(false));
 
       let played = false;
       let ctx = null;
@@ -1166,23 +1228,34 @@
           osc1.stop(now + start + dur + 0.04); osc2.stop(now + start + dur + 0.04);
         }
 
-        const notes = [
-          { f: 261.63, t: 0.00, d: 1.00, v: 0.65 },
-          { f: 329.63, t: 0.16, d: 1.00, v: 0.62 },
-          { f: 392.00, t: 0.32, d: 1.10, v: 0.62 },
-          { f: 493.88, t: 0.50, d: 1.20, v: 0.58 },
-          { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
-          { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
-        ];
+        const isHoliday = activeSplashSeason === "christmas" || activeSplashSeason === "newyear";
+        const notes = isHoliday
+          ? [
+              { f: 329.63, t: 0.00, d: 1.05, v: 0.62 },
+              { f: 329.63, t: 0.22, d: 1.05, v: 0.58 },
+              { f: 329.63, t: 0.44, d: 1.25, v: 0.66 },
+              { f: 392.00, t: 0.72, d: 1.20, v: 0.60 },
+              { f: 523.25, t: 0.98, d: 1.45, v: 0.65 }
+            ]
+          : [
+              { f: 261.63, t: 0.00, d: 1.00, v: 0.65 },
+              { f: 329.63, t: 0.16, d: 1.00, v: 0.62 },
+              { f: 392.00, t: 0.32, d: 1.10, v: 0.62 },
+              { f: 493.88, t: 0.50, d: 1.20, v: 0.58 },
+              { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
+              { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
+            ];
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
       }
 
       function startSplash() {
         if (played) return;
         played = true;
+        applySeasonalPreloader(true);
         pre.classList.add("playing");
         try { playMelodyIntro(); } catch (_) {}
         stopTimer = setTimeout(() => {
+          clearInterval(seasonTimer);
           pre.classList.add("hidden");
           document.body.classList.remove("loading");
           document.documentElement.classList.remove("is-loading");
