@@ -13,6 +13,19 @@
             .replace(/'/g, '&#39;');
     }
 
+    function getTargetContainer() {
+        return document.getElementById('hirek-tartalom') || document.getElementById('tartalom');
+    }
+
+    function renderError(message, container) {
+        container.innerHTML = `
+            <section class="news-empty" aria-live="polite">
+                <p class="news-empty-title">Nem sikerült betölteni a tartalmat</p>
+                <p class="news-empty-sub">${escapeHtml(message)}</p>
+            </section>
+        `;
+    }
+
     function renderNews(items, container) {
         if (!container) return;
 
@@ -64,7 +77,7 @@
 
     async function syncNews(force = false) {
         if (isFetching) return;
-        const container = document.getElementById('tartalom');
+        const container = getTargetContainer();
         if (!container) return;
 
         isFetching = true;
@@ -73,7 +86,10 @@
                 cache: 'no-store',
                 headers: { 'Cache-Control': 'no-cache' }
             });
-            if (!res.ok) return;
+            if (!res.ok) {
+                renderError(`HTTP ${res.status} — ellenőrizd a news.json fájlt.`, container);
+                return;
+            }
 
             const rawText = await res.text();
             if (!force && rawText === lastSignature) return;
@@ -81,8 +97,8 @@
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
             renderNews(parsed, container);
-        } catch (_) {
-            // Hálózati vagy JSON-hiba esetén a jelenlegi tartalom megmarad
+        } catch (err) {
+            renderError('Hibás JSON formátum a tartalomfájlban.', container);
         } finally {
             isFetching = false;
         }
