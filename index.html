@@ -71,9 +71,10 @@
 
         html { scroll-behavior: smooth; }
 
-        /* Görgetés tiltása amíg a betöltőoldal látszik */
         html.is-loading,
-        body.is-loading {
+        body.is-loading,
+        html.is-locked,
+        body.is-locked {
             overflow: hidden !important;
             height: 100vh !important;
             height: 100dvh !important;
@@ -91,9 +92,6 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* =====================================
-           TELJES KIJELZŐS BETÖLTŐOLDAL (3 mp)
-           ===================================== */
         .splash-screen {
             position: fixed;
             inset: 0;
@@ -182,9 +180,102 @@
             padding: 0 16px;
         }
 
-        /* =====================================
-           APPLE LIQUID GLASS FEJLÉC
-           ===================================== */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 10000;
+            background: var(--bg);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .lock-screen.active { display: flex; }
+
+        .lock-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            max-width: 420px;
+        }
+
+        .lock-logo {
+            font-family: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: clamp(68px, 14vw, 108px);
+            font-weight: 600;
+            line-height: 1;
+            color: var(--text);
+            transform: rotate(-2.5deg);
+            position: relative;
+            padding-right: 6px;
+            animation: writeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .lock-logo::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            height: 3px;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.5;
+            transform: scaleX(0) rotate(-1.5deg);
+            transform-origin: left center;
+            animation: underlineDraw 0.7s ease-out 0.55s forwards;
+        }
+
+        .lock-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--liquid-bg-strong);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .lock-message {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .lock-clock {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            border: 1px solid var(--liquid-border);
+        }
+
+        .lock-copyright {
+            position: fixed;
+            bottom: calc(20px + env(safe-area-inset-bottom));
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 0 16px;
+        }
+
         header {
             position: fixed;
             top: calc(12px + env(safe-area-inset-top));
@@ -255,9 +346,6 @@
             gap: 10px;
         }
 
-        /* =====================================
-           APPLE STÍLUSÚ VILÁGOS / SÖTÉT / AUTO KAPCSOLÓ
-           ===================================== */
         .theme-segmented {
             display: inline-flex;
             align-items: center;
@@ -268,9 +356,7 @@
             flex-shrink: 0;
         }
 
-        body.theme-dark .theme-segmented {
-            border-color: #0a84ff;
-        }
+        body.theme-dark .theme-segmented { border-color: #0a84ff; }
 
         .theme-seg-btn {
             border: none;
@@ -286,36 +372,16 @@
             line-height: 1.2;
         }
 
-        body.theme-dark .theme-seg-btn {
-            color: #0a84ff;
-        }
-
-        .theme-seg-btn.active {
-            background: #0071e3;
-            color: #ffffff;
-        }
-
-        body.theme-dark .theme-seg-btn.active {
-            background: #0a84ff;
-            color: #ffffff;
-        }
+        body.theme-dark .theme-seg-btn { color: #0a84ff; }
+        .theme-seg-btn.active { background: #0071e3; color: #ffffff; }
+        body.theme-dark .theme-seg-btn.active { background: #0a84ff; color: #ffffff; }
 
         @media (max-width: 420px) {
-            header {
-                padding: 0 8px 0 16px;
-            }
-            .logo-handwriting {
-                font-size: 31px;
-            }
-            .theme-seg-btn {
-                font-size: 11px;
-                padding: 5px 8px;
-            }
+            header { padding: 0 8px 0 16px; }
+            .logo-handwriting { font-size: 31px; }
+            .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
         }
 
-        /* =====================================
-           ÜRES TARTALMI VÁZ (APPLE ÚJDONSÁGOK)
-           ===================================== */
         .viewport-shell {
             flex: 1;
             display: flex;
@@ -344,10 +410,6 @@
             padding-bottom: calc(96px + env(safe-area-inset-bottom));
         }
 
-        .webapp-dock {
-            display: none;
-        }
-
         footer {
             text-align: center;
             padding: 20px 16px 8px;
@@ -369,13 +431,23 @@
         <p class="splash-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
+    <!-- TELJES KIJELZŐS ZÁROLÁSI OLDAL -->
+    <div class="lock-screen" id="lockScreen" aria-label="Oldal zárolva" aria-hidden="true">
+        <div class="lock-center">
+            <span class="lock-logo">Steve</span>
+            <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
+            <p class="lock-message" id="lockMessage">Az oldal jelenleg zárolva van a megadott időpontban.</p>
+            <span class="lock-clock" id="lockClock"></span>
+        </div>
+        <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </div>
+
     <header>
         <a href="index.html" class="logo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
         </a>
 
         <div class="header-right">
-            <!-- Világos / Sötét / Auto kapszula kapcsoló -->
             <div class="theme-segmented" role="group" aria-label="Téma választása">
                 <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
                 <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
@@ -394,15 +466,24 @@
         </footer>
     </div>
 
+    <!-- Külön JSON-figyelő zárolási script -->
+    <script src="lock-schedule.js"></script>
+
     <script>
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
+        const lockScreen = document.getElementById('lockScreen');
+        const lockBadge = document.getElementById('lockBadge');
+        const lockMessage = document.getElementById('lockMessage');
+        const lockClock = document.getElementById('lockClock');
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-        // Világos / Sötét / Auto mód kezelése (alapértelmezett: auto)
+        let splashTimer = null;
+        let splashFinished = false;
+
         function applyThemeMode(mode) {
             const validMode = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
             const isDark = validMode === 'dark' || (validMode === 'auto' && systemDarkQuery.matches);
@@ -446,19 +527,79 @@
             }
         });
 
-        // 3 másodperces betöltőoldal kezelése és görgetés feloldása
-        htmlEl.classList.add('is-loading');
-        bodyEl.classList.add('is-loading');
+        async function checkLockAndSync(now = new Date()) {
+            const result = window.SteveLockEngine
+                ? await window.SteveLockEngine.sync()
+                : { locked: false, rule: null, clockText: '' };
 
-        window.scrollTo(0, 0);
+            if (result.locked) {
+                if (splashTimer) {
+                    clearTimeout(splashTimer);
+                    splashTimer = null;
+                }
+                splash.classList.add('hidden');
+                htmlEl.classList.remove('is-loading');
+                bodyEl.classList.remove('is-loading');
 
-        setTimeout(() => {
-            splash.classList.add('hidden');
-            htmlEl.classList.remove('is-loading');
-            bodyEl.classList.remove('is-loading');
-        }, 3000);
+                lockBadge.textContent = (result.rule && result.rule.badge) || 'Időzített zárolás';
+                lockMessage.textContent = (result.rule && result.rule.message) || 'Az oldal jelenleg zárolva van a megadott időpontban.';
+                lockClock.textContent = result.clockText;
 
-        // Automatikus eszköz / mód felismerés (PC / Telefon böngésző / WebApp)
+                lockScreen.classList.add('active');
+                lockScreen.setAttribute('aria-hidden', 'false');
+                htmlEl.classList.add('is-locked');
+                bodyEl.classList.add('is-locked');
+                window.scrollTo(0, 0);
+            } else {
+                lockScreen.classList.remove('active');
+                lockScreen.setAttribute('aria-hidden', 'true');
+                htmlEl.classList.remove('is-locked');
+                bodyEl.classList.remove('is-locked');
+
+                if (!splashFinished) {
+                    htmlEl.classList.add('is-loading');
+                    bodyEl.classList.add('is-loading');
+                }
+            }
+        }
+
+        async function initApp() {
+            window.scrollTo(0, 0);
+            await checkLockAndSync(new Date());
+
+            if (!lockScreen.classList.contains('active')) {
+                splashTimer = setTimeout(() => {
+                    splashFinished = true;
+                    splash.classList.add('hidden');
+                    htmlEl.classList.remove('is-loading');
+                    bodyEl.classList.remove('is-loading');
+                    checkLockAndSync(new Date());
+                }, 3000);
+            }
+        }
+
+        initApp();
+
+        function scheduleMinuteChecks() {
+            const now = new Date();
+            const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
+
+            setTimeout(() => {
+                checkLockAndSync(new Date());
+                setInterval(() => {
+                    checkLockAndSync(new Date());
+                }, 60000);
+            }, Math.max(0, msToNextMinute));
+        }
+
+        scheduleMinuteChecks();
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                checkLockAndSync(new Date());
+            }
+        });
+
         function detectDeviceMode() {
             const isStandalone =
                 window.matchMedia('(display-mode: standalone)').matches ||
