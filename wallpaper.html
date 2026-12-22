@@ -17,6 +17,7 @@
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --accent: #0071e3;
+            --track-bg: rgba(0, 0, 0, 0.08);
             --liquid-bg: rgba(255, 255, 255, 0.72);
             --liquid-border: rgba(255, 255, 255, 0.88);
             --liquid-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
@@ -27,6 +28,7 @@
             --text: #f5f5f7;
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
+            --track-bg: rgba(255, 255, 255, 0.14);
             --liquid-bg: rgba(28, 28, 32, 0.76);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
@@ -48,8 +50,30 @@
             color: var(--text);
             min-height: 100dvh;
             padding: calc(84px + env(safe-area-inset-top)) 16px calc(68px + env(safe-area-inset-bottom));
-            transition: background-color 0.3s ease, color 0.3s ease;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
+
+        .splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s linear;
+        }
+        .splash-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-logo { font-family: 'Caveat', cursive; font-size: clamp(64px, 14vw, 96px); font-weight: 600; transform: rotate(-2.5deg); }
+        .splash-track { width: min(200px, 56vw); height: 4px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
+        .splash-bar { width: 0%; height: 100%; background: var(--text); }
+        .splash-overlay.animate .splash-bar { animation: splash1s 1s linear forwards; }
+        @keyframes splash1s { from { width: 0%; } to { width: 100%; } }
+        .splash-copy { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
 
         .topbar {
             position: fixed;
@@ -62,7 +86,6 @@
             border-radius: 999px;
             background: var(--liquid-bg);
             backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow);
             display: flex;
@@ -81,43 +104,14 @@
             padding: 8px 16px;
             border-radius: 999px;
             cursor: pointer;
-            text-decoration: none;
+            flex-shrink: 0;
         }
 
-        .theme-segmented {
-            display: inline-flex;
-            padding: 2px;
-            border-radius: 999px;
-            border: 1.5px solid var(--accent);
-            background: var(--liquid-bg);
-        }
+        .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
+        .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+        .theme-seg-btn.active { background: var(--accent); color: #fff; }
 
-        .theme-seg-btn {
-            border: none;
-            background: transparent;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        .theme-seg-btn.active {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        .viewer {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            text-align: center;
-        }
-
+        .viewer { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
         .meta-pill {
             font-size: 12px;
             font-weight: 600;
@@ -136,22 +130,9 @@
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow);
         }
+        .preview-box img { width: 100%; max-height: 70vh; object-fit: contain; display: block; background: rgba(0, 0, 0, 0.04); }
 
-        .preview-box img {
-            width: 100%;
-            max-height: 70vh;
-            object-fit: contain;
-            display: block;
-            background: rgba(0, 0, 0, 0.04);
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-        }
-
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
         .download-btn {
             background: var(--accent);
             color: #fff;
@@ -173,12 +154,17 @@
             font-size: 12px;
             background: var(--liquid-bg);
             backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-top: 1px solid var(--liquid-border);
         }
     </style>
 </head>
 <body>
+    <div class="splash-overlay animate" id="splashOverlay" aria-label="Betöltés">
+        <span class="splash-logo">Steve</span>
+        <div class="splash-track"><div class="splash-bar"></div></div>
+        <p class="splash-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </div>
+
     <div class="topbar">
         <button type="button" class="back-btn" id="backBtn">← Vissza</button>
         <div class="theme-segmented" role="group" aria-label="Téma választása">
@@ -191,17 +177,11 @@
     <main class="viewer">
         <span class="meta-pill" id="wpCategory">Háttérkép</span>
         <h1 id="wpTitle">Betöltés...</h1>
-        <div class="preview-box">
-            <img id="wpImage" alt="Háttérkép előnézet">
-        </div>
-        <div class="actions">
-            <a class="download-btn" id="wpDownload" download>Letöltés</a>
-        </div>
+        <div class="preview-box"><img id="wpImage" alt="Háttérkép előnézet"></div>
+        <div class="actions"><a class="download-btn" id="wpDownload" download>Letöltés</a></div>
     </main>
 
-    <footer>
-        <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </footer>
+    <footer><p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p></footer>
 
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
@@ -210,17 +190,28 @@
         document.addEventListener('copy', e => e.preventDefault());
 
         const bodyEl = document.body;
+        const splash = document.getElementById('splashOverlay');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        let splashTimer = null;
+
+        function runSplash1s(onDone) {
+            clearTimeout(splashTimer);
+            splash.classList.remove('animate', 'hidden');
+            void splash.offsetWidth;
+            splash.classList.add('animate');
+            splashTimer = setTimeout(() => {
+                splash.classList.add('hidden');
+                if (typeof onDone === 'function') onDone();
+            }, 1000);
+        }
 
         function applyTheme(mode) {
             const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
             const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
             bodyEl.classList.toggle('theme-dark', isDark);
-            if (metaThemeColor) {
-                metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
-            }
+            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
             themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
             try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
         }
@@ -230,27 +221,16 @@
         applyTheme(savedTheme);
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
-        systemDarkQuery.addEventListener('change', () => {
-            let current = 'auto';
-            try { current = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-            if (current === 'auto') applyTheme('auto');
-        });
-
         document.getElementById('backBtn').addEventListener('click', () => {
-            if (window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = 'wallpapers.html';
-            }
+            runSplash1s(() => { window.location.href = 'index.html'; });
         });
 
         async function loadWallpaper() {
-            const params = new URLSearchParams(window.location.search);
-            const id = params.get('id');
+            const id = new URLSearchParams(window.location.search).get('id');
             try {
                 const res = await fetch(`wallpapers.json?t=${Date.now()}`, { cache: 'no-store' });
                 const list = await res.json();
-                const item = Array.isArray(list) ? list.find(x => x.id === id) || list[0] : null;
+                const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
                 if (!item) return;
 
                 document.title = `${item.title} — Steve`;
@@ -272,6 +252,7 @@
         }
 
         loadWallpaper();
+        runSplash1s();
     </script>
 </body>
 </html>
