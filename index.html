@@ -88,6 +88,131 @@
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
+    /* ==================== WEB APP (APPLE TV MOBIL APP) — CSAK STANDALONE MÓDBAN ==================== */
+    .webapp-tabbar { display: none; }
+    .webapp-top-chip { display: none; }
+
+    @media (max-width: 768px) and (display-mode: standalone),
+           body.is-webapp.mobile-device {
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      background:
+        radial-gradient(circle at 50% -8%, rgba(120, 140, 255, 0.26), transparent 46%),
+        linear-gradient(180deg, #07080d 0%, #000000 55%) !important;
+    }
+
+    body.is-webapp.mobile-device .navbar-wrap {
+      display: none;
+    }
+
+    body.is-webapp.mobile-device .hero {
+      min-height: 76svh;
+      padding: calc(16px + env(safe-area-inset-top)) 0 24px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    body.is-webapp.mobile-device .hero-top-row {
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.is-webapp.mobile-device .webapp-top-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(28, 28, 36, 0.72);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(20px);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    body.is-webapp.mobile-device .webapp-top-chip span {
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.18);
+      font-size: 0.68rem;
+    }
+
+    body.is-webapp.mobile-device .hero h1 {
+      font-size: clamp(1.85rem, 7.2vw, 2.75rem);
+      letter-spacing: -0.045em;
+    }
+
+    body.is-webapp.mobile-device .hero-play-cta {
+      height: 48px;
+      min-width: 156px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+    }
+
+    body.is-webapp.mobile-device .catalog {
+      padding: 20px 0 calc(108px + env(safe-area-inset-bottom));
+      gap: 26px;
+    }
+
+    body.is-webapp.mobile-device .row-header h2 {
+      font-size: 1.12rem;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    body.is-webapp.mobile-device .movie-card {
+      border-radius: 14px;
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(22,22,28,0.82);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.55);
+    }
+
+    body.is-webapp.mobile-device .footer {
+      margin-bottom: calc(96px + env(safe-area-inset-bottom));
+      border-radius: 20px;
+    }
+
+    body.is-webapp:not(.in-detail) .webapp-tabbar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 140;
+      width: min(440px, calc(100vw - 24px));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(20, 20, 28, 0.82);
+      backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.72);
+    }
+
+    .webapp-tab {
+      border: 0;
+      background: transparent;
+      color: rgba(245,245,247,0.65);
+      border-radius: 20px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .webapp-tab.active {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+
     /* ==================== KEZDŐLAP HERO ==================== */
     .hero {
       position: relative; min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between;
@@ -284,6 +409,7 @@
       <div class="hero-lock-shield" aria-hidden="true"></div>
 
       <div class="hero-top-row">
+        <div class="webapp-top-chip">STEVE <span>tv+</span></div>
         <button type="button" class="hero-mute-btn" id="heroMuteBtn" aria-label="Hang ki/be" aria-pressed="false">
           <svg id="muteIconOff" viewBox="0 0 24 24">
             <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
@@ -318,10 +444,17 @@
     <div class="catalog">
       <section id="searchSection" style="display:none;"><div class="row-header"><h2>Keresési találatok</h2><span class="row-count" id="searchCount">0</span></div><div class="row-track" id="searchRow"></div></section>
       <section id="mylistSection" style="display:none;"><div class="row-header"><h2>Saját listám</h2><span class="row-count" id="listCount">0</span></div><div class="row-track" id="mylistRow"></div></section>
-      <section><div class="row-header"><h2>Újdonságok</h2><span class="row-count" id="newCount">0</span></div><div class="row-track" id="newRow"></div></section>
+      <section id="newSection"><div class="row-header"><h2>Újdonságok</h2><span class="row-count" id="newCount">0</span></div><div class="row-track" id="newRow"></div></section>
       <section><div class="row-header"><h2>Hamarosan érkeznek</h2><span class="row-count" id="soonCount">0</span></div><div class="row-track" id="soonRow"></div></section>
     </div>
   </main>
+
+  <nav class="webapp-tabbar" id="webappTabbar" aria-label="Web app navigáció">
+    <button type="button" class="webapp-tab active" data-webapp-tab="home"><span>⌂</span><span>Kezdőlap</span></button>
+    <button type="button" class="webapp-tab" data-webapp-tab="new"><span>✦</span><span>Új</span></button>
+    <button type="button" class="webapp-tab" data-webapp-tab="list"><span>+</span><span>Listám</span></button>
+    <button type="button" class="webapp-tab" data-webapp-tab="search"><span>⌕</span><span>Keresés</span></button>
+  </nav>
 
   <section id="categoryView" class="category-fullscreen" style="display:none;">
     <div class="category-top-bar">
@@ -427,6 +560,23 @@
 
   <script src="./movies.js"></script>
   <script>
+    (function detectStandaloneWebApp() {
+      const syncWebAppMode = () => {
+        const isStandalone =
+          (window.matchMedia && (
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches
+          )) ||
+          window.navigator.standalone === true;
+        const mobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+        document.body.classList.toggle("is-webapp", Boolean(isStandalone));
+        document.body.classList.toggle("mobile-device", Boolean(mobile));
+      };
+      syncWebAppMode();
+      window.addEventListener("resize", syncWebAppMode);
+      window.addEventListener("pageshow", syncWebAppMode);
+    })();
+
     (function registerPwa() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="42" fill="#040508"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="-apple-system,sans-serif" font-weight="700" font-size="44">tv+</text></svg>`;
       const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
@@ -780,6 +930,29 @@
 
     function openLegal(key) { const doc = LEGAL_DOCS[key]; if (!doc) return; document.getElementById("legalTitle").textContent = doc.title; document.getElementById("legalBody").textContent = doc.body; document.getElementById("legalModal").classList.add("open"); }
 
+    document.querySelectorAll("[data-webapp-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.webappTab;
+        document.querySelectorAll("[data-webapp-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+        setView("home");
+        if (key === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (key === "new") {
+          document.getElementById("newSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "list") {
+          const sec = document.getElementById("mylistSection");
+          sec.style.display = "block";
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "search") {
+          const sec = document.getElementById("searchSection");
+          sec.style.display = "block";
+          const input = document.getElementById("mobileSearchInput") || document.getElementById("searchInput");
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => input?.focus(), 250);
+        }
+      });
+    });
+
     (function bindHeroSwipe() {
       const hero = document.getElementById("heroSection");
       const content = document.getElementById("heroContent");
@@ -889,7 +1062,6 @@
         }
       }
 
-      // Erősebb, telefonon is jól hallható közép-tartományú dallamív
       function playMelodyIntro() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -909,7 +1081,6 @@
         compressor.threshold.value = -18;
         compressor.knee.value = 12;
         compressor.ratio.value = 6;
-        compressor.makeupGain && (compressor.makeupGain.value = 1.5);
 
         masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
@@ -952,12 +1123,12 @@
         }
 
         const notes = [
-          { f: 261.63, t: 0.00, d: 1.00, v: 0.65 }, // C4
-          { f: 329.63, t: 0.16, d: 1.00, v: 0.62 }, // E4
-          { f: 392.00, t: 0.32, d: 1.10, v: 0.62 }, // G4
-          { f: 493.88, t: 0.50, d: 1.20, v: 0.58 }, // B4
-          { f: 587.33, t: 0.72, d: 1.35, v: 0.55 }, // D5
-          { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }  // C5 lezárás
+          { f: 261.63, t: 0.00, d: 1.00, v: 0.65 },
+          { f: 329.63, t: 0.16, d: 1.00, v: 0.62 },
+          { f: 392.00, t: 0.32, d: 1.10, v: 0.62 },
+          { f: 493.88, t: 0.50, d: 1.20, v: 0.58 },
+          { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
+          { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
         ];
 
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
