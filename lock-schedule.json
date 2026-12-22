@@ -1,9 +1,9 @@
 [
   {
-    "enabled": false,
-    "start": "2026-12-22T20:40",
-    "end": "2026-12-22T20:42",
+    "enabled": true,
+    "start": "2026-12-22T20:50",
+    "end": "2026-12-22T20:55",
     "badge": "Időzített zárolás",
-    "message": "Az Apple újdonságok szekció a megadott időpontban zárolva van."
+    "message": "Az oldal a megadott időpontban zárolva van."
   }
 ]
