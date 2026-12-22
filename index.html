@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve — Weboldal Tervezés & Fejlesztés</title>
+    <title>Steve — Apple Újdonságok</title>
 
     <!-- Kézírásos Google Font a Steve logóhoz -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,14 +30,8 @@
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --accent: #0071e3;
-            --btn-bg: #1d1d1f;
-            --btn-text: #ffffff;
             --pill-bg: rgba(255, 255, 255, 0.78);
-            --pill-hover-bg: #1d1d1f;
-            --pill-hover-text: #ffffff;
             --track-bg: rgba(0, 0, 0, 0.08);
-            --topbar-bg: rgba(255, 255, 255, 0.82);
-            --topbar-border: rgba(0, 0, 0, 0.1);
             --liquid-bg: rgba(255, 255, 255, 0.62);
             --liquid-bg-strong: rgba(255, 255, 255, 0.82);
             --liquid-border: rgba(255, 255, 255, 0.88);
@@ -47,8 +41,6 @@
                 0 2px 6px rgba(0, 0, 0, 0.04),
                 inset 0 1px 0 rgba(255, 255, 255, 0.96),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.03);
-            --radius-lg: 28px;
-            --radius-md: 20px;
         }
 
         body.theme-dark {
@@ -56,14 +48,8 @@
             --text: #f5f5f7;
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
-            --btn-bg: #f5f5f7;
-            --btn-text: #111113;
             --pill-bg: rgba(38, 38, 42, 0.86);
-            --pill-hover-bg: #f5f5f7;
-            --pill-hover-text: #111113;
             --track-bg: rgba(255, 255, 255, 0.14);
-            --topbar-bg: rgba(22, 22, 25, 0.84);
-            --topbar-border: rgba(255, 255, 255, 0.12);
             --liquid-bg: rgba(28, 28, 32, 0.66);
             --liquid-bg-strong: rgba(34, 34, 39, 0.82);
             --liquid-border: rgba(255, 255, 255, 0.18);
@@ -98,6 +84,9 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
@@ -266,27 +255,6 @@
             gap: 10px;
         }
 
-        .desktop-nav {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .desktop-nav a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-size: 13px;
-            font-weight: 500;
-            padding: 7px 14px;
-            border-radius: 999px;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .desktop-nav a:hover {
-            background: var(--pill-bg);
-            color: var(--text);
-        }
-
         /* =====================================
            APPLE STÍLUSÚ VILÁGOS / SÖTÉT / AUTO KAPCSOLÓ
            ===================================== */
@@ -346,366 +314,43 @@
         }
 
         /* =====================================
-           AUTOMATIKUS MÓDOK: PC / TELEFON / WEBAPP
+           ÜRES TARTALMI VÁZ (APPLE ÚJDONSÁGOK)
            ===================================== */
         .viewport-shell {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1040px;
             margin: 0 auto;
             padding-top: calc(92px + env(safe-area-inset-top));
-            padding-bottom: 56px;
-            width: 100%;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+        }
+
+        main#tartalom {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        body.device-webapp .viewport-shell {
+            padding-top: calc(88px + env(safe-area-inset-top));
+            padding-bottom: calc(96px + env(safe-area-inset-bottom));
         }
 
         .webapp-dock {
             display: none;
         }
 
-        body.device-pc .hero-panel {
-            padding: 64px 44px;
-        }
-
-        body.device-pc .portfolio-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        body.device-phone .desktop-nav {
-            display: none;
-        }
-
-        body.device-phone .hero {
-            padding: 14px 14px 24px;
-        }
-
-        body.device-phone .hero-panel {
-            padding: 34px 20px;
-            border-radius: 24px;
-        }
-
-        body.device-phone .hero h1 {
-            font-size: 32px;
-        }
-
-        body.device-phone .section {
-            padding: 10px 14px 48px;
-        }
-
-        body.device-phone .portfolio-grid {
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        body.device-webapp {
-            background: var(--bg);
-        }
-
-        body.device-webapp .desktop-nav {
-            display: none;
-        }
-
-        body.device-webapp .viewport-shell {
-            padding-top: calc(88px + env(safe-area-inset-top));
-            padding-bottom: calc(104px + env(safe-area-inset-bottom));
-        }
-
-        body.device-webapp .hero {
-            padding: 10px 14px 20px;
-        }
-
-        body.device-webapp .hero-panel {
-            padding: 28px 20px;
-            border-radius: 26px;
-            text-align: left;
-        }
-
-        body.device-webapp .hero h1 {
-            font-size: 29px;
-        }
-
-        body.device-webapp .portfolio-grid {
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-
-        body.device-webapp .project-preview {
-            height: 118px;
-        }
-
-        body.device-webapp .webapp-dock {
-            position: fixed;
-            bottom: calc(12px + env(safe-area-inset-bottom));
-            left: 50%;
-            transform: translateX(-50%);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 8px;
-            border-radius: 999px;
-            background: var(--liquid-bg-strong);
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
-            z-index: 1000;
-        }
-
-        .webapp-dock a {
-            text-decoration: none;
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 9px 16px;
-            border-radius: 999px;
-        }
-
-        .webapp-dock a:hover {
-            background: var(--pill-bg);
-        }
-
-        /* =====================================
-           TARTALOM ELEMEK
-           ===================================== */
-        .hero {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 16px 20px 44px;
-        }
-
-        .hero-panel {
-            background: var(--liquid-bg);
-            backdrop-filter: blur(28px) saturate(190%);
-            -webkit-backdrop-filter: blur(28px) saturate(190%);
-            border: 1px solid var(--liquid-border);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
-            text-align: center;
-        }
-
-        body.device-webapp .hero-panel {
-            text-align: left;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--accent);
-            background: rgba(0, 113, 227, 0.12);
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: clamp(34px, 5vw, 52px);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            margin-bottom: 16px;
-        }
-
-        .hero p {
-            font-size: clamp(15px, 2vw, 19px);
-            color: var(--text-secondary);
-            max-width: 580px;
-            margin: 0 auto 28px;
-        }
-
-        body.device-webapp .hero p {
-            margin: 0 0 22px;
-        }
-
-        .btn-apple {
-            display: inline-block;
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 12px 26px;
-            border-radius: 999px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .btn-apple:hover {
-            transform: translateY(-1px);
-            opacity: 0.92;
-        }
-
-        .section {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 12px 20px 64px;
-        }
-
-        .section-title {
-            font-size: 26px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        body.device-webapp .section-title {
-            text-align: left;
-            font-size: 21px;
-        }
-
-        .portfolio-grid {
-            display: grid;
-            gap: 20px;
-        }
-
-        .project-card {
-            background: var(--liquid-bg-strong);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid var(--liquid-border);
-            border-radius: var(--radius-md);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .project-preview {
-            height: 150px;
-            margin: 10px 10px 0;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #fff;
-        }
-
-        .bg-movie { background: linear-gradient(135deg, #1d1d1f, #2c3e50); }
-        .bg-store { background: linear-gradient(135deg, #111111, #3a3a3c); }
-        .bg-wedding { background: linear-gradient(135deg, #d7ccc8, #f5f0eb); color: #3e2723; }
-
-        .project-content {
-            padding: 18px 20px 22px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .project-tag {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        .project-title {
-            font-size: 19px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .project-desc {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .project-link {
-            align-self: flex-start;
-            border: 0.5px solid var(--liquid-border);
-            background: var(--pill-bg);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .project-link:hover {
-            background: var(--pill-hover-bg);
-            color: var(--pill-hover-text);
-        }
-
-        /* =====================================
-           LÁTVÁNYTERV ELŐNÉZET VISSZA GOMBBAL
-           ===================================== */
-        .preview-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 2000;
-            background: var(--bg);
-            display: none;
-            flex-direction: column;
-        }
-
-        .preview-overlay.open { display: flex; }
-
-        .preview-topbar {
-            min-height: 58px;
-            padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--topbar-bg);
-            backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
-            border-bottom: 0.5px solid var(--topbar-border);
-            flex-shrink: 0;
-        }
-
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            border: 0.5px solid var(--liquid-border);
-            background: var(--pill-bg);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .back-btn:hover {
-            background: var(--pill-hover-bg);
-            color: var(--pill-hover-text);
-        }
-
-        .preview-title {
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .preview-external {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .preview-frame {
-            width: 100%;
-            flex-grow: 1;
-            border: none;
-            background: #fff;
-        }
-
         footer {
             text-align: center;
-            padding: 24px 16px;
+            padding: 20px 16px 8px;
             color: var(--text-secondary);
             font-size: 13px;
         }
@@ -730,11 +375,6 @@
         </a>
 
         <div class="header-right">
-            <nav class="desktop-nav">
-                <a href="#munkaim">Látványtervek</a>
-                <a href="#kapcsolat">Kapcsolat</a>
-            </nav>
-
             <!-- Világos / Sötét / Auto kapszula kapcsoló -->
             <div class="theme-segmented" role="group" aria-label="Téma választása">
                 <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
@@ -745,71 +385,13 @@
     </header>
 
     <div class="viewport-shell">
-        <section class="hero" id="kezdolap">
-            <div class="hero-panel">
-                <span class="hero-badge">Weboldal tervezés & fejlesztés</span>
-                <h1>Modern weboldalak,<br>letisztult látványtervek.</h1>
-                <p>Egyedi, mobilbarát weboldalakat és webáruház-látványterveket készítek. Az oldal automatikusan igazodik ahhoz, hogy PC-n, telefonos böngészőben vagy WebAppként nyitják meg.</p>
-                <a href="#munkaim" class="btn-apple">Látványtervek megtekintése</a>
-            </div>
-        </section>
+        <main id="tartalom">
+            <!-- Ide kerülnek majd az Apple újdonságok -->
+        </main>
 
-        <section id="munkaim" class="section">
-            <h2 class="section-title">Elkészített látványterveim</h2>
-
-            <div class="portfolio-grid">
-                <div class="project-card">
-                    <div class="project-preview bg-movie">Filmes Portál</div>
-                    <div class="project-content">
-                        <span class="project-tag">Webalkalmazás • JS</span>
-                        <h3 class="project-title">Filmes Látványterv</h3>
-                        <p class="project-desc">Interaktív filmes adatbázis és böngésző felület saját JavaScript (movies.js) adatkezeléssel.</p>
-                        <button class="project-link" onclick="openPreview('index1.html', 'Filmes Látványterv')">Megnyitás →</button>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-preview bg-store">Steve Store</div>
-                    <div class="project-content">
-                        <span class="project-tag">Webáruház látványterv</span>
-                        <h3 class="project-title">Steve Store Ruházat</h3>
-                        <p class="project-desc">Modern, divat-orientált webshop látványterv férfi, női és gyerek kategóriákkal.</p>
-                        <button class="project-link" onclick="openPreview('store.html', 'Steve Store')">Megnyitás →</button>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-preview bg-wedding">Esküvői Weboldal</div>
-                    <div class="project-content">
-                        <span class="project-tag">Esemény • Látványterv</span>
-                        <h3 class="project-title">Modern Esküvői Oldal</h3>
-                        <p class="project-desc">Elegáns, letisztult meghívó és eseményoldal látványterv visszaszámlálóval és programmal.</p>
-                        <button class="project-link" onclick="openPreview('eskuvo.html', 'Esküvői Weboldal')">Megnyitás →</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <footer id="kapcsolat">
+        <footer>
             <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
         </footer>
-    </div>
-
-    <!-- Csak WebApp (standalone) módban jelenik meg -->
-    <nav class="webapp-dock" aria-label="WebApp navigáció">
-        <a href="#kezdolap">Kezdőlap</a>
-        <a href="#munkaim">Látványtervek</a>
-        <a href="#kapcsolat">Kapcsolat</a>
-    </nav>
-
-    <!-- Látványterv előnézet Vissza gombbal -->
-    <div class="preview-overlay" id="previewOverlay" aria-hidden="true">
-        <div class="preview-topbar">
-            <button class="back-btn" onclick="closePreview()">← Vissza a főoldalra</button>
-            <span class="preview-title" id="previewTitle">Látványterv</span>
-            <a class="preview-external" id="previewExternal" href="#" target="_blank" rel="noopener">Új lapon ↗</a>
-        </div>
-        <iframe class="preview-frame" id="previewFrame" title="Látványterv előnézet"></iframe>
     </div>
 
     <script>
@@ -842,7 +424,6 @@
             } catch (_) {}
         }
 
-        // Induláskor mindig az Auto mód az alapértelmezett, ha még nincs mentett választás
         let savedThemeMode = 'auto';
         try {
             savedThemeMode = localStorage.getItem('steve_theme_mode') || 'auto';
@@ -855,7 +436,6 @@
             });
         });
 
-        // Ha a felhasználó Auto módban van és átállítja az eszköz sötét/világos módját, élőben követi
         systemDarkQuery.addEventListener('change', () => {
             let current = 'auto';
             try {
@@ -904,34 +484,6 @@
         detectDeviceMode();
         window.addEventListener('resize', detectDeviceMode);
         window.matchMedia('(display-mode: standalone)').addEventListener('change', detectDeviceMode);
-
-        // Látványterv megnyitása beépített Vissza gombbal
-        const overlay = document.getElementById('previewOverlay');
-        const frame = document.getElementById('previewFrame');
-        const titleEl = document.getElementById('previewTitle');
-        const externalEl = document.getElementById('previewExternal');
-
-        function openPreview(url, title) {
-            titleEl.textContent = title;
-            externalEl.href = url;
-            frame.src = url;
-            overlay.classList.add('open');
-            overlay.setAttribute('aria-hidden', 'false');
-            bodyEl.style.overflow = 'hidden';
-        }
-
-        function closePreview() {
-            overlay.classList.remove('open');
-            overlay.setAttribute('aria-hidden', 'true');
-            frame.src = 'about:blank';
-            bodyEl.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlay.classList.contains('open')) {
-                closePreview();
-            }
-        });
     </script>
 
 </body>
