@@ -44,6 +44,7 @@
             --lock-lead-size: 22px;
             --lock-body-size: 14px;
             --splash-duration: 1.2s;
+            --splash-fade: 0.18s;
         }
 
         body.theme-dark {
@@ -108,7 +109,10 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity var(--splash-fade) cubic-bezier(0.22, 1, 0.36, 1), visibility var(--splash-fade) linear;
+            will-change: opacity;
         }
 
         .splash-screen.hidden {
@@ -150,11 +154,11 @@
         }
 
         .splash-screen.animate .splash-logo {
-            animation: writeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: writeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .splash-screen.animate .splash-logo::after {
-            animation: underlineDraw 0.5s ease-out 0.35s forwards;
+            animation: underlineDraw 0.45s ease-out 0.3s forwards;
         }
 
         .splash-progress-track {
@@ -206,7 +210,7 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
-            transition: opacity 0.35s ease, visibility 0.35s ease, background-color 0.3s ease, color 0.3s ease;
+            transition: opacity var(--splash-fade) ease, visibility var(--splash-fade) ease, background-color 0.3s ease, color 0.3s ease;
         }
 
         .lock-screen.active { display: flex; }
@@ -430,7 +434,6 @@
             .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
         }
 
-        /* FIX KERET: CSAK A TARTALOM GÖRGETHETŐ */
         .viewport-shell {
             flex: 1;
             display: flex;
@@ -548,7 +551,6 @@
         .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
-        /* RÖGZÍTETT LÁBLÉC A LAP ALJÁN */
         footer {
             position: fixed;
             bottom: 0;
@@ -628,14 +630,14 @@
     <script src="news-feed.js"></script>
 
     <script>
-        // Hosszú nyomásos kijelölés, másolás és húzás tiltása
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
         document.addEventListener('selectstart', e => e.preventDefault(), { passive: false });
         document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
         document.addEventListener('copy', e => e.preventDefault());
 
-        const FAST_SPLASH_MS = 1200; // Tartalmak nézésénél gyors (1,2 mp)
-        const LOGO_SPLASH_MS = 3000; // Fejléc logóra kattintva a szokásos (3 mp)
+        const FAST_SPLASH_MS = 1200;
+        const LOGO_SPLASH_MS = 3000;
+        const BACK_SPLASH_MS = 350;
 
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
@@ -652,6 +654,17 @@
         let splashTimer = null;
         let splashFinished = false;
         let wasLocked = false;
+
+        function hideSplashFast() {
+            if (splashTimer) {
+                clearTimeout(splashTimer);
+                splashTimer = null;
+            }
+            splashFinished = true;
+            splash.classList.add('hidden');
+            htmlEl.classList.remove('is-loading');
+            bodyEl.classList.remove('is-loading');
+        }
 
         function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
             if (splashTimer) {
@@ -672,16 +685,20 @@
             splash.classList.add('animate');
 
             splashTimer = setTimeout(() => {
-                splashFinished = true;
-                splash.classList.add('hidden');
-                htmlEl.classList.remove('is-loading');
-                bodyEl.classList.remove('is-loading');
+                hideSplashFast();
                 tickSecondLockCheck();
                 if (typeof onDone === 'function') onDone();
             }, durationMs);
         }
 
-        // Fejléc logóra kattintva a szokásos 3 mp-es betöltési idő
+        // BFCache / Vissza gomb után azonnal eltüntetjük a betöltőoldalt
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                hideSplashFast();
+                tickSecondLockCheck();
+            }
+        });
+
         if (headerLogo) {
             headerLogo.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -757,14 +774,7 @@
             const isLocked = Boolean(result && result.locked);
 
             if (isLocked) {
-                if (splashTimer) {
-                    clearTimeout(splashTimer);
-                    splashTimer = null;
-                }
-                splash.classList.add('hidden');
-                htmlEl.classList.remove('is-loading');
-                bodyEl.classList.remove('is-loading');
-
+                hideSplashFast();
                 const rule = result.rule || {};
                 bodyEl.style.setProperty('--lock-lead-size', rule.titleSize || '22px');
                 bodyEl.style.setProperty('--lock-body-size', rule.bodySize || '14px');
@@ -864,6 +874,9 @@
         detectDeviceMode();
         window.addEventListener('resize', detectDeviceMode);
         window.matchMedia('(display-mode: standalone)').addEventListener('change', detectDeviceMode);
+
+        // Segédfüggvény, ha a Vissza gomb az article.html / wallpaper.html oldalon fut
+        window.SteveBackSplashMs = BACK_SPLASH_MS;
     </script>
 
 </body>
