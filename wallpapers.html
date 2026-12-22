@@ -22,7 +22,7 @@
             --liquid-bg-strong: rgba(255, 255, 255, 0.86);
             --liquid-border: rgba(255, 255, 255, 0.9);
             --liquid-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
-            --splash-duration: 1.2s;
+            --splash-duration: 1s;
         }
 
         body.theme-dark {
@@ -49,13 +49,7 @@
         }
 
         html.is-loading, body.is-loading { overflow: hidden; height: 100dvh; touch-action: none; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100dvh;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+        body { background: var(--bg); color: var(--text); min-height: 100dvh; transition: background-color 0.25s ease, color 0.25s ease; }
 
         .splash-screen {
             position: fixed;
@@ -67,7 +61,9 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s linear;
         }
         .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .splash-logo, .logo-handwriting { font-family: 'Caveat', cursive; font-weight: 600; color: var(--text); transform: rotate(-2.5deg); line-height: 1; }
@@ -90,7 +86,6 @@
             border-radius: 999px;
             background: var(--liquid-bg);
             backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow);
             display: flex;
@@ -161,7 +156,6 @@
             font-size: 12px;
             background: var(--liquid-bg);
             backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-top: 1px solid var(--liquid-border);
         }
     </style>
@@ -174,7 +168,7 @@
     </div>
 
     <header>
-        <a href="index1.html" class="logo" id="headerLogo"><span class="logo-handwriting">Steve</span></a>
+        <a href="index.html" class="logo" id="headerLogo"><span class="logo-handwriting">Steve</span></a>
         <div class="theme-segmented" role="group" aria-label="Téma választása">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
@@ -199,9 +193,7 @@
         </main>
     </div>
 
-    <footer>
-        <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </footer>
+    <footer><p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p></footer>
 
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
@@ -209,7 +201,7 @@
         document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
         document.addEventListener('copy', e => e.preventDefault());
 
-        const FAST_SPLASH_MS = 1200;
+        const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
@@ -241,10 +233,7 @@
 
         headerLogo.addEventListener('click', (e) => {
             e.preventDefault();
-            const target = headerLogo.getAttribute('href');
-            startSplash(LOGO_SPLASH_MS, () => {
-                window.location.href = target;
-            });
+            startSplash(LOGO_SPLASH_MS, () => { window.location.href = 'index.html'; });
         });
 
         function applyThemeMode(mode) {
@@ -276,7 +265,7 @@
                     <div class="wp-body">
                         <span class="wp-cat">${item.category}</span>
                         <h2 class="wp-title">${item.title || 'Háttérkép'}</h2>
-                        <a class="wp-open-btn" href="wallpaper.html?id=${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Megnyitás és letöltés ↗</a>
+                        <a class="wp-open-btn" href="wallpaper.html?id=${encodeURIComponent(item.id)}">Megnyitás és letöltés ↗</a>
                     </div>
                 </article>
             `).join('');
