@@ -41,6 +41,8 @@
                 0 2px 6px rgba(0, 0, 0, 0.04),
                 inset 0 1px 0 rgba(255, 255, 255, 0.96),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            --lock-lead-size: 22px;
+            --lock-body-size: 14px;
         }
 
         body.theme-dark {
@@ -204,7 +206,7 @@
             align-items: center;
             text-align: center;
             gap: 16px;
-            max-width: 420px;
+            max-width: 520px;
         }
 
         .lock-logo {
@@ -249,10 +251,29 @@
             box-shadow: var(--liquid-shadow);
         }
 
-        .lock-message {
-            font-size: 15px;
+        .lock-messages {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .lock-line {
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        .lock-line--lead {
+            font-size: var(--lock-lead-size);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .lock-line--body {
+            font-size: var(--lock-body-size);
+            font-weight: 400;
             color: var(--text-secondary);
-            line-height: 1.5;
         }
 
         .lock-clock {
@@ -436,7 +457,7 @@
         <div class="lock-center">
             <span class="lock-logo">Steve</span>
             <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
-            <p class="lock-message" id="lockMessage">Az oldal jelenleg zárolva van a megadott időpontban.</p>
+            <div class="lock-messages" id="lockMessages"></div>
             <span class="lock-clock" id="lockClock"></span>
         </div>
         <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
@@ -474,7 +495,7 @@
         const splash = document.getElementById('splashScreen');
         const lockScreen = document.getElementById('lockScreen');
         const lockBadge = document.getElementById('lockBadge');
-        const lockMessage = document.getElementById('lockMessage');
+        const lockMessages = document.getElementById('lockMessages');
         const lockClock = document.getElementById('lockClock');
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -526,6 +547,23 @@
             }
         });
 
+        function renderLockLines(lines) {
+            lockMessages.innerHTML = '';
+            const items = Array.isArray(lines) && lines.length > 0
+                ? lines
+                : [{ text: 'Az oldal jelenleg zárolva van a megadott időpontban.', size: '16px', isLead: true }];
+
+            items.forEach(item => {
+                const p = document.createElement('p');
+                p.className = 'lock-line ' + (item.isLead ? 'lock-line--lead' : 'lock-line--body');
+                if (item.size) {
+                    p.style.fontSize = item.size;
+                }
+                p.textContent = item.text;
+                lockMessages.appendChild(p);
+            });
+        }
+
         function applyLockState(result) {
             if (result && result.locked) {
                 if (splashTimer) {
@@ -536,8 +574,12 @@
                 htmlEl.classList.remove('is-loading');
                 bodyEl.classList.remove('is-loading');
 
-                lockBadge.textContent = (result.rule && result.rule.badge) || 'Időzített zárolás';
-                lockMessage.textContent = (result.rule && result.rule.message) || 'Az oldal jelenleg zárolva van a megadott időpontban.';
+                const rule = result.rule || {};
+                bodyEl.style.setProperty('--lock-lead-size', rule.titleSize || '22px');
+                bodyEl.style.setProperty('--lock-body-size', rule.bodySize || '14px');
+
+                lockBadge.textContent = rule.badge || 'Időzített zárolás';
+                renderLockLines(result.lines);
                 lockClock.textContent = result.clockText || '';
 
                 lockScreen.classList.add('active');
@@ -562,7 +604,7 @@
             const now = new Date();
             const result = window.SteveLockEngine
                 ? window.SteveLockEngine.check(now)
-                : { locked: false, rule: null, clockText: '' };
+                : { locked: false, rule: null, lines: [], clockText: '' };
             applyLockState(result);
         }
 
