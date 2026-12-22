@@ -209,24 +209,10 @@
 
         .lock-screen.active { display: flex; }
 
-        .lock-topbar {
+        .lock-theme-toggle {
             position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(1040px, calc(100% - 24px));
-            height: 56px;
-            padding: 0 12px 0 22px;
-            border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            top: calc(16px + env(safe-area-inset-top));
+            right: calc(16px + env(safe-area-inset-right));
             z-index: 10001;
         }
 
@@ -403,7 +389,9 @@
             padding: 2px;
             border-radius: 999px;
             border: 1.5px solid #0071e3;
-            background: transparent;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             flex-shrink: 0;
         }
 
@@ -428,7 +416,7 @@
         body.theme-dark .theme-seg-btn.active { background: #0a84ff; color: #ffffff; }
 
         @media (max-width: 420px) {
-            header, .lock-topbar { padding: 0 8px 0 16px; }
+            header { padding: 0 8px 0 16px; }
             .logo-handwriting { font-size: 31px; }
             .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
         }
@@ -510,16 +498,10 @@
 
     <!-- TELJES KIJELZŐS ZÁROLÁSI OLDAL -->
     <div class="lock-screen" id="lockScreen" aria-label="Oldal zárolva" aria-hidden="true">
-        <div class="lock-topbar">
-            <a href="index1.html" class="logo" aria-label="Steve főoldal">
-                <span class="logo-handwriting">Steve</span>
-            </a>
-
-            <div class="theme-segmented" role="group" aria-label="Téma választása a zárolási oldalon">
-                <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-            </div>
+        <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
         </div>
 
         <div class="lock-center">
