@@ -10,14 +10,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- WebApp / PWA beállítások -->
+    <!-- WebApp / PWA beállítások és főképernyő ikon -->
+    <link rel="manifest" href="manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Steve">
     <meta name="theme-color" content="#f5f5f7">
 
-    <!-- Beágyazott SVG favicon -->
+    <!-- iOS (iPhone / iPad) főképernyős WebApp ikon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2323252a'/%3E%3Cstop offset='100%25' stop-color='%230b0b0d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='492' height='492' rx='102' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='8'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Brush Script MT, Segoe Script, Caveat, cursive' font-size='210' font-style='italic' font-weight='600'%3ESteve%3C/text%3E%3Cpath d='M132 340 Q256 322 380 330' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E">
+
+    <!-- Böngészőfül ikon (favicon) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Caveat, cursive' font-size='44' font-weight='600'%3ES%3C/text%3E%3C/svg%3E">
 
     <style>
@@ -199,7 +203,7 @@
             transform: translateX(-50%);
             width: min(1040px, calc(100% - 24px));
             height: 56px;
-            padding: 0 14px 0 22px;
+            padding: 0 12px 0 22px;
             border-radius: 999px;
             background: var(--liquid-bg);
             backdrop-filter: blur(26px) saturate(190%);
@@ -209,7 +213,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             z-index: 1000;
         }
 
@@ -218,6 +222,7 @@
             align-items: center;
             text-decoration: none;
             color: var(--text);
+            flex-shrink: 0;
         }
 
         .logo-handwriting {
@@ -258,7 +263,7 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .desktop-nav {
@@ -282,25 +287,62 @@
             color: var(--text);
         }
 
-        .theme-toggle {
+        /* =====================================
+           APPLE STÍLUSÚ VILÁGOS / SÖTÉT / AUTO KAPCSOLÓ
+           ===================================== */
+        .theme-segmented {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            border: 0.5px solid var(--liquid-border);
-            background: var(--pill-bg);
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 7px 14px;
+            padding: 2px;
             border-radius: 999px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-            white-space: nowrap;
+            border: 1.5px solid #0071e3;
+            background: transparent;
+            flex-shrink: 0;
         }
 
-        .theme-toggle:hover {
-            transform: translateY(-1px);
+        body.theme-dark .theme-segmented {
+            border-color: #0a84ff;
+        }
+
+        .theme-seg-btn {
+            border: none;
+            background: transparent;
+            color: #0071e3;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.22s ease, color 0.22s ease;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        body.theme-dark .theme-seg-btn {
+            color: #0a84ff;
+        }
+
+        .theme-seg-btn.active {
+            background: #0071e3;
+            color: #ffffff;
+        }
+
+        body.theme-dark .theme-seg-btn.active {
+            background: #0a84ff;
+            color: #ffffff;
+        }
+
+        @media (max-width: 420px) {
+            header {
+                padding: 0 8px 0 16px;
+            }
+            .logo-handwriting {
+                font-size: 31px;
+            }
+            .theme-seg-btn {
+                font-size: 11px;
+                padding: 5px 8px;
+            }
         }
 
         /* =====================================
@@ -693,10 +735,12 @@
                 <a href="#kapcsolat">Kapcsolat</a>
             </nav>
 
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Sötét és világos mód váltása">
-                <span id="themeIcon">☾</span>
-                <span id="themeLabel">Sötét mód</span>
-            </button>
+            <!-- Világos / Sötét / Auto kapszula kapcsoló -->
+            <div class="theme-segmented" role="group" aria-label="Téma választása">
+                <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+            </div>
         </div>
     </header>
 
@@ -772,34 +816,54 @@
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeLabel = document.getElementById('themeLabel');
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        const themeButtons = document.querySelectorAll('.theme-seg-btn');
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-        // Sötét / Világos mód kezelése
-        function applyTheme(theme) {
-            const isDark = theme === 'dark';
+        // Világos / Sötét / Auto mód kezelése (alapértelmezett: auto)
+        function applyThemeMode(mode) {
+            const validMode = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = validMode === 'dark' || (validMode === 'auto' && systemDarkQuery.matches);
+
             bodyEl.classList.toggle('theme-dark', isDark);
-            themeIcon.textContent = isDark ? '☀' : '☾';
-            themeLabel.textContent = isDark ? 'Világos mód' : 'Sötét mód';
+
             if (metaThemeColor) {
                 metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
             }
+
+            themeButtons.forEach(btn => {
+                const active = btn.dataset.theme === validMode;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
             try {
-                localStorage.setItem('steve_theme', theme);
+                localStorage.setItem('steve_theme_mode', validMode);
             } catch (_) {}
         }
 
-        let savedTheme = 'light';
+        // Induláskor mindig az Auto mód az alapértelmezett, ha még nincs mentett választás
+        let savedThemeMode = 'auto';
         try {
-            savedTheme = localStorage.getItem('steve_theme') || 'light';
+            savedThemeMode = localStorage.getItem('steve_theme_mode') || 'auto';
         } catch (_) {}
-        applyTheme(savedTheme);
+        applyThemeMode(savedThemeMode);
 
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = bodyEl.classList.contains('theme-dark') ? 'light' : 'dark';
-            applyTheme(nextTheme);
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyThemeMode(btn.dataset.theme);
+            });
+        });
+
+        // Ha a felhasználó Auto módban van és átállítja az eszköz sötét/világos módját, élőben követi
+        systemDarkQuery.addEventListener('change', () => {
+            let current = 'auto';
+            try {
+                current = localStorage.getItem('steve_theme_mode') || 'auto';
+            } catch (_) {}
+            if (current === 'auto') {
+                applyThemeMode('auto');
+            }
         });
 
         // 3 másodperces betöltőoldal kezelése és görgetés feloldása
