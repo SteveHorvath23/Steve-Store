@@ -31,35 +31,72 @@
     /* ==================== BETÖLTŐ + SZÍNJÁTÉK ==================== */
     .preloader {
       position: fixed; inset: 0; z-index: 9999;
-      background: #040508;
+      background: #04050a;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; touch-action: none;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-colors { position: absolute; inset: -25%; pointer-events: none; filter: blur(72px); opacity: 0.78; transition: opacity 0.6s ease, filter 0.7s ease; }
-    .preloader.playing .splash-colors { opacity: 1; filter: blur(60px); }
+    .splash-colors {
+      position: absolute; inset: -28%; pointer-events: none;
+      filter: blur(62px) saturate(145%); opacity: 0.92;
+      transition: opacity 0.5s ease, filter 0.5s ease;
+    }
+    .preloader.playing .splash-colors { opacity: 1; filter: blur(52px) saturate(165%); }
     .color-orb { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform, opacity; }
-    .orb-1 { width: min(560px, 95vw); height: min(560px, 95vw); top: 10%; left: 12%; background: radial-gradient(circle, rgba(59, 130, 246, 0.58) 0%, transparent 65%); animation: orbDrift1 11s ease-in-out infinite alternate; }
-    .orb-2 { width: min(520px, 90vw); height: min(520px, 90vw); bottom: 8%; right: 10%; background: radial-gradient(circle, rgba(168, 85, 247, 0.56) 0%, transparent 65%); animation: orbDrift2 13s ease-in-out infinite alternate; }
-    .orb-3 { width: min(460px, 85vw); height: min(460px, 85vw); top: 42%; left: 40%; background: radial-gradient(circle, rgba(34, 211, 238, 0.42) 0%, transparent 65%); animation: orbDrift3 9.5s ease-in-out infinite alternate; }
-    .orb-4 { width: min(420px, 80vw); height: min(420px, 80vw); bottom: 24%; left: 18%; background: radial-gradient(circle, rgba(244, 114, 182, 0.36) 0%, transparent 65%); animation: orbDrift4 12s ease-in-out infinite alternate; }
-    @keyframes orbDrift1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vw, 10vh) scale(1.18); } 100% { transform: translate(8vw, 22vh) scale(0.95); } }
-    @keyframes orbDrift2 { 0% { transform: translate(0, 0) scale(1.05); } 50% { transform: translate(-16vw, -12vh) scale(1.22); } 100% { transform: translate(-6vw, -22vh) scale(0.92); } }
-    @keyframes orbDrift3 { 0% { transform: translate(-12vw, 8vh) scale(0.9); opacity: 0.7; } 50% { transform: translate(14vw, -14vh) scale(1.25); opacity: 1; } 100% { transform: translate(-4vw, -18vh) scale(1); opacity: 0.8; } }
-    @keyframes orbDrift4 { 0% { transform: translate(0, 0) scale(0.95); opacity: 0.65; } 50% { transform: translate(22vw, -16vh) scale(1.2); opacity: 0.95; } 100% { transform: translate(10vw, 12vh) scale(1.05); opacity: 0.75; } }
-    .splash-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, transparent 15%, rgba(4,5,8,0.68) 95%); }
-    .splash-card { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 20px; }
+    .orb-1 {
+      width: min(580px, 98vw); height: min(580px, 98vw); top: 6%; left: 6%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.88) 0%, rgba(56, 189, 248, 0.35) 45%, transparent 70%);
+      animation: orbDrift1 6.8s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: min(560px, 95vw); height: min(560px, 95vw); bottom: 4%; right: 4%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.88) 0%, rgba(236, 72, 153, 0.34) 48%, transparent 72%);
+      animation: orbDrift2 7.6s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: min(490px, 88vw); height: min(490px, 88vw); top: 36%; left: 34%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.78) 0%, rgba(59, 130, 246, 0.25) 50%, transparent 72%);
+      animation: orbDrift3 5.8s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: min(460px, 84vw); height: min(460px, 84vw); bottom: 18%; left: 12%;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.72) 0%, rgba(251, 146, 60, 0.25) 48%, transparent 72%);
+      animation: orbDrift4 6.4s ease-in-out infinite alternate;
+    }
+    @keyframes orbDrift1 { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(22vw, 12vh) scale(1.22); } 100% { transform: translate(10vw, 24vh) scale(0.94); } }
+    @keyframes orbDrift2 { 0% { transform: translate(0, 0) scale(1.06); } 50% { transform: translate(-20vw, -14vh) scale(1.25); } 100% { transform: translate(-8vw, -24vh) scale(0.92); } }
+    @keyframes orbDrift3 { 0% { transform: translate(-16vw, 10vh) scale(0.9); opacity: 0.75; } 50% { transform: translate(18vw, -16vh) scale(1.28); opacity: 1; } 100% { transform: translate(-6vw, -20vh) scale(1.02); opacity: 0.85; } }
+    @keyframes orbDrift4 { 0% { transform: translate(0, 0) scale(0.95); opacity: 0.72; } 50% { transform: translate(26vw, -18vh) scale(1.24); opacity: 1; } 100% { transform: translate(12vw, 14vh) scale(1.06); opacity: 0.8; } }
+    .splash-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(4, 5, 10, 0.62) 0%, rgba(4, 5, 10, 0.28) 48%, rgba(4, 5, 10, 0.78) 100%);
+    }
+    .splash-card {
+      position: relative; z-index: 2; max-width: min(420px, 90vw);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 14px; padding: 26px 22px; border-radius: 28px;
+      background: rgba(8, 10, 18, 0.56); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
     .splash-logo-wrap { display: inline-flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(10px) scale(0.97); animation: splashFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .splash-wordmark { font-size: clamp(2.4rem, 9vw, 3.8rem); font-weight: 700; letter-spacing: -0.045em; color: #ffffff; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45); }
     .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
+    .splash-desc {
+      margin: 0; max-width: 34ch;
+      font-size: 0.9rem; line-height: 1.48; color: rgba(245, 245, 247, 0.84);
+      opacity: 0; transform: translateY(8px);
+      animation: splashFadeIn 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
     .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
     .preloader.playing .splash-line { opacity: 1; }
     .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 2.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
-    .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease; }
-    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
+    .splash-enter-btn { margin-top: 6px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease; }
+    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.26); transform: scale(1.03); }
     .splash-enter-btn:active { transform: scale(0.97); }
+    .preloader.playing .splash-desc,
     .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
     @keyframes splashFadeIn { to { opacity: 1; transform: translateY(0) scale(1); } }
 
@@ -353,6 +390,7 @@
     <div class="splash-vignette" aria-hidden="true"></div>
     <div class="splash-card">
       <div class="splash-logo-wrap"><span class="splash-wordmark">STEVE</span><span class="splash-badge">tv+</span></div>
+      <p class="splash-desc">Filmek, előzetesek és válogatott műfajok egy helyen — HU és EN nyelven, saját listával.</p>
       <div class="splash-line"><div class="splash-line-fill"></div></div>
       <button type="button" class="splash-enter-btn" id="splashEnterBtn">Belépés</button>
     </div>
