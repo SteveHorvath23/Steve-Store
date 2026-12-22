@@ -694,10 +694,21 @@
       document.body.classList.toggle("menu-open", Boolean(open));
     }
 
-    function postYtCommand(func, args = []) {
-      const frame = document.getElementById("heroVideoFrame");
+    function postYtCommandToFrame(frame, func, args = []) {
       if (!frame || !frame.contentWindow) return;
       frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    }
+
+    function enforceMaxQuality(frame) {
+      const qualities = ["highres", "hd2160", "hd1440", "hd1080"];
+      qualities.forEach((q) => {
+        postYtCommandToFrame(frame, "setPlaybackQualityRange", [q]);
+        postYtCommandToFrame(frame, "setPlaybackQuality", [q]);
+      });
+    }
+
+    function postYtCommand(func, args = []) {
+      postYtCommandToFrame(document.getElementById("heroVideoFrame"), func, args);
     }
 
     function syncMuteUi() {
@@ -733,7 +744,7 @@
       const t = LABELS[currentLang];
       const yt = getTrailer(m);
       const frame = document.getElementById("heroVideoFrame");
-      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=0&disablekb=1&playsinline=1&rel=0`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=1&controls=0&loop=0&disablekb=1&playsinline=1&rel=0&vq=hd1080`;
 
       document.getElementById("heroPillTag").textContent = t.pill;
       document.getElementById("heroKicker").textContent = `${m.platform.toUpperCase()} ORIGINAL`;
@@ -830,6 +841,7 @@
         stopHeroAutoRotate();
         postYtCommand("unMute");
         postYtCommand("setVolume", [100]);
+        enforceMaxQuality(document.getElementById("heroVideoFrame"));
         postYtCommand("playVideo");
         setActiveDotProgress(100);
       }
@@ -841,6 +853,10 @@
       let data = event.data;
       if (typeof data === "string") {
         try { data = JSON.parse(data); } catch (_) { return; }
+      }
+      if (data && (data.event === "onStateChange" || data.event === "onApiChange")) {
+        enforceMaxQuality(document.getElementById("heroVideoFrame"));
+        enforceMaxQuality(document.getElementById("detailPlayerFrame"));
       }
       if (data && data.event === "onStateChange" && data.info === 0) {
         if (!heroMuted && currentView === "home" && !document.body.classList.contains("in-detail")) {
@@ -855,6 +871,15 @@
       if (!cw) return;
       cw.postMessage(JSON.stringify({ event: "listening" }), "*");
       cw.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"] }), "*");
+      enforceMaxQuality(heroFrameEl);
+    });
+
+    const detailFrameEl = document.getElementById("detailPlayerFrame");
+    detailFrameEl.addEventListener("load", () => {
+      const cw = detailFrameEl.contentWindow;
+      if (!cw) return;
+      cw.postMessage(JSON.stringify({ event: "listening" }), "*");
+      enforceMaxQuality(detailFrameEl);
     });
 
     function cardHTML(m) {
@@ -1045,7 +1070,7 @@
     document.getElementById("detailPlayBtn").addEventListener("click", () => {
       if (!detailMovie) return;
       const yt = getTrailer(detailMovie);
-      document.getElementById("detailPlayerFrame").src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=0&playsinline=1&rel=0`;
+      document.getElementById("detailPlayerFrame").src = `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&autoplay=1&mute=0&playsinline=1&rel=0&vq=hd1080`;
       document.getElementById("detailPlayerLabel").textContent = `${currentLang === "hu" ? detailMovie.title_hu : detailMovie.title_en} (${currentLang.toUpperCase()})`;
       document.getElementById("detailYtDirect").href = `https://www.youtube.com/watch?v=${yt}`;
       document.getElementById("detailPlayerBox").classList.add("open");
@@ -1169,7 +1194,6 @@
       }
 
       enterBtn.addEventListener("click", startSplash);
-      pre.addEventListener("click", (e) => { if (!played && e.target !== enterBtn) startSplash(); });
     })();
 
     renderHero();
