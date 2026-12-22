@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Steve — Háttérkép letöltése</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f5f5f7">
+
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent: #0071e3;
+            --liquid-bg: rgba(255, 255, 255, 0.72);
+            --liquid-border: rgba(255, 255, 255, 0.88);
+            --liquid-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        body.theme-dark {
+            --bg: #0b0b0d;
+            --text: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent: #2997ff;
+            --liquid-bg: rgba(28, 28, 32, 0.76);
+            --liquid-border: rgba(255, 255, 255, 0.18);
+            --liquid-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: calc(84px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+        }
+
+        .topbar {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1040px, calc(100% - 24px));
+            height: 56px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            border: 1px solid var(--liquid-border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .theme-segmented {
+            display: inline-flex;
+            padding: 2px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+        }
+
+        .theme-seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .theme-seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .viewer {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .meta-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            border: 1px solid var(--liquid-border);
+        }
+
+        .preview-box {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--liquid-bg);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .preview-box img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            display: block;
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .download-btn {
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
+        <div class="theme-segmented" role="group" aria-label="Téma választása">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+        </div>
+    </div>
+
+    <main class="viewer">
+        <span class="meta-pill" id="wpCategory">Háttérkép</span>
+        <h1 id="wpTitle">Betöltés...</h1>
+        <div class="preview-box">
+            <img id="wpImage" alt="Háttérkép előnézet">
+        </div>
+        <div class="actions">
+            <a class="download-btn" id="wpDownload" download>Letöltés</a>
+            <a class="back-btn" href="index.html#hatterkepek">Főoldal</a>
+        </div>
+    </main>
+
+    <script>
+        const bodyEl = document.body;
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const themeButtons = document.querySelectorAll('.theme-seg-btn');
+
+        function applyTheme(mode) {
+            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
+            bodyEl.classList.toggle('theme-dark', isDark);
+            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
+        }
+
+        let savedTheme = 'auto';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        applyTheme(savedTheme);
+        themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html#hatterkepek';
+            }
+        });
+
+        async function loadWallpaper() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            try {
+                const res = await fetch(`wallpapers.json?t=${Date.now()}`, { cache: 'no-store' });
+                const list = await res.json();
+                const item = Array.isArray(list) ? list.find(x => x.id === id) || list[0] : null;
+                if (!item) return;
+
+                document.title = `${item.title} — Steve`;
+                document.getElementById('wpCategory').textContent = `${item.category || 'Apple'}${item.resolution ? ' • ' + item.resolution : ''}`;
+                document.getElementById('wpTitle').textContent = item.title || 'Háttérkép';
+
+                const img = document.getElementById('wpImage');
+                const dl = document.getElementById('wpDownload');
+                if (item.image) {
+                    img.src = item.image;
+                    dl.href = item.image;
+                    dl.setAttribute('download', `${item.id || 'wallpaper'}.webp`);
+                } else {
+                    dl.style.pointerEvents = 'none';
+                    dl.style.opacity = '0.5';
+                }
+            } catch (_) {}
+        }
+
+        loadWallpaper();
+    </script>
+</body>
+</html>
