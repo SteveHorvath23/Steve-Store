@@ -22,21 +22,30 @@
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
       overflow-x: clip;
-      min-height: 100lvh;
+      min-height: 100%;
       width: 100%;
       background: #04050a;
     }
     html.is-loading, body.loading {
       overflow: hidden !important;
-      height: 100lvh;
-      min-height: 100dvh;
+      height: 100%;
       overscroll-behavior: none;
       touch-action: none;
+      background: #04050a !important;
+    }
+    /* Betöltés alatt a mögötte lévő tartalom egyáltalán ne látszódjon ki */
+    body.loading .navbar-wrap,
+    body.loading #homeView,
+    body.loading #categoryView,
+    body.loading .footer {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
     body.menu-open, body.detail-lock { overflow: hidden !important; overscroll-behavior: none; }
     body {
       margin: 0;
-      min-height: 100lvh;
+      min-height: 100dvh;
       width: 100%;
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -49,10 +58,12 @@
     /* ==================== BETÖLTŐ + SZÍNJÁTÉK (TELJES KIJELZŐ) ==================== */
     .preloader {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100lvh;
-      min-height: 100dvh;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 9999;
       background: #04050a;
       display: flex;
@@ -65,7 +76,6 @@
         calc(env(safe-area-inset-left, 0px) + 24px);
       overflow: hidden;
       touch-action: none;
-      transform: translateZ(0);
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
