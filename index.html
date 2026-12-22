@@ -105,7 +105,7 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-            transition: opacity 0.55s ease, visibility 0.55s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
         .splash-screen.hidden {
@@ -193,7 +193,7 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
         .lock-screen.active { display: flex; }
@@ -466,7 +466,6 @@
         </footer>
     </div>
 
-    <!-- Külön JSON-figyelő zárolási script -->
     <script src="lock-schedule.js"></script>
 
     <script>
@@ -527,12 +526,8 @@
             }
         });
 
-        async function checkLockAndSync(now = new Date()) {
-            const result = window.SteveLockEngine
-                ? await window.SteveLockEngine.sync()
-                : { locked: false, rule: null, clockText: '' };
-
-            if (result.locked) {
+        function applyLockState(result) {
+            if (result && result.locked) {
                 if (splashTimer) {
                     clearTimeout(splashTimer);
                     splashTimer = null;
@@ -543,7 +538,7 @@
 
                 lockBadge.textContent = (result.rule && result.rule.badge) || 'Időzített zárolás';
                 lockMessage.textContent = (result.rule && result.rule.message) || 'Az oldal jelenleg zárolva van a megadott időpontban.';
-                lockClock.textContent = result.clockText;
+                lockClock.textContent = result.clockText || '';
 
                 lockScreen.classList.add('active');
                 lockScreen.setAttribute('aria-hidden', 'false');
@@ -563,9 +558,21 @@
             }
         }
 
+        function tickSecondLockCheck() {
+            const now = new Date();
+            const result = window.SteveLockEngine
+                ? window.SteveLockEngine.check(now)
+                : { locked: false, rule: null, clockText: '' };
+            applyLockState(result);
+        }
+
         async function initApp() {
             window.scrollTo(0, 0);
-            await checkLockAndSync(new Date());
+
+            if (window.SteveLockEngine) {
+                const initial = await window.SteveLockEngine.sync(new Date(), true);
+                applyLockState(initial);
+            }
 
             if (!lockScreen.classList.contains('active')) {
                 splashTimer = setTimeout(() => {
@@ -573,30 +580,25 @@
                     splash.classList.add('hidden');
                     htmlEl.classList.remove('is-loading');
                     bodyEl.classList.remove('is-loading');
-                    checkLockAndSync(new Date());
+                    tickSecondLockCheck();
                 }, 3000);
             }
+
+            // Másodpercenkénti pontos idő- és dátumellenőrzés
+            setInterval(async () => {
+                if (window.SteveLockEngine) {
+                    await window.SteveLockEngine.refreshRules(false);
+                }
+                tickSecondLockCheck();
+            }, 1000);
         }
 
         initApp();
 
-        function scheduleMinuteChecks() {
-            const now = new Date();
-            const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
-
-            setTimeout(() => {
-                checkLockAndSync(new Date());
-                setInterval(() => {
-                    checkLockAndSync(new Date());
-                }, 60000);
-            }, Math.max(0, msToNextMinute));
-        }
-
-        scheduleMinuteChecks();
-
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) {
-                checkLockAndSync(new Date());
+        document.addEventListener('visibilitychange', async () => {
+            if (!document.hidden && window.SteveLockEngine) {
+                const res = await window.SteveLockEngine.sync(new Date(), true);
+                applyLockState(res);
             }
         });
 
