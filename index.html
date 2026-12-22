@@ -47,13 +47,116 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Görgetés tiltása amíg a betöltőoldal látszik */
+        html.is-loading,
+        body.is-loading {
+            overflow: hidden !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            touch-action: none;
+        }
 
         body {
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        /* =====================================
+           TELJES KIJELZŐS BETÖLTŐOLDAL (5 mp)
+           ===================================== */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .splash-logo {
+            font-family: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
+            font-size: clamp(68px, 14vw, 108px);
+            font-weight: 600;
+            line-height: 1;
+            color: var(--text);
+            transform: rotate(-2.5deg);
+            position: relative;
+            padding-right: 6px;
+            animation: writeIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .splash-logo::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            height: 3px;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.5;
+            transform: scaleX(0) rotate(-1.5deg);
+            transform-origin: left center;
+            animation: underlineDraw 0.9s ease-out 0.8s forwards;
+        }
+
+        .splash-progress-track {
+            width: min(220px, 60vw);
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .splash-progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--text);
+            animation: splashLoad 5s linear forwards;
+        }
+
+        @keyframes splashLoad {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .splash-copyright {
+            position: fixed;
+            bottom: calc(20px + env(safe-area-inset-bottom));
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 0 16px;
         }
 
         /* =====================================
@@ -515,7 +618,18 @@
         }
     </style>
 </head>
-<body class="device-pc">
+<body class="device-pc is-loading">
+
+    <!-- TELJES KIJELZŐS 5 MP-ES BETÖLTŐOLDAL -->
+    <div class="splash-screen" id="splashScreen" aria-label="Oldal betöltése">
+        <div class="splash-center">
+            <span class="splash-logo">Steve</span>
+            <div class="splash-progress-track">
+                <div class="splash-progress-bar"></div>
+            </div>
+        </div>
+        <p class="splash-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </div>
 
     <header>
         <a href="index.html" class="logo" aria-label="Steve főoldal">
@@ -577,7 +691,7 @@
         </section>
 
         <footer id="kapcsolat">
-            <p>© 2026 stevestore.hu — Weboldal tervezés és látványtervezés.</p>
+            <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
         </footer>
     </div>
 
@@ -599,6 +713,23 @@
     </div>
 
     <script>
+        // 5 másodperces betöltőoldal kezelése és görgetés feloldása
+        const htmlEl = document.documentElement;
+        const bodyEl = document.body;
+        const splash = document.getElementById('splashScreen');
+
+        htmlEl.classList.add('is-loading');
+        bodyEl.classList.add('is-loading');
+
+        window.scrollTo(0, 0);
+
+        setTimeout(() => {
+            splash.classList.add('hidden');
+            htmlEl.classList.remove('is-loading');
+            bodyEl.classList.remove('is-loading');
+        }, 5000);
+
+        // Automatikus eszköz / mód felismerés (PC / Telefon böngésző / WebApp)
         function detectDeviceMode() {
             const isStandalone =
                 window.matchMedia('(display-mode: standalone)').matches ||
@@ -621,8 +752,8 @@
                 label = 'Telefon böngésző';
             }
 
-            document.body.classList.remove('device-pc', 'device-phone', 'device-webapp');
-            document.body.classList.add('device-' + mode);
+            bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
+            bodyEl.classList.add('device-' + mode);
             document.getElementById('detectedModeLabel').textContent = label;
         }
 
@@ -642,14 +773,14 @@
             frame.src = url;
             overlay.classList.add('open');
             overlay.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
+            bodyEl.style.overflow = 'hidden';
         }
 
         function closePreview() {
             overlay.classList.remove('open');
             overlay.setAttribute('aria-hidden', 'true');
             frame.src = 'about:blank';
-            document.body.style.overflow = '';
+            bodyEl.style.overflow = '';
         }
 
         document.addEventListener('keydown', (e) => {
