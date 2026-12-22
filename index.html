@@ -209,24 +209,10 @@
 
         .lock-screen.active { display: flex; }
 
-        .lock-topbar {
+        .lock-theme-toggle {
             position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(1040px, calc(100% - 24px));
-            height: 56px;
-            padding: 0 12px 0 22px;
-            border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            top: calc(16px + env(safe-area-inset-top));
+            right: calc(16px + env(safe-area-inset-right));
             z-index: 10001;
         }
 
@@ -403,7 +389,9 @@
             padding: 2px;
             border-radius: 999px;
             border: 1.5px solid #0071e3;
-            background: transparent;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             flex-shrink: 0;
         }
 
@@ -428,7 +416,7 @@
         body.theme-dark .theme-seg-btn.active { background: #0a84ff; color: #ffffff; }
 
         @media (max-width: 420px) {
-            header, .lock-topbar { padding: 0 8px 0 16px; }
+            header { padding: 0 8px 0 16px; }
             .logo-handwriting { font-size: 31px; }
             .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
         }
@@ -461,6 +449,32 @@
             padding-bottom: calc(96px + env(safe-area-inset-bottom));
         }
 
+        .news-section { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 18px; }
+        .news-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .news-heading { font-size: clamp(24px, 4vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+        .news-live-pill {
+            font-size: 12px; font-weight: 600; color: var(--accent);
+            padding: 5px 12px; border-radius: 999px;
+            background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border);
+        }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .news-card {
+            border-radius: 22px; overflow: hidden;
+            background: var(--liquid-bg-strong); backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid var(--liquid-border); box-shadow: var(--liquid-shadow);
+            display: flex; flex-direction: column;
+        }
+        .news-media img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .news-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .news-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+        .news-tag { font-weight: 600; color: var(--accent); }
+        .news-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+        .news-summary { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+        .news-link { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+        .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
+        .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
         footer {
             text-align: center;
             padding: 20px 16px 8px;
@@ -484,16 +498,10 @@
 
     <!-- TELJES KIJELZŐS ZÁROLÁSI OLDAL -->
     <div class="lock-screen" id="lockScreen" aria-label="Oldal zárolva" aria-hidden="true">
-        <div class="lock-topbar">
-            <a href="index.html" class="logo" aria-label="Steve főoldal">
-                <span class="logo-handwriting">Steve</span>
-            </a>
-
-            <div class="theme-segmented" role="group" aria-label="Téma választása a zárolási oldalon">
-                <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-            </div>
+        <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
         </div>
 
         <div class="lock-center">
@@ -506,7 +514,7 @@
     </div>
 
     <header>
-        <a href="index.html" class="logo" aria-label="Steve főoldal">
+        <a href="index1.html" class="logo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
         </a>
 
@@ -521,7 +529,7 @@
 
     <div class="viewport-shell">
         <main id="tartalom">
-            <!-- Ide kerülnek majd az Apple újdonságok -->
+            <!-- Ide tölti be a news-feed.js a news.json tartalmait -->
         </main>
 
         <footer>
@@ -530,6 +538,7 @@
     </div>
 
     <script src="lock-schedule.js"></script>
+    <script src="news-feed.js"></script>
 
     <script>
         const htmlEl = document.documentElement;
@@ -684,6 +693,10 @@
 
         async function initApp() {
             window.scrollTo(0, 0);
+
+            if (window.SteveNewsWatcher) {
+                window.SteveNewsWatcher.start();
+            }
 
             let initial = { locked: false };
             if (window.SteveLockEngine) {
