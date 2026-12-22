@@ -89,7 +89,6 @@
     .mobile-search { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; outline: none; }
 
     /* ==================== WEB APP (APPLE TV MOBIL APP) — CSAK STANDALONE MÓDBAN ==================== */
-    .webapp-tabbar { display: none; }
     .webapp-top-chip { display: none; }
 
     @media (max-width: 768px) and (display-mode: standalone),
@@ -101,13 +100,9 @@
         linear-gradient(180deg, #07080d 0%, #000000 55%) !important;
     }
 
-    body.is-webapp.mobile-device .navbar-wrap {
-      display: none;
-    }
-
     body.is-webapp.mobile-device .hero {
       min-height: 76svh;
-      padding: calc(16px + env(safe-area-inset-top)) 0 24px;
+      padding: calc(92px + env(safe-area-inset-top)) 0 24px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
     }
@@ -152,7 +147,7 @@
     }
 
     body.is-webapp.mobile-device .catalog {
-      padding: 20px 0 calc(108px + env(safe-area-inset-bottom));
+      padding: 20px 0 96px;
       gap: 26px;
     }
 
@@ -167,50 +162,6 @@
       border-color: rgba(255,255,255,0.12);
       background: rgba(22,22,28,0.82);
       box-shadow: 0 14px 28px rgba(0,0,0,0.55);
-    }
-
-    body.is-webapp.mobile-device .footer {
-      margin-bottom: calc(96px + env(safe-area-inset-bottom));
-      border-radius: 20px;
-    }
-
-    body.is-webapp:not(.in-detail) .webapp-tabbar {
-      position: fixed;
-      left: 50%;
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 140;
-      width: min(440px, calc(100vw - 24px));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px;
-      border-radius: 26px;
-      background: rgba(20, 20, 28, 0.82);
-      backdrop-filter: blur(28px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 18px 42px rgba(0,0,0,0.72);
-    }
-
-    .webapp-tab {
-      border: 0;
-      background: transparent;
-      color: rgba(245,245,247,0.65);
-      border-radius: 20px;
-      padding: 8px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .webapp-tab.active {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
     }
 
     /* ==================== KEZDŐLAP HERO ==================== */
@@ -448,13 +399,6 @@
       <section><div class="row-header"><h2>Hamarosan érkeznek</h2><span class="row-count" id="soonCount">0</span></div><div class="row-track" id="soonRow"></div></section>
     </div>
   </main>
-
-  <nav class="webapp-tabbar" id="webappTabbar" aria-label="Web app navigáció">
-    <button type="button" class="webapp-tab active" data-webapp-tab="home"><span>⌂</span><span>Kezdőlap</span></button>
-    <button type="button" class="webapp-tab" data-webapp-tab="new"><span>✦</span><span>Új</span></button>
-    <button type="button" class="webapp-tab" data-webapp-tab="list"><span>+</span><span>Listám</span></button>
-    <button type="button" class="webapp-tab" data-webapp-tab="search"><span>⌕</span><span>Keresés</span></button>
-  </nav>
 
   <section id="categoryView" class="category-fullscreen" style="display:none;">
     <div class="category-top-bar">
@@ -929,29 +873,6 @@
     }
 
     function openLegal(key) { const doc = LEGAL_DOCS[key]; if (!doc) return; document.getElementById("legalTitle").textContent = doc.title; document.getElementById("legalBody").textContent = doc.body; document.getElementById("legalModal").classList.add("open"); }
-
-    document.querySelectorAll("[data-webapp-tab]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.dataset.webappTab;
-        document.querySelectorAll("[data-webapp-tab]").forEach((t) => t.classList.toggle("active", t === tab));
-        setView("home");
-        if (key === "home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else if (key === "new") {
-          document.getElementById("newSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else if (key === "list") {
-          const sec = document.getElementById("mylistSection");
-          sec.style.display = "block";
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else if (key === "search") {
-          const sec = document.getElementById("searchSection");
-          sec.style.display = "block";
-          const input = document.getElementById("mobileSearchInput") || document.getElementById("searchInput");
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
-          setTimeout(() => input?.focus(), 250);
-        }
-      });
-    });
 
     (function bindHeroSwipe() {
       const hero = document.getElementById("heroSection");
