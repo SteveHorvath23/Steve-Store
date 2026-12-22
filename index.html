@@ -43,6 +43,7 @@
                 inset 0 -1px 0 rgba(0, 0, 0, 0.03);
             --lock-lead-size: 22px;
             --lock-body-size: 14px;
+            --splash-duration: 1.2s;
         }
 
         body.theme-dark {
@@ -113,7 +114,7 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
         .splash-screen.hidden {
@@ -155,11 +156,11 @@
         }
 
         .splash-screen.animate .splash-logo {
-            animation: writeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: writeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .splash-screen.animate .splash-logo::after {
-            animation: underlineDraw 0.7s ease-out 0.55s forwards;
+            animation: underlineDraw 0.5s ease-out 0.35s forwards;
         }
 
         .splash-progress-track {
@@ -178,7 +179,7 @@
         }
 
         .splash-screen.animate .splash-progress-bar {
-            animation: splashLoad 3s linear forwards;
+            animation: splashLoad var(--splash-duration) linear forwards;
         }
 
         @keyframes splashLoad {
@@ -353,6 +354,7 @@
             text-decoration: none;
             color: var(--text);
             flex-shrink: 0;
+            cursor: pointer;
         }
 
         .logo-handwriting {
@@ -438,14 +440,13 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             width: 100%;
             max-width: 1040px;
             margin: 0 auto;
             padding-top: calc(92px + env(safe-area-inset-top));
             padding-left: 20px;
             padding-right: 20px;
-            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            padding-bottom: calc(68px + env(safe-area-inset-bottom));
         }
 
         main#tartalom {
@@ -454,12 +455,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 0;
+            padding: 24px 0;
         }
 
         body.device-webapp .viewport-shell {
             padding-top: calc(88px + env(safe-area-inset-top));
-            padding-bottom: calc(96px + env(safe-area-inset-bottom));
+            padding-bottom: calc(78px + env(safe-area-inset-bottom));
         }
 
         .news-section { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 18px; }
@@ -488,17 +489,31 @@
         .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
+        /* RÖGZÍTETT LÁBLÉC A LAP ALJÁN */
         footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
             text-align: center;
-            padding: 20px 16px 8px;
+            padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 12px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-top: 1px solid var(--liquid-border);
+        }
+
+        body.device-webapp footer {
+            padding-bottom: calc(6px + env(safe-area-inset-bottom));
         }
     </style>
 </head>
 <body class="device-pc is-loading">
 
-    <!-- TELJES KIJELZŐS 3 MP-ES BETÖLTŐOLDAL -->
+    <!-- TELJES KIJELZŐS BETÖLTŐOLDAL -->
     <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
         <div class="splash-center">
             <span class="splash-logo">Steve</span>
@@ -527,7 +542,7 @@
     </div>
 
     <header>
-        <a href="index1.html" class="logo" aria-label="Steve főoldal">
+        <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
         </a>
 
@@ -542,13 +557,13 @@
 
     <div class="viewport-shell">
         <main id="tartalom">
-            <!-- Ide tölti be a news-feed.js a news.json tartalmait -->
+            <div id="hirek-tartalom"></div>
         </main>
-
-        <footer>
-            <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-        </footer>
     </div>
+
+    <footer>
+        <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </footer>
 
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js"></script>
@@ -560,9 +575,13 @@
         document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
         document.addEventListener('copy', e => e.preventDefault());
 
+        const FAST_SPLASH_MS = 1200; // Tartalmak nézésénél gyors (1,2 mp)
+        const LOGO_SPLASH_MS = 3000; // Fejléc logóra kattintva a szokásos (3 mp)
+
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
+        const headerLogo = document.getElementById('headerLogo');
         const lockScreen = document.getElementById('lockScreen');
         const lockBadge = document.getElementById('lockBadge');
         const lockMessages = document.getElementById('lockMessages');
@@ -575,13 +594,15 @@
         let splashFinished = false;
         let wasLocked = false;
 
-        function startSplash(durationMs = 3000) {
+        function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
             if (splashTimer) {
                 clearTimeout(splashTimer);
                 splashTimer = null;
             }
             splashFinished = false;
             window.scrollTo(0, 0);
+
+            document.documentElement.style.setProperty('--splash-duration', (durationMs / 1000) + 's');
 
             htmlEl.classList.add('is-loading');
             bodyEl.classList.add('is-loading');
@@ -597,7 +618,19 @@
                 htmlEl.classList.remove('is-loading');
                 bodyEl.classList.remove('is-loading');
                 tickSecondLockCheck();
+                if (typeof onDone === 'function') onDone();
             }, durationMs);
+        }
+
+        // Fejléc logóra kattintva a szokásos 3 mp-es betöltési idő
+        if (headerLogo) {
+            headerLogo.addEventListener('click', (e) => {
+                e.preventDefault();
+                startSplash(LOGO_SPLASH_MS, () => {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
+                });
+            });
         }
 
         function applyThemeMode(mode) {
@@ -694,7 +727,7 @@
 
                 if (wasLocked) {
                     wasLocked = false;
-                    startSplash(3000);
+                    startSplash(FAST_SPLASH_MS);
                 } else if (!splashFinished) {
                     htmlEl.classList.add('is-loading');
                     bodyEl.classList.add('is-loading');
@@ -726,7 +759,7 @@
                 applyLockState(initial);
             } else {
                 wasLocked = false;
-                startSplash(3000);
+                startSplash(FAST_SPLASH_MS);
             }
 
             setInterval(async () => {
