@@ -109,7 +109,7 @@
     .preloader.theme-christmas .splash-badge { background: rgba(225, 29, 72, 0.28); border-color: rgba(250, 204, 21, 0.45); }
     .preloader.theme-christmas .splash-line-fill { background: linear-gradient(90deg, #10b981, #facc15, #f43f5e); }
 
-    /* Újév: dec. 27. - jan. 1. */
+    /* Újév / szilveszter: dec. 27. - jan. 1. */
     .preloader.theme-newyear { background: #070610; }
     .preloader.theme-newyear .orb-1 { background: radial-gradient(circle, rgba(250, 204, 21, 0.92) 0%, rgba(245, 158, 11, 0.38) 46%, transparent 72%); }
     .preloader.theme-newyear .orb-2 { background: radial-gradient(circle, rgba(168, 85, 247, 0.9) 0%, rgba(99, 102, 241, 0.35) 48%, transparent 72%); }
@@ -1228,23 +1228,39 @@
           osc1.stop(now + start + dur + 0.04); osc2.stop(now + start + dur + 0.04);
         }
 
-        const isHoliday = activeSplashSeason === "christmas" || activeSplashSeason === "newyear";
-        const notes = isHoliday
+        const seasonNow = getSeasonalSplashMode(new Date());
+        const notes = seasonNow === "christmas"
           ? [
-              { f: 329.63, t: 0.00, d: 1.05, v: 0.62 },
-              { f: 329.63, t: 0.22, d: 1.05, v: 0.58 },
-              { f: 329.63, t: 0.44, d: 1.25, v: 0.66 },
-              { f: 392.00, t: 0.72, d: 1.20, v: 0.60 },
-              { f: 523.25, t: 0.98, d: 1.45, v: 0.65 }
+              // Jingle Bells ünnepi motívum (E - E - E - E - E - G - C - D - E)
+              { f: 659.25, t: 0.00, d: 0.24, v: 0.62 },
+              { f: 659.25, t: 0.26, d: 0.24, v: 0.60 },
+              { f: 659.25, t: 0.52, d: 0.52, v: 0.66 },
+              { f: 659.25, t: 1.08, d: 0.24, v: 0.60 },
+              { f: 659.25, t: 1.34, d: 0.24, v: 0.58 },
+              { f: 659.25, t: 1.60, d: 0.52, v: 0.64 },
+              { f: 783.99, t: 2.02, d: 0.22, v: 0.58 },
+              { f: 523.25, t: 2.20, d: 0.24, v: 0.58 },
+              { f: 587.33, t: 2.34, d: 0.22, v: 0.56 }
             ]
-          : [
-              { f: 261.63, t: 0.00, d: 1.00, v: 0.65 },
-              { f: 329.63, t: 0.16, d: 1.00, v: 0.62 },
-              { f: 392.00, t: 0.32, d: 1.10, v: 0.62 },
-              { f: 493.88, t: 0.50, d: 1.20, v: 0.58 },
-              { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
-              { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
-            ];
+          : seasonNow === "newyear"
+            ? [
+                // Auld Lang Syne (újévi / szilveszteri dallam)
+                { f: 392.00, t: 0.00, d: 0.48, v: 0.62 },
+                { f: 523.25, t: 0.44, d: 0.68, v: 0.64 },
+                { f: 523.25, t: 0.94, d: 0.36, v: 0.58 },
+                { f: 659.25, t: 1.26, d: 0.56, v: 0.62 },
+                { f: 587.33, t: 1.72, d: 0.44, v: 0.58 },
+                { f: 523.25, t: 2.10, d: 0.50, v: 0.64 }
+              ]
+            : [
+                // Megszokott STEVE tv+ alap intro dallam
+                { f: 261.63, t: 0.00, d: 1.00, v: 0.65 },
+                { f: 329.63, t: 0.16, d: 1.00, v: 0.62 },
+                { f: 392.00, t: 0.32, d: 1.10, v: 0.62 },
+                { f: 493.88, t: 0.50, d: 1.20, v: 0.58 },
+                { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
+                { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
+              ];
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
       }
 
