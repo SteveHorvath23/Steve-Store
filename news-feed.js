@@ -20,7 +20,7 @@
             container.innerHTML = `
                 <section class="news-empty" aria-live="polite">
                     <p class="news-empty-title">Még nincs közzétett újdonság</p>
-                    <p class="news-empty-sub">Amint frissül a news.json, itt azonnal megjelenik.</p>
+                    <p class="news-empty-sub">Amint frissül a tartalom, itt azonnal megjelenik.</p>
                 </section>
             `;
             return;
