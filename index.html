@@ -132,7 +132,6 @@
             transform: rotate(-2.5deg);
             position: relative;
             padding-right: 6px;
-            animation: writeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .splash-logo::after {
@@ -147,6 +146,13 @@
             opacity: 0.5;
             transform: scaleX(0) rotate(-1.5deg);
             transform-origin: left center;
+        }
+
+        .splash-screen.animate .splash-logo {
+            animation: writeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .splash-screen.animate .splash-logo::after {
             animation: underlineDraw 0.7s ease-out 0.55s forwards;
         }
 
@@ -163,6 +169,9 @@
             height: 100%;
             border-radius: 999px;
             background: var(--text);
+        }
+
+        .splash-screen.animate .splash-progress-bar {
             animation: splashLoad 3s linear forwards;
         }
 
@@ -442,7 +451,7 @@
 <body class="device-pc is-loading">
 
     <!-- TELJES KIJELZŐS 3 MP-ES BETÖLTŐOLDAL -->
-    <div class="splash-screen" id="splashScreen" aria-label="Oldal betöltése">
+    <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
         <div class="splash-center">
             <span class="splash-logo">Steve</span>
             <div class="splash-progress-track">
@@ -503,6 +512,33 @@
 
         let splashTimer = null;
         let splashFinished = false;
+        let wasLocked = false;
+
+        function startSplash(durationMs = 3000) {
+            if (splashTimer) {
+                clearTimeout(splashTimer);
+                splashTimer = null;
+            }
+            splashFinished = false;
+            window.scrollTo(0, 0);
+
+            htmlEl.classList.add('is-loading');
+            bodyEl.classList.add('is-loading');
+
+            // Animáció újraindítása a csík és a logó nullázásával
+            splash.classList.remove('animate');
+            splash.classList.remove('hidden');
+            void splash.offsetWidth;
+            splash.classList.add('animate');
+
+            splashTimer = setTimeout(() => {
+                splashFinished = true;
+                splash.classList.add('hidden');
+                htmlEl.classList.remove('is-loading');
+                bodyEl.classList.remove('is-loading');
+                tickSecondLockCheck();
+            }, durationMs);
+        }
 
         function applyThemeMode(mode) {
             const validMode = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
@@ -565,7 +601,9 @@
         }
 
         function applyLockState(result) {
-            if (result && result.locked) {
+            const isLocked = Boolean(result && result.locked);
+
+            if (isLocked) {
                 if (splashTimer) {
                     clearTimeout(splashTimer);
                     splashTimer = null;
@@ -587,13 +625,17 @@
                 htmlEl.classList.add('is-locked');
                 bodyEl.classList.add('is-locked');
                 window.scrollTo(0, 0);
+                wasLocked = true;
             } else {
                 lockScreen.classList.remove('active');
                 lockScreen.setAttribute('aria-hidden', 'true');
                 htmlEl.classList.remove('is-locked');
                 bodyEl.classList.remove('is-locked');
 
-                if (!splashFinished) {
+                if (wasLocked) {
+                    wasLocked = false;
+                    startSplash(3000);
+                } else if (!splashFinished) {
                     htmlEl.classList.add('is-loading');
                     bodyEl.classList.add('is-loading');
                 }
@@ -611,19 +653,16 @@
         async function initApp() {
             window.scrollTo(0, 0);
 
+            let initial = { locked: false };
             if (window.SteveLockEngine) {
-                const initial = await window.SteveLockEngine.sync(new Date(), true);
-                applyLockState(initial);
+                initial = await window.SteveLockEngine.sync(new Date(), true);
             }
 
-            if (!lockScreen.classList.contains('active')) {
-                splashTimer = setTimeout(() => {
-                    splashFinished = true;
-                    splash.classList.add('hidden');
-                    htmlEl.classList.remove('is-loading');
-                    bodyEl.classList.remove('is-loading');
-                    tickSecondLockCheck();
-                }, 3000);
+            if (initial.locked) {
+                applyLockState(initial);
+            } else {
+                wasLocked = false;
+                startSplash(3000);
             }
 
             // Másodpercenkénti pontos idő- és dátumellenőrzés
