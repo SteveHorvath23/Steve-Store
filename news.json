@@ -1,10 +1,12 @@
-{
-  "id": "wallpapers-hub",
-  "tag": "Galéria",
-  "title": "Apple Háttérképek — iPhone, iOS, iPad, iPadOS, Mac, macOS",
-  "date": "2026. 12. 22.",
-  "summary": "Válassz kategóriát, nézd meg az előnézetet, és nyisd meg külön lapon a letöltéshez.",
-  "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
-  "link": "wallpapers.html",
-  "linkLabel": "Kategóriák megnyitása"
-}
+[
+  {
+    "id": "free-wallpapers-post",
+    "tag": "Újdonság",
+    "title": "Háttérképek tetszés szerint, díjmentesen és ingyen letölthetők",
+    "date": "2026. 12. 22.",
+    "summary": "Böngéssz az iPhone, iOS, iPad, iPadOS, Mac és macOS kategóriák között, nézd meg az előnézetet, és töltsd le a kiválasztott háttérképeket külön lapon, teljesen ingyen.",
+    "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
+    "link": "wallpapers.html",
+    "linkLabel": "Háttérképek megnyitása"
+  }
+]
