@@ -33,7 +33,6 @@
       touch-action: none;
       background: #04050a !important;
     }
-    /* Betöltés alatt a mögötte lévő tartalom egyáltalán ne látszódjon ki */
     body.loading .navbar-wrap,
     body.loading #homeView,
     body.loading #categoryView,
@@ -58,24 +57,17 @@
     /* ==================== BETÖLTŐ + SZÍNJÁTÉK (TELJES KIJELZŐ) ==================== */
     .preloader {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; right: 0; bottom: 0; left: 0;
+      width: 100%; height: 100%;
       z-index: 9999;
       background: #04050a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       padding:
         calc(env(safe-area-inset-top, 0px) + 24px)
         calc(env(safe-area-inset-right, 0px) + 24px)
         calc(env(safe-area-inset-bottom, 0px) + 24px)
         calc(env(safe-area-inset-left, 0px) + 24px);
-      overflow: hidden;
-      touch-action: none;
+      overflow: hidden; touch-action: none;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -165,14 +157,8 @@
     .mobile-menu-wrap.open .mobile-menu-inner { padding: 8px 16px 18px; border-top: 1px solid rgba(255,255,255,0.12); max-height: 68svh; overflow-y: auto; overscroll-behavior: contain; }
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
 
-    @media (min-width: 1121px) {
-      .desktop-nav { display: flex; }
-      .menu-toggle { display: none; }
-    }
-    @media (max-width: 1120px) {
-      .desktop-nav { display: none; }
-      .menu-toggle { display: flex; }
-    }
+    @media (min-width: 1121px) { .desktop-nav { display: flex; } .menu-toggle { display: none; } }
+    @media (max-width: 1120px) { .desktop-nav { display: none; } .menu-toggle { display: flex; } }
 
     /* ==================== WEB APP (APPLE TV MOBIL APP) — CSAK STANDALONE MÓDBAN ==================== */
     .webapp-top-chip { display: none; }
@@ -215,8 +201,8 @@
     }
 
     body.is-webapp.mobile-device .hero {
-      min-height: 78svh;
-      padding: calc(18px + env(safe-area-inset-top)) 0 26px;
+      min-height: 92svh;
+      padding: calc(18px + env(safe-area-inset-top)) 0 28px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
     }
@@ -243,24 +229,54 @@
     body.is-webapp.mobile-device .row-header h2 { font-size: 1.12rem; letter-spacing: -0.025em; font-weight: 700; }
     body.is-webapp.mobile-device .movie-card { border-radius: 14px; border-color: rgba(255,255,255,0.12); background: rgba(22,22,28,0.82); box-shadow: 0 14px 28px rgba(0,0,0,0.55); }
 
-    /* ==================== KEZDŐLAP HERO ==================== */
+    /* ==================== KEZDŐLAP HERO (TELJES FELÜLETŰ VIDEÓ) ==================== */
     .hero {
-      position: relative; min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between;
-      padding: calc(82px + env(safe-area-inset-top)) 0 28px; overflow: hidden; touch-action: pan-y; background: #05060b;
+      position: relative;
+      min-height: 92svh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(82px + env(safe-area-inset-top)) 0 28px;
+      overflow: hidden;
+      touch-action: pan-y;
+      background: #000;
     }
     .hero-video-wrap {
-      position: absolute; inset: 0; pointer-events: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
       transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      opacity: 1; transform: scale(1);
+      opacity: 1;
+      transform: scale(1);
     }
     .hero-video-wrap.is-transitioning { opacity: 0.18; transform: scale(1.04); }
     .hero-video-wrap iframe {
-      position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw);
-      transform: translate(-50%, -50%); border: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100vw, 177.78svh);
+      height: max(100%, 56.25vw);
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%) scale(1.14);
+      transform-origin: center center;
+      border: 0;
+    }
+    @media (max-width: 768px) {
+      .hero { min-height: 94svh; }
+      .hero-video-wrap iframe {
+        width: max(130vw, 220svh);
+        height: max(112%, 74vw);
+        transform: translate(-50%, -50%) scale(1.22);
+      }
     }
     .hero-lock-shield {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.14) 24%, rgba(0,0,0,0.18) 54%, rgba(0,0,0,0.94) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 24%, rgba(0,0,0,0.16) 54%, rgba(0,0,0,0.96) 100%);
     }
     .hero-top-row { position: relative; z-index: 3; width: min(1320px, 92vw); margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 4px; }
     .hero-mute-btn {
@@ -954,9 +970,7 @@
       const blockPageScrollWhenMenuOpen = (e) => {
         if (!document.body.classList.contains("menu-open")) return;
         const menuInner = e.target && e.target.closest ? e.target.closest(".mobile-menu-inner") : null;
-        if (!menuInner) {
-          e.preventDefault();
-        }
+        if (!menuInner) e.preventDefault();
       };
       window.addEventListener("wheel", blockPageScrollWhenMenuOpen, { passive: false });
       window.addEventListener("touchmove", blockPageScrollWhenMenuOpen, { passive: false });
@@ -1056,9 +1070,7 @@
 
       window.scrollTo(0, 0);
       const blockScroll = (e) => {
-        if (!pre.classList.contains("hidden")) {
-          e.preventDefault();
-        }
+        if (!pre.classList.contains("hidden")) e.preventDefault();
       };
       window.addEventListener("wheel", blockScroll, { passive: false });
       window.addEventListener("touchmove", blockScroll, { passive: false });
@@ -1068,8 +1080,7 @@
         if (ctx && ctx.state !== "closed") {
           const currentCtx = ctx;
           const currentGain = masterGain;
-          ctx = null;
-          masterGain = null;
+          ctx = null; masterGain = null;
           try {
             if (currentGain) {
               const t = currentCtx.currentTime;
@@ -1090,7 +1101,6 @@
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
 
         const now = ctx.currentTime;
-
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
         filter.frequency.setValueAtTime(3600, now);
@@ -1115,12 +1125,8 @@
           const osc1 = ctx.createOscillator();
           const osc2 = ctx.createOscillator();
           const g = ctx.createGain();
-
-          osc1.type = "sine";
-          osc1.frequency.setValueAtTime(freq, now + start);
-
-          osc2.type = "triangle";
-          osc2.frequency.setValueAtTime(freq * 1.5, now + start);
+          osc1.type = "sine"; osc1.frequency.setValueAtTime(freq, now + start);
+          osc2.type = "triangle"; osc2.frequency.setValueAtTime(freq * 1.5, now + start);
 
           const overtoneGain = ctx.createGain();
           overtoneGain.gain.setValueAtTime(0.18, now + start);
@@ -1130,15 +1136,9 @@
           g.gain.linearRampToValueAtTime(vol, now + start + 0.02);
           g.gain.exponentialRampToValueAtTime(0.0008, now + start + dur);
 
-          osc1.connect(g);
-          osc2.connect(overtoneGain);
-          overtoneGain.connect(g);
-          g.connect(filter);
-
-          osc1.start(now + start);
-          osc2.start(now + start);
-          osc1.stop(now + start + dur + 0.04);
-          osc2.stop(now + start + dur + 0.04);
+          osc1.connect(g); osc2.connect(overtoneGain); overtoneGain.connect(g); g.connect(filter);
+          osc1.start(now + start); osc2.start(now + start);
+          osc1.stop(now + start + dur + 0.04); osc2.stop(now + start + dur + 0.04);
         }
 
         const notes = [
@@ -1149,7 +1149,6 @@
           { f: 587.33, t: 0.72, d: 1.35, v: 0.55 },
           { f: 523.25, t: 1.08, d: 1.45, v: 0.62 }
         ];
-
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
       }
 
