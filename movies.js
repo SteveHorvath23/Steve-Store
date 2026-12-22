@@ -108,7 +108,7 @@ window.STEVE_CATALOG = {
       img_mobile: "https://www.apple.com/tv-pr/articles/2025/03/apple-original-films-unveils-the-f1-movie-trailer/images/inline-image/inline-image-01/031325_F1_Trailer_Announcement_Inline_Image_01_inline_image_post.jpg.large.jpg",
       img_desktop: "https://www.apple.com/tv-pr/shows-and-films/f/f1/images/show-home-graphic-header/key-art-03/4x1/Apple_TV_F1_key_art_graphic_header_4_1_show_home.jpg.og.jpg?1747872952850",
       yt_hu: "https://www.youtube.com/watch?v=l5njBlc15Ng",
-      yt_en: "https://www.youtube.com/watch?v=69ffwl-8pCU",
+      yt_en: "https://archive.org/download/f-1-the-movie-2025-1080p-web-dl-hevc-x-265-5.1-bone/F1%20The%20Movie%202025%201080p%20WEB-DL%20HEVC%20x265%205.1%20BONE.mp4",
       year: 2025,
       rating: "89%",
       platform: "Apple TV+",
