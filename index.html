@@ -204,10 +204,31 @@
             align-items: center;
             justify-content: center;
             padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            transition: opacity 0.35s ease, visibility 0.35s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
         .lock-screen.active { display: flex; }
+
+        .lock-topbar {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1040px, calc(100% - 24px));
+            height: 56px;
+            padding: 0 12px 0 22px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 10001;
+        }
 
         .lock-center {
             display: flex;
@@ -407,7 +428,7 @@
         body.theme-dark .theme-seg-btn.active { background: #0a84ff; color: #ffffff; }
 
         @media (max-width: 420px) {
-            header { padding: 0 8px 0 16px; }
+            header, .lock-topbar { padding: 0 8px 0 16px; }
             .logo-handwriting { font-size: 31px; }
             .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
         }
@@ -463,6 +484,18 @@
 
     <!-- TELJES KIJELZŐS ZÁROLÁSI OLDAL -->
     <div class="lock-screen" id="lockScreen" aria-label="Oldal zárolva" aria-hidden="true">
+        <div class="lock-topbar">
+            <a href="index.html" class="logo" aria-label="Steve főoldal">
+                <span class="logo-handwriting">Steve</span>
+            </a>
+
+            <div class="theme-segmented" role="group" aria-label="Téma választása a zárolási oldalon">
+                <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+            </div>
+        </div>
+
         <div class="lock-center">
             <span class="lock-logo">Steve</span>
             <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
@@ -525,7 +558,6 @@
             htmlEl.classList.add('is-loading');
             bodyEl.classList.add('is-loading');
 
-            // Animáció újraindítása a csík és a logó nullázásával
             splash.classList.remove('animate');
             splash.classList.remove('hidden');
             void splash.offsetWidth;
@@ -665,7 +697,6 @@
                 startSplash(3000);
             }
 
-            // Másodpercenkénti pontos idő- és dátumellenőrzés
             setInterval(async () => {
                 if (window.SteveLockEngine) {
                     await window.SteveLockEngine.refreshRules(false);
