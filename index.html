@@ -20,15 +20,15 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
     html.is-loading, body.loading { overflow: hidden !important; height: 100svh; overscroll-behavior: none; touch-action: none; }
+    body.menu-open, body.detail-lock { overflow: hidden !important; overscroll-behavior: none; }
     body {
       margin: 0; color: var(--ink); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at 12% 10%, rgba(72,118,255,0.22), transparent 38%), radial-gradient(circle at 88% 18%, rgba(182,92,255,0.18), transparent 36%), var(--bg);
       background-attachment: fixed; overflow-x: clip;
     }
-    body.detail-lock { overflow: hidden; }
     button, input { font-family: inherit; }
 
-    /* ==================== BETÖLTŐ + SZÍNJÁTÉK + BELÉPÉS/REGISZTRÁCIÓ ==================== */
+    /* ==================== BETÖLTŐ + SZÍNJÁTÉK ==================== */
     .preloader {
       position: fixed; inset: 0; z-index: 9999;
       background: #040508;
@@ -49,27 +49,18 @@
     @keyframes orbDrift3 { 0% { transform: translate(-12vw, 8vh) scale(0.9); opacity: 0.7; } 50% { transform: translate(14vw, -14vh) scale(1.25); opacity: 1; } 100% { transform: translate(-4vw, -18vh) scale(1); opacity: 0.8; } }
     @keyframes orbDrift4 { 0% { transform: translate(0, 0) scale(0.95); opacity: 0.65; } 50% { transform: translate(22vw, -16vh) scale(1.2); opacity: 0.95; } 100% { transform: translate(10vw, 12vh) scale(1.05); opacity: 0.75; } }
     .splash-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at center, transparent 15%, rgba(4,5,8,0.68) 95%); }
-    .splash-card { position: relative; z-index: 2; width: min(400px, 90vw); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 22px 20px; border-radius: 28px; background: rgba(14, 16, 24, 0.62); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(26px); box-shadow: var(--shadow-glass); }
+    .splash-card { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 20px; }
     .splash-logo-wrap { display: inline-flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(10px) scale(0.97); animation: splashFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .splash-wordmark { font-size: clamp(2.2rem, 8vw, 3.3rem); font-weight: 700; letter-spacing: -0.045em; color: #ffffff; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45); }
-    .splash-badge { font-size: 0.9rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 3px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); }
-    .auth-tab { border: 0; background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 600; padding: 8px 10px; border-radius: var(--radius-pill); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
-    .auth-tab.active { background: #fff; color: #000; }
-    .auth-form { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .auth-input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; outline: none; }
-    .auth-input:focus { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.12); }
-    .auth-error { min-height: 18px; font-size: 0.8rem; color: #ff7b7b; font-weight: 500; }
-    .splash-line { width: 160px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
+    .splash-wordmark { font-size: clamp(2.4rem, 9vw, 3.8rem); font-weight: 700; letter-spacing: -0.045em; color: #ffffff; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45); }
+    .splash-badge { font-size: 0.95rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(20px); color: #f5f5f7; }
+    .splash-line { width: 140px; height: 2px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14); overflow: hidden; opacity: 0; transition: opacity 0.25s ease; }
     .preloader.playing .splash-line { opacity: 1; }
     .splash-line-fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(56,189,248,0.9), #ffffff, rgba(192,132,252,0.95)); transition: width 2.3s cubic-bezier(0.22, 1, 0.36, 1); }
     .preloader.playing .splash-line-fill { width: 100%; }
-    .splash-enter-btn { width: 100%; margin-top: 2px; padding: 13px 28px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.32); background: #fff; color: #000; font-size: 0.96rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45); transition: transform 0.2s ease, opacity 0.25s ease; }
-    .splash-enter-btn:hover { transform: scale(1.02); }
-    .splash-enter-btn:active { transform: scale(0.98); }
-    .preloader.playing .auth-tabs,
-    .preloader.playing .auth-form,
-    .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .splash-enter-btn { margin-top: 10px; padding: 13px 34px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(24px); color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 36px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.32); transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease; }
+    .splash-enter-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.03); }
+    .splash-enter-btn:active { transform: scale(0.97); }
+    .preloader.playing .splash-enter-btn { opacity: 0; pointer-events: none; }
     @keyframes splashFadeIn { to { opacity: 1; transform: translateY(0) scale(1); } }
 
     /* ==================== FEJLÉC ==================== */
@@ -88,13 +79,22 @@
     .lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-pill); padding: 2px; background: rgba(255,255,255,0.08); }
     .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: var(--radius-pill); cursor: pointer; }
     .lang-btn.active { background: #fff; color: #000; }
-    .menu-toggle { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .menu-toggle { display: flex; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
     .menu-toggle span { width: 16px; height: 1.5px; background: #fff; }
     .mobile-menu-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.34s ease, opacity 0.26s ease; }
     .mobile-menu-wrap.open { grid-template-rows: 1fr; opacity: 1; }
     .mobile-menu-inner { overflow: hidden; display: flex; flex-direction: column; gap: 7px; padding: 0 16px; }
-    .mobile-menu-wrap.open .mobile-menu-inner { padding: 8px 16px 18px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .mobile-menu-wrap.open .mobile-menu-inner { padding: 8px 16px 18px; border-top: 1px solid rgba(255,255,255,0.12); max-height: 68svh; overflow-y: auto; overscroll-behavior: contain; }
     .mobile-menu-inner button { text-align: left; border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.96rem; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); cursor: pointer; }
+
+    @media (min-width: 1121px) {
+      .desktop-nav { display: flex; }
+      .menu-toggle { display: none; }
+    }
+    @media (max-width: 1120px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: flex; }
+    }
 
     /* ==================== WEB APP (APPLE TV MOBIL APP) — CSAK STANDALONE MÓDBAN ==================== */
     .webapp-top-chip { display: none; }
@@ -336,7 +336,6 @@
     .legal-top h3 { margin: 0; font-size: 1.15rem; }
     .legal-body { color: rgba(245,245,247,0.86); font-size: 0.9rem; line-height: 1.6; }
 
-    @media (max-width: 1120px) { .desktop-nav { display: none; } .menu-toggle { display: flex; } }
     @media (max-width: 768px) {
       .row-track { gap: 10px; padding: 4px 24px 12px 2px; }
       .row-track .movie-card { flex: 0 0 30.5%; min-width: 108px; }
@@ -354,20 +353,8 @@
     <div class="splash-vignette" aria-hidden="true"></div>
     <div class="splash-card">
       <div class="splash-logo-wrap"><span class="splash-wordmark">STEVE</span><span class="splash-badge">tv+</span></div>
-
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" data-auth-mode="login">Bejelentkezés</button>
-        <button type="button" class="auth-tab" data-auth-mode="register">Regisztráció</button>
-      </div>
-
-      <form class="auth-form" id="authForm" novalidate>
-        <input type="email" class="auth-input" id="authEmail" placeholder="E-mail cím" autocomplete="email" required>
-        <input type="password" class="auth-input" id="authPassword" placeholder="Jelszó" autocomplete="current-password" required>
-        <div class="auth-error" id="authError" aria-live="polite"></div>
-        <button type="submit" class="splash-enter-btn" id="splashEnterBtn">Belépés</button>
-      </form>
-
       <div class="splash-line"><div class="splash-line-fill"></div></div>
+      <button type="button" class="splash-enter-btn" id="splashEnterBtn">Belépés</button>
     </div>
   </div>
 
@@ -393,7 +380,7 @@
             <button type="button" class="lang-btn active" data-lang="hu">HU</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </div>
-          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span></button>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
         </div>
       </div>
       <div class="mobile-menu-wrap" id="mobileMenuWrap">
@@ -651,6 +638,14 @@
     const getPoster = (m) => isMobile() ? m.img_mobile : m.img_desktop;
     const getTrailer = (m) => currentLang === "hu" ? m.yt_hu : m.yt_en;
 
+    function setMenuOpen(open) {
+      const wrap = document.getElementById("mobileMenuWrap");
+      const toggle = document.getElementById("menuToggle");
+      wrap.classList.toggle("open", Boolean(open));
+      if (toggle) toggle.setAttribute("aria-expanded", String(Boolean(open)));
+      document.body.classList.toggle("menu-open", Boolean(open));
+    }
+
     function postYtCommand(func, args = []) {
       const frame = document.getElementById("heroVideoFrame");
       if (!frame || !frame.contentWindow) return;
@@ -852,6 +847,7 @@
       detailMovie = m;
       savedScrollY = window.scrollY || 0;
       synopsisExpanded = false; subsExpanded = false;
+      setMenuOpen(false);
       stopHeroAutoRotate();
       heroMuted = true; postYtCommand("mute"); syncMuteUi();
 
@@ -909,7 +905,7 @@
     function setView(view) {
       currentView = view; const t = LABELS[currentLang];
       document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-      document.getElementById("mobileMenuWrap").classList.remove("open");
+      setMenuOpen(false);
       if (view === "home") { document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderHome(); syncHeroAutoRotate(); }
       else {
         stopHeroAutoRotate();
@@ -923,6 +919,18 @@
     }
 
     function openLegal(key) { const doc = LEGAL_DOCS[key]; if (!doc) return; document.getElementById("legalTitle").textContent = doc.title; document.getElementById("legalBody").textContent = doc.body; document.getElementById("legalModal").classList.add("open"); }
+
+    (function bindMenuScrollLock() {
+      const blockPageScrollWhenMenuOpen = (e) => {
+        if (!document.body.classList.contains("menu-open")) return;
+        const menuInner = e.target && e.target.closest ? e.target.closest(".mobile-menu-inner") : null;
+        if (!menuInner) {
+          e.preventDefault();
+        }
+      };
+      window.addEventListener("wheel", blockPageScrollWhenMenuOpen, { passive: false });
+      window.addEventListener("touchmove", blockPageScrollWhenMenuOpen, { passive: false });
+    })();
 
     (function bindHeroSwipe() {
       const hero = document.getElementById("heroSection");
@@ -1000,20 +1008,17 @@
     });
     document.getElementById("detailStopPlayerBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPlayerBox").classList.remove("open"); });
     document.getElementById("detailBackBtn").addEventListener("click", () => { document.getElementById("detailPlayerFrame").src = ""; document.getElementById("detailPage").classList.remove("open"); document.body.classList.remove("in-detail", "detail-lock"); window.scrollTo(0, savedScrollY); syncHeroAutoRotate(true); });
-    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mobileMenuWrap").classList.toggle("open"));
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const isOpen = document.getElementById("mobileMenuWrap").classList.contains("open");
+      setMenuOpen(!isOpen);
+    });
 
     (function steveLiquidSplash() {
       const DURATION_MS = 2600;
       const pre = document.getElementById("preloader");
-      const form = document.getElementById("authForm");
-      const emailInput = document.getElementById("authEmail");
-      const passwordInput = document.getElementById("authPassword");
-      const errorEl = document.getElementById("authError");
-      const submitBtn = document.getElementById("splashEnterBtn");
-      const tabs = document.querySelectorAll("[data-auth-mode]");
-      if (!pre || !form || !emailInput || !passwordInput || !submitBtn) return;
+      const enterBtn = document.getElementById("splashEnterBtn");
+      if (!pre || !enterBtn) return;
 
-      let authMode = "login";
       let played = false;
       let ctx = null;
       let masterGain = null;
@@ -1027,16 +1032,6 @@
       };
       window.addEventListener("wheel", blockScroll, { passive: false });
       window.addEventListener("touchmove", blockScroll, { passive: false });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          authMode = tab.dataset.authMode;
-          tabs.forEach((t) => t.classList.toggle("active", t === tab));
-          submitBtn.textContent = authMode === "register" ? "Regisztráció és belépés" : "Belépés";
-          passwordInput.autocomplete = authMode === "register" ? "new-password" : "current-password";
-          errorEl.textContent = "";
-        });
-      });
 
       function stopSplashAudio() {
         if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
@@ -1128,33 +1123,8 @@
         notes.forEach((n) => chimeNote(n.f, n.t, n.d, n.v));
       }
 
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
+      function startSplash() {
         if (played) return;
-
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-
-        if (!email || !password) {
-          errorEl.textContent = "Add meg az e-mail címet és a jelszót is a belépéshez.";
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          errorEl.textContent = "Érvényes e-mail címet adj meg.";
-          return;
-        }
-
-        errorEl.textContent = "";
-
-        try {
-          const users = JSON.parse(localStorage.getItem("steve_tv_users") || "{}");
-          if (authMode === "register") {
-            users[email.toLowerCase()] = { email: email.toLowerCase(), createdAt: Date.now() };
-            localStorage.setItem("steve_tv_users", JSON.stringify(users));
-          }
-          localStorage.setItem("steve_tv_session", JSON.stringify({ email: email.toLowerCase(), mode: authMode }));
-        } catch (_) {}
-
         played = true;
         pre.classList.add("playing");
         try { playMelodyIntro(); } catch (_) {}
@@ -1167,7 +1137,10 @@
           stopSplashAudio();
           syncHeroAutoRotate(true);
         }, DURATION_MS);
-      });
+      }
+
+      enterBtn.addEventListener("click", startSplash);
+      pre.addEventListener("click", (e) => { if (!played && e.target !== enterBtn) startSplash(); });
     })();
 
     renderHero();
