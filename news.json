@@ -8,17 +8,35 @@
     "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
     "link": "wallpapers.html",
     "linkLabel": "Háttérképek megnyitása"
-  }
-]
-[
+  },
   {
-    "id": "free-wallpapers-post",
-    "tag": "Újdonság",
-    "title": "Háttérképek tetszés szerint, díjmentesen és ingyen letölthetők",
+    "id": "liquid-glass-theme-guide",
+    "tag": "Dizájn",
+    "title": "Liquid Glass megjelenés: Világos, Sötét és Auto mód",
     "date": "2026. 12. 22.",
-    "summary": "Böngéssz az iPhone, iOS, iPad, iPadOS, Mac és macOS kategóriák között, nézd meg az előnézetet, és töltsd le a kiválasztott háttérképeket külön lapon, teljesen ingyen.",
+    "summary": "Válts a felső kapszulasávban a témák között, és élvezd az áttetsző Apple-stílusú felületet iPhone-on, iPaden, Macen és főképernyős WebApp módban is.",
+    "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
+    "link": "index.html",
+    "linkLabel": "Megtekintés"
+  },
+  {
+    "id": "pwa-home-screen-install",
+    "tag": "WebApp",
+    "title": "Steve WebApp telepítése a főképernyőre",
+    "date": "2026. 12. 22.",
+    "summary": "Add hozzá a Steve oldalt a főképernyőhöz, hogy teljes képernyős nézetben, rögzített fejléccel és alsó lábléccel nyíljon meg.",
     "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
     "link": "wallpapers.html",
-    "linkLabel": "Háttérképek megnyitása"
+    "linkLabel": "Megtekintés"
+  },
+  {
+    "id": "live-content-updates",
+    "tag": "Frissítés",
+    "title": "Élő tartalomfigyelés és azonnali frissítések",
+    "date": "2026. 12. 22.",
+    "summary": "Az új bejegyzések és háttérkép-válogatások automatikusan szinkronizálódnak, így mindig a legfrissebb kínálatot böngészheted.",
+    "image": "https://iphonemagyarorszag.hu/wp-content/uploads/2026/08/wallpaper-iphone-air-cloud-white-scaled.webp",
+    "link": "wallpapers.html",
+    "linkLabel": "Megtekintés"
   }
 ]
