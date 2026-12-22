@@ -17,11 +17,26 @@
         return document.getElementById('hirek-tartalom') || document.getElementById('tartalom');
     }
 
+    function resolveViewHref(item) {
+        if (item && item.id) {
+            return `article.html?id=${encodeURIComponent(item.id)}`;
+        }
+        return item && item.link ? item.link : 'wallpapers.html';
+    }
+
     function renderError(message, container) {
         container.innerHTML = `
-            <section class="news-empty" aria-live="polite">
-                <p class="news-empty-title">Nem sikerült betölteni a tartalmat</p>
-                <p class="news-empty-sub">${escapeHtml(message)}</p>
+            <section class="news-section" aria-label="Újdonságok">
+                <div class="news-header">
+                    <h1 class="news-heading">Újdonságok</h1>
+                    <span class="news-live-pill">Élő figyelés</span>
+                </div>
+                <div class="news-scroll">
+                    <section class="news-empty" aria-live="polite">
+                        <p class="news-empty-title">Nem sikerült betölteni a tartalmat</p>
+                        <p class="news-empty-sub">${escapeHtml(message)}</p>
+                    </section>
+                </div>
             </section>
         `;
     }
@@ -31,9 +46,17 @@
 
         if (!Array.isArray(items) || items.length === 0) {
             container.innerHTML = `
-                <section class="news-empty" aria-live="polite">
-                    <p class="news-empty-title">Még nincs közzétett újdonság</p>
-                    <p class="news-empty-sub">Amint frissül a tartalom, itt azonnal megjelenik.</p>
+                <section class="news-section" aria-label="Újdonságok">
+                    <div class="news-header">
+                        <h1 class="news-heading">Újdonságok</h1>
+                        <span class="news-live-pill">Élő figyelés</span>
+                    </div>
+                    <div class="news-scroll">
+                        <section class="news-empty" aria-live="polite">
+                            <p class="news-empty-title">Még nincs közzétett újdonság</p>
+                            <p class="news-empty-sub">Amint frissül a tartalom, itt azonnal megjelenik.</p>
+                        </section>
+                    </div>
                 </section>
             `;
             return;
@@ -47,9 +70,8 @@
             const image = item.image
                 ? `<div class="news-media"><img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy"></div>`
                 : '';
-            const link = item.link
-                ? `<a class="news-link" href="${escapeHtml(item.link)}">${escapeHtml(item.linkLabel || 'Részletek')}</a>`
-                : '';
+            const href = escapeHtml(resolveViewHref(item));
+            const label = escapeHtml(item.linkLabel || 'Megtekintés');
 
             return `
                 <article class="news-card">
@@ -58,7 +80,7 @@
                         <div class="news-meta">${tag}${date}</div>
                         <h2 class="news-title">${title}</h2>
                         ${summary}
-                        ${link}
+                        <a class="news-link" href="${href}">${label}</a>
                     </div>
                 </article>
             `;
@@ -70,7 +92,9 @@
                     <h1 class="news-heading">Újdonságok</h1>
                     <span class="news-live-pill">Élő figyelés</span>
                 </div>
-                <div class="news-grid">${cardsHtml}</div>
+                <div class="news-scroll">
+                    <div class="news-grid">${cardsHtml}</div>
+                </div>
             </section>
         `;
     }
@@ -87,7 +111,7 @@
                 headers: { 'Cache-Control': 'no-cache' }
             });
             if (!res.ok) {
-                renderError(`HTTP ${res.status} — ellenőrizd a news.json fájlt.`, container);
+                renderError(`HTTP ${res.status} — ellenőrizd a tartalomfájlt.`, container);
                 return;
             }
 
@@ -97,7 +121,7 @@
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
             renderNews(parsed, container);
-        } catch (err) {
+        } catch (_) {
             renderError('Hibás JSON formátum a tartalomfájlban.', container);
         } finally {
             isFetching = false;
