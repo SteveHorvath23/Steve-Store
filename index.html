@@ -108,9 +108,41 @@
         linear-gradient(180deg, #07080d 0%, #000000 55%) !important;
     }
 
+    /* Alsó, könnyen elérhető Apple TV-s liquid glass fejléc-sáv csak a web appban */
+    body.is-webapp.mobile-device .navbar-wrap {
+      top: auto;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      padding: 0 12px;
+      z-index: 160;
+    }
+
+    body.is-webapp.mobile-device .navbar {
+      display: flex;
+      flex-direction: column-reverse;
+      width: min(460px, 100%);
+      border-radius: 28px;
+      background: rgba(15, 16, 24, 0.84);
+      backdrop-filter: blur(32px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    body.is-webapp.mobile-device .nav-inner {
+      height: 60px;
+      padding: 0 10px 0 16px;
+    }
+
+    body.is-webapp.mobile-device .mobile-menu-wrap.open .mobile-menu-inner {
+      padding: 14px 14px 8px;
+      border-top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      max-height: 56svh;
+      overflow-y: auto;
+    }
+
     body.is-webapp.mobile-device .hero {
-      min-height: 76svh;
-      padding: calc(92px + env(safe-area-inset-top)) 0 24px;
+      min-height: 78svh;
+      padding: calc(18px + env(safe-area-inset-top)) 0 26px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
     }
@@ -155,8 +187,16 @@
     }
 
     body.is-webapp.mobile-device .catalog {
-      padding: 20px 0 96px;
+      padding: 20px 0 calc(112px + env(safe-area-inset-bottom));
       gap: 26px;
+    }
+
+    body.is-webapp.mobile-device .category-fullscreen {
+      padding: calc(22px + env(safe-area-inset-top)) 0 calc(112px + env(safe-area-inset-bottom));
+    }
+
+    body.is-webapp.mobile-device .footer {
+      margin-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
     body.is-webapp.mobile-device .row-header h2 {
