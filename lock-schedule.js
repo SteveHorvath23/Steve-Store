@@ -35,6 +35,45 @@
         }).format(date);
     }
 
+    function normalizeMessages(rule) {
+        if (!rule) return [];
+        if (Array.isArray(rule.messages) && rule.messages.length > 0) {
+            return rule.messages
+                .map((item, idx) => {
+                    if (typeof item === 'string') {
+                        return {
+                            text: item,
+                            size: idx === 0
+                                ? (rule.titleSize || '22px')
+                                : (rule.bodySize || '14px'),
+                            isLead: idx === 0
+                        };
+                    }
+                    if (item && typeof item === 'object') {
+                        return {
+                            text: String(item.text || ''),
+                            size: item.size || (idx === 0
+                                ? (rule.titleSize || '22px')
+                                : (rule.bodySize || '14px')),
+                            isLead: idx === 0
+                        };
+                    }
+                    return null;
+                })
+                .filter(entry => entry && entry.text.trim() !== '');
+        }
+
+        if (typeof rule.message === 'string' && rule.message.trim() !== '') {
+            return [{
+                text: rule.message,
+                size: rule.titleSize || '16px',
+                isLead: true
+            }];
+        }
+
+        return [];
+    }
+
     function getActiveLockRule(now) {
         const nowMs = now.getTime();
         for (const rule of cachedRules) {
@@ -88,6 +127,7 @@
             return {
                 locked: Boolean(activeRule),
                 rule: activeRule,
+                lines: normalizeMessages(activeRule),
                 clockText: 'Pontos idő: ' + formatHuDateTime(now)
             };
         },
