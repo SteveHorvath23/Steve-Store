@@ -3,6 +3,7 @@
     const POLL_INTERVAL_MS = 5000;
     let lastSignature = '';
     let isFetching = false;
+    let archiveOpen = false;
 
     function escapeHtml(value) {
         return String(value ?? '')
@@ -18,27 +19,104 @@
     }
 
     function resolveViewHref(item) {
-        if (item && item.id) {
-            return `article.html?id=${encodeURIComponent(item.id)}`;
-        }
+        if (item && item.id) return `article.html?id=${encodeURIComponent(item.id)}`;
         return item && item.link ? item.link : 'wallpapers.html';
     }
 
-    function renderError(message, container) {
+    function renderMedia(item, altText, className = '') {
+        const cls = className ? ` class="${className}"` : '';
+        if (item && item.video) {
+            const poster = item.image ? ` poster="${escapeHtml(item.image)}"` : '';
+            return `<video src="${escapeHtml(item.video)}"${poster}${cls} autoplay muted loop playsinline preload="metadata"></video>`;
+        }
+        if (item && item.image) {
+            return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(altText)}"${cls} loading="lazy">`;
+        }
+        return '';
+    }
+
+    function renderPcLayout(items, container) {
+        const freshItems = items.slice(0, 6);
+        const olderItems = items.slice(6);
+
+        const sizeMap = ['pc-card--hero', 'pc-card--mid', 'pc-card--mid', 'pc-card--small', 'pc-card--small', 'pc-card--small'];
+        const featuredHtml = freshItems.map((item, idx) => `
+            <a class="pc-card ${sizeMap[idx] || 'pc-card--small'}" href="${escapeHtml(resolveViewHref(item))}">
+                <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
+                <div class="pc-body">
+                    <div>
+                        <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
+                        <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
+                    </div>
+                    <div class="pc-date">${escapeHtml(item.date || '')}</div>
+                </div>
+            </a>
+        `).join('');
+
+        const olderHtml = olderItems.length ? `
+            <section class="pc-older-section" aria-label="Régebbi tartalmak">
+                <div class="pc-older-grid">
+                    ${olderItems.map(item => `
+                        <a class="pc-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                            <div class="pc-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                            <div class="pc-older-meta">
+                                <span class="pc-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                                <h3 class="pc-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                <span class="pc-older-date">${escapeHtml(item.date || '')}</span>
+                            </div>
+                        </a>
+                    `).join('')}
+                </div>
+            </section>
+        ` : '';
+
+        const archivePanelHtml = `
+            <div class="archive-action-wrap">
+                <button type="button" class="archive-btn" id="archiveToggleBtn">
+                    ${archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése'}
+                </button>
+            </div>
+            <div class="archive-panel ${archiveOpen ? 'open' : ''}" id="archivePanel">
+                ${olderItems.length ? `
+                    <div class="pc-older-grid">
+                        ${olderItems.map(item => `
+                            <a class="pc-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                                <div class="pc-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                                <div class="pc-older-meta">
+                                    <span class="pc-older-tag">${escapeHtml(item.tag || 'ARCHÍVUM')}</span>
+                                    <h3 class="pc-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                    <span class="pc-older-date">${escapeHtml(item.date || '')}</span>
+                                </div>
+                            </a>
+                        `).join('')}
+                    </div>
+                ` : '<p class="news-empty-sub">Jelenleg nincs további archivált tartalom a 6 friss elem mellett.</p>'}
+            </div>
+        `;
+
         container.innerHTML = `
-            <section class="news-section" aria-label="Újdonságok">
+            <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-header">
                     <h1 class="news-heading">Újdonságok</h1>
                     <span class="news-live-pill">Élő figyelés</span>
                 </div>
                 <div class="news-scroll">
-                    <section class="news-empty" aria-live="polite">
-                        <p class="news-empty-title">Nem sikerült betölteni a tartalmat</p>
-                        <p class="news-empty-sub">${escapeHtml(message)}</p>
-                    </section>
+                    <div class="pc-featured-grid">${featuredHtml}</div>
+                    ${olderHtml}
+                    ${archivePanelHtml}
                 </div>
             </section>
         `;
+
+        const btn = document.getElementById('archiveToggleBtn');
+        const panel = document.getElementById('archivePanel');
+        if (btn && panel) {
+            btn.addEventListener('click', () => {
+                archiveOpen = !archiveOpen;
+                panel.classList.toggle('open', archiveOpen);
+                btn.textContent = archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése';
+            });
+        }
     }
 
     function renderNews(items, container) {
@@ -62,41 +140,7 @@
             return;
         }
 
-        const cardsHtml = items.map(item => {
-            const tag = item.tag ? `<span class="news-tag">${escapeHtml(item.tag)}</span>` : '';
-            const date = item.date ? `<span class="news-date">${escapeHtml(item.date)}</span>` : '';
-            const title = escapeHtml(item.title || 'Új tartalom');
-            const summary = item.summary ? `<p class="news-summary">${escapeHtml(item.summary)}</p>` : '';
-            const image = item.image
-                ? `<div class="news-media"><img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy"></div>`
-                : '';
-            const href = escapeHtml(resolveViewHref(item));
-            const label = escapeHtml(item.linkLabel || 'Megtekintés');
-
-            return `
-                <article class="news-card">
-                    ${image}
-                    <div class="news-body">
-                        <div class="news-meta">${tag}${date}</div>
-                        <h2 class="news-title">${title}</h2>
-                        ${summary}
-                        <a class="news-link" href="${href}">${label}</a>
-                    </div>
-                </article>
-            `;
-        }).join('');
-
-        container.innerHTML = `
-            <section class="news-section" aria-label="Közzétett újdonságok">
-                <div class="news-header">
-                    <h1 class="news-heading">Újdonságok</h1>
-                    <span class="news-live-pill">Élő figyelés</span>
-                </div>
-                <div class="news-scroll">
-                    <div class="news-grid">${cardsHtml}</div>
-                </div>
-            </section>
-        `;
+        renderPcLayout(items, container);
     }
 
     async function syncNews(force = false) {
@@ -110,19 +154,14 @@
                 cache: 'no-store',
                 headers: { 'Cache-Control': 'no-cache' }
             });
-            if (!res.ok) {
-                renderError(`HTTP ${res.status} — ellenőrizd a tartalomfájlt.`, container);
-                return;
-            }
-
+            if (!res.ok) return;
             const rawText = await res.text();
             if (!force && rawText === lastSignature) return;
-
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
             renderNews(parsed, container);
         } catch (_) {
-            renderError('Hibás JSON formátum a tartalomfájlban.', container);
+            // Hiba esetén a meglévő tartalom megmarad
         } finally {
             isFetching = false;
         }
