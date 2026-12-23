@@ -83,6 +83,32 @@
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
 
+        /* KIEGÉSZÍTÉS: Apple Music beágyazott lejátszókeret */
+        .apple-music-embed-box {
+            width: 100%;
+            margin: 6px 0;
+            padding: 12px;
+            border-radius: 18px;
+            background: var(--caption-bg);
+            border: 1px solid var(--line-color);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .apple-music-embed-header { display: flex; flex-direction: column; gap: 2px; }
+        .apple-music-embed-title { font-size: 15px; font-weight: 700; color: var(--text); }
+        .apple-music-embed-sub { font-size: 12px; color: var(--text-secondary); }
+        .apple-music-embed-frame {
+            width: 100%;
+            height: 175px;
+            border: 0;
+            border-radius: 12px;
+            display: block;
+            background: var(--surface);
+        }
+        body.device-pc .apple-music-embed-frame { height: 450px; }
+
         .inline-media-block { display: flex; flex-direction: column; gap: 10px; margin: 6px 0; }
         .inline-track {
             display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
@@ -435,6 +461,7 @@
             ]
         };
 
+        const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -601,6 +628,25 @@
                 if (b.type === 'heading') return `<h2>${escapeHtml(b.text || '')}</h2>`;
                 if (b.type === 'ul' && Array.isArray(b.items)) return `<ul>${b.items.map(li => `<li>${stripLinks(li)}</li>`).join('')}</ul>`;
                 if (b.type === 'ol' && Array.isArray(b.items)) return `<ol>${b.items.map(li => `<li>${stripLinks(li)}</li>`).join('')}</ol>`;
+                if (b.type === 'music') {
+                    const src = String(b.embedUrl || b.src || DEFAULT_APPLE_MUSIC_EMBED).trim();
+                    return `
+                        <div class="apple-music-embed-box">
+                            <div class="apple-music-embed-header">
+                                <span class="apple-music-embed-title">${escapeHtml(b.title || 'Apple Music')}</span>
+                                <span class="apple-music-embed-sub">${escapeHtml(b.subtitle || 'Apple Music')}</span>
+                            </div>
+                            <iframe
+                                class="apple-music-embed-frame"
+                                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                                src="${escapeHtml(src)}"
+                                loading="lazy"
+                                title="${escapeHtml(b.title || 'Apple Music lejátszó')}">
+                            </iframe>
+                        </div>
+                    `;
+                }
                 if (b.type === 'media') {
                     return `
                         <div class="inline-media-block">
@@ -627,9 +673,11 @@
         }
 
         async function loadArticle() {
-            const id = new URLSearchParams(window.location.search).get('id');
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const sourceFile = params.get('source') === 'archive' ? 'news-archiv.json' : 'news.json';
             try {
-                const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetch(`${sourceFile}?t=${Date.now()}`, { cache: 'no-store' });
                 const list = await res.json();
                 const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
                 if (!item) return;
