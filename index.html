@@ -16,9 +16,6 @@
     <meta name="apple-mobile-web-app-title" content="Steve">
     <meta name="theme-color" content="#f5f5f7">
 
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2323252a'/%3E%3Cstop offset='100%25' stop-color='%230b0b0d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='492' height='492' rx='102' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='8'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Brush Script MT, Segoe Script, Caveat, cursive' font-size='210' font-style='italic' font-weight='600'%3ESteve%3C/text%3E%3Cpath d='M132 340 Q256 322 380 330' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='60%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Caveat, cursive' font-size='44' font-weight='600'%3ES%3C/text%3E%3C/svg%3E">
-
     <style>
         :root {
             --bg: #f5f5f7;
@@ -27,14 +24,15 @@
             --accent: #0071e3;
             --track-bg: rgba(0, 0, 0, 0.08);
             --liquid-bg: rgba(255, 255, 255, 0.62);
-            --liquid-bg-strong: rgba(255, 255, 255, 0.82);
-            --liquid-border: rgba(255, 255, 255, 0.88);
+            --liquid-bg-strong: rgba(255, 255, 255, 0.88);
+            --liquid-border: rgba(255, 255, 255, 0.9);
             --liquid-ring: rgba(0, 0, 0, 0.06);
+            --line-color: rgba(0, 0, 0, 0.12);
+            --archive-btn-bg: #ececef;
             --liquid-shadow:
                 0 12px 32px rgba(0, 0, 0, 0.07),
                 0 2px 6px rgba(0, 0, 0, 0.04),
-                inset 0 1px 0 rgba(255, 255, 255, 0.96),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+                inset 0 1px 0 rgba(255, 255, 255, 0.96);
             --lock-lead-size: 22px;
             --lock-body-size: 14px;
             --splash-duration: 1s;
@@ -47,15 +45,16 @@
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
             --track-bg: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.66);
-            --liquid-bg-strong: rgba(34, 34, 39, 0.82);
+            --liquid-bg: rgba(28, 28, 32, 0.72);
+            --liquid-bg-strong: rgba(28, 28, 32, 0.92);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-ring: rgba(255, 255, 255, 0.06);
+            --line-color: rgba(255, 255, 255, 0.14);
+            --archive-btn-bg: #242429;
             --liquid-shadow:
                 0 14px 36px rgba(0, 0, 0, 0.45),
                 0 2px 8px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
         * {
@@ -65,8 +64,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
             -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
             user-select: none;
             -webkit-touch-callout: none;
             -webkit-user-drag: none;
@@ -89,207 +86,47 @@
         .splash-screen {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100dvh;
             z-index: 9999;
             background: var(--bg);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: calc(24px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
+            gap: 22px;
             opacity: 1;
             visibility: visible;
             transition: opacity var(--splash-fade) cubic-bezier(0.22, 1, 0.36, 1), visibility var(--splash-fade) linear;
-            will-change: opacity;
         }
-
-        .splash-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .splash-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 26px;
-        }
-
-        .splash-logo {
-            font-family: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
-            font-size: clamp(68px, 14vw, 108px);
-            font-weight: 600;
-            line-height: 1;
-            color: var(--text);
-            transform: rotate(-2.5deg);
-            position: relative;
-            padding-right: 6px;
-        }
-
-        .splash-logo::after {
-            content: "";
-            position: absolute;
-            left: 4px;
-            right: 4px;
-            bottom: 4px;
-            height: 3px;
-            border-radius: 999px;
-            background: currentColor;
-            opacity: 0.5;
-            transform: scaleX(0) rotate(-1.5deg);
-            transform-origin: left center;
-        }
-
-        .splash-screen.animate .splash-logo {
-            animation: writeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .splash-screen.animate .splash-logo::after {
-            animation: underlineDraw 0.4s ease-out 0.25s forwards;
-        }
-
-        .splash-progress-track {
-            width: min(220px, 60vw);
-            height: 4px;
-            border-radius: 999px;
-            background: var(--track-bg);
-            overflow: hidden;
-        }
-
-        .splash-progress-bar {
-            width: 0%;
-            height: 100%;
-            border-radius: 999px;
-            background: var(--text);
-        }
-
-        .splash-screen.animate .splash-progress-bar {
-            animation: splashLoad var(--splash-duration) linear forwards;
-        }
-
-        @keyframes splashLoad {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
-
-        .splash-copyright {
-            position: fixed;
-            bottom: calc(8px + env(safe-area-inset-bottom));
-            left: 0;
-            right: 0;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-secondary);
-            padding: 0 16px;
-            line-height: 1.3;
-        }
+        .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-logo { font-family: 'Caveat', cursive; font-size: clamp(68px, 14vw, 108px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; }
+        .splash-progress-track { width: min(220px, 60vw); height: 4px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
+        .splash-progress-bar { width: 0%; height: 100%; background: var(--text); }
+        .splash-screen.animate .splash-progress-bar { animation: splashLoad var(--splash-duration) linear forwards; }
+        @keyframes splashLoad { from { width: 0%; } to { width: 100%; } }
+        .splash-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
 
         .lock-screen {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100dvh;
             z-index: 10000;
             background: var(--bg);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: calc(24px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
-            transition: opacity var(--splash-fade) ease, visibility var(--splash-fade) ease, background-color 0.25s ease, color 0.25s ease;
-        }
-
-        .lock-screen.active { display: flex; }
-
-        .lock-theme-toggle {
-            position: fixed;
-            top: calc(16px + env(safe-area-inset-top));
-            right: calc(16px + env(safe-area-inset-right));
-            z-index: 10001;
-        }
-
-        .lock-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
             gap: 16px;
-            max-width: 520px;
-        }
-
-        .lock-logo {
-            font-family: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
-            font-size: clamp(68px, 14vw, 108px);
-            font-weight: 600;
-            line-height: 1;
-            color: var(--text);
-            transform: rotate(-2.5deg);
-            position: relative;
-            padding-right: 6px;
-            animation: writeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .lock-logo::after {
-            content: "";
-            position: absolute;
-            left: 4px;
-            right: 4px;
-            bottom: 4px;
-            height: 3px;
-            border-radius: 999px;
-            background: currentColor;
-            opacity: 0.5;
-            transform: scaleX(0) rotate(-1.5deg);
-            transform-origin: left center;
-            animation: underlineDraw 0.6s ease-out 0.45s forwards;
-        }
-
-        .lock-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text);
-            background: var(--liquid-bg-strong);
-            backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow);
-        }
-
-        .lock-messages { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
-        .lock-line { line-height: 1.45; letter-spacing: -0.01em; }
-        .lock-line--lead { font-size: var(--lock-lead-size); font-weight: 600; color: var(--text); }
-        .lock-line--body { font-size: var(--lock-body-size); font-weight: 400; color: var(--text-secondary); }
-        .lock-clock {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: var(--liquid-bg);
-            border: 1px solid var(--liquid-border);
-        }
-
-        .lock-copyright {
-            position: fixed;
-            bottom: calc(8px + env(safe-area-inset-bottom));
-            left: 0;
-            right: 0;
+            padding: 24px;
             text-align: center;
-            font-size: 12px;
-            color: var(--text-secondary);
-            padding: 0 16px;
-            line-height: 1.3;
         }
-
-        body.device-webapp .splash-copyright,
-        body.device-webapp .lock-copyright {
-            bottom: calc(4px + env(safe-area-inset-bottom));
-        }
+        .lock-screen.active { display: flex; }
+        .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
+        .lock-logo { font-family: 'Caveat', cursive; font-size: clamp(68px, 14vw, 108px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; }
+        .lock-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); }
+        .lock-messages { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+        .lock-line--lead { font-size: var(--lock-lead-size); font-weight: 600; }
+        .lock-line--body { font-size: var(--lock-body-size); color: var(--text-secondary); }
+        .lock-clock { font-size: 13px; color: var(--text-secondary); padding: 8px 16px; border-radius: 999px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); }
+        .lock-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
 
         header {
             position: fixed;
@@ -302,112 +139,30 @@
             border-radius: 999px;
             background: var(--liquid-bg);
             backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
             z-index: 1000;
         }
+        .logo { text-decoration: none; color: var(--text); cursor: pointer; }
+        .logo-handwriting { font-family: 'Caveat', cursive; font-size: 36px; font-weight: 600; transform: rotate(-2.5deg) translateY(1px); line-height: 1; display: inline-block; }
 
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-            color: var(--text);
-            flex-shrink: 0;
-            cursor: pointer;
-        }
-
-        .logo-handwriting {
-            font-family: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
-            font-size: 36px;
-            font-weight: 600;
-            line-height: 1;
-            transform: rotate(-2.5deg) translateY(1px);
-            position: relative;
-            padding-right: 4px;
-            animation: writeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        .logo-handwriting::after {
-            content: "";
-            position: absolute;
-            left: 2px;
-            right: 2px;
-            bottom: 2px;
-            height: 1.5px;
-            border-radius: 999px;
-            background: currentColor;
-            opacity: 0.5;
-            transform: scaleX(0) rotate(-1.5deg);
-            transform-origin: left center;
-            animation: underlineDraw 0.55s ease-out 0.45s forwards;
-        }
-
-        @keyframes writeIn {
-            0% { clip-path: inset(0 100% 0 0); opacity: 0.25; }
-            100% { clip-path: inset(0 0 0 0); opacity: 1; }
-        }
-
-        @keyframes underlineDraw {
-            to { transform: scaleX(1) rotate(-1.5deg); }
-        }
-
-        .header-right { display: flex; align-items: center; gap: 10px; }
-
-        .theme-segmented {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px;
-            border-radius: 999px;
-            border: 1.5px solid #0071e3;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            flex-shrink: 0;
-        }
-
-        body.theme-dark .theme-segmented { border-color: #0a84ff; }
-
-        .theme-seg-btn {
-            border: none;
-            background: transparent;
-            color: #0071e3;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
-            white-space: nowrap;
-            line-height: 1.2;
-        }
-
-        body.theme-dark .theme-seg-btn { color: #0a84ff; }
-        .theme-seg-btn.active { background: #0071e3; color: #ffffff; }
-        body.theme-dark .theme-seg-btn.active { background: #0a84ff; color: #ffffff; }
-
-        @media (max-width: 420px) {
-            header { padding: 0 8px 0 16px; }
-            .logo-handwriting { font-size: 31px; }
-            .theme-seg-btn { font-size: 11px; padding: 5px 8px; }
-        }
+        .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
+        .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+        .theme-seg-btn.active { background: var(--accent); color: #fff; }
 
         .viewport-shell {
             flex: 1;
-            display: flex;
-            flex-direction: column;
             width: 100%;
-            max-width: 920px;
+            max-width: 1040px;
             height: 100dvh;
             margin: 0 auto;
-            padding-top: calc(76px + env(safe-area-inset-top));
-            padding-left: 16px;
-            padding-right: 16px;
-            padding-bottom: calc(56px + env(safe-area-inset-bottom));
+            padding: calc(76px + env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom));
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         main#tartalom, #hirek-tartalom, .news-section {
@@ -424,7 +179,7 @@
             top: calc(74px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
-            width: min(920px, calc(100% - 32px));
+            width: min(1040px, calc(100% - 32px));
             padding: 8px 14px;
             border-radius: 999px;
             background: var(--liquid-bg);
@@ -433,20 +188,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
             z-index: 950;
         }
-
         .news-heading { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
-        .news-live-pill {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--accent);
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: var(--liquid-bg-strong);
-            border: 1px solid var(--liquid-border);
-        }
+        .news-live-pill { font-size: 11px; font-weight: 600; color: var(--accent); padding: 3px 10px; border-radius: 999px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); }
 
         .news-scroll {
             flex: 1;
@@ -455,27 +200,126 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: 6px 2px 18px;
+            padding: 8px 2px 28px;
         }
 
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-        .news-card {
-            border-radius: 16px;
-            overflow: hidden;
+        /* KIZÁRÓLAG PC MEGJELENÉS (1. és 2. kép szerinti elrendezés) */
+        body.device-pc .pc-featured-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        body.device-pc .pc-card {
             background: var(--liquid-bg-strong);
-            backdrop-filter: blur(22px) saturate(180%);
             border: 1px solid var(--liquid-border);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--liquid-shadow);
             display: flex;
             flex-direction: column;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.18s ease;
         }
-        .news-media img { width: 100%; height: 118px; object-fit: cover; display: block; }
-        .news-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px; }
-        .news-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); }
-        .news-tag { font-weight: 600; color: var(--accent); }
-        .news-title { font-size: 15px; font-weight: 600; line-height: 1.25; }
-        .news-summary { font-size: 12.5px; line-height: 1.4; color: var(--text-secondary); }
-        .news-link { margin-top: 4px; align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; }
+        body.device-pc .pc-card:hover { transform: translateY(-2px); }
+
+        body.device-pc .pc-card--hero {
+            grid-column: span 6;
+            flex-direction: row;
+            align-items: stretch;
+        }
+        body.device-pc .pc-card--hero .pc-media {
+            flex: 0 0 60%;
+            min-height: 290px;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.04);
+        }
+        body.device-pc .pc-card--hero .pc-media img,
+        body.device-pc .pc-card--hero .pc-media video {
+            border-radius: 14px;
+            height: 100%;
+        }
+        body.device-pc .pc-card--hero .pc-body {
+            flex: 1;
+            padding: 28px;
+            justify-content: space-between;
+        }
+        body.device-pc .pc-card--hero .pc-title { font-size: 30px; line-height: 1.15; }
+
+        body.device-pc .pc-card--mid { grid-column: span 3; }
+        body.device-pc .pc-card--mid .pc-media { height: 220px; }
+        body.device-pc .pc-card--mid .pc-body { padding: 22px; gap: 10px; }
+        body.device-pc .pc-card--mid .pc-title { font-size: 22px; line-height: 1.2; }
+
+        body.device-pc .pc-card--small { grid-column: span 2; }
+        body.device-pc .pc-card--small .pc-media { height: 155px; }
+        body.device-pc .pc-card--small .pc-body { padding: 18px; gap: 8px; }
+        body.device-pc .pc-card--small .pc-title { font-size: 17px; line-height: 1.25; }
+
+        .pc-media { position: relative; width: 100%; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
+        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pc-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+        .pc-title { font-weight: 700; letter-spacing: -0.02em; }
+        .pc-date { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+
+        /* 2. KÉP: RÉGEBBI TARTALMAK (7. elemtől) + ARCHÍVUM GOMB */
+        body.device-pc .pc-older-section { margin-top: 34px; }
+        body.device-pc .pc-older-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 32px;
+        }
+        body.device-pc .pc-older-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line-color);
+            text-decoration: none;
+            color: var(--text);
+        }
+        body.device-pc .pc-older-thumb {
+            width: 96px;
+            height: 96px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.06);
+        }
+        body.device-pc .pc-older-thumb img,
+        body.device-pc .pc-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        body.device-pc .pc-older-meta { display: flex; flex-direction: column; gap: 4px; }
+        body.device-pc .pc-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+        body.device-pc .pc-older-title { font-size: 17px; font-weight: 700; line-height: 1.25; }
+        body.device-pc .pc-older-date { font-size: 13px; color: var(--text-secondary); }
+
+        .archive-action-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .archive-btn {
+            border: none;
+            background: var(--archive-btn-bg);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 11px 22px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .archive-panel {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 18px;
+            background: var(--liquid-bg-strong);
+            border: 1px solid var(--liquid-border);
+            display: none;
+        }
+        .archive-panel.open { display: block; }
+
         .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
@@ -493,31 +337,25 @@
             backdrop-filter: blur(20px) saturate(180%);
             border-top: 1px solid var(--liquid-border);
         }
-
-        body.device-webapp footer { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
     </style>
 </head>
 <body class="device-pc is-loading">
     <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
-        <div class="splash-center">
-            <span class="splash-logo">Steve</span>
-            <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>
-        </div>
+        <span class="splash-logo">Steve</span>
+        <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>
         <p class="splash-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
-    <div class="lock-screen" id="lockScreen" aria-label="Oldal zárolva" aria-hidden="true">
+    <div class="lock-screen" id="lockScreen" aria-hidden="true">
         <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
             <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
         </div>
-        <div class="lock-center">
-            <span class="lock-logo">Steve</span>
-            <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
-            <div class="lock-messages" id="lockMessages"></div>
-            <span class="lock-clock" id="lockClock"></span>
-        </div>
+        <span class="lock-logo">Steve</span>
+        <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
+        <div class="lock-messages" id="lockMessages"></div>
+        <span class="lock-clock" id="lockClock"></span>
         <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
@@ -525,12 +363,10 @@
         <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
         </a>
-        <div class="header-right">
-            <div class="theme-segmented" role="group" aria-label="Téma választása">
-                <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-            </div>
+        <div class="theme-segmented" role="group" aria-label="Téma választása">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
         </div>
     </header>
 
@@ -551,7 +387,6 @@
 
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
-
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
@@ -569,7 +404,8 @@
         let wasLocked = false;
 
         function hideSplashFast() {
-            if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+            clearTimeout(splashTimer);
+            splashTimer = null;
             splashFinished = true;
             splash.classList.add('hidden');
             htmlEl.classList.remove('is-loading');
@@ -577,7 +413,7 @@
         }
 
         function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
-            if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+            clearTimeout(splashTimer);
             splashFinished = false;
             document.documentElement.style.setProperty('--splash-duration', (durationMs / 1000) + 's');
             htmlEl.classList.add('is-loading');
@@ -592,89 +428,62 @@
             }, durationMs);
         }
 
-        window.addEventListener('pageshow', (event) => {
-            if (event.persisted) { hideSplashFast(); tickSecondLockCheck(); }
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) { hideSplashFast(); tickSecondLockCheck(); }
         });
 
-        if (headerLogo) {
-            headerLogo.addEventListener('click', (e) => {
-                e.preventDefault();
-                startSplash(LOGO_SPLASH_MS, () => {
-                    const scroller = document.querySelector('.news-scroll');
-                    if (scroller) scroller.scrollTop = 0;
-                    if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
-                });
+        headerLogo.addEventListener('click', (e) => {
+            e.preventDefault();
+            startSplash(LOGO_SPLASH_MS, () => {
+                const scroller = document.querySelector('.news-scroll');
+                if (scroller) scroller.scrollTop = 0;
+                if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
             });
-        }
+        });
 
         function applyThemeMode(mode) {
-            const validMode = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
-            const isDark = validMode === 'dark' || (validMode === 'auto' && systemDarkQuery.matches);
+            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
             bodyEl.classList.toggle('theme-dark', isDark);
             if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
-            themeButtons.forEach(btn => {
-                const active = btn.dataset.theme === validMode;
-                btn.classList.toggle('active', active);
-                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-            try { localStorage.setItem('steve_theme_mode', validMode); } catch (_) {}
+            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
         }
 
-        let savedThemeMode = 'auto';
-        try { savedThemeMode = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-        applyThemeMode(savedThemeMode);
-
-        themeButtons.forEach(btn => btn.addEventListener('click', () => applyThemeMode(btn.dataset.theme)));
-        systemDarkQuery.addEventListener('change', () => {
-            let current = 'auto';
-            try { current = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-            if (current === 'auto') applyThemeMode('auto');
-        });
+        let savedTheme = 'auto';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        applyThemeMode(savedTheme);
+        themeButtons.forEach(b => b.addEventListener('click', () => applyThemeMode(b.dataset.theme)));
 
         function renderLockLines(lines) {
             lockMessages.innerHTML = '';
-            const items = Array.isArray(lines) && lines.length > 0
-                ? lines
-                : [{ text: 'Az oldal jelenleg zárolva van a megadott időpontban.', size: '16px', isLead: true }];
-            items.forEach(item => {
+            (lines || []).forEach(line => {
                 const p = document.createElement('p');
-                p.className = 'lock-line ' + (item.isLead ? 'lock-line--lead' : 'lock-line--body');
-                if (item.size) p.style.fontSize = item.size;
-                p.textContent = item.text;
+                p.className = line.isLead ? 'lock-line--lead' : 'lock-line--body';
+                p.textContent = line.text;
                 lockMessages.appendChild(p);
             });
         }
 
         function applyLockState(result) {
-            const isLocked = Boolean(result && result.locked);
-            if (isLocked) {
+            const locked = Boolean(result && result.locked);
+            if (locked) {
                 hideSplashFast();
                 const rule = result.rule || {};
-                bodyEl.style.setProperty('--lock-lead-size', rule.titleSize || '22px');
-                bodyEl.style.setProperty('--lock-body-size', rule.bodySize || '14px');
                 lockBadge.textContent = rule.badge || 'Időzített zárolás';
                 renderLockLines(result.lines);
                 lockClock.textContent = result.clockText || '';
                 lockScreen.classList.add('active');
-                lockScreen.setAttribute('aria-hidden', 'false');
-                htmlEl.classList.add('is-locked');
-                bodyEl.classList.add('is-locked');
                 wasLocked = true;
             } else {
                 lockScreen.classList.remove('active');
-                lockScreen.setAttribute('aria-hidden', 'true');
-                htmlEl.classList.remove('is-locked');
-                bodyEl.classList.remove('is-locked');
                 if (wasLocked) { wasLocked = false; startSplash(FAST_SPLASH_MS); }
-                else if (!splashFinished) { htmlEl.classList.add('is-loading'); bodyEl.classList.add('is-loading'); }
             }
         }
 
         function tickSecondLockCheck() {
-            const result = window.SteveLockEngine
-                ? window.SteveLockEngine.check(new Date())
-                : { locked: false, rule: null, lines: [], clockText: '' };
-            applyLockState(result);
+            const res = window.SteveLockEngine ? window.SteveLockEngine.check(new Date()) : { locked: false };
+            applyLockState(res);
         }
 
         async function initApp() {
@@ -682,7 +491,7 @@
             let initial = { locked: false };
             if (window.SteveLockEngine) initial = await window.SteveLockEngine.sync(new Date(), true);
             if (initial.locked) applyLockState(initial);
-            else { wasLocked = false; startSplash(FAST_SPLASH_MS); }
+            else startSplash(FAST_SPLASH_MS);
             setInterval(async () => {
                 if (window.SteveLockEngine) await window.SteveLockEngine.refreshRules(false);
                 tickSecondLockCheck();
@@ -690,13 +499,6 @@
         }
 
         initApp();
-
-        document.addEventListener('visibilitychange', async () => {
-            if (!document.hidden && window.SteveLockEngine) {
-                const res = await window.SteveLockEngine.sync(new Date(), true);
-                applyLockState(res);
-            }
-        });
 
         function detectDeviceMode() {
             const isStandalone =
@@ -712,7 +514,6 @@
 
         detectDeviceMode();
         window.addEventListener('resize', detectDeviceMode);
-        window.matchMedia('(display-mode: standalone)').addEventListener('change', detectDeviceMode);
     </script>
 </body>
 </html>
