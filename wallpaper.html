@@ -43,6 +43,18 @@
             user-select: none;
             -webkit-touch-callout: none;
             -webkit-user-drag: none;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        *::-webkit-scrollbar,
+        *::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-thumb,
+        *::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+            background: transparent;
         }
 
         body {
