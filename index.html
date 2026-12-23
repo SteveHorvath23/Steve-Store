@@ -19,6 +19,7 @@
     <style>
         :root {
             --bg: #f5f5f7;
+            --bg-rgb: 245, 245, 247;
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --accent: #0071e3;
@@ -41,6 +42,7 @@
 
         body.theme-dark {
             --bg: #0b0b0d;
+            --bg-rgb: 11, 11, 13;
             --text: #f5f5f7;
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
@@ -140,6 +142,38 @@
         .lock-clock { font-size: 13px; color: var(--text-secondary); padding: 8px 16px; border-radius: 999px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); }
         .lock-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
 
+        /* Felső takaróréteg: görgetéskor a tartalom a fejléc és Újdonságok kapszula alatt halványul el */
+        .top-fade-shield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: calc(128px + env(safe-area-inset-top));
+            z-index: 940;
+            pointer-events: none;
+            background: linear-gradient(
+                to bottom,
+                rgba(var(--bg-rgb), 0.98) 0%,
+                rgba(var(--bg-rgb), 0.92) 68%,
+                rgba(var(--bg-rgb), 0) 100%
+            );
+        }
+
+        .bottom-fade-shield {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: calc(40px + env(safe-area-inset-bottom));
+            height: 44px;
+            z-index: 940;
+            pointer-events: none;
+            background: linear-gradient(
+                to top,
+                rgba(var(--bg-rgb), 0.96) 0%,
+                rgba(var(--bg-rgb), 0) 100%
+            );
+        }
+
         header {
             position: fixed;
             top: calc(12px + env(safe-area-inset-top));
@@ -177,6 +211,7 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            z-index: 1;
         }
 
         main#tartalom, #hirek-tartalom, .news-section {
@@ -208,9 +243,34 @@
             z-index: 980;
         }
         .news-heading { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
-        .news-live-pill { font-size: 11px; font-weight: 600; color: var(--accent); padding: 3px 10px; border-radius: 999px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); }
 
-        /* Görgetéskor a tartalom a fejléc és kapszulasáv alatt csúszik el */
+        .news-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            border: 1px solid var(--liquid-border);
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff3b30;
+            box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7);
+            animation: livePulse 1.35s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes livePulse {
+            0% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.75); }
+            70% { transform: scale(1.08); opacity: 0.75; box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
+            100% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+        }
+
         .news-scroll {
             flex: 1;
             width: 100%;
@@ -218,11 +278,9 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: 16px 2px 36px;
+            padding: 16px 2px 44px;
             scrollbar-width: none;
             -ms-overflow-style: none;
-            mask-image: linear-gradient(to bottom, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
             position: relative;
             z-index: 1;
         }
@@ -477,6 +535,9 @@
         <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
+    <div class="top-fade-shield" aria-hidden="true"></div>
+    <div class="bottom-fade-shield" aria-hidden="true"></div>
+
     <header>
         <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
@@ -631,6 +692,27 @@
             bodyEl.classList.add('device-' + mode);
             if (changed && window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
         }
+
+        /* Teljes oldalas görgetés PC-n (akkor is, ha az egér a fejlécen vagy margón van) */
+        window.addEventListener('wheel', (e) => {
+            if (lockScreen.classList.contains('active') || !splash.classList.contains('hidden')) return;
+            if (!bodyEl.classList.contains('device-pc')) return;
+            const scroller = document.querySelector('.news-scroll');
+            if (!scroller) return;
+            const deltaY = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+            scroller.scrollTop += deltaY;
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (lockScreen.classList.contains('active')) return;
+            const scroller = document.querySelector('.news-scroll');
+            if (!scroller) return;
+            const step = Math.max(120, Math.round(scroller.clientHeight * 0.75));
+            if (e.key === 'ArrowDown') { scroller.scrollTop += 64; }
+            else if (e.key === 'ArrowUp') { scroller.scrollTop -= 64; }
+            else if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { scroller.scrollTop += step; }
+            else if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) { scroller.scrollTop -= step; }
+        });
 
         detectDeviceMode();
         window.addEventListener('resize', detectDeviceMode);
