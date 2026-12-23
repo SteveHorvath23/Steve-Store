@@ -463,7 +463,7 @@
         .steve-footer-legal a:hover { text-decoration: underline; }
         .steve-legal-sep { opacity: 0.45; }
 
-        /* Csak telefonon és webappban: picivel kisebb lábléc-szöveg */
+        /* Csak telefonon és webappban: picivel kisebb és feszesebb lábléc-szöveg */
         body.device-phone footer.steve-footer--fixed,
         body.device-webapp footer.steve-footer--fixed {
             font-size: 11px;
@@ -472,25 +472,27 @@
         body.device-phone .steve-footer-inner,
         body.device-webapp .steve-footer-inner {
             font-size: 11px;
-            line-height: 1.45;
-            padding: 20px 16px 32px;
+            line-height: 1.4;
+            padding: 18px 16px 30px;
         }
 
         body.device-phone .steve-acc-trigger,
         body.device-webapp .steve-acc-trigger {
-            font-size: 12px;
-            padding: 12px 2px;
+            font-size: 11.5px;
+            line-height: 1.25;
+            padding: 9px 2px;
         }
 
         body.device-phone .steve-acc-list,
         body.device-webapp .steve-acc-list {
-            gap: 8px;
-            padding: 2px 0 14px 10px;
+            gap: 5px;
+            padding: 2px 0 10px 8px;
         }
 
         body.device-phone .steve-acc-list a,
         body.device-webapp .steve-acc-list a {
-            font-size: 11.5px;
+            font-size: 11px;
+            line-height: 1.3;
         }
 
         body.device-phone .steve-footer-retail,
@@ -507,47 +509,6 @@
             .steve-pc-grid { display: none !important; }
             .steve-acc-group { display: flex !important; }
         }
-
-        /* Kiegészítés: feszesebb mobil/WebApp harmonika + hagyományos betöltő UI */
-        body.device-phone .steve-acc-trigger,
-        body.device-webapp .steve-acc-trigger {
-            padding: 9px 2px;
-            font-size: 11.5px;
-            line-height: 1.25;
-        }
-
-        body.device-phone .steve-acc-list,
-        body.device-webapp .steve-acc-list {
-            padding: 2px 0 10px 8px;
-            gap: 5px;
-        }
-
-        .steve-loader-ui {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 44px;
-        }
-
-        .steve-loader-spinner {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 3px solid var(--line-color);
-            border-top-color: var(--accent);
-            animation: steveLoaderSpin 0.8s linear infinite;
-        }
-
-        .steve-loader-label {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
-        @keyframes steveLoaderSpin {
-            to { transform: rotate(360deg); }
-        }
     </style>
 </head>
 <body class="device-pc is-loading" data-screen="loading">
@@ -560,15 +521,10 @@
         </div>
     </header>
 
-    <!-- Tartsd meg itt a saját szokásos betöltőoldali tartalmadat -->
     <div class="overlay-screen" id="loadingScreen" data-preserve-custom="true">
-        <div class="steve-loader-ui" aria-live="polite">
-            <div class="steve-loader-spinner" aria-hidden="true"></div>
-            <p class="steve-loader-label">Betöltés...</p>
-        </div>
+        <p style="font-size:18px;font-weight:600;">Steve Store betöltése...</p>
     </div>
 
-    <!-- Tartsd meg itt a saját szokásos zárolási oldali tartalmadat -->
     <div class="overlay-screen hidden" id="lockScreen" data-preserve-custom="true"></div>
 
     <div class="page-shell">
@@ -821,10 +777,6 @@
             }
 
             function showMainPage() {
-                if (mainShown && bodyEl.classList.contains('is-ready')) {
-                    syncFooterState();
-                    return;
-                }
                 mainShown = true;
                 bodyEl.classList.remove('is-loading', 'is-locked');
                 bodyEl.classList.add('is-ready');
@@ -870,17 +822,29 @@
             window.addEventListener('resize', () => { detectDeviceMode(); syncFooterState(); }, { passive: true });
             window.addEventListener('scroll', syncFooterState, { passive: true });
 
-            // Megszokott betöltési állapot: látszik, amíg az oldal és a hírek betöltődnek
             window.SteveScreenController.showLoading();
-            if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
-                Promise.resolve(window.SteveNewsWatcher.sync(true)).finally(() => {
+            syncFooterState();
+
+            const newsSyncPromise = (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function')
+                ? Promise.resolve(window.SteveNewsWatcher.sync(true)).catch(() => {})
+                : Promise.resolve();
+
+            const pageLoadPromise = new Promise((resolve) => {
+                if (document.readyState === 'complete') resolve();
+                else window.addEventListener('load', resolve, { once: true });
+            });
+
+            Promise.all([newsSyncPromise, pageLoadPromise]).then(() => {
+                if (!mainShown && !bodyEl.classList.contains('is-locked')) {
                     setTimeout(showMainPage, 350);
-                });
-            }
-            window.addEventListener('load', () => {
-                setTimeout(showMainPage, 450);
-            }, { once: true });
-            setTimeout(showMainPage, 4000);
+                }
+            });
+
+            setTimeout(() => {
+                if (!mainShown && bodyEl.classList.contains('is-loading')) {
+                    showMainPage();
+                }
+            }, 4000);
         })();
     </script>
 </body>
