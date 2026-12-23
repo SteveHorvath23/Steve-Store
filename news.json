@@ -42,40 +42,83 @@
   {
     "id": "apple-music-selfie-sing",
     "tag": "FRISSÍTÉS",
-    "title": "Megérkezett az Apple Music Sing Selfie Sing funkciója",
+    "title": "Apple Music introduces Selfie Sing",
     "date": "15 december 2026",
+    "lead": "Mostantól a felhasználók felvehetik magukat éneklés közben a kiválasztott dalokra, és megoszthatják a videót barátaikkal",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/tile/Apple-Music-Selfie-Sing-lp.jpg.landing-big.jpg",
     "video": "",
-    "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, és megoszthatják barátaikkal.",
+    "caption": "A régóta várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket adhatnak elő, megörökíthetik a pillanatot, és megoszthatják barátaikkal.",
     "blocks": [
       {
         "type": "p",
-        "text": "Az Apple kiadta a Selfie Sing funkciót, amellyel a kiválasztott dalok dalszöveges nézetében azonnal bekapcsolható az előlapi kamera szelfimódja, állítható az éneksáv hangereje, és effektekkel is gazdagítható a felvétel."
+        "text": "Az Apple Music ma kiadta a régóta várt Selfie Sing funkciót, amellyel a felhasználók kiválasztott számokat adhatnak elő, megörökíthetik a pillanatot, és megoszthatják barátaikkal. A dalszöveges nézetben az új Selfie Sing gombra koppintva aktiválható az előlapi kamera szelfimódban, és a dalszöveg közvetlenül a képernyőn jelenik meg. A felhasználók beállíthatják az előadó éneksávjának hangerejét, effektekkel gazdagíthatják az előadást, és azonnal rögzíthetik, majd megoszthatják a klipeket az Üzenetekben, a közösségi médiában és máshol. A Selfie Sing az iOS 27.3-ra frissített iPhone 16 Pro vagy újabb, iPhone 16 Pro Max vagy újabb, iPhone Air és iPhone Duo modellekkel rendelkező előfizetők számára érhető el."
       },
       {
-        "type": "heading",
-        "text": "Továbbiak az Apple Music Sing élményéről"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "<strong>Állítható vokálok:</strong> átveheted a főszerepet vagy keverheted az eredeti éneksávot.",
-          "<strong>Valós idejű dalszöveg:</strong> az animált sorok követik az ének ritmusát.",
-          "<strong>Háttér-dalszövegek:</strong> a párhuzamos vokálok külön kiemelést kapnak.",
-          "<strong>Duett nézet:</strong> a sorok két oldalon jelennek meg."
-        ]
+        "type": "p",
+        "text": "A Selfie Sing az Apple Music Sing legújabb bővítése — annak a 2022 decemberében bevezetett, közönségkedvenc közös éneklési élménynek, amely közel egy évtizedes dalszöveges megoldásokra épül. Az Apple Music Sing állítható éneksávokat, valós idejű és háttér-dalszövegeket, valamint dedikált lejátszási listákat kínál. További interaktív funkciók, mint a Folytonossági kamerás éneklés (Sing with Continuity Camera) és az iPhone-mikrofonos éneklés (Sing with iPhone Mic), színpaddá alakítják a nappalit: mindkettő vezeték nélkül használja az iPhone-t, hogy javítsa a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
       },
       {
         "type": "carousel",
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
-            "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát az Apple TV-n."
+            "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
           },
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
-            "caption": "A tvOS felületén a barátok dalokat vehetnek fel a sorba és emojival reagálhatnak."
+            "caption": "A tvOS-ben az Apple Music Sing lehetővé teszi, hogy a felhasználók új zenéket vegyenek fel a sorba közvetlenül az iPhone-ról, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés (Sing) lap pedig az élményt a TV előterébe helyezi."
           }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Továbbiak az Apple Music Singről"
+      },
+      {
+        "type": "p",
+        "text": "Az Apple Music Sing többféle dalszöveges nézetet kínál, hogy a rajongók átvehessék a főszerepet, duettezhessenek, háttérvokált énekelhessenek és még sok minden mást — mindezt az Apple Music dalszöveges élményébe integrálva. A folyamatosan bővülő katalógussal, amely a világ leginkább énekelhető dalait, duettjeit, refrénjeit és himnuszait foglalja magában, bárki könnyedén bekapcsolódhat. A funkciók közé tartozik:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Állítható éneksávok:</strong> az Apple Music katalógusának millió dalán énekelhetsz az eredeti éneksávval, átveheted a főszerepet, vagy szabadon keverheted.",
+          "<strong>Valós idejű dalszöveg:</strong> éneklés közben az animált dalszövegek az ének ritmusára mozognak.",
+          "<strong>Háttér-dalszövegek:</strong> az egyszerre énekelt vokálsorok a fő énektől függetlenül animálódnak, így könnyebb követni őket.",
+          "<strong>Duett nézet:</strong> az énekesek a képernyő két oldalán jelennek meg, így a duettek egyszerűen énekelhetők."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nem tudod, mit énekelj? Az Apple Music dedikált kísérő lejátszási listákat kínál a legikonikusabb dalokkal, duettekkel, refrénekkel és himnuszokkal — mindegyik az Apple Music Sing élményére optimalizálva."
+      },
+      {
+        "type": "p",
+        "text": "A felhasználók párosíthatják iPhone-jukat az Apple TV-vel, és mikrofonként használhatják kedvenc számaikhoz, vagy szeretteikkel énekelhetnek. A barátok virtuálisan is hozzáadhatnak dalokat a sorhoz, emojival reagálhatnak, és „átadhatják a mikrofont” egyik iPhone-ról a másikra. Hogy senki ne maradjon ki, az élmény elindításához mindössze egyetlen személynek kell Apple Music-előfizetőnek lennie."
+      },
+      {
+        "type": "p",
+        "text": "A tvOS-ben az Apple Music Sing zengető (reverb) effekteket is kínál, hogy a hangok még jobban szóljanak. A felhasználók közvetlenül az iPhone-jukról vehetnek fel új zenéket a sorba, vagy emojival reagálhatnak a barátok éneklése közben, az új Éneklés lap pedig még egyszerűbbé teszi a megnyitást és az éneklés kezdését."
+      },
+      {
+        "type": "p",
+        "text": "A Dalszövegfordítás (Lyrics Translation) és a Dalszövegkiejtés (Lyrics Pronunciation) segítségével mostantól akkor is megértheted kedvenc dalaid jelentését és együtt énekelhetsz, ha a szöveg idegen nyelvű. Ezek a funkciók gépi tanulással fordítják a dalszövegeket — nyelvi szakértők finomhangolásával —, hogy az érzelem, a kulturális kontextus és a szöveg szándéka teljes mértékben megmaradjon."
+      },
+      {
+        "type": "p",
+        "text": "Emellett a Folytonossági kamera lehetővé teszi, hogy lásd magad és a dalszöveget a képernyőn, és videoklip-szerű kameraszűrőket alkalmazz."
+      },
+      {
+        "type": "p",
+        "text": "Így kezdheted el az Apple Music Sing használatát iPhone-nal vagy iPaddel és Folytonossági kamerával a 3. generációs vagy újabb Apple TV 4K-n:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
+          "Válaszd ki a Kamera gombot.",
+          "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
+          "A Folytonossági kamera képernyőjén válaszd ki a felhasználót, erősítsd meg az iPhone-on vagy iPaden, és kövesd a képernyőn megjelenő lépéseket.",
+          "Helyezd az iPhone-t vagy iPadet fekvő tájolásban az Apple TV elé. Innen a Kamera gombbal módosíthatod a hátteret és szűrőt választhatsz, vagy a Kamera gomb és a Kamera leválasztása opcióval kikapcsolhatod."
         ]
       }
     ]
