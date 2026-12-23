@@ -676,9 +676,8 @@
         async function loadArticle() {
             const params = new URLSearchParams(window.location.search);
             const id = params.get('id');
-            const sourceFile = params.get('source') === 'archive' ? 'news-archiv.json' : 'news.json';
             try {
-                const res = await fetch(`${sourceFile}?t=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
                 const list = await res.json();
                 const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
                 if (!item) return;
