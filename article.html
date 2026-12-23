@@ -80,13 +80,16 @@
         .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
         .article-title { font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
         body.device-pc .article-title { font-size: 34px; }
+        .article-lead { font-size: 19px; line-height: 1.38; color: var(--text-secondary); font-weight: 500; }
         .article-date { font-size: 13px; color: var(--text-secondary); }
 
         .inline-carousel { display: flex; flex-direction: column; gap: 10px; margin: 4px 0; }
         .inline-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; border-radius: 18px; }
         .inline-slide { flex: 0 0 100%; scroll-snap-align: start; border-radius: 18px; overflow: hidden; background: #000; }
         .inline-slide img, .inline-slide video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-        .media-caption { padding: 10px 12px; border-radius: 12px; background: var(--caption-bg); font-size: 12.5px; line-height: 1.42; color: var(--text-secondary); }
+        .media-caption-row { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .media-caption { width: 100%; padding: 10px 12px; border-radius: 12px; background: var(--caption-bg); font-size: 12.5px; line-height: 1.42; color: var(--text-secondary); }
+        .caption-arrow { width: 28px; height: 28px; border-radius: 999px; background: var(--caption-bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
         .carousel-dots { display: flex; justify-content: center; gap: 7px; }
         .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-color); border: none; cursor: pointer; }
         .carousel-dot.active { background: var(--text); }
@@ -188,7 +191,7 @@
                 if (b.type === 'carousel' && Array.isArray(b.items) && b.items.length) {
                     const slides = b.items.map(g => `<div class="inline-slide">${renderMediaTag(g.src, item.title)}</div>`).join('');
                     const dots = b.items.length > 1 ? `<div class="carousel-dots">${b.items.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>` : '';
-                    return `<div class="inline-carousel"><div class="inline-track">${slides}</div>${b.items[0]?.caption ? `<div class="media-caption">${escapeHtml(b.items[0].caption)}</div>` : ''}${dots}</div>`;
+                    return `<div class="inline-carousel"><div class="inline-track">${slides}</div>${b.items[0]?.caption ? `<div class="media-caption-row"><div class="media-caption">${escapeHtml(b.items[0].caption)}</div><span class="caption-arrow" aria-hidden="true">↓</span></div>` : ''}${dots}</div>`;
                 }
                 return `<p>${escapeHtml(b.text || '')}</p>`;
             }).join('');
@@ -208,8 +211,9 @@
                 card.innerHTML = `
                     <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
                     <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
+                    ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
                     <div class="article-date">${escapeHtml(item.date || '')}</div>
-                    ${heroMedia ? `<div class="inline-carousel"><div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title)}</div></div>${item.caption ? `<div class="media-caption">${escapeHtml(item.caption)}</div>` : ''}</div>` : ''}
+                    ${heroMedia ? `<div class="inline-carousel"><div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title)}</div></div>${item.caption ? `<div class="media-caption-row"><div class="media-caption">${escapeHtml(item.caption)}</div><span class="caption-arrow" aria-hidden="true">↓</span></div>` : ''}</div>` : ''}
                     <div class="article-body">${renderBlocks(item)}</div>
                 `;
                 enforceLoopVideos(card);
