@@ -720,9 +720,9 @@
             });
         }
 
-        async function fetchJsonSafe(url) {
+        async function fetchNewsJson() {
             try {
-                const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+                const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
                 if (!res.ok) return [];
                 const data = await res.json();
                 return Array.isArray(data) ? data.filter(x => x && (x.title || x.id)) : [];
@@ -731,7 +731,6 @@
             }
         }
 
-        /* KIZÁRÓLAG news.json: ha > 6 elem van, a többlet + "Archívum megtekintése" gomb jelenik meg */
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -753,7 +752,7 @@
                     }
                 }
 
-                const newsList = await fetchJsonSafe('news.json');
+                const newsList = await fetchNewsJson();
                 const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT
                     ? newsList.slice(NEWS_VISIBLE_LIMIT)
                     : [];
