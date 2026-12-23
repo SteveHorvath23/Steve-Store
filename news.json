@@ -58,17 +58,9 @@
         "text": "A Selfie Sing az Apple Music Sing legújabb bővítése — annak a 2022 decemberében bevezetett, közönségkedvenc közös éneklési élménynek, amely közel egy évtizedes dalszöveges megoldásokra épül. Az Apple Music Sing állítható éneksávokat, valós idejű és háttér-dalszövegeket, valamint dedikált lejátszási listákat kínál. További interaktív funkciók, mint a Folytonossági kamerás éneklés (Sing with Continuity Camera) és az iPhone-mikrofonos éneklés (Sing with iPhone Mic), színpaddá alakítják a nappalit: mindkettő vezeték nélkül használja az iPhone-t, hogy javítsa a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
       },
       {
-        "type": "carousel",
-        "items": [
-          {
-            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
-            "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
-          },
-          {
-            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
-            "caption": "A tvOS-ben az Apple Music Sing lehetővé teszi, hogy a felhasználók új zenéket vegyenek fel a sorba közvetlenül az iPhone-ról, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés (Sing) lap pedig az élményt a TV előterébe helyezi."
-          }
-        ]
+        "type": "media",
+        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
       },
       {
         "type": "heading",
@@ -98,6 +90,19 @@
       {
         "type": "p",
         "text": "A tvOS-ben az Apple Music Sing zengető (reverb) effekteket is kínál, hogy a hangok még jobban szóljanak. A felhasználók közvetlenül az iPhone-jukról vehetnek fel új zenéket a sorba, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés lap pedig még egyszerűbbé teszi a megnyitást és az éneklés kezdését."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "caption": "A tvOS-ben az Apple Music Sing lehetővé teszi, hogy a felhasználók új zenéket vegyenek fel a sorba közvetlenül az iPhone-ról, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés (Sing) lap pedig az élményt a TV előterébe helyezi."
+          },
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+            "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
+          }
+        ]
       },
       {
         "type": "p",
