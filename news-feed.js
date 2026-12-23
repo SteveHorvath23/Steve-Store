@@ -41,9 +41,9 @@
         return '';
     }
 
-    function renderLiveStatus() {
+    function renderLivePill() {
         return `
-            <span class="news-live-status" aria-label="Élő figyelés aktív">
+            <span class="news-live-pill" aria-label="Élő figyelés aktív">
                 <span>Élő figyelés</span>
                 <span class="live-dot" aria-hidden="true"></span>
             </span>
@@ -127,7 +127,7 @@
             <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-header">
                     <h1 class="news-heading">Újdonságok</h1>
-                    ${renderLiveStatus()}
+                    ${renderLivePill()}
                 </div>
                 <div class="news-scroll">
                     <div class="pc-featured-grid">${featuredHtml}</div>
@@ -176,7 +176,7 @@
             <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-header">
                     <h1 class="news-heading">Újdonságok</h1>
-                    ${renderLiveStatus()}
+                    ${renderLivePill()}
                 </div>
                 <div class="news-scroll">
                     <div class="mob-featured-list">${featuredHtml}</div>
@@ -196,7 +196,7 @@
                 <section class="news-section" aria-label="Újdonságok">
                     <div class="news-header">
                         <h1 class="news-heading">Újdonságok</h1>
-                        ${renderLiveStatus()}
+                        ${renderLivePill()}
                     </div>
                     <div class="news-scroll">
                         <section class="news-empty" aria-live="polite">
