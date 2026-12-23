@@ -228,7 +228,6 @@
 
         .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
 
-        /* Megszokott tiszta Steve kézírásos logó */
         .lock-logo {
             font-family: 'Caveat', cursive;
             font-size: clamp(72px, 15vw, 112px);
@@ -410,7 +409,7 @@
         .news-empty { text-align: center; padding: 48px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
-        /* ================= ÚJ LÁBLÉC (FIX SPLASH/LOCK ALATT, FLOW A HÍRFEED VÉGÉN) ================= */
+        /* ================= LÁBLÉC (FIX SPLASH/LOCK ALATT, FLOW A HÍRFEED VÉGÉN) ================= */
         footer.steve-footer--fixed {
             position: fixed;
             left: 0;
@@ -1011,29 +1010,59 @@
                 renderLockLines(result.lines);
                 lockClock.textContent = result.clockText || '';
                 lockScreen.classList.add('active');
+                lockScreen.setAttribute('aria-hidden', 'false');
                 wasLocked = true;
                 syncFooterPlacement();
             } else {
                 lockScreen.classList.remove('active');
+                lockScreen.setAttribute('aria-hidden', 'true');
                 if (wasLocked) { wasLocked = false; startSplash(FAST_SPLASH_MS); }
                 else syncFooterPlacement();
             }
         }
 
         function tickSecondLockCheck() {
-            const res = window.SteveLockEngine ? window.SteveLockEngine.check(new Date()) : { locked: false };
-            applyLockState(res);
+            try {
+                const res = window.SteveLockEngine && typeof window.SteveLockEngine.check === 'function'
+                    ? window.SteveLockEngine.check(new Date())
+                    : { locked: false };
+                applyLockState(res);
+            } catch (_) {
+                applyLockState({ locked: false });
+            }
         }
 
         async function initApp() {
             syncFooterPlacement();
-            if (window.SteveNewsWatcher) window.SteveNewsWatcher.start();
+            try {
+                if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
+                    window.SteveNewsWatcher.start();
+                }
+            } catch (_) {}
+
             let initial = { locked: false };
-            if (window.SteveLockEngine) initial = await window.SteveLockEngine.sync(new Date(), true);
-            if (initial.locked) applyLockState(initial);
-            else startSplash(FAST_SPLASH_MS);
+            try {
+                if (window.SteveLockEngine && typeof window.SteveLockEngine.sync === 'function') {
+                    initial = await window.SteveLockEngine.sync(new Date(), true);
+                } else if (window.SteveLockEngine && typeof window.SteveLockEngine.check === 'function') {
+                    initial = window.SteveLockEngine.check(new Date());
+                }
+            } catch (_) {
+                initial = { locked: false };
+            }
+
+            if (initial && initial.locked) {
+                applyLockState(initial);
+            } else {
+                startSplash(FAST_SPLASH_MS);
+            }
+
             setInterval(async () => {
-                if (window.SteveLockEngine) await window.SteveLockEngine.refreshRules(false);
+                try {
+                    if (window.SteveLockEngine && typeof window.SteveLockEngine.refreshRules === 'function') {
+                        await window.SteveLockEngine.refreshRules(false);
+                    }
+                } catch (_) {}
                 tickSecondLockCheck();
             }, 1000);
         }
@@ -1050,7 +1079,9 @@
             currentDeviceMode = mode;
             bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
             bodyEl.classList.add('device-' + mode);
-            if (changed && window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
+            if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
+                window.SteveNewsWatcher.sync(true);
+            }
             syncFooterPlacement();
         }
 
