@@ -203,7 +203,6 @@
             padding: 8px 2px 28px;
         }
 
-        /* KIZÁRÓLAG PC MEGJELENÉS (1. és 2. kép szerinti elrendezés) */
         body.device-pc .pc-featured-grid {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -224,27 +223,11 @@
         }
         body.device-pc .pc-card:hover { transform: translateY(-2px); }
 
-        body.device-pc .pc-card--hero {
-            grid-column: span 6;
-            flex-direction: row;
-            align-items: stretch;
-        }
-        body.device-pc .pc-card--hero .pc-media {
-            flex: 0 0 60%;
-            min-height: 290px;
-            padding: 18px;
-            background: rgba(0, 0, 0, 0.04);
-        }
+        body.device-pc .pc-card--hero { grid-column: span 6; flex-direction: row; align-items: stretch; }
+        body.device-pc .pc-card--hero .pc-media { flex: 0 0 60%; min-height: 290px; padding: 18px; background: rgba(0, 0, 0, 0.04); }
         body.device-pc .pc-card--hero .pc-media img,
-        body.device-pc .pc-card--hero .pc-media video {
-            border-radius: 14px;
-            height: 100%;
-        }
-        body.device-pc .pc-card--hero .pc-body {
-            flex: 1;
-            padding: 28px;
-            justify-content: space-between;
-        }
+        body.device-pc .pc-card--hero .pc-media video { border-radius: 14px; height: 100%; }
+        body.device-pc .pc-card--hero .pc-body { flex: 1; padding: 28px; justify-content: space-between; }
         body.device-pc .pc-card--hero .pc-title { font-size: 30px; line-height: 1.15; }
 
         body.device-pc .pc-card--mid { grid-column: span 3; }
@@ -264,13 +247,8 @@
         .pc-title { font-weight: 700; letter-spacing: -0.02em; }
         .pc-date { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
 
-        /* 2. KÉP: RÉGEBBI TARTALMAK (7. elemtől) + ARCHÍVUM GOMB */
         body.device-pc .pc-older-section { margin-top: 34px; }
-        body.device-pc .pc-older-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: 32px;
-        }
+        body.device-pc .pc-older-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
         body.device-pc .pc-older-item {
             display: flex;
             align-items: center;
@@ -280,44 +258,16 @@
             text-decoration: none;
             color: var(--text);
         }
-        body.device-pc .pc-older-thumb {
-            width: 96px;
-            height: 96px;
-            border-radius: 16px;
-            overflow: hidden;
-            flex-shrink: 0;
-            background: rgba(0, 0, 0, 0.06);
-        }
-        body.device-pc .pc-older-thumb img,
-        body.device-pc .pc-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        body.device-pc .pc-older-thumb { width: 96px; height: 96px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: rgba(0, 0, 0, 0.06); }
+        body.device-pc .pc-older-thumb img, body.device-pc .pc-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
         body.device-pc .pc-older-meta { display: flex; flex-direction: column; gap: 4px; }
         body.device-pc .pc-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
         body.device-pc .pc-older-title { font-size: 17px; font-weight: 700; line-height: 1.25; }
         body.device-pc .pc-older-date { font-size: 13px; color: var(--text-secondary); }
 
-        .archive-action-wrap {
-            display: flex;
-            justify-content: center;
-            margin-top: 28px;
-        }
-        .archive-btn {
-            border: none;
-            background: var(--archive-btn-bg);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 11px 22px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .archive-panel {
-            margin-top: 18px;
-            padding: 16px;
-            border-radius: 18px;
-            background: var(--liquid-bg-strong);
-            border: 1px solid var(--liquid-border);
-            display: none;
-        }
+        .archive-action-wrap { display: flex; justify-content: center; margin-top: 28px; }
+        .archive-btn { border: none; background: var(--archive-btn-bg); color: var(--text); font-size: 13px; font-weight: 600; padding: 11px 22px; border-radius: 999px; cursor: pointer; }
+        .archive-panel { margin-top: 18px; padding: 16px; border-radius: 18px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); display: none; }
         .archive-panel.open { display: block; }
 
         .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
