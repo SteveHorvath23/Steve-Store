@@ -97,7 +97,7 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* ================= RÉGI BETÖLTÉSI KÉPERNYŐ (SPLASH) ================= */
+        /* ================= BETÖLTÉSI KÉPERNYŐ (SPLASH) ================= */
         .splash-screen {
             position: fixed;
             inset: 0;
@@ -118,9 +118,20 @@
         .splash-progress-bar { width: 0%; height: 100%; background: var(--text); }
         .splash-screen.animate .splash-progress-bar { animation: splashLoad var(--splash-duration) linear forwards; }
         @keyframes splashLoad { from { width: 0%; } to { width: 100%; } }
-        .splash-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
+        .splash-copyright {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: none;
+            border: none;
+            pointer-events: none;
+        }
 
-        /* ================= RÉGI ZÁROLÁSI KÉPERNYŐ — APPLE EVENT HÁTTÉR ================= */
+        /* ================= ZÁROLÁSI KÉPERNYŐ — APPLE EVENT HÁTTÉR ================= */
         .lock-screen {
             position: fixed;
             inset: 0;
@@ -225,7 +236,19 @@
 
         .lock-screen > *:not(.lock-event-bg) { position: relative; z-index: 1; }
         .lock-screen > .lock-theme-toggle { position: fixed; z-index: 2; }
-        .lock-screen > .lock-copyright { position: fixed; z-index: 2; }
+        .lock-screen > .lock-copyright {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            z-index: 2;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.72;
+            background: none;
+            border: none;
+            pointer-events: none;
+        }
 
         .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
 
@@ -274,7 +297,6 @@
             background: rgba(255, 255, 255, 0.65);
             border-color: rgba(255, 255, 255, 0.88);
         }
-        .lock-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; opacity: 0.72; }
 
         header {
             position: fixed;
@@ -410,21 +432,9 @@
         .news-empty { text-align: center; padding: 48px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
-        /* ================= LÁBLÉC (FIX SPLASH/LOCK ALATT, FLOW A HÍRFEED VÉGÉN) ================= */
-        footer.steve-footer--fixed {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 10002;
-            text-align: center;
-            padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
-            color: var(--text-secondary);
-            font-size: 12px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(22px) saturate(185%);
-            -webkit-backdrop-filter: blur(22px) saturate(185%);
-            border-top: 1px solid var(--liquid-border);
+        /* ================= LÁBLÉC (CSAK A HÍRFEED VÉGÉN) ================= */
+        footer.steve-footer--hidden {
+            display: none;
         }
 
         footer.steve-footer--flow {
@@ -605,11 +615,6 @@
         .steve-footer-legal a:hover { text-decoration: underline; }
         .steve-legal-sep { opacity: 0.45; }
 
-        body.device-phone footer.steve-footer--fixed,
-        body.device-webapp footer.steve-footer--fixed {
-            font-size: 11px;
-        }
-
         body.device-phone .steve-footer-inner,
         body.device-webapp .steve-footer-inner {
             font-size: 11px;
@@ -680,9 +685,7 @@
         <main id="tartalom"><div id="hirek-tartalom"></div></main>
     </div>
 
-    <footer id="steveFooter" class="steve-footer--fixed" data-steve-footer>
-        <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </footer>
+    <footer id="steveFooter" class="steve-footer--hidden" data-steve-footer></footer>
 
     <script>
         /* ITT SZERKESZTHETED A LÁBLÉC KATEGÓRIÁIT, LINKEIT ÉS SZÖVEGEIT */
@@ -911,14 +914,12 @@
             const isFixedScreen = lockScreen.classList.contains('active') || !splash.classList.contains('hidden');
             if (isFixedScreen) {
                 footer.classList.remove('steve-footer--flow', 'is-visible');
-                footer.classList.add('steve-footer--fixed');
-                footer.innerHTML = '<p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>';
-                footerRendered = false;
+                footer.classList.add('steve-footer--hidden');
                 return;
             }
 
             renderFooterContent();
-            footer.classList.remove('steve-footer--fixed');
+            footer.classList.remove('steve-footer--hidden');
             footer.classList.add('steve-footer--flow');
 
             const scroller = document.querySelector('.news-scroll');
