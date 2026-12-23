@@ -127,7 +127,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px 20px 110px;
             background: var(--bg);
             z-index: 950;
             transition: opacity 0.35s ease, visibility 0.35s ease;
@@ -137,42 +136,6 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-        }
-
-        .lock-box {
-            width: min(360px, 100%);
-            background: var(--surface);
-            border: 1px solid var(--line-color);
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: var(--liquid-shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-align: center;
-        }
-
-        .lock-input {
-            width: 100%;
-            height: 44px;
-            border-radius: 12px;
-            border: 1px solid var(--line-color);
-            background: var(--bg);
-            color: var(--text);
-            padding: 0 14px;
-            font-size: 16px;
-            outline: none;
-        }
-
-        .lock-btn {
-            height: 44px;
-            border: none;
-            border-radius: 12px;
-            background: var(--accent);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
         }
 
         .page-shell {
@@ -191,8 +154,8 @@
         }
 
         .news-scroll {
-            max-height: calc(100dvh - 110px);
-            overflow-y: auto;
+            max-height: none;
+            overflow: visible;
             padding-bottom: 24px;
         }
 
@@ -356,7 +319,6 @@
             border-bottom: 1px solid var(--line-color);
         }
 
-        /* Mobil / WebApp harmonika nézet */
         .steve-acc-group { display: flex; flex-direction: column; }
         .steve-acc-item { border-bottom: 1px solid var(--line-color); }
 
@@ -407,7 +369,6 @@
             font-size: 12.5px;
         }
 
-        /* PC 5 oszlopos Apple-stílusú nézet */
         .steve-pc-grid {
             display: none;
             grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -502,6 +463,45 @@
         .steve-footer-legal a:hover { text-decoration: underline; }
         .steve-legal-sep { opacity: 0.45; }
 
+        /* Csak telefonon és webappban: picivel kisebb lábléc-szöveg */
+        body.device-phone footer.steve-footer--fixed,
+        body.device-webapp footer.steve-footer--fixed {
+            font-size: 11px;
+        }
+
+        body.device-phone .steve-footer-inner,
+        body.device-webapp .steve-footer-inner {
+            font-size: 11px;
+            line-height: 1.45;
+            padding: 20px 16px 32px;
+        }
+
+        body.device-phone .steve-acc-trigger,
+        body.device-webapp .steve-acc-trigger {
+            font-size: 12px;
+            padding: 12px 2px;
+        }
+
+        body.device-phone .steve-acc-list,
+        body.device-webapp .steve-acc-list {
+            gap: 8px;
+            padding: 2px 0 14px 10px;
+        }
+
+        body.device-phone .steve-acc-list a,
+        body.device-webapp .steve-acc-list a {
+            font-size: 11.5px;
+        }
+
+        body.device-phone .steve-footer-retail,
+        body.device-webapp .steve-footer-retail,
+        body.device-phone .steve-footer-region,
+        body.device-webapp .steve-footer-region,
+        body.device-phone .steve-footer-bottom,
+        body.device-webapp .steve-footer-bottom {
+            font-size: 11px;
+        }
+
         @media (max-width: 860px) {
             .pc-featured-grid { grid-template-columns: 1fr; }
             .steve-pc-grid { display: none !important; }
@@ -519,18 +519,11 @@
         </div>
     </header>
 
-    <div class="overlay-screen" id="loadingScreen">
-        <p style="font-size:18px;font-weight:600;">Steve Store betöltése...</p>
-    </div>
+    <!-- Tartsd meg itt a saját szokásos betöltőoldali tartalmadat -->
+    <div class="overlay-screen" id="loadingScreen" data-preserve-custom="true"></div>
 
-    <div class="overlay-screen hidden" id="lockScreen">
-        <div class="lock-box">
-            <h2>Zárolt oldal</h2>
-            <p style="font-size:13px;color:var(--text-secondary);">Add meg a hozzáférési kódot a belépéshez.</p>
-            <input type="password" class="lock-input" id="lockInput" placeholder="Kód">
-            <button type="button" class="lock-btn" id="lockSubmit">Belépés</button>
-        </div>
-    </div>
+    <!-- Tartsd meg itt a saját szokásos zárolási oldali tartalmadat -->
+    <div class="overlay-screen hidden" id="lockScreen" data-preserve-custom="true"></div>
 
     <div class="page-shell">
         <main id="hirek-tartalom"></main>
@@ -790,6 +783,26 @@
                 syncFooterState();
             }
 
+            window.SteveScreenController = {
+                showLoading() {
+                    bodyEl.classList.remove('is-ready', 'is-locked');
+                    bodyEl.classList.add('is-loading');
+                    bodyEl.dataset.screen = 'loading';
+                    loadingScreen.classList.remove('hidden');
+                    lockScreen.classList.add('hidden');
+                    syncFooterState();
+                },
+                showLock() {
+                    bodyEl.classList.remove('is-ready', 'is-loading');
+                    bodyEl.classList.add('is-locked');
+                    bodyEl.dataset.screen = 'lock';
+                    lockScreen.classList.remove('hidden');
+                    loadingScreen.classList.add('hidden');
+                    syncFooterState();
+                },
+                showMain: showMainPage
+            };
+
             let savedTheme = 'auto';
             try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
             applyTheme(savedTheme);
@@ -798,10 +811,6 @@
             document.getElementById('headerLogo').addEventListener('click', () => {
                 if (window.SteveNewsWatcher && window.SteveNewsWatcher.resetScroll) window.SteveNewsWatcher.resetScroll();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-            document.getElementById('lockSubmit').addEventListener('click', () => {
-                showMainPage();
             });
 
             detectDeviceMode();
