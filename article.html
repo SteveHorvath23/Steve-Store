@@ -131,7 +131,6 @@
             color: #fff;
         }
 
-        /* Cikk-tartalom: nincs semmilyen továbblépő hivatkozás */
         .article-wrap {
             margin: 0 auto;
         }
@@ -361,7 +360,6 @@
         applyTheme(savedTheme);
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
-        /* Vissza gomb: betöltőképernyő NÉLKÜL lép vissza az előző oldalra */
         document.getElementById('backBtn').addEventListener('click', () => {
             if (window.history.length > 1 && document.referrer) {
                 window.history.back();
@@ -383,12 +381,38 @@
             return String(htmlStr ?? '').replace(/<\/?a\b[^>]*>/gi, '');
         }
 
+        function isVideoUrl(src) {
+            return /\.(mp4|webm|mov)(\?|$)/i.test(String(src || ''));
+        }
+
         function renderMediaTag(src, poster, alt) {
             if (!src) return '';
-            if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
-                return `<video src="${escapeHtml(src)}" ${poster ? `poster="${escapeHtml(poster)}"` : ''} controls autoplay muted loop playsinline></video>`;
+            if (isVideoUrl(src)) {
+                return `<video src="${escapeHtml(src)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
             }
             return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
+        }
+
+        function enforceLoopVideos(root = document) {
+            root.querySelectorAll('video').forEach(video => {
+                video.controls = false;
+                video.muted = true;
+                video.defaultMuted = true;
+                video.loop = true;
+                video.playsInline = true;
+                video.disablePictureInPicture = true;
+                video.setAttribute('controlslist', 'nodownload noplaybackrate nofullscreen noremoteplayback');
+                video.style.pointerEvents = 'none';
+                const playSafe = () => {
+                    if (video.paused) video.play().catch(() => {});
+                };
+                video.addEventListener('pause', playSafe);
+                video.addEventListener('ended', () => {
+                    video.currentTime = 0;
+                    playSafe();
+                });
+                playSafe();
+            });
         }
 
         function renderBlocks(item) {
@@ -429,9 +453,10 @@
                 if (!item) return;
 
                 document.title = `${item.title || 'Cikk'} — Steve`;
+                const primaryMedia = item.video ? item.video : item.image;
                 const gallery = Array.isArray(item.gallery) && item.gallery.length
                     ? item.gallery
-                    : (item.video || item.image ? [{ src: item.video || item.image, poster: item.image, caption: item.caption || item.summary || '' }] : []);
+                    : (primaryMedia ? [{ src: primaryMedia, poster: item.video ? '' : item.image, caption: item.caption || item.summary || '' }] : []);
 
                 const slidesHtml = gallery.map(g => `
                     <div class="hero-slide">${renderMediaTag(g.src, g.poster, item.title)}</div>
@@ -442,7 +467,8 @@
                     ? `<div class="carousel-dots" id="carouselDots">${gallery.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
                     : '';
 
-                document.getElementById('articleCard').innerHTML = `
+                const cardEl = document.getElementById('articleCard');
+                cardEl.innerHTML = `
                     <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
                     <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
                     <div class="article-date">${escapeHtml(item.date || '')}</div>
@@ -455,6 +481,8 @@
                     ` : ''}
                     <div class="article-body">${renderBlocks(item)}</div>
                 `;
+
+                enforceLoopVideos(cardEl);
 
                 const track = document.getElementById('heroTrack');
                 const dots = document.querySelectorAll('.carousel-dot');
