@@ -347,7 +347,7 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: calc(84px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom));
+            padding: calc(84px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
@@ -400,10 +400,20 @@
 
         body.device-webapp .news-scroll {
             padding-top: calc(90px + env(safe-area-inset-top));
-            padding-bottom: calc(8px + env(safe-area-inset-bottom));
+            padding-bottom: calc(36px + env(safe-area-inset-bottom));
         }
 
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 20px; margin-bottom: 12px; }
+        .mob-older-list { display: flex; flex-direction: column; }
+        .mob-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); }
+        .mob-older-item:last-child { border-bottom: none; }
+        .mob-older-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #000; }
+        .mob-older-thumb img, .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .mob-older-meta { display: flex; flex-direction: column; gap: 4px; }
+        .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+        .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
+        .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
+
+        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
         .archive-btn {
             border: 1px solid var(--line-color);
             background: var(--archive-btn-bg);
@@ -415,28 +425,105 @@
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }
+        .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line-color); display: none; }
+        body.device-pc .archive-panel { max-width: 920px; }
+        .archive-panel.open { display: block; }
 
-        .newsroom-archive-section { max-width: 620px; margin: 20px auto 0; }
-        body.device-pc .newsroom-archive-section { max-width: 920px; }
-        .newsroom-archive-heading { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px; }
-        .newsroom-archive-list { display: flex; flex-direction: column; }
-        body.device-pc .newsroom-archive-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
-        .newsroom-archive-item { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); min-width: 0; }
-        .newsroom-archive-item:last-child { border-bottom: none; }
-        .newsroom-archive-thumb { width: 84px; height: 84px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: var(--surface); border: 1px solid var(--line-color); display: flex; align-items: center; justify-content: center; }
-        .newsroom-archive-thumb img, .newsroom-archive-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .newsroom-archive-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-        .newsroom-archive-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .newsroom-archive-title { font-size: 19px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere; }
-        .newsroom-archive-date { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
-        .archive-action-wrap[data-empty="true"], .newsroom-archive-section[data-empty="true"] { display: none !important; }
+        /* ================= APPLE NEWSROOM ARCHÍVUM STÍLUS ================= */
+        .newsroom-archive-section {
+            max-width: 620px;
+            margin: 34px auto 0;
+            padding-top: 8px;
+        }
+        body.device-pc .newsroom-archive-section {
+            max-width: 920px;
+        }
+        .newsroom-archive-heading {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .newsroom-archive-list {
+            display: flex;
+            flex-direction: column;
+        }
+        body.device-pc .newsroom-archive-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 36px;
+        }
+        .newsroom-archive-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line-color);
+            text-decoration: none;
+            color: var(--text);
+            min-width: 0;
+        }
+        .newsroom-archive-item:last-child {
+            border-bottom: none;
+        }
+        .newsroom-archive-thumb {
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .newsroom-archive-thumb img,
+        .newsroom-archive-thumb video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .newsroom-archive-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+        .newsroom-archive-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        .newsroom-archive-title {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: -0.015em;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+        .newsroom-archive-date {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .archive-action-wrap[data-empty="true"],
+        .archive-panel:empty,
+        .newsroom-archive-section[data-empty="true"] {
+            display: none !important;
+        }
 
         /* ================= LÁBLÉC (CSAK A HÍRFEED VÉGÉN) ================= */
         footer.steve-footer--hidden { display: none; }
         footer.steve-footer--flow {
             position: relative;
             width: 100%;
-            margin: 24px auto 0;
+            margin: 28px auto 0;
             max-width: 980px;
             background: var(--bg);
             color: var(--text-secondary);
@@ -614,12 +701,17 @@
             const archiveItems = document.querySelectorAll('.newsroom-archive-item');
             const hasArchive = archiveItems.length > 0;
 
-            if (archiveSection) archiveSection.setAttribute('data-empty', hasArchive ? 'false' : 'true');
-            if (archiveWrap) archiveWrap.setAttribute('data-empty', hasArchive ? 'false' : 'true');
+            if (archiveSection) {
+                archiveSection.setAttribute('data-empty', hasArchive ? 'false' : 'true');
+            }
+            if (archiveWrap) {
+                archiveWrap.setAttribute('data-empty', hasArchive ? 'false' : 'true');
+            }
         }
 
         function applyFeedLimitToSix(scroller) {
-            ['.pc-featured-grid > .pc-card', '.mob-featured-list > .mob-card'].forEach(sel => {
+            const selectors = ['.pc-featured-grid > .pc-card', '.mob-featured-list > .mob-card'];
+            selectors.forEach(sel => {
                 const cards = Array.from(scroller.querySelectorAll(sel));
                 if (!cards.length) return;
                 cards.forEach((card, idx) => {
@@ -628,9 +720,9 @@
             });
         }
 
-        async function fetchNewsJson() {
+        async function fetchJsonSafe(url) {
             try {
-                const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
+                const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
                 if (!res.ok) return [];
                 const data = await res.json();
                 return Array.isArray(data) ? data.filter(x => x && (x.title || x.id)) : [];
@@ -639,6 +731,7 @@
             }
         }
 
+        /* KIZÁRÓLAG news.json: ha > 6 elem van, a többlet + "Archívum megtekintése" gomb jelenik meg */
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -653,11 +746,14 @@
                     section = document.createElement('section');
                     section.className = 'newsroom-archive-section';
                     section.setAttribute('data-empty', 'true');
-                    if (footer && footer.parentNode === scroller) scroller.insertBefore(section, footer);
-                    else scroller.appendChild(section);
+                    if (footer && footer.parentNode === scroller) {
+                        scroller.insertBefore(section, footer);
+                    } else {
+                        scroller.appendChild(section);
+                    }
                 }
 
-                const newsList = await fetchNewsJson();
+                const newsList = await fetchJsonSafe('news.json');
                 const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT
                     ? newsList.slice(NEWS_VISIBLE_LIMIT)
                     : [];
@@ -670,11 +766,12 @@
 
                 const itemsHtml = overflowFromNews.map(item => {
                     const id = encodeURIComponent(item.id || 'apple-music-replay-26');
+                    const href = `article.html?id=${id}`;
                     const mediaHtml = item.video
                         ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
                         : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
                     return `
-                        <a class="newsroom-archive-item" href="article.html?id=${id}">
+                        <a class="newsroom-archive-item" href="${href}">
                             <div class="newsroom-archive-thumb">${mediaHtml}</div>
                             <div class="newsroom-archive-meta">
                                 <span class="newsroom-archive-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
@@ -686,11 +783,13 @@
                 }).join('');
 
                 const firstId = encodeURIComponent(overflowFromNews[0].id || 'apple-music-replay-26');
+                const btnHref = `article.html?id=${firstId}`;
+
                 section.innerHTML = `
                     <h2 class="newsroom-archive-heading">Archívum</h2>
                     <div class="newsroom-archive-list">${itemsHtml}</div>
                     <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" onclick="location.href='article.html?id=${firstId}'">Archívum megtekintése</button>
+                        <button type="button" class="archive-btn" onclick="location.href='${btnHref}'">Archívum megtekintése</button>
                     </div>
                 `;
                 syncArchiveAvailability();
@@ -797,7 +896,7 @@
             if (scroller && footer.parentNode !== scroller) {
                 if (!sentinel) {
                     sentinel = document.createElement('div');
-                    sentinel.style.cssText = 'width:100%;height:0;pointer-events:none;';
+                    sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;';
                 }
                 scroller.appendChild(sentinel);
                 scroller.appendChild(footer);
