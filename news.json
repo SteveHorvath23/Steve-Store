@@ -1,129 +1,109 @@
 [
   {
+    "id": "mls-cup-2026-apple-tv",
+    "tag": "FRISSÍTÉS",
+    "title": "Nézd élőben a 2026-os MLS Cup döntőt az Apple TV-n",
+    "date": "2026. 12. 17.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/mls-cup-2026/tile/Apple-TV-MLS-Cup-2026.jpg.landing-big.jpg",
+    "video": "",
+    "caption": "2026. december 18-án 21:00 ET-kor kezdődik a döntő az Apple TV kínálatában.",
+    "blocks": [
+      { "type": "p", "text": "Ezen a pénteken az Apple TV előfizetői több mint 100 országban és régióban követhetik élőben, ahogy a Vancouver Whitecaps FC és a New England Revolution megküzd a bajnoki címért a Major League Soccer idényzáróján." },
+      { "type": "p", "text": "A mérkőzésen több mint 30 kamera, pálya melléki nézőpontok és több iPhone Pro Max készülék is segíti a közvetítést, az Apple Sports pedig élő statisztikákkal és felállásokkal egészíti ki az élményt." }
+    ]
+  },
+  {
     "id": "apple-music-selfie-sing",
-    "tag": "APPLE MUSIC",
+    "tag": "FRISSÍTÉS",
     "title": "Megérkezett az Apple Music Sing Selfie Sing funkciója",
-    "date": "2026. 12. 23.",
+    "date": "2026. 12. 15.",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/tile/Apple-Music-Selfie-Sing-lp.jpg.landing-big.jpg",
     "video": "",
-    "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal.",
-    "gallery": [
-      {
-        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.large.jpg",
-        "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal."
-      },
-      {
-        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
-        "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n."
-      }
-    ],
+    "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, és megoszthatják barátaikkal.",
     "blocks": [
-      {
-        "type": "p",
-        "text": "Az Apple ma kiadta az Apple Music Sing legújabb, Selfie Sing névre hallgató funkcióját, amellyel az előfizetők kiválasztott számokat adhatnak elő, rögzíthetik a pillanatot, és megoszthatják barátaikkal. A dalszöveges nézetben megjelenő új Selfie Sing gombra koppintva aktiválódik az előlapi kamera szelfimódban, és a dalszöveg közvetlenül a képernyőre kerül."
-      },
-      {
-        "type": "p",
-        "text": "A felhasználók állíthatják az előadó éneksávjának hangerejét, effekteket rétegezhetnek a teljesítményre, és azonnal megoszthatnak klipeket Üzenetekben, közösségi oldalakon vagy más appokban."
-      },
-      {
-        "type": "media",
-        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
-        "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n."
-      },
-      {
-        "type": "heading",
-        "text": "Továbbiak az Apple Music Sing élményéről"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "<strong>Állítható vokálok:</strong> az eredeti éneksáv mellett te is átveheted a főszerepet, vagy szabadon keverheted a hangokat.",
-          "<strong>Valós idejű dalszöveg:</strong> az animált sorok az ének ritmusát követve mozognak.",
-          "<strong>Háttér-dalszövegek:</strong> a párhuzamosan futó vokálsorok külön kiemelést kapnak a könnyebb követhetőségért.",
-          "<strong>Duett nézet:</strong> az előadók sorai a képernyő két oldalán jelennek meg."
-        ]
-      },
-      {
-        "type": "media",
-        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
-        "caption": "A tvOS rendszerben az Apple Music Sing lehetővé teszi, hogy a barátok új dalokat vegyenek fel a sorba, és emojikkal reagáljanak."
-      },
-      {
-        "type": "carousel",
-        "items": [
-          {
-            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
-            "caption": "A felhasználók párosíthatják iPhone-jukat az Apple TV-vel, és mikrofonként használhatják, hogy kedvenc dalaikkal együtt énekeljenek, barátok pedig virtuálisan hozzáadhatnak dalokat a sorba, emojival reagálhatnak, és átadhatják a mikrofont egyik iPhone-ról a másikra."
-          },
-          {
-            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
-            "caption": "A tvOS rendszerben az Apple Music Sing lehetővé teszi, hogy a barátok új dalokat vegyenek fel a sorba, és emojikkal reagáljanak."
-          }
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Így indítsd el az Apple Music Singet Folytonossági kamerával"
-      },
-      {
-        "type": "ol",
-        "items": [
-          "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
-          "Válaszd ki a Kamera gombot.",
-          "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
-          "Erősítsd meg a kapcsolatot a képernyőn megjelenő lépések szerint.",
-          "Helyezd az iPhone-t vagy iPadet fekvő tájolásban az Apple TV elé, majd igény szerint válts hátteret vagy szűrőt."
-        ]
-      }
+      { "type": "p", "text": "Az Apple kiadta a Selfie Sing funkciót, amellyel a kiválasztott dalok dalszöveges nézetében azonnal bekapcsolható az előlapi kamera szelfimódja, állítható az éneksáv hangereje, és effektekkel is gazdagítható a felvétel." },
+      { "type": "heading", "text": "Továbbiak az Apple Music Sing élményéről" },
+      { "type": "ul", "items": [
+        "<strong>Állítható vokálok:</strong> átveheted a főszerepet vagy keverheted az eredeti éneksávot.",
+        "<strong>Valós idejű dalszöveg:</strong> az animált sorok követik az ének ritmusát.",
+        "<strong>Háttér-dalszövegek:</strong> a párhuzamos vokálok külön kiemelést kapnak.",
+        "<strong>Duett nézet:</strong> a sorok két oldalon jelennek meg."
+      ]},
+      { "type": "carousel", "items": [
+        { "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg", "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát az Apple TV-n." },
+        { "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg", "caption": "A tvOS felületén a barátok dalokat vehetnek fel a sorba és emojival reagálhatnak." }
+      ]},
+      { "type": "heading", "text": "Így indítsd el Folytonossági kamerával" },
+      { "type": "ol", "items": [
+        "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
+        "Válaszd a Kamera gombot.",
+        "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
+        "Erősítsd meg a kapcsolatot a képernyőn, majd helyezd a készüléket fekvő tájolásban."
+      ]}
     ]
   },
   {
-    "id": "ios-27-3-liquid-glass",
-    "tag": "SZOFTVER",
-    "title": "Finomabb Liquid Glass átmenetek és akkumulátor-kímélés iOS 27.3-on",
-    "date": "2026. 12. 21.",
-    "image": "assets/ios-27-glass.jpg",
+    "id": "apple-watch-activity-2026",
+    "tag": "FRISSÍTÉS",
+    "title": "Az Apple Watch felhasználók egész évben aktívak és következetesek maradnak",
+    "date": "2026. 12. 14.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-activity-2026/tile/Apple-Watch-Activity-Rings.jpg.landing-big.jpg",
     "video": "",
-    "caption": "Az iOS 27.3 áttetsző felületei alkalmazkodnak a környezeti fényhez és az alacsony töltöttségű módhoz.",
+    "caption": "Az Apple Health Study mintájában az Apple Watch felhasználók átlagosan napi 35 percet mozogtak 2026-ban.",
     "blocks": [
-      {
-        "type": "p",
-        "text": "Az iOS 27.3 frissítés a vizuális letisztultság mellett a mindennapi üzemidőt helyezi előtérbe. A rendszer automatikusan csökkenti a háttér-rétegek összetettségét, amikor a készülék töltöttsége kritikus szintre esik."
-      },
-      {
-        "type": "heading",
-        "text": "Mi változott a gyakorlatban?"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "<strong>Gyorsabb Vezérlőközpont:</strong> azonnali reagálás gesztusvezérlés közben.",
-          "<strong>Pontosabb értesítési csoportosítás:</strong> a kevésbé sürgős riasztások összegzett kártyába kerülnek."
-        ]
-      }
+      { "type": "p", "text": "Közel 50 000 résztvevő adatainak elemzése alapján az Apple Watch felhasználók heti bontásban is következetesen túlteljesítették az ajánlott mozgásmennyiséget." },
+      { "type": "p", "text": "Az új egészségügyi érzékelőrendszer és a felkészültségi pontszám az aktivitás, az élettani jelek és az alvás alapján segít beosztani a napi terhelést." }
     ]
   },
   {
-    "id": "macbook-air-thermal",
-    "tag": "HARDVER",
-    "title": "Csendesebb tartós terhelés az új MacBook Air generáción",
-    "date": "2026. 12. 18.",
-    "image": "assets/macbook-air-news.jpg",
+    "id": "apple-arcade-sneaky-sasquatch-2026",
+    "tag": "FRISSÍTÉS",
+    "title": "Ünnepi meglepetéssel bővül a Sneaky Sasquatch az Apple Arcade-en",
+    "date": "2026. 12. 08.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-arcade-sneaky-sasquatch/tile/Sneaky-Sasquatch-Holiday.jpg.landing-big.jpg",
     "video": "",
-    "caption": "Újratervezett belső hőelosztás tartja stabilan a teljesítményt hosszabb exportálások alatt is.",
+    "caption": "Képzeletbeli barátok, ajándékozás és korcsolyázás érkezett a Sneaky Sasquatch téli frissítésében.",
     "blocks": [
-      {
-        "type": "p",
-        "text": "A legújabb MacBook Air nemcsak vékony profiljával tűnik ki, hanem azzal is, hogy hosszabb videóvágás vagy fotókötegelés során később mérsékli az órajelet."
-      },
-      {
-        "type": "ol",
-        "items": [
-          "Nyisd meg a Rendszerbeállítások → Akkumulátor menüpontot.",
-          "Ellenőrizd a nagy teljesítményű mód viselkedését hálózati töltés mellett."
-        ]
-      }
+      { "type": "p", "text": "Az Apple Arcade ünnepi frissítése új közösségi elfoglaltságokat hozott Sasquatch völgyébe: a játékosok ajándékot adhatnak egymásnak, hógolyózhatnak és a befagyott tavon korcsolyázhatnak." },
+      { "type": "heading", "text": "Elérhetőség" },
+      { "type": "ul", "items": [
+        "Az Arcade Originals játékok iPhone-on, iPaden, Macen, Apple TV-n és Apple Vision Prón is elérhetők.",
+        "Családi megosztással legfeljebb hatan férnek hozzá a katalógushoz."
+      ]}
+    ]
+  },
+  {
+    "id": "app-store-awards-2026",
+    "tag": "SAJTÓKÖZLEMÉNY",
+    "title": "Az Apple kihirdette a 2026-os App Store Awards nyerteseit",
+    "date": "2026. 12. 03.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/tile/App-Store-Awards-2026.jpg.landing-big.jpg",
+    "video": "",
+    "caption": "A szerkesztők 17 kiemelkedő alkalmazást és játékot díjaztak a 2026-os évben.",
+    "blocks": [
+      { "type": "p", "text": "Az Apple szerkesztői 45 döntős közül választották ki az év legmeghatározóbb iPhone-, iPad-, Mac-, Apple Watch-, Apple TV- és Apple Vision Pro-alkalmazásait, játékait, valamint a kulturális hatású nyerteseket." },
+      { "type": "heading", "text": "Kiemelt kategóriák" },
+      { "type": "ul", "items": [
+        "<strong>Év alkalmazásai:</strong> külön elismerés a kreatív fotózás, a tervezés, a feladatkezelés és a térbeli élmények területén.",
+        "<strong>Év játékai:</strong> pörgős akció, logikai kaland és részletgazdag világépítés."
+      ]}
+    ]
+  },
+  {
+    "id": "apple-podcasts-2026-replay",
+    "tag": "FRISSÍTÉS",
+    "title": "Az Apple Podcasts bemutatta 2026 legnépszerűbb műsorait és a Replay funkciót",
+    "date": "2026. 11. 30.",
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-2026/tile/Apple-Podcasts-Top-Charts-2026.jpg.landing-big.jpg",
+    "video": "",
+    "caption": "A Replay ’26 személyre szabott éves összefoglalót készít a hallgatási és nézési szokásokból.",
+    "blocks": [
+      { "type": "p", "text": "Az Apple Podcasts 2026-os listái a legnépszerűbb műsorok mellett a videós podcastokat és a feltörekvő csatornákat is kiemelik, a Replay pedig megosztható kártyákon mutatja meg az év kedvenceit." },
+      { "type": "heading", "text": "2026-os toplisták" },
+      { "type": "ul", "items": [
+        "Legnépszerűbb műsorok és videós podcastok.",
+        "Legnagyobb idei újdonságok és legmegosztottabb epizódok."
+      ]}
     ]
   }
 ]
