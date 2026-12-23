@@ -1,0 +1,65 @@
+[
+  {
+    "id": "apple-podcasts-2026-replay",
+    "tag": "FRISSÍTÉS",
+    "title": "Az Apple Podcasts bemutatta 2026 legnépszerűbb műsorait és a Replay funkciót",
+    "date": "30 november 2026",
+    "lead": "",
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.large.jpg",
+    "video": "",
+    "caption": "",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Az Apple Podcasts ma bemutatta 2026 legnépszerűbb műsorait, ünnepelve azokat a műsorokat és alkotókat, akik egész évben lekötötték a közönséget. A világ különböző piacaira lokalizált 2026-os toplisták kiemelik azokat a podcastokat, amelyek mindenhol betaláltak. Az Apple Podcasts most először mutatja be a Replay funkciót is, amellyel a rajongók felfedezhetik és megoszthatják az év személyre szabott podcast-csúcspontjait."
+      },
+      {
+        "type": "p",
+        "text": "„A nézés új módjaitól a nagyszerű műsorok felfedezésének még több lehetőségéig izgalmas év volt ez az Apple Podcasts számára” — mondta Oliver Schusser, az Apple podcastokért, zenéért, sportért és Beatsért felelős alelnöke. „Év végi toplistáink azokat a műsorokat és alkotókat ünneplik, akik világszerte elvarázsolták a közönséget, míg a Replay minden rajongó saját kedvenceit állítja reflektorfénybe. Együtt azoknak a sokféle módnak az ünnepei, ahogyan a podcastok tájékoztattak, szórakoztattak és inspiráltak minket idén.”"
+      },
+      {
+        "type": "heading",
+        "text": "Apple Podcasts Replay"
+      },
+      {
+        "type": "p",
+        "text": "Az Apple Podcasts felhasználói mától vizuális, megosztható összefoglalót kaphatnak az elmúlt év hallgatási és nézési trendjeiről az Apple Podcasts Replay segítségével. A teljes képernyős kártyák sorozatán keresztül a rajongók felfedezhetik legnépszerűbb műsoraikat, kedvenc kategóriáikat és egyéb személyre szabott kiemeléseiket, a végén pedig egy családtagokkal és barátokkal való megosztásra optimalizált összegzésben. A kártyák külön-külön is megoszthatók, így könnyű megünnepelni a kedvenc podcastokat."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Replay-2026_inline.jpg.large.jpg",
+            "caption": "Replay ’26 — személyre szabott éves podcast-összefoglaló az Apple Podcasts felületén."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "2026-os toplisták"
+      },
+      {
+        "type": "p",
+        "text": "A 2026-os toplisták teljes gyűjteménye mostantól az év végéig elérhető az Apple Podcasts alkalmazás Új lapján. A 2026-os rangsorok többféle nézetet kínálnak az év legnépszerűbb műsorairól, többek között:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Legnépszerűbb műsorok:</strong> az év legkedveltebb podcastjai a hallgatottság alapján.",
+          "<strong>Legnépszerűbb videós műsorok:</strong> a népszerű videós podcastok legújabb listája.",
+          "<strong>Legnépszerűbb új műsorok:</strong> a 2026-ban debütált legnagyobb sikerek.",
+          "<strong>Legtöbbet megosztott műsorok és epizódok:</strong> azok a tartalmak, amelyeket a hallgatók a leggyakrabban osztottak meg barátokkal és a közösségi médiában.",
+          "<strong>Legnépszerűbb csatornák:</strong> áttekintés a legnépszerűbb csatornákról a hallgatottság alapján."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az Apple Podcastsról"
+      },
+      {
+        "type": "p",
+        "text": "Az Apple Podcasts a világ vezető célpontja a podcastok felfedezéséhez, hallgatásához és nézéséhez. A legjobb élményt nyújtja a közönségnek, hogy műsorok millióit fedezze fel, és közvetlenül támogassa a mögöttük álló alkotókat. A hang- és videotartalmakat egyetlen dedikált podcastalkalmazásban egyesítve a nézők maguk választhatják meg, hogyan fogyasztják kedvenc műsoraikat. Azok számára, akik még szorosabb kapcsolatra vágynak kedvenc podcastjaikkal, az Apple Podcasts prémium előfizetések ezreit kínálja exkluzív tartalmakkal és reklámmentes hallgatással. Az Apple Podcasts ingyenesen elérhető iPhone-on, iPaden, Macen, Apple Watchon, Apple TV-n, HomeView-n és CarPlayen, valamint a weben. Az Apple Podcasts Replay elérése a lejátszások és a hallgatási idő küszöbértékéhez kötött."
+      }
+    ]
+  }
+]
