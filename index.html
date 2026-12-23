@@ -149,8 +149,9 @@
             height: 54px;
             padding: 0 12px 0 22px;
             border-radius: 999px;
-            background: var(--liquid-bg);
+            background: var(--liquid-bg-strong);
             backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
             display: flex;
@@ -171,10 +172,11 @@
             max-width: 980px;
             height: 100dvh;
             margin: 0 auto;
-            padding: calc(74px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
+            padding: calc(114px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         main#tartalom, #hirek-tartalom, .news-section {
@@ -184,6 +186,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         .news-header {
@@ -194,27 +197,34 @@
             width: min(980px, calc(100% - 32px));
             padding: 7px 14px;
             border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(20px) saturate(180%);
+            background: var(--liquid-bg-strong);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
             border: 1px solid var(--liquid-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            z-index: 950;
+            z-index: 980;
         }
         .news-heading { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
-        .news-live-pill { font-size: 11px; font-weight: 600; color: var(--accent); padding: 3px 10px; border-radius: 999px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); }
+        .news-live-pill { font-size: 11px; font-weight: 600; color: var(--accent); padding: 3px 10px; border-radius: 999px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); }
 
+        /* Görgetéskor a tartalom a fejléc és kapszulasáv alatt csúszik el */
         .news-scroll {
             flex: 1;
             width: 100%;
-            margin-top: 48px;
+            margin-top: 0;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: 8px 2px 32px;
+            padding: 16px 2px 36px;
             scrollbar-width: none;
             -ms-overflow-style: none;
+            mask-image: linear-gradient(to bottom, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 18px, #000 calc(100% - 18px), transparent 100%);
+            position: relative;
+            z-index: 1;
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
@@ -418,7 +428,7 @@
         }
 
         body.device-webapp .viewport-shell {
-            padding-top: calc(80px + env(safe-area-inset-top));
+            padding-top: calc(120px + env(safe-area-inset-top));
             padding-bottom: calc(60px + env(safe-area-inset-bottom));
         }
 
@@ -435,13 +445,14 @@
             bottom: 0;
             left: 0;
             right: 0;
-            z-index: 900;
+            z-index: 990;
             text-align: center;
             padding: 9px 16px calc(7px + env(safe-area-inset-bottom));
             color: var(--text-secondary);
             font-size: 12px;
-            background: var(--liquid-bg);
+            background: var(--liquid-bg-strong);
             backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-top: 1px solid var(--liquid-border);
         }
     </style>
