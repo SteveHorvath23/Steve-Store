@@ -4,11 +4,12 @@
     "tag": "APPLE MUSIC",
     "title": "Megérkezett az Apple Music Sing Selfie Sing funkciója",
     "date": "2026. 12. 23.",
-    "image": "assets/selfie-sing-hero.jpg",
+    "image": "",
+    "video": "assets/selfie-sing-demo.mp4",
     "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal.",
     "gallery": [
       {
-        "src": "assets/selfie-sing-hero.jpg",
+        "src": "assets/selfie-sing-demo.mp4",
         "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal."
       },
       {
@@ -17,29 +18,51 @@
       }
     ],
     "blocks": [
-      { "type": "p", "text": "Az Apple ma kiadta az Apple Music Sing legújabb, Selfie Sing névre hallgató funkcióját, amellyel az előfizetők kiválasztott számokat adhatnak elő, rögzíthetik a pillanatot, és megoszthatják barátaikkal. A dalszöveges nézetben megjelenő új Selfie Sing gombra koppintva aktiválódik az előlapi kamera szelfimódban, és a dalszöveg közvetlenül a képernyőre kerül." },
-      { "type": "p", "text": "A felhasználók állíthatják az előadó éneksávjának hangerejét, effekteket rétegezhetnek a teljesítményre, és azonnal megoszthatnak klipeket Üzenetekben, közösségi oldalakon vagy más appokban. A Selfie Sing az iPhone 16 Pro vagy újabb, iPhone 16 Pro Max vagy újabb, iPhone Air és iPhone Duo modelleken érhető el iOS 27.3 rendszeren." },
-      { "type": "p", "text": "A Selfie Sing a 2022 decemberében indított Apple Music Sing legújabb bővítése. A közel egy évtizedes dalszöveges tapasztalatra építve állítható vokálokat, valós idejű és háttér-dalszövegeket, valamint válogatott lejátszási listákat kínál. Az olyan kiegészítések, mint a Folytonossági kamera és az iPhone-mikrofonos éneklés, még közelebb hozzák a közös éneklést az Apple TV-n." },
-      { "type": "media", "src": "assets/continuity-camera-tv.jpg", "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n." },
-      { "type": "heading", "text": "Továbbiak az Apple Music Sing élményéről" },
-      { "type": "p", "text": "Az Apple Music Sing többféle dalszövegnézetet kínál, hogy a rajongók átvehessék a főszerepet, duettet énekeljenek vagy vokálozzanak — mindez egyetlen élménybe integrálva az Apple Music katalógusában." },
-      { "type": "ul", "items": [
-        "<strong>Állítható vokálok:</strong> az eredeti éneksáv mellett te is átveheted a főszerepet, vagy szabadon keverheted a hangokat.",
-        "<strong>Valós idejű dalszöveg:</strong> az animált sorok az ének ritmusát követve mozognak.",
-        "<strong>Háttér-dalszövegek:</strong> a párhuzamosan futó vokálsorok külön kiemelést kapnak a könnyebb követhetőségért.",
-        "<strong>Duett nézet:</strong> az előadók sorai a képernyő két oldalán jelennek meg."
-      ]},
-      { "type": "p", "text": "A felhasználók összepárosíthatják iPhone-jukat az Apple TV-vel, és vezeték nélküli mikrofonként használhatják, miközben a barátok távolról is vehetnek fel dalokat a lejátszási listába, vagy reagálhatnak emojikkal." },
-      { "type": "media", "src": "assets/tvos-sing-queue.jpg", "caption": "A tvOS rendszerben az Apple Music Sing lehetővé teszi, hogy a barátok új dalokat vegyenek fel a sorba, és emojikkal reagáljanak." },
-      { "type": "p", "text": "A Dalszövegfordítás és a Kiejtési útmutató segítségével idegen nyelvű számoknál is érthető a szöveg jelentése és pontos a kiejtés, megőrizve az eredeti hangulatot." },
-      { "type": "heading", "text": "Így indítsd el az Apple Music Singet Folytonossági kamerával" },
-      { "type": "ol", "items": [
-        "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
-        "Válaszd ki a Kamera gombot.",
-        "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
-        "Erősítsd meg a kapcsolatot a képernyőn megjelenő lépések szerint.",
-        "Helyezd az iPhone-t vagy iPadet fekvő tájolásban az Apple TV elé, majd igény szerint válts hátteret vagy szűrőt."
-      ]}
+      {
+        "type": "p",
+        "text": "Az Apple ma kiadta az Apple Music Sing legújabb, Selfie Sing névre hallgató funkcióját, amellyel az előfizetők kiválasztott számokat adhatnak elő, rögzíthetik a pillanatot, és megoszthatják barátaikkal. A dalszöveges nézetben megjelenő új Selfie Sing gombra koppintva aktiválódik az előlapi kamera szelfimódban, és a dalszöveg közvetlenül a képernyőre kerül."
+      },
+      {
+        "type": "p",
+        "text": "A felhasználók állíthatják az előadó éneksávjának hangerejét, effekteket rétegezhetnek a teljesítményre, és azonnal megoszthatnak klipeket Üzenetekben, közösségi oldalakon vagy más appokban."
+      },
+      {
+        "type": "media",
+        "src": "assets/continuity-camera-tv.jpg",
+        "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n."
+      },
+      {
+        "type": "heading",
+        "text": "Továbbiak az Apple Music Sing élményéről"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Állítható vokálok:</strong> az eredeti éneksáv mellett te is átveheted a főszerepet, vagy szabadon keverheted a hangokat.",
+          "<strong>Valós idejű dalszöveg:</strong> az animált sorok az ének ritmusát követve mozognak.",
+          "<strong>Háttér-dalszövegek:</strong> a párhuzamosan futó vokálsorok külön kiemelést kapnak a könnyebb követhetőségért.",
+          "<strong>Duett nézet:</strong> az előadók sorai a képernyő két oldalán jelennek meg."
+        ]
+      },
+      {
+        "type": "media",
+        "src": "assets/tvos-sing-queue.mp4",
+        "caption": "A tvOS rendszerben az Apple Music Sing lehetővé teszi, hogy a barátok új dalokat vegyenek fel a sorba, és emojikkal reagáljanak."
+      },
+      {
+        "type": "heading",
+        "text": "Így indítsd el az Apple Music Singet Folytonossági kamerával"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
+          "Válaszd ki a Kamera gombot.",
+          "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
+          "Erősítsd meg a kapcsolatot a képernyőn megjelenő lépések szerint.",
+          "Helyezd az iPhone-t vagy iPadet fekvő tájolásban az Apple TV elé, majd igény szerint válts hátteret vagy szűrőt."
+        ]
+      }
     ]
   },
   {
@@ -48,14 +71,24 @@
     "title": "Finomabb Liquid Glass átmenetek és akkumulátor-kímélés iOS 27.3-on",
     "date": "2026. 12. 21.",
     "image": "assets/ios-27-glass.jpg",
+    "video": "",
     "caption": "Az iOS 27.3 áttetsző felületei alkalmazkodnak a környezeti fényhez és az alacsony töltöttségű módhoz.",
     "blocks": [
-      { "type": "p", "text": "Az iOS 27.3 frissítés a vizuális letisztultság mellett a mindennapi üzemidőt helyezi előtérbe. A rendszer automatikusan csökkenti a háttér-rétegek összetettségét, amikor a készülék töltöttsége kritikus szintre esik." },
-      { "type": "heading", "text": "Mi változott a gyakorlatban?" },
-      { "type": "ul", "items": [
-        "<strong>Gyorsabb Vezérlőközpont:</strong> azonnali reagálás gesztusvezérlés közben.",
-        "<strong>Pontosabb értesítési csoportosítás:</strong> a kevésbé sürgős riasztások összegzett kártyába kerülnek."
-      ]}
+      {
+        "type": "p",
+        "text": "Az iOS 27.3 frissítés a vizuális letisztultság mellett a mindennapi üzemidőt helyezi előtérbe. A rendszer automatikusan csökkenti a háttér-rétegek összetettségét, amikor a készülék töltöttsége kritikus szintre esik."
+      },
+      {
+        "type": "heading",
+        "text": "Mi változott a gyakorlatban?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Gyorsabb Vezérlőközpont:</strong> azonnali reagálás gesztusvezérlés közben.",
+          "<strong>Pontosabb értesítési csoportosítás:</strong> a kevésbé sürgős riasztások összegzett kártyába kerülnek."
+        ]
+      }
     ]
   },
   {
@@ -64,13 +97,20 @@
     "title": "Csendesebb tartós terhelés az új MacBook Air generáción",
     "date": "2026. 12. 18.",
     "image": "assets/macbook-air-news.jpg",
+    "video": "",
     "caption": "Újratervezett belső hőelosztás tartja stabilan a teljesítményt hosszabb exportálások alatt is.",
     "blocks": [
-      { "type": "p", "text": "A legújabb MacBook Air nemcsak vékony profiljával tűnik ki, hanem azzal is, hogy hosszabb videóvágás vagy fotókötegelés során később mérsékli az órajelet." },
-      { "type": "ol", "items": [
-        "Nyisd meg a Rendszerbeállítások → Akkumulátor menüpontot.",
-        "Ellenőrizd a nagy teljesítményű mód viselkedését hálózati töltés mellett."
-      ]}
+      {
+        "type": "p",
+        "text": "A legújabb MacBook Air nemcsak vékony profiljával tűnik ki, hanem azzal is, hogy hosszabb videóvágás vagy fotókötegelés során később mérsékli az órajelet."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Nyisd meg a Rendszerbeállítások → Akkumulátor menüpontot.",
+          "Ellenőrizd a nagy teljesítményű mód viselkedését hálózati töltés mellett."
+        ]
+      }
     ]
   }
 ]
