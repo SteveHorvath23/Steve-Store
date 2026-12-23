@@ -5,7 +5,7 @@
     "title": "Az Apple Music Replay ’26 újratervezett kiemelt összeállítással és minden idők nézetével indul",
     "date": "30 november 2026",
     "lead": "Az előfizetők bármikor elérhetik a teljes zenei előzményeiket; az Apple Music és a Shazam az év végi listákat is bemutatta.",
-    "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-2026/tile/Apple-Music-Replay-26-lp.jpg.landing-big.jpg",
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
     "video": "",
     "caption": "Replay ’26 — személyre szabott éves összefoglaló és minden idők nézet az Apple Music felületén.",
     "blocks": [
@@ -57,7 +57,7 @@
         "type": "music",
         "title": "Top Songs of 2026: Global",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.1b3ee59190e3494db8306f4f53316ef0?at=1000lK82"
       },
       {
         "type": "heading",
@@ -71,7 +71,7 @@
         "type": "music",
         "title": "Radio Chart 2026: Global",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.c415ebf9e8df48f09eb5903521c93e22?at=1000lK82"
       },
       {
         "type": "heading",
@@ -85,13 +85,13 @@
         "type": "music",
         "title": "Top 100 2026: Most-Read Lyrics",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000lK82"
       },
       {
         "type": "music",
         "title": "Top 100 2026: Sing",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.cc6f5cd6ed56431d8128126e51d2abbe?at=1000lK82"
       },
       {
         "type": "heading",
@@ -105,13 +105,13 @@
         "type": "music",
         "title": "Top 100 2026: Shazam",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.74fa4758f5f44d91824a43ce3ba52c42?at=1000lK82"
       },
       {
         "type": "music",
         "title": "Top 100 2026: Fitness",
         "subtitle": "Apple Music",
-        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+        "embedUrl": "https://embed.music.apple.com/us/playlist/top-100-2026-fitness/pl.38c682dcba384a74b195ecdb6d83a1e5?at=1000lK82"
       }
     ]
   }
