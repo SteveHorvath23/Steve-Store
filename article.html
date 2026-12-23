@@ -83,30 +83,32 @@
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
 
+        /* Apple Music beágyazott lejátszókeret — szoros, üres alsó sáv nélkül */
         .apple-music-embed-box {
             width: 100%;
             margin: 6px 0;
-            padding: 12px;
+            padding: 0;
             border-radius: 18px;
-            background: var(--caption-bg);
-            border: 1px solid var(--line-color);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            background: transparent;
+            border: 0;
+            box-shadow: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 0;
+            overflow: hidden;
         }
-        .apple-music-embed-header { display: flex; flex-direction: column; gap: 2px; }
+        .apple-music-embed-header { display: none; }
         .apple-music-embed-title { font-size: 15px; font-weight: 700; color: var(--text); }
         .apple-music-embed-sub { font-size: 12px; color: var(--text-secondary); }
         .apple-music-embed-frame {
             width: 100%;
-            height: 450px;
+            height: 415px;
             border: 0;
-            border-radius: 12px;
+            border-radius: 18px;
             display: block;
             background: var(--surface);
         }
-        body.device-webapp .apple-music-embed-frame { height: 450px; }
+        body.device-webapp .apple-music-embed-frame { height: 425px; }
         body.device-pc .apple-music-embed-frame { height: 450px; }
 
         .inline-media-block { display: flex; flex-direction: column; gap: 10px; margin: 6px 0; }
@@ -138,6 +140,7 @@
         .article-body h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
         .article-body ul, .article-body ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 
+        /* ================= LÁBLÉC (AZONOS AZ INDEX.HTML-LEL) ================= */
         footer.steve-footer--flow {
             position: relative;
             width: 100%;
