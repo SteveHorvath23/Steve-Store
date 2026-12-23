@@ -24,15 +24,15 @@
             --text-secondary: #6e6e73;
             --accent: #0071e3;
             --track-bg: rgba(0, 0, 0, 0.08);
-            --liquid-bg: rgba(255, 255, 255, 0.62);
-            --liquid-bg-strong: rgba(255, 255, 255, 0.92);
-            --liquid-border: rgba(255, 255, 255, 0.9);
+            --liquid-bg: rgba(255, 255, 255, 0.68);
+            --liquid-bg-strong: rgba(255, 255, 255, 0.9);
+            --liquid-border: rgba(255, 255, 255, 0.92);
             --liquid-ring: rgba(0, 0, 0, 0.06);
             --line-color: rgba(0, 0, 0, 0.12);
             --archive-btn-bg: #ececef;
             --liquid-shadow:
-                0 8px 24px rgba(0, 0, 0, 0.05),
-                0 1px 4px rgba(0, 0, 0, 0.03),
+                0 10px 28px rgba(0, 0, 0, 0.06),
+                0 2px 6px rgba(0, 0, 0, 0.03),
                 inset 0 1px 0 rgba(255, 255, 255, 0.96);
             --lock-lead-size: 22px;
             --lock-body-size: 14px;
@@ -47,16 +47,16 @@
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
             --track-bg: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.72);
-            --liquid-bg-strong: rgba(24, 24, 28, 0.94);
+            --liquid-bg: rgba(28, 28, 32, 0.74);
+            --liquid-bg-strong: rgba(26, 26, 30, 0.92);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-ring: rgba(255, 255, 255, 0.06);
             --line-color: rgba(255, 255, 255, 0.14);
             --archive-btn-bg: #242429;
             --liquid-shadow:
-                0 12px 30px rgba(0, 0, 0, 0.42),
-                0 2px 6px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+                0 12px 32px rgba(0, 0, 0, 0.45),
+                0 2px 8px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
         }
 
         * {
@@ -142,29 +142,6 @@
         .lock-clock { font-size: 13px; color: var(--text-secondary); padding: 8px 16px; border-radius: 999px; background: var(--liquid-bg); border: 1px solid var(--liquid-border); }
         .lock-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
 
-        /* Tömör felső takarózóna: a kártyák teljesen eltűnnek a fejléc és az Újdonságok sáv alatt */
-        .top-solid-curtain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: calc(114px + env(safe-area-inset-top));
-            z-index: 940;
-            pointer-events: none;
-            background: var(--bg);
-            transition: background-color 0.25s ease;
-        }
-        .top-solid-curtain::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -18px;
-            height: 18px;
-            background: linear-gradient(to bottom, var(--bg), rgba(var(--bg-rgb), 0));
-            pointer-events: none;
-        }
-
         header {
             position: fixed;
             top: calc(12px + env(safe-area-inset-top));
@@ -174,9 +151,9 @@
             height: 54px;
             padding: 0 12px 0 22px;
             border-radius: 999px;
-            background: var(--liquid-bg-strong);
-            backdrop-filter: blur(26px) saturate(190%);
-            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            background: var(--liquid-bg);
+            backdrop-filter: blur(28px) saturate(195%);
+            -webkit-backdrop-filter: blur(28px) saturate(195%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
             display: flex;
@@ -197,7 +174,7 @@
             max-width: 980px;
             height: 100dvh;
             margin: 0 auto;
-            padding: calc(114px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+            padding: calc(120px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -215,53 +192,66 @@
             position: relative;
         }
 
-        /* Letisztult, végig futó Újdonságok + Élő figyelés sáv */
+        /* Apple Liquid Glass kapszula: Újdonságok + Élő figyelés villogó piros ponttal */
         .news-header {
             position: fixed;
-            top: calc(66px + env(safe-area-inset-top));
+            top: calc(74px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
             width: min(980px, calc(100% - 24px));
             height: 44px;
-            padding: 0 14px;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line-color);
+            padding: 0 14px 0 18px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
             display: flex;
             align-items: center;
             justify-content: space-between;
             z-index: 980;
-            transition: background-color 0.25s ease;
         }
         .news-heading {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.015em;
             color: var(--text);
         }
 
-        .news-live-status {
+        .news-live-pill {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--text);
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid var(--liquid-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        body.theme-dark .news-live-pill {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
         .live-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
             background: #ff3b30;
-            box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.75);
-            animation: livePulse 1.35s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.78);
+            animation: livePulse 1.3s ease-in-out infinite;
             flex-shrink: 0;
         }
         @keyframes livePulse {
-            0% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.75); }
-            70% { transform: scale(1.1); opacity: 0.75; box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
+            0% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.78); }
+            70% { transform: scale(1.12); opacity: 0.75; box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
             100% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
         }
 
+        /* A tartalom láthatóan a két Liquid Glass sáv alatt csúszik át */
         .news-scroll {
             flex: 1;
             width: 100%;
@@ -269,9 +259,23 @@
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: 14px 2px 44px;
+            padding: 12px 2px 44px;
             scrollbar-width: none;
             -ms-overflow-style: none;
+            mask-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.25) 0px,
+                #000 28px,
+                #000 calc(100% - 24px),
+                rgba(0, 0, 0, 0.35) 100%
+            );
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.25) 0px,
+                #000 28px,
+                #000 calc(100% - 24px),
+                rgba(0, 0, 0, 0.35) 100%
+            );
             position: relative;
             z-index: 1;
         }
@@ -477,8 +481,8 @@
         }
 
         body.device-webapp .viewport-shell {
-            padding-top: calc(118px + env(safe-area-inset-top));
-            padding-bottom: calc(54px + env(safe-area-inset-bottom));
+            padding-top: calc(126px + env(safe-area-inset-top));
+            padding-bottom: calc(56px + env(safe-area-inset-bottom));
         }
 
         .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; }
@@ -499,9 +503,10 @@
             padding: 9px 16px calc(7px + env(safe-area-inset-bottom));
             color: var(--text-secondary);
             font-size: 12px;
-            background: var(--bg);
-            border-top: 1px solid var(--line-color);
-            transition: background-color 0.25s ease;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border-top: 1px solid var(--liquid-border);
         }
     </style>
 </head>
@@ -524,8 +529,6 @@
         <span class="lock-clock" id="lockClock"></span>
         <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
-
-    <div class="top-solid-curtain" aria-hidden="true"></div>
 
     <header>
         <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
