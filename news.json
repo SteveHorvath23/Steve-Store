@@ -126,15 +126,33 @@
   {
     "id": "apple-watch-activity-2026",
     "tag": "FRISSÍTÉS",
-    "title": "Az Apple Watch felhasználók egész évben aktívak és következetesek maradnak",
+    "title": "Apple Watch users stay active and consistent throughout the year",
     "date": "14 december 2026",
+    "lead": "Az Apple Watch a legjobb eszköz az egészségügyi és fitneszcélok eléréséhez, olyan funkciókkal, amelyek 2027-ben és azon túl is támogatják a felhasználókat",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-activity-2026/tile/Apple-Watch-Activity-Rings.jpg.landing-big.jpg",
     "video": "",
-    "caption": "Az Apple Health Study mintájában az Apple Watch felhasználók átlagosan napi 35 percet mozogtak 2026-ban.",
+    "caption": "",
     "blocks": [
       {
         "type": "p",
-        "text": "Közel 50 000 résztvevő adatainak elemzése alapján az Apple Watch felhasználók heti bontásban is következetesen túlteljesítették az ajánlott mozgásmennyiséget."
+        "text": "Az Apple Health Study mintájában mintegy 50 000 résztvevő által szolgáltatott adatok új elemzése megállapította, hogy az Apple Watch felhasználók következetesen túlteljesítik az American Heart Association heti 150 perces ajánlott testmozgási irányelveit. 2026 folyamán az Apple Watch felhasználók átlagosan napi 35 percet mozogtak, ami heti 245 percnek felel meg — az ajánlott szint mintegy 1,6-szorosának."
+      },
+      {
+        "type": "p",
+        "text": "Az aktivitási értékek az elemzésben szereplő Apple Watch felhasználók átlagait tükrözik, és az egyéni aktivitási szintek eltértek — ám ezeknek a felhasználóknak a következetes mozgása jó jelzés arra, hogy az Apple Watch szerepet játszhat abban, hogy a felhasználók egész évben motiváltak maradjanak. Ez fontos szempont annak fényében, hogy az Egyesült Államokban a felnőttek mindössze 47 százaléka teljesíti az irányelveket a Centers for Disease Control and Prevention felmérése szerint."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-watch-activity-2026/article/Apple-Watch-Daily-Exercise-Minutes-2026.jpg.large.jpg",
+            "caption": "Az Apple Health Study mintájában mintegy 50 000 résztvevő által szolgáltatott adatok új elemzése megállapította, hogy az Apple Watch felhasználók következetesen túlteljesítik az American Heart Association heti 150 perces ajánlott testmozgási irányelveit."
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Az Apple Watch motiváló és személyre szabott élményeket kínál a Tevékenység és az Edzés alkalmazásokban, hogy segítse a felhasználókat fitneszcéljaik elérésében, emellett további, hasznos visszajelzéseket nyújtó egészségügyi és fitneszfunkciókkal szolgál. Az Apple Watch Series 12 és az Apple Watch Ultra 4 új egészségügyi érzékelőrendszerével a felhasználók a csuklón hordható eszközök legpontosabb pulzusmérését kapják, valamint egy új felkészültségi pontszámot, amely elemzi a legutóbbi aktivitást, az élettani mutatókat és az alvást, hogy rálátást adjon a napi terhelhetőségre. Az Apple Watch Series 12 és az Apple Watch Ultra 4 a legpontosabb lépésszámlálást, hosszabb edzés-üzemidőt és gyorsabb töltést is kínálja, így készülve fel vagy lefekvés előtt gyorsan rátölthetsz."
       }
     ]
   },
