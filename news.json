@@ -97,7 +97,7 @@
       },
       {
         "type": "p",
-        "text": "A tvOS-ben az Apple Music Sing zengető (reverb) effekteket is kínál, hogy a hangok még jobban szóljanak. A felhasználók közvetlenül az iPhone-jukról vehetnek fel új zenéket a sorba, vagy emojival reagálhatnak a barátok éneklése közben, az új Éneklés lap pedig még egyszerűbbé teszi a megnyitást és az éneklés kezdését."
+        "text": "A tvOS-ben az Apple Music Sing zengető (reverb) effekteket is kínál, hogy a hangok még jobban szóljanak. A felhasználók közvetlenül az iPhone-jukról vehetnek fel új zenéket a sorba, vagy emojival reagálhatnak a barátaik éneklése közben, az új Éneklés lap pedig még egyszerűbbé teszi a megnyitást és az éneklés kezdését."
       },
       {
         "type": "p",
@@ -206,15 +206,333 @@
   {
     "id": "app-store-awards-2026",
     "tag": "SAJTÓKÖZLEMÉNY",
-    "title": "Az Apple kihirdette a 2026-os App Store Awards nyerteseit",
+    "title": "Apple reveals the winners of the 2026 App Store Awards",
     "date": "03 december 2026",
+    "lead": "Az Apple Store szerkesztői világszerte elismerik a legjobb alkalmazásokat és játékokat az évben, valamint a mögöttük álló fejlesztőket",
     "image": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/tile/App-Store-Awards-2026.jpg.landing-big.jpg",
     "video": "",
-    "caption": "A szerkesztők 17 kiemelkedő alkalmazást és játékot díjaztak a 2026-os évben.",
+    "caption": "",
     "blocks": [
       {
         "type": "p",
-        "text": "Az Apple szerkesztői 45 döntős közül választották ki az év legmeghatározóbb iPhone-, iPad-, Mac-, Apple Watch-, Apple TV- és Apple Vision Pro-alkalmazásait, játékait, valamint a kulturális hatású nyerteseket."
+        "text": "CUPERTINO, KALIFORNIA — Az Apple ma bejelentette a 2026-os App Store Awards nyerteseit, elismerve 17 kivételes alkalmazást és játékot, amelyek új szintre emelték a felhasználói élményt az Apple ökoszisztémájában. A nyertes fejlesztőket az App Store szerkesztői választották ki 45 döntős közül, az átfogó felhasználói élmény, az elegáns dizájn és az emberek életére gyakorolt valós hatás alapján."
+      },
+      {
+        "type": "p",
+        "text": "„Folyamatosan lenyűgöz minket az Apple fejlesztői közösségének kreativitása és mesterségbeli tudása” — mondta Tim Cook, az Apple vezérigazgatója. „Az idei nyertesek a legjobbak legjobbjait képviselik — olyan élményeket hoznak létre, amelyek egyszerre innovatívak, értelmesek és bemutatják az alkalmazások egyedülálló erejét az összekapcsolódásban, az inspirációban és a lehetséges határok kitolásában.”"
+      },
+      {
+        "type": "p",
+        "text": "A 2026-os App Store Awards nyertesei jól tükrözik az App Store kínálatának szélességét és minőségét, megmutatva, milyen sokszínű megoldásokat építenek a fejlesztők az Apple platformjaira. A (Not Boring) Camera segít az iPhone-felhasználóknak színes dizájnnal és játékos effektekkel kiaknázni kreatív technikáikat. A Mockup bárkinek lehetővé teszi, hogy iPaden tervezze meg alkalmazása vagy weboldala látványát, a bővített Siri-integrációval pedig még egyszerűbb a képek rögzítése, a kamerák váltása és az időzítők beállítása. A Things 3 átláthatóbbá teszi a teendőlisták kezelését Macen, míg a Museas az Apple Vision Prón immerszív virtuális galériákba repít. A Bevel kiemelkedő az Apple Watchon, a Letterboxd pedig közös élménnyé teszi a filmfelfedezést az Apple TV-n."
+      },
+      {
+        "type": "p",
+        "text": "A játékok mezőnyében a BALL x PIT ötvözi a hagyományos blokktörő játékmenetet az akcióval és a stratégiával iPhone-on. Az Arknights: Endfield bátor műfajötvözetet kínál iPaden, a Big Walk közösségi kalanddá emeli a felfedezést Macen, a Cueva de las Manos pedig leleményes térbeli fejtörővé alakítja a régészetet az Apple Vision Prón. Az Apple Arcade-en a PowerWash Simulator nyújt kiemelkedő élményt."
+      },
+      {
+        "type": "heading",
+        "text": "Alkalmazások"
+      },
+      {
+        "type": "heading",
+        "text": "Az év iPhone-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "(Not Boring) Camera — Not Boring Software LLC"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Not-Boring-Camera-iPhone.jpg.large.jpg",
+            "caption": "A (Not Boring) Camera színes, játékos kameramódokkal és testreszabható felülettel várja a felhasználókat iPhone-on."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év iPad-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "Mockup — Apprime Studio sarl"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Mockup-iPad.jpg.large.jpg",
+            "caption": "A Mockup intuitív vásznon teszi lehetővé az alkalmazás- és weboldaltervek bemutatását iPaden."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Mac-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "Things 3 — Cultured Code GmbH & Co. KG"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Things-3-Mac.jpg.large.jpg",
+            "caption": "A Things 3 letisztult nézetekkel és gyorsbillentyűkkel segíti a napi feladatok rendszerezését Macen."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Apple Vision Pro-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "Museas — Miguel Garcia Gonzalez"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Museas-Vision-Pro.jpg.large.jpg",
+            "caption": "A Museas térbeli kiállítóterekben kelti életre a világ ikonikus műalkotásait."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Apple Watch-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "Bevel — Finerpoint, Inc"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Bevel-Watch.jpg.large.jpg",
+            "caption": "A Bevel átlátható mutatókkal alakítja cselekvési tervvé az egészségügyi és terhelési adatokat."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Apple TV-alkalmazása"
+      },
+      {
+        "type": "p",
+        "text": "Letterboxd — Letterboxd"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Letterboxd-TV.jpg.large.jpg",
+            "caption": "A Letterboxd nagy képernyőn hozza el a filmes közösség listáit és ajánlásait."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Játékok"
+      },
+      {
+        "type": "heading",
+        "text": "Az év iPhone-játéka"
+      },
+      {
+        "type": "p",
+        "text": "BALL x PIT — Devolver"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/BALL-x-PIT-iPhone.jpg.large.jpg",
+            "caption": "A BALL x PIT pörgős kombókkal és retró hangulattal frissíti fel a blokktörő műfajt."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év iPad-játéka"
+      },
+      {
+        "type": "p",
+        "text": "Arknights: Endfield — GRYPH FRONTIER PTE.LTD."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Arknights-Endfield-iPad.jpg.large.jpg",
+            "caption": "Az Arknights: Endfield látványos akció-RPG harcrendszert és bázisépítést ötvöz iPaden."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Mac-játéka"
+      },
+      {
+        "type": "p",
+        "text": "Big Walk — House House"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Big-Walk-Mac.jpg.large.jpg",
+            "caption": "A Big Walk közös felfedezésre és humoros kihívásokra hívja a játékosokat Macen."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Apple Vision Pro-játéka"
+      },
+      {
+        "type": "p",
+        "text": "Cueva de las Manos — Philipp Stollenmayer"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Cueva-de-las-Manos-Vision-Pro.jpg.large.jpg",
+            "caption": "A Cueva de las Manos fény- és árnyékjátékra épülő régészeti fejtörőket kínál."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Az év Apple Arcade-játéka"
+      },
+      {
+        "type": "p",
+        "text": "PowerWash Simulator — FuturLab"
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/PowerWash-Simulator-Arcade.jpg.large.jpg",
+            "caption": "A PowerWash Simulator pihentető, mégis részletgazdag takarítási küldetésekkel bővül."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Kulturális hatású nyertesek"
+      },
+      {
+        "type": "p",
+        "text": "Az alkalmazások és játékok mellett az App Store szerkesztői hat Kulturális hatású nyertest is díjaztak, amelyek valódi kapcsolódást, szélesebb nézőpontokat és akadálymentes élményeket teremtenek."
+      },
+      {
+        "type": "heading",
+        "text": "Hearing Buddy — Krager Labs LLC"
+      },
+      {
+        "type": "p",
+        "text": "A Hearing Buddy segít a siket és nagyothalló felhasználóknak a mindennapi beszélgetésekben azáltal, hogy teljes egészében az eszközön készít élő feliratokat."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Hearing-Buddy.jpg.large.jpg",
+            "caption": "A Hearing Buddy azonnali, helyben feldolgozott feliratokkal támogatja a párbeszédeket."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Unedo — Unedo LLC"
+      },
+      {
+        "type": "p",
+        "text": "Az Unedo túlmutat az olvasás és a spanyol nyelv tanításán: kulturális kontextusba helyezi a nyelvtanulást."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Unedo.jpg.large.jpg",
+            "caption": "Az Unedo interaktív történetekkel és anyanyelvi példákkal mélyíti el a nyelvi megértést."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "setiog - friends camera — from new chat"
+      },
+      {
+        "type": "p",
+        "text": "A setiog - friends camera zárt, szűrőmentes videós pillanatokkal köti össze a közeli barátokat a mindennapokban."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/setiog.jpg.large.jpg",
+            "caption": "A setiog - friends camera meghitt, zajmentes megosztási teret teremt a barátoknak."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "and Roger — Kodansha Ltd."
+      },
+      {
+        "type": "p",
+        "text": "Az and Roger megindító interaktív történet, amely a demenciával élők és gondozóik mindennapjaira irányítja a figyelmet."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/and-Roger.jpg.large.jpg",
+            "caption": "Az and Roger érzékeny párbeszédekkel és vizuális motívumokkal meséli el történetét."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Consume Me — Hexecutable LLC"
+      },
+      {
+        "type": "p",
+        "text": "A Consume Me humorral és öniróniával mutatja be a mindennapi döntések és a félig önéletrajzi élethelyzetek feszültségeit."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Consume-Me.jpg.large.jpg",
+            "caption": "A Consume Me játékos szatírával dolgozza fel a felnőtté válás kihívásait."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Tiny Bookshop — Skystone Games Inc."
+      },
+      {
+        "type": "p",
+        "text": "A Tiny Bookshop arra ösztönzi a játékosokat, hogy változatos szerzők és gondolatok műveit ajánlják a közösségnek."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/article/Tiny-Bookshop.jpg.large.jpg",
+            "caption": "A Tiny Bookshop hangulatos könyvesbolti élményen keresztül hozza közelebb az olvasást."
+          }
+        ]
       }
     ]
   },
