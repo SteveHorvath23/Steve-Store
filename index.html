@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve — Apple Újdonságok</title>
+    <title>Steve Store</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-
     <link rel="manifest" href="manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Steve">
     <meta name="theme-color" content="#f5f5f7">
 
     <style>
@@ -23,40 +21,22 @@
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --accent: #0071e3;
-            --track-bg: rgba(0, 0, 0, 0.08);
-            --liquid-bg: rgba(255, 255, 255, 0.84);
-            --liquid-bg-strong: rgba(255, 255, 255, 0.96);
-            --liquid-border: rgba(255, 255, 255, 0.94);
-            --liquid-ring: rgba(0, 0, 0, 0.06);
             --line-color: rgba(0, 0, 0, 0.12);
-            --archive-btn-bg: #ececef;
-            --liquid-shadow:
-                0 10px 28px rgba(0, 0, 0, 0.07),
-                0 2px 6px rgba(0, 0, 0, 0.03),
-                inset 0 1px 0 rgba(255, 255, 255, 0.96);
-            --lock-lead-size: 22px;
-            --lock-body-size: 14px;
-            --splash-duration: 1s;
-            --splash-fade: 0.16s;
+            --liquid-bg: rgba(255, 255, 255, 0.84);
+            --liquid-border: rgba(255, 255, 255, 0.94);
+            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
         }
 
         body.theme-dark {
-            --bg: #07070a;
+            --bg: #0b0b0d;
             --surface: #151519;
             --text: #f5f5f7;
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
-            --track-bg: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.86);
-            --liquid-bg-strong: rgba(24, 24, 28, 0.96);
-            --liquid-border: rgba(255, 255, 255, 0.18);
-            --liquid-ring: rgba(255, 255, 255, 0.06);
             --line-color: rgba(255, 255, 255, 0.14);
-            --archive-btn-bg: #242429;
-            --liquid-shadow:
-                0 14px 34px rgba(0, 0, 0, 0.45),
-                0 2px 8px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            --liquid-bg: rgba(28, 28, 32, 0.86);
+            --liquid-border: rgba(255, 255, 255, 0.18);
+            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
         }
 
         * {
@@ -67,214 +47,23 @@
             -webkit-font-smoothing: antialiased;
             -webkit-user-select: none;
             user-select: none;
-            -webkit-touch-callout: none;
-            -webkit-user-drag: none;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
-
-        *::-webkit-scrollbar,
-        *::-webkit-scrollbar-track,
-        *::-webkit-scrollbar-thumb,
-        *::-webkit-scrollbar-button {
-            display: none;
-            width: 0;
-            height: 0;
-            background: transparent;
-        }
+        *::-webkit-scrollbar { display: none; }
 
         html, body {
-            overflow: hidden;
-            height: 100dvh;
-            touch-action: none;
-        }
-
-        body {
+            min-height: 100dvh;
             background: var(--bg);
             color: var(--text);
-            display: flex;
-            flex-direction: column;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
         }
 
-        .splash-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: var(--bg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity var(--splash-fade) cubic-bezier(0.22, 1, 0.36, 1), visibility var(--splash-fade) linear;
-        }
-        .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .splash-logo { font-family: 'Caveat', cursive; font-size: clamp(68px, 14vw, 108px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; }
-        .splash-progress-track { width: min(220px, 60vw); height: 4px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
-        .splash-progress-bar { width: 0%; height: 100%; background: var(--text); }
-        .splash-screen.animate .splash-progress-bar { animation: splashLoad var(--splash-duration) linear forwards; }
-        @keyframes splashLoad { from { width: 0%; } to { width: 100%; } }
-        .splash-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--text-secondary); }
-
-        /* ================= ZÁROLÁSI KÉPERNYŐ — GYORSABB APPLE EVENT HÁTTÉR ================= */
-        .lock-screen {
-            position: fixed;
-            inset: 0;
-            z-index: 10000;
-            background: #07070b;
-            color: #f5f5f7;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            padding: 24px;
-            text-align: center;
-            isolation: isolate;
+        body.is-loading,
+        body.is-locked {
+            height: 100dvh;
             overflow: hidden;
         }
-        body:not(.theme-dark) .lock-screen {
-            background: #eef2f8;
-            color: #1d1d1f;
-        }
-        .lock-screen.active { display: flex; }
-
-        .lock-event-bg {
-            position: absolute;
-            inset: -16%;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .lock-event-wash {
-            position: absolute;
-            inset: 0;
-            background:
-                conic-gradient(
-                    from 190deg at 50% 48%,
-                    rgba(0, 199, 255, 0.46),
-                    rgba(94, 92, 230, 0.50),
-                    rgba(255, 55, 95, 0.38),
-                    rgba(255, 159, 10, 0.40),
-                    rgba(48, 209, 88, 0.34),
-                    rgba(0, 199, 255, 0.46)
-                );
-            filter: blur(50px) saturate(160%);
-            -webkit-filter: blur(50px) saturate(160%);
-            transform-origin: 50% 50%;
-            animation: eventPrismSpin 12s linear infinite;
-            opacity: 0.82;
-        }
-        body:not(.theme-dark) .lock-event-wash {
-            opacity: 0.60;
-            filter: blur(58px) saturate(140%);
-            -webkit-filter: blur(58px) saturate(140%);
-        }
-
-        .lock-event-ribbon {
-            position: absolute;
-            width: 145%;
-            height: 46%;
-            left: -22%;
-            top: 27%;
-            border-radius: 999px;
-            background: linear-gradient(
-                90deg,
-                rgba(64, 200, 255, 0) 0%,
-                rgba(64, 200, 255, 0.46) 22%,
-                rgba(191, 90, 242, 0.52) 50%,
-                rgba(255, 138, 101, 0.46) 78%,
-                rgba(255, 138, 101, 0) 100%
-            );
-            filter: blur(32px);
-            -webkit-filter: blur(32px);
-            mix-blend-mode: screen;
-            animation: eventRibbonWave 6.5s ease-in-out infinite alternate;
-        }
-        body:not(.theme-dark) .lock-event-ribbon {
-            mix-blend-mode: multiply;
-            opacity: 0.42;
-        }
-
-        .lock-event-vignette {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 46%, rgba(7, 7, 11, 0.12) 0%, rgba(7, 7, 11, 0.76) 78%);
-        }
-        body:not(.theme-dark) .lock-event-vignette {
-            background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.34) 0%, rgba(238, 242, 248, 0.84) 80%);
-        }
-
-        @keyframes eventPrismSpin {
-            0%   { transform: rotate(0deg) scale(1.06); }
-            50%  { transform: rotate(180deg) scale(1.14); }
-            100% { transform: rotate(360deg) scale(1.06); }
-        }
-        @keyframes eventRibbonWave {
-            0%   { transform: translateY(-12%) rotate(-8deg) scaleX(0.96); }
-            100% { transform: translateY(14%) rotate(7deg) scaleX(1.08); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .lock-event-wash, .lock-event-ribbon { animation: none; }
-        }
-
-        .lock-screen > *:not(.lock-event-bg) { position: relative; z-index: 1; }
-        .lock-screen > .lock-theme-toggle { position: fixed; z-index: 2; }
-        .lock-screen > .lock-copyright { position: fixed; z-index: 2; }
-
-        .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
-
-        /* Megszokott tiszta Steve kézírásos logó */
-        .lock-logo {
-            font-family: 'Caveat', cursive;
-            font-size: clamp(72px, 15vw, 112px);
-            font-weight: 600;
-            transform: rotate(-2.5deg);
-            line-height: 1;
-            color: #f5f5f7;
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-        }
-        body:not(.theme-dark) .lock-logo {
-            color: #1d1d1f;
-            text-shadow: 0 4px 18px rgba(255, 255, 255, 0.65);
-        }
-
-        .lock-badge {
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.26);
-        }
-        body:not(.theme-dark) .lock-badge {
-            background: rgba(255, 255, 255, 0.72);
-            border-color: rgba(255, 255, 255, 0.9);
-        }
-
-        .lock-messages { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
-        .lock-line--lead { font-size: var(--lock-lead-size); font-weight: 600; }
-        .lock-line--body { font-size: var(--lock-body-size); opacity: 0.82; }
-        .lock-clock {
-            font-size: 13px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-        }
-        body:not(.theme-dark) .lock-clock {
-            background: rgba(255, 255, 255, 0.65);
-            border-color: rgba(255, 255, 255, 0.88);
-        }
-        .lock-copyright { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); font-size: 12px; opacity: 0.72; }
 
         header {
             position: fixed;
@@ -283,179 +72,355 @@
             transform: translateX(-50%);
             width: min(980px, calc(100% - 24px));
             height: 54px;
-            padding: 0 12px 0 22px;
+            padding: 0 16px;
             border-radius: 999px;
             background: var(--liquid-bg);
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
             border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
+            box-shadow: var(--liquid-shadow);
             display: flex;
             align-items: center;
             justify-content: space-between;
             z-index: 1000;
         }
-        .logo { text-decoration: none; color: var(--text); cursor: pointer; }
-        .logo-handwriting { font-family: 'Caveat', cursive; font-size: 34px; font-weight: 600; transform: rotate(-2.5deg) translateY(1px); line-height: 1; display: inline-block; }
 
-        .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
-        .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
-        .theme-seg-btn.active { background: var(--accent); color: #fff; }
-
-        .viewport-shell {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100dvh;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        main#tartalom, #hirek-tartalom, .news-section {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .news-header { display: none !important; }
-
-        .news-scroll {
-            width: 100%;
-            height: 100%;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            touch-action: pan-y;
-            padding: calc(84px + env(safe-area-inset-top)) 16px calc(128px + env(safe-area-inset-bottom));
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .news-scroll::-webkit-scrollbar { display: none; }
-
-        body.device-pc .pc-board { max-width: 920px; margin: 0 auto; }
-        body.device-pc .pc-board-heading { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
-        body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-        body.device-pc .pc-card {
-            background: var(--surface);
-            border: 1px solid var(--line-color);
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: var(--liquid-shadow);
-            display: flex;
-            flex-direction: column;
+        .brand-logo {
+            font-family: 'Caveat', cursive;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
             text-decoration: none;
-            color: var(--text);
-            transition: transform 0.16s ease;
-        }
-        body.device-pc .pc-card:hover { transform: translateY(-2px); }
-        .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
-        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pc-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
-        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-        .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-        body.device-phone .mob-featured-list,
-        body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-        body.device-phone .mob-card,
-        body.device-webapp .mob-card {
-            background: var(--surface);
-            border: 1px solid var(--line-color);
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: var(--liquid-shadow);
-            text-decoration: none;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-        }
-        body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
-        body.device-phone .mob-media img, body.device-phone .mob-media video,
-        body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        body.device-phone .mob-body, body.device-webapp .mob-body { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 6px; }
-        body.device-phone .mob-tag, body.device-webapp .mob-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
-        body.device-phone .mob-title, body.device-webapp .mob-title { font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; }
-        body.device-phone .mob-date, body.device-webapp .mob-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-        body.device-webapp .news-scroll {
-            padding-top: calc(90px + env(safe-area-inset-top));
-            padding-bottom: calc(136px + env(safe-area-inset-bottom));
+            cursor: pointer;
+            background: none;
+            border: none;
         }
 
-        .mob-older-list { display: flex; flex-direction: column; }
-        .mob-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); }
-        .mob-older-item:last-child { border-bottom: none; }
-        .mob-older-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #000; }
-        .mob-older-thumb img, .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .mob-older-meta { display: flex; flex-direction: column; gap: 4px; }
-        .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
-        .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
-        .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
+        .theme-segmented {
+            display: inline-flex;
+            padding: 2px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            background: var(--liquid-bg);
+        }
 
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
-        .archive-btn {
-            border: 1px solid var(--line-color);
-            background: var(--archive-btn-bg);
-            color: var(--text);
-            font-size: 13.5px;
+        .theme-seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 12px;
             font-weight: 600;
-            padding: 12px 24px;
+            padding: 5px 10px;
             border-radius: 999px;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }
-        .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line-color); display: none; }
-        body.device-pc .archive-panel { max-width: 920px; }
+
+        .theme-seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .overlay-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 110px;
+            background: var(--bg);
+            z-index: 950;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .overlay-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-box {
+            width: min(360px, 100%);
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--liquid-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .lock-input {
+            width: 100%;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--line-color);
+            background: var(--bg);
+            color: var(--text);
+            padding: 0 14px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .lock-btn {
+            height: 44px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .page-shell {
+            display: none;
+            padding-top: calc(82px + env(safe-area-inset-top));
+        }
+
+        body.is-ready .page-shell {
+            display: block;
+        }
+
+        .news-section {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .news-scroll {
+            max-height: calc(100dvh - 110px);
+            overflow-y: auto;
+            padding-bottom: 24px;
+        }
+
+        .pc-featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .mob-featured-list,
+        .mob-older-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pc-card,
+        .mob-card,
+        .mob-older-item {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .mob-older-item {
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+        }
+
+        .pc-media img,
+        .pc-media video,
+        .mob-media img,
+        .mob-media video {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mob-older-thumb {
+            width: 96px;
+            flex: 0 0 96px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .mob-older-thumb img,
+        .mob-older-thumb video {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pc-body,
+        .mob-body,
+        .mob-older-meta {
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mob-older-meta { padding: 2px 4px; }
+
+        .pc-tag, .mob-tag, .mob-older-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .pc-title, .mob-title {
+            font-size: 20px;
+            line-height: 1.22;
+            font-weight: 700;
+        }
+
+        .mob-older-title { font-size: 16px; line-height: 1.25; font-weight: 700; }
+        .pc-date, .mob-date, .mob-older-date { font-size: 13px; color: var(--text-secondary); }
+
+        .archive-action-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 24px 0 12px;
+        }
+
+        .archive-btn {
+            border: 1px solid var(--line-color);
+            background: var(--surface);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .archive-panel { display: none; margin-top: 12px; }
         .archive-panel.open { display: block; }
 
-        .news-empty { text-align: center; padding: 48px 16px; color: var(--text-secondary); }
-        .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-
-        footer {
+        /* Lábléc: betöltőn és zároláson fix, megnyitott oldalon csak alul látszik */
+        footer.steve-footer--fixed {
             position: fixed;
-            bottom: 0;
             left: 0;
             right: 0;
-            z-index: 990;
+            bottom: 0;
+            z-index: 1001;
             text-align: center;
-            padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
-            color: var(--text-secondary);
-            font-size: 12px;
+            padding: 12px 16px calc(10px + env(safe-area-inset-bottom));
             background: var(--liquid-bg);
             backdrop-filter: blur(22px) saturate(185%);
             -webkit-backdrop-filter: blur(22px) saturate(185%);
             border-top: 1px solid var(--liquid-border);
+            color: var(--text-secondary);
+            font-size: 12px;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer.steve-footer--flow {
+            position: relative;
+            width: 100%;
+            margin-top: 40px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            border-top: 1px solid var(--line-color);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+        }
+
+        footer.steve-footer--flow.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .steve-footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px 18px 36px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .steve-footer-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .steve-acc-item { border-bottom: 1px solid var(--line-color); }
+
+        .steve-acc-trigger {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 14px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .steve-acc-chevron {
+            font-size: 16px;
+            color: var(--text-secondary);
+            transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .steve-acc-item.open .steve-acc-chevron { transform: rotate(180deg); }
+
+        .steve-acc-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .steve-acc-item.open .steve-acc-panel { grid-template-rows: 1fr; }
+        .steve-acc-panel-inner { overflow: hidden; }
+
+        .steve-acc-list {
+            list-style: none;
+            padding: 2px 0 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .steve-acc-list a {
+            color: var(--text);
+            opacity: 0.85;
+            text-decoration: none;
+            font-size: 12.5px;
+        }
+
+        .steve-footer-retail { margin-top: 20px; }
+        .steve-footer-retail a { color: var(--accent); text-decoration: underline; }
+        .steve-footer-region { margin-top: 14px; color: var(--text); }
+        .steve-footer-bottom { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .steve-footer-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .steve-footer-legal a { color: inherit; text-decoration: none; }
+        .steve-legal-sep { opacity: 0.5; }
+
+        @media (max-width: 860px) {
+            .pc-featured-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="device-pc is-loading">
-    <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
-        <span class="splash-logo">Steve</span>
-        <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>
-        <p class="splash-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </div>
-
-    <div class="lock-screen" id="lockScreen" aria-hidden="true">
-        <div class="lock-event-bg" aria-hidden="true">
-            <div class="lock-event-wash"></div>
-            <div class="lock-event-ribbon"></div>
-            <div class="lock-event-vignette"></div>
-        </div>
-        <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
-            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-        </div>
-        <span class="lock-logo">Steve</span>
-        <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
-        <div class="lock-messages" id="lockMessages"></div>
-        <span class="lock-clock" id="lockClock"></span>
-        <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </div>
-
+<body class="device-pc is-loading" data-screen="loading">
     <header>
-        <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
-            <span class="logo-handwriting">Steve</span>
-        </a>
+        <button type="button" class="brand-logo" id="headerLogo">Steve</button>
         <div class="theme-segmented" role="group" aria-label="Téma választása">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
@@ -463,170 +428,274 @@
         </div>
     </header>
 
-    <div class="viewport-shell">
-        <main id="tartalom"><div id="hirek-tartalom"></div></main>
+    <div class="overlay-screen" id="loadingScreen">
+        <p style="font-size:18px;font-weight:600;">Steve Store betöltése...</p>
     </div>
 
-    <footer><p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p></footer>
+    <div class="overlay-screen hidden" id="lockScreen">
+        <div class="lock-box">
+            <h2>Zárolt oldal</h2>
+            <p style="font-size:13px;color:var(--text-secondary);">Add meg a hozzáférési kódot a belépéshez.</p>
+            <input type="password" class="lock-input" id="lockInput" placeholder="Kód">
+            <button type="button" class="lock-btn" id="lockSubmit">Belépés</button>
+        </div>
+    </div>
 
-    <script src="lock-schedule.js"></script>
-    <script src="news-feed.js?v=2"></script>
+    <div class="page-shell">
+        <main id="hirek-tartalom"></main>
+    </div>
+
+    <footer id="steveFooter" class="steve-footer--fixed" data-steve-footer>
+        <p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </footer>
 
     <script>
-        document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
-        document.addEventListener('selectstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('copy', e => e.preventDefault());
+        /* ITT SZERKESZTHETED A LÁBLÉC KATEGÓRIÁIT, LINKEIT ÉS SZÖVEGEIT */
+        window.STEVE_FOOTER_DATA = {
+            disclaimers: [
+                "A Steve TV csak előfizetéssel használható.",
+                "A funkciók változhatnak. Egyes funkciók, alkalmazások és szolgáltatások nem érhetők el minden térségben, illetve minden nyelven."
+            ],
+            sections: [
+                {
+                    title: "Vásárlás és információ",
+                    items: [
+                        { label: "Áruház", href: "#store" },
+                        { label: "Mac", href: "#mac" },
+                        { label: "iPad", href: "#ipad" },
+                        { label: "iPhone", href: "#iphone" },
+                        { label: "Watch", href: "#watch" },
+                        { label: "AirPods", href: "#airpods" },
+                        { label: "Otthon", href: "#home" },
+                        { label: "AirTag", href: "#airtag" },
+                        { label: "Tartozékok", href: "#accessories" }
+                    ]
+                },
+                { title: "Steve Tárca", items: [{ label: "Steve Pay", href: "#steve-pay" }] },
+                {
+                    title: "Fiók",
+                    items: [
+                        { label: "Steve-fiók kezelése", href: "#account" },
+                        { label: "Steve Store-fiók", href: "#store-account" },
+                        { label: "iCloud.com", href: "#icloud" }
+                    ]
+                },
+                {
+                    title: "Szórakozás",
+                    items: [
+                        { label: "Steve One", href: "#steve-one" },
+                        { label: "Steve TV", href: "#steve-tv" },
+                        { label: "Steve Music", href: "#steve-music" },
+                        { label: "Steve Arcade", href: "#steve-arcade" },
+                        { label: "App Store", href: "#app-store" }
+                    ]
+                },
+                {
+                    title: "Steve Store",
+                    items: [
+                        { label: "Steve Store app", href: "#steve-store-app" },
+                        { label: "Rendelés állapota", href: "#order-status" },
+                        { label: "Vásárlási segítség", href: "#shopping-help" }
+                    ]
+                },
+                {
+                    title: "Üzleti megoldások",
+                    items: [
+                        { label: "A Steve és az üzleti világ", href: "#business" },
+                        { label: "Vásárlás üzleti célra", href: "#business-buy" }
+                    ]
+                },
+                {
+                    title: "Oktatás",
+                    items: [
+                        { label: "A Steve és az oktatás", href: "#education" },
+                        { label: "Vásárlás általános és középiskolai tanulmányokhoz", href: "#k12" },
+                        { label: "Vásárlás felsőfokú tanulmányokhoz", href: "#higher-ed" }
+                    ]
+                },
+                {
+                    title: "A Steve által képviselt értékek",
+                    items: [
+                        { label: "Kisegítő lehetőségek", href: "#accessibility" },
+                        { label: "Környezetvédelem", href: "#environment" },
+                        { label: "Adatvédelem", href: "#privacy" }
+                    ]
+                },
+                {
+                    title: "A Steve-ről",
+                    items: [
+                        { label: "Newsroom", href: "#newsroom" },
+                        { label: "Steve vezetőség", href: "#leadership" },
+                        { label: "Karrierlehetőségek", href: "#careers" },
+                        { label: "Jótállás", href: "#warranty" },
+                        { label: "Befektetői kapcsolatok", href: "#investors" },
+                        { label: "Üzleti etika és törvényesség", href: "#compliance" },
+                        { label: "Kapcsolatfelvétel a Steve-vel", href: "#contact" }
+                    ]
+                }
+            ],
+            retailNotePrefix: "További vásárlási lehetőségek: ",
+            retailerLink: { label: "keress egy viszonteladót", href: "#resellers" },
+            retailNoteSuffix: " a közeledben, vagy hívj minket: ",
+            phone: { label: "06 80 983 824", href: "tel:0680983824" },
+            region: "Magyarország",
+            copyright: "Copyright © 2026 Steve Store. Minden jog fenntartva.",
+            legalLinks: [
+                { label: "Adatvédelmi szabályzat", href: "#privacy-policy" },
+                { label: "Sütik használata", href: "#cookies" },
+                { label: "Használati feltételek", href: "#terms" },
+                { label: "Értékesítés és visszatérítés", href: "#sales-refunds" },
+                { label: "Jogi megjegyzések", href: "#legal" },
+                { label: "Honlaptérkép", href: "#sitemap" }
+            ]
+        };
+    </script>
 
-        const FAST_SPLASH_MS = 1000;
-        const LOGO_SPLASH_MS = 3000;
-        const htmlEl = document.documentElement;
-        const bodyEl = document.body;
-        const splash = document.getElementById('splashScreen');
-        const headerLogo = document.getElementById('headerLogo');
-        const lockScreen = document.getElementById('lockScreen');
-        const lockBadge = document.getElementById('lockBadge');
-        const lockMessages = document.getElementById('lockMessages');
-        const lockClock = document.getElementById('lockClock');
-        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        const themeButtons = document.querySelectorAll('.theme-seg-btn');
-        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    <script src="news-feed.js"></script>
+    <script>
+        (function () {
+            const bodyEl = document.body;
+            const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeButtons = document.querySelectorAll('.theme-seg-btn');
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            const footer = document.getElementById('steveFooter');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const lockScreen = document.getElementById('lockScreen');
+            let accordionRendered = false;
+            let sentinel = null;
 
-        let splashTimer = null;
-        let wasLocked = false;
-        let currentDeviceMode = 'pc';
-
-        function hideSplashFast() {
-            clearTimeout(splashTimer);
-            splashTimer = null;
-            splash.classList.add('hidden');
-            htmlEl.classList.remove('is-loading');
-            bodyEl.classList.remove('is-loading');
-        }
-
-        function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
-            clearTimeout(splashTimer);
-            document.documentElement.style.setProperty('--splash-duration', (durationMs / 1000) + 's');
-            htmlEl.classList.add('is-loading');
-            bodyEl.classList.add('is-loading');
-            splash.classList.remove('animate', 'hidden');
-            void splash.offsetWidth;
-            splash.classList.add('animate');
-            splashTimer = setTimeout(() => {
-                hideSplashFast();
-                tickSecondLockCheck();
-                if (typeof onDone === 'function') onDone();
-            }, durationMs);
-        }
-
-        window.addEventListener('pageshow', (e) => {
-            if (e.persisted) { hideSplashFast(); tickSecondLockCheck(); }
-        });
-
-        headerLogo.addEventListener('click', (e) => {
-            e.preventDefault();
-            startSplash(LOGO_SPLASH_MS, () => {
-                const scroller = document.querySelector('.news-scroll');
-                if (scroller) scroller.scrollTop = 0;
-                if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
-            });
-        });
-
-        function applyThemeMode(mode) {
-            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
-            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
-            bodyEl.classList.toggle('theme-dark', isDark);
-            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#07070a' : '#f5f5f7');
-            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
-            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
-        }
-
-        let savedTheme = 'auto';
-        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-        applyThemeMode(savedTheme);
-        themeButtons.forEach(b => b.addEventListener('click', () => applyThemeMode(b.dataset.theme)));
-
-        function renderLockLines(lines) {
-            lockMessages.innerHTML = '';
-            (lines || []).forEach(line => {
-                const p = document.createElement('p');
-                p.className = line.isLead ? 'lock-line--lead' : 'lock-line--body';
-                p.textContent = line.text;
-                lockMessages.appendChild(p);
-            });
-        }
-
-        function applyLockState(result) {
-            const locked = Boolean(result && result.locked);
-            if (locked) {
-                hideSplashFast();
-                const rule = result.rule || {};
-                lockBadge.textContent = rule.badge || 'Időzített zárolás';
-                renderLockLines(result.lines);
-                lockClock.textContent = result.clockText || '';
-                lockScreen.classList.add('active');
-                wasLocked = true;
-            } else {
-                lockScreen.classList.remove('active');
-                if (wasLocked) { wasLocked = false; startSplash(FAST_SPLASH_MS); }
+            function escapeHtml(v) {
+                return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
             }
-        }
 
-        function tickSecondLockCheck() {
-            const res = window.SteveLockEngine ? window.SteveLockEngine.check(new Date()) : { locked: false };
-            applyLockState(res);
-        }
+            function detectDeviceMode() {
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+                const isSmallCoarse = window.matchMedia('(max-width: 820px)').matches && window.matchMedia('(pointer: coarse)').matches;
+                const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
+                bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
+                bodyEl.classList.add('device-' + mode);
+            }
 
-        async function initApp() {
-            if (window.SteveNewsWatcher) window.SteveNewsWatcher.start();
-            let initial = { locked: false };
-            if (window.SteveLockEngine) initial = await window.SteveLockEngine.sync(new Date(), true);
-            if (initial.locked) applyLockState(initial);
-            else startSplash(FAST_SPLASH_MS);
-            setInterval(async () => {
-                if (window.SteveLockEngine) await window.SteveLockEngine.refreshRules(false);
-                tickSecondLockCheck();
-            }, 1000);
-        }
+            function applyTheme(mode) {
+                const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+                const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
+                bodyEl.classList.toggle('theme-dark', isDark);
+                if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
+                themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+                try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
+            }
 
-        function detectDeviceMode() {
-            const isStandalone =
-                window.matchMedia('(display-mode: standalone)').matches ||
-                window.matchMedia('(display-mode: fullscreen)').matches ||
-                window.navigator.standalone === true;
-            const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-            const isSmallCoarse = window.matchMedia('(max-width: 820px)').matches && window.matchMedia('(pointer: coarse)').matches;
-            const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
-            const changed = mode !== currentDeviceMode;
-            currentDeviceMode = mode;
-            bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
-            bodyEl.classList.add('device-' + mode);
-            if (changed && window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
-        }
+            function renderAccordionFooter() {
+                if (accordionRendered || !footer || !window.STEVE_FOOTER_DATA) return;
+                const d = window.STEVE_FOOTER_DATA;
+                const sectionsHtml = (d.sections || []).map((sec, idx) => {
+                    const itemsHtml = (sec.items || []).map(item => `<li><a href="${escapeHtml(item.href || '#')}">${escapeHtml(item.label || '')}</a></li>`).join('');
+                    return `
+                        <div class="steve-acc-item">
+                            <button type="button" class="steve-acc-trigger" aria-expanded="false" aria-controls="steve-acc-${idx}">
+                                <span>${escapeHtml(sec.title || '')}</span>
+                                <span class="steve-acc-chevron" aria-hidden="true">⌄</span>
+                            </button>
+                            <div class="steve-acc-panel" id="steve-acc-${idx}">
+                                <div class="steve-acc-panel-inner"><ul class="steve-acc-list">${itemsHtml}</ul></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                const notesHtml = (d.disclaimers || []).map(t => `<p>${escapeHtml(t)}</p>`).join('');
+                const legalHtml = (d.legalLinks || []).map(l => `<a href="${escapeHtml(l.href || '#')}">${escapeHtml(l.label || '')}</a>`).join('<span class="steve-legal-sep">|</span>');
 
-        window.addEventListener('wheel', (e) => {
-            if (lockScreen.classList.contains('active') || !splash.classList.contains('hidden')) return;
-            if (!bodyEl.classList.contains('device-pc')) return;
-            const scroller = document.querySelector('.news-scroll');
-            if (!scroller) return;
-            const deltaY = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-            scroller.scrollTop += deltaY;
-        }, { passive: true });
+                footer.innerHTML = `
+                    <div class="steve-footer-inner">
+                        <div class="steve-footer-notes">${notesHtml}</div>
+                        <div class="steve-acc-group">${sectionsHtml}</div>
+                        <p class="steve-footer-retail">
+                            ${escapeHtml(d.retailNotePrefix || '')}
+                            <a href="${escapeHtml(d.retailerLink?.href || '#')}">${escapeHtml(d.retailerLink?.label || '')}</a>
+                            ${escapeHtml(d.retailNoteSuffix || '')}
+                            <a href="${escapeHtml(d.phone?.href || '#')}">${escapeHtml(d.phone?.label || '')}</a>.
+                        </p>
+                        <p class="steve-footer-region">${escapeHtml(d.region || '')}</p>
+                        <div class="steve-footer-bottom">
+                            <p>${escapeHtml(d.copyright || '')}</p>
+                            <nav class="steve-footer-legal" aria-label="Jogi információk">${legalHtml}</nav>
+                        </div>
+                    </div>
+                `;
 
-        window.addEventListener('keydown', (e) => {
-            if (lockScreen.classList.contains('active')) return;
-            const scroller = document.querySelector('.news-scroll');
-            if (!scroller) return;
-            const step = Math.max(120, Math.round(scroller.clientHeight * 0.75));
-            if (e.key === 'ArrowDown') { scroller.scrollTop += 64; }
-            else if (e.key === 'ArrowUp') { scroller.scrollTop -= 64; }
-            else if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { scroller.scrollTop += step; }
-            else if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) { scroller.scrollTop -= step; }
-        });
+                footer.querySelectorAll('.steve-acc-trigger').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const item = btn.closest('.steve-acc-item');
+                        const open = btn.getAttribute('aria-expanded') === 'true';
+                        btn.setAttribute('aria-expanded', String(!open));
+                        if (item) item.classList.toggle('open', !open);
+                    });
+                });
+                accordionRendered = true;
+            }
 
-        detectDeviceMode();
-        window.addEventListener('resize', detectDeviceMode);
-        initApp();
+            function syncFooterState() {
+                if (!footer) return;
+                const isFixedScreen = bodyEl.classList.contains('is-loading') || bodyEl.classList.contains('is-locked');
+                if (isFixedScreen) {
+                    footer.classList.remove('steve-footer--flow', 'is-visible');
+                    footer.classList.add('steve-footer--fixed');
+                    footer.innerHTML = '<p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>';
+                    accordionRendered = false;
+                    return;
+                }
+
+                renderAccordionFooter();
+                footer.classList.remove('steve-footer--fixed');
+                footer.classList.add('steve-footer--flow');
+
+                if (!sentinel) {
+                    sentinel = document.createElement('div');
+                    sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;';
+                    footer.parentNode.insertBefore(sentinel, footer);
+                }
+
+                const doc = document.documentElement;
+                const scrollTop = window.scrollY || doc.scrollTop || 0;
+                const viewportH = window.innerHeight || doc.clientHeight || 0;
+                const fullH = Math.max(doc.scrollHeight, bodyEl.scrollHeight || 0);
+                const nearBottom = fullH <= viewportH + 40 || (scrollTop + viewportH) >= (fullH - 160);
+                const sentinelNear = sentinel.getBoundingClientRect().top <= viewportH + 80;
+                footer.classList.toggle('is-visible', nearBottom || sentinelNear);
+            }
+
+            function showMainPage() {
+                bodyEl.classList.remove('is-loading', 'is-locked');
+                bodyEl.classList.add('is-ready');
+                bodyEl.dataset.screen = 'main';
+                loadingScreen.classList.add('hidden');
+                lockScreen.classList.add('hidden');
+                if (window.SteveNewsWatcher) window.SteveNewsWatcher.start();
+                syncFooterState();
+            }
+
+            let savedTheme = 'auto';
+            try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+            applyTheme(savedTheme);
+            themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+            document.getElementById('headerLogo').addEventListener('click', () => {
+                if (window.SteveNewsWatcher && window.SteveNewsWatcher.resetScroll) window.SteveNewsWatcher.resetScroll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.getElementById('lockSubmit').addEventListener('click', () => {
+                showMainPage();
+            });
+
+            detectDeviceMode();
+            window.addEventListener('resize', () => { detectDeviceMode(); syncFooterState(); }, { passive: true });
+            window.addEventListener('scroll', syncFooterState, { passive: true });
+
+            syncFooterState();
+            setTimeout(showMainPage, 650);
+        })();
     </script>
 </body>
 </html>
