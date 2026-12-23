@@ -449,6 +449,11 @@
             display: flex;
             flex-direction: column;
         }
+        body.device-pc .newsroom-archive-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 36px;
+        }
         .newsroom-archive-item {
             display: flex;
             align-items: center;
@@ -457,6 +462,7 @@
             border-bottom: 1px solid var(--line-color);
             text-decoration: none;
             color: var(--text);
+            min-width: 0;
         }
         .newsroom-archive-item:last-child {
             border-bottom: none;
@@ -499,6 +505,7 @@
             line-height: 1.22;
             letter-spacing: -0.015em;
             color: var(--text);
+            overflow-wrap: anywhere;
         }
         .newsroom-archive-date {
             font-size: 13.5px;
@@ -511,14 +518,8 @@
             display: none !important;
         }
 
-        .news-empty { text-align: center; padding: 48px 16px; color: var(--text-secondary); }
-        .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-
         /* ================= LÁBLÉC (CSAK A HÍRFEED VÉGÉN) ================= */
-        footer.steve-footer--hidden {
-            display: none;
-        }
-
+        footer.steve-footer--hidden { display: none; }
         footer.steve-footer--flow {
             position: relative;
             width: 100%;
@@ -532,199 +533,45 @@
             transform: translateY(14px);
             transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
         }
-
-        footer.steve-footer--flow.is-visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .steve-footer-inner {
-            padding: 20px 8px 34px;
-            font-size: 12px;
-            line-height: 1.48;
-        }
-
-        .steve-footer-notes {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--line-color);
-        }
-
+        footer.steve-footer--flow.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .steve-footer-inner { padding: 20px 8px 34px; font-size: 12px; line-height: 1.48; }
+        .steve-footer-notes { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line-color); }
         .steve-acc-group { display: flex; flex-direction: column; }
         .steve-acc-item { border-bottom: 1px solid var(--line-color); }
-
-        .steve-acc-trigger {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--text);
-            padding: 10px 2px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .steve-acc-chevron {
-            font-size: 15px;
-            color: var(--text-secondary);
-            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
+        .steve-acc-trigger { width: 100%; background: transparent; border: none; color: var(--text); padding: 10px 2px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; cursor: pointer; text-align: left; }
+        .steve-acc-chevron { font-size: 15px; color: var(--text-secondary); transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .steve-acc-item.open .steve-acc-chevron { transform: rotate(180deg); }
-
-        .steve-acc-panel {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
+        .steve-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .steve-acc-item.open .steve-acc-panel { grid-template-rows: 1fr; }
         .steve-acc-panel-inner { overflow: hidden; }
-
-        .steve-acc-list {
-            list-style: none;
-            padding: 2px 0 12px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .steve-acc-list a {
-            color: var(--text);
-            opacity: 0.84;
-            text-decoration: none;
-            font-size: 11.5px;
-        }
-
-        .steve-pc-grid {
-            display: none;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 24px;
-            padding: 20px 0 8px;
-        }
-
-        .steve-pc-col {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .steve-pc-group-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 8px;
-        }
-
-        .steve-pc-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .steve-pc-list a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 12px;
-            line-height: 1.38;
-        }
-
-        .steve-pc-list a:hover {
-            color: var(--text);
-            text-decoration: underline;
-        }
-
+        .steve-acc-list { list-style: none; padding: 2px 0 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+        .steve-acc-list a { color: var(--text); opacity: 0.84; text-decoration: none; font-size: 11.5px; }
+        .steve-pc-grid { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 20px 0 8px; }
+        .steve-pc-col { display: flex; flex-direction: column; gap: 20px; }
+        .steve-pc-group-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+        .steve-pc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        .steve-pc-list a { color: var(--text-secondary); text-decoration: none; font-size: 12px; line-height: 1.38; }
+        .steve-pc-list a:hover { color: var(--text); text-decoration: underline; }
         body.device-pc .steve-acc-group { display: none; }
         body.device-pc .steve-pc-grid { display: grid; }
-
-        .steve-footer-retail {
-            margin-top: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--line-color);
-        }
-
+        .steve-footer-retail { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-color); }
         .steve-footer-retail a { color: var(--accent); text-decoration: underline; }
-
-        .steve-footer-region {
-            margin-top: 12px;
-            color: var(--text);
-        }
-
-        .steve-footer-bottom {
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
+        .steve-footer-region { margin-top: 12px; color: var(--text); }
+        .steve-footer-bottom { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
         body.device-pc .steve-footer-region { display: none; }
-        body.device-pc .steve-footer-bottom {
-            flex-direction: row;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        body.device-pc .steve-footer-bottom-left {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
+        body.device-pc .steve-footer-bottom { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; }
+        body.device-pc .steve-footer-bottom-left { display: flex; flex-direction: column; gap: 6px; }
         .steve-footer-region-pc { display: none; }
-        body.device-pc .steve-footer-region-pc {
-            display: block;
-            color: var(--text-secondary);
-            white-space: nowrap;
-        }
-
-        .steve-footer-legal {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }
-
+        body.device-pc .steve-footer-region-pc { display: block; color: var(--text-secondary); white-space: nowrap; }
+        .steve-footer-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .steve-footer-legal a { color: inherit; text-decoration: none; }
         .steve-footer-legal a:hover { text-decoration: underline; }
         .steve-legal-sep { opacity: 0.45; }
-
-        body.device-phone .steve-footer-inner,
-        body.device-webapp .steve-footer-inner {
-            font-size: 11px;
-            line-height: 1.4;
-            padding: 16px 4px 28px;
-        }
-
-        body.device-phone .steve-acc-trigger,
-        body.device-webapp .steve-acc-trigger {
-            font-size: 11.5px;
-            padding: 9px 2px;
-        }
-
-        body.device-phone .steve-acc-list,
-        body.device-webapp .steve-acc-list {
-            gap: 5px;
-            padding: 2px 0 10px 8px;
-        }
-
-        body.device-phone .steve-acc-list a,
-        body.device-webapp .steve-acc-list a {
-            font-size: 11px;
-        }
-
-        @media (max-width: 820px) {
-            .steve-pc-grid { display: none !important; }
-            .steve-acc-group { display: flex !important; }
-        }
+        body.device-phone .steve-footer-inner, body.device-webapp .steve-footer-inner { font-size: 11px; line-height: 1.4; padding: 16px 4px 28px; }
+        body.device-phone .steve-acc-trigger, body.device-webapp .steve-acc-trigger { font-size: 11.5px; padding: 9px 2px; }
+        body.device-phone .steve-acc-list, body.device-webapp .steve-acc-list { gap: 5px; padding: 2px 0 10px 8px; }
+        body.device-phone .steve-acc-list a, body.device-webapp .steve-acc-list a { font-size: 11px; }
+        @media (max-width: 820px) { .steve-pc-grid { display: none !important; } .steve-acc-group { display: flex !important; } }
     </style>
 </head>
 <body class="device-pc is-loading">
@@ -770,7 +617,6 @@
     <footer id="steveFooter" class="steve-footer--hidden" data-steve-footer></footer>
 
     <script>
-        /* ITT SZERKESZTHETED A LÁBLÉC KATEGÓRIÁIT, LINKEIT ÉS SZÖVEGEIT */
         window.STEVE_FOOTER_DATA = {
             disclaimers: [
                 "A Steve TV csak előfizetéssel használható.",
@@ -784,82 +630,15 @@
                 ["A Steve által képviselt értékek", "A Steve-ről"]
             ],
             sections: [
-                {
-                    title: "Vásárlás és információ",
-                    items: [
-                        { label: "Áruház", href: "#store" },
-                        { label: "Mac", href: "#mac" },
-                        { label: "iPad", href: "#ipad" },
-                        { label: "iPhone", href: "#iphone" },
-                        { label: "Watch", href: "#watch" },
-                        { label: "AirPods", href: "#airpods" },
-                        { label: "Otthon", href: "#home" },
-                        { label: "AirTag", href: "#airtag" },
-                        { label: "Tartozékok", href: "#accessories" }
-                    ]
-                },
+                { title: "Vásárlás és információ", items: [{ label: "Áruház", href: "#store" }, { label: "Mac", href: "#mac" }, { label: "iPad", href: "#ipad" }, { label: "iPhone", href: "#iphone" }, { label: "Watch", href: "#watch" }, { label: "AirPods", href: "#airpods" }, { label: "Otthon", href: "#home" }, { label: "AirTag", href: "#airtag" }, { label: "Tartozékok", href: "#accessories" }] },
                 { title: "Steve Tárca", items: [{ label: "Steve Pay", href: "#steve-pay" }] },
-                {
-                    title: "Fiók",
-                    items: [
-                        { label: "Steve-fiók kezelése", href: "#account" },
-                        { label: "Steve Store-fiók", href: "#store-account" },
-                        { label: "iCloud.com", href: "#icloud" }
-                    ]
-                },
-                {
-                    title: "Szórakozás",
-                    items: [
-                        { label: "Steve One", href: "#steve-one" },
-                        { label: "Steve TV", href: "#steve-tv" },
-                        { label: "Steve Music", href: "#steve-music" },
-                        { label: "Steve Arcade", href: "#steve-arcade" },
-                        { label: "App Store", href: "#app-store" }
-                    ]
-                },
-                {
-                    title: "Steve Store",
-                    items: [
-                        { label: "Steve Store app", href: "#steve-store-app" },
-                        { label: "Rendelés állapota", href: "#order-status" },
-                        { label: "Vásárlási segítség", href: "#shopping-help" }
-                    ]
-                },
-                {
-                    title: "Üzleti megoldások",
-                    items: [
-                        { label: "A Steve és az üzleti világ", href: "#business" },
-                        { label: "Vásárlás üzleti célra", href: "#business-buy" }
-                    ]
-                },
-                {
-                    title: "Oktatás",
-                    items: [
-                        { label: "A Steve és az oktatás", href: "#education" },
-                        { label: "Vásárlás általános és középiskolai tanulmányokhoz", href: "#k12" },
-                        { label: "Vásárlás felsőfokú tanulmányokhoz", href: "#higher-ed" }
-                    ]
-                },
-                {
-                    title: "A Steve által képviselt értékek",
-                    items: [
-                        { label: "Kisegítő lehetőségek", href: "#accessibility" },
-                        { label: "Környezetvédelem", href: "#environment" },
-                        { label: "Adatvédelem", href: "#privacy" }
-                    ]
-                },
-                {
-                    title: "A Steve-ről",
-                    items: [
-                        { label: "Newsroom", href: "#newsroom" },
-                        { label: "Steve vezetőség", href: "#leadership" },
-                        { label: "Karrierlehetőségek", href: "#careers" },
-                        { label: "Jótállás", href: "#warranty" },
-                        { label: "Befektetői kapcsolatok", href: "#investors" },
-                        { label: "Üzleti etika és törvényesség", href: "#compliance" },
-                        { label: "Kapcsolatfelvétel a Steve-vel", href: "#contact" }
-                    ]
-                }
+                { title: "Fiók", items: [{ label: "Steve-fiók kezelése", href: "#account" }, { label: "Steve Store-fiók", href: "#store-account" }, { label: "iCloud.com", href: "#icloud" }] },
+                { title: "Szórakozás", items: [{ label: "Steve One", href: "#steve-one" }, { label: "Steve TV", href: "#steve-tv" }, { label: "Steve Music", href: "#steve-music" }, { label: "Steve Arcade", href: "#steve-arcade" }, { label: "App Store", href: "#app-store" }] },
+                { title: "Steve Store", items: [{ label: "Steve Store app", href: "#steve-store-app" }, { label: "Rendelés állapota", href: "#order-status" }, { label: "Vásárlási segítség", href: "#shopping-help" }] },
+                { title: "Üzleti megoldások", items: [{ label: "A Steve és az üzleti világ", href: "#business" }, { label: "Vásárlás üzleti célra", href: "#business-buy" }] },
+                { title: "Oktatás", items: [{ label: "A Steve és az oktatás", href: "#education" }, { label: "Vásárlás általános és középiskolai tanulmányokhoz", href: "#k12" }, { label: "Vásárlás felsőfokú tanulmányokhoz", href: "#higher-ed" }] },
+                { title: "A Steve által képviselt értékek", items: [{ label: "Kisegítő lehetőségek", href: "#accessibility" }, { label: "Környezetvédelem", href: "#environment" }, { label: "Adatvédelem", href: "#privacy" }] },
+                { title: "A Steve-ről", items: [{ label: "Newsroom", href: "#newsroom" }, { label: "Steve vezetőség", href: "#leadership" }, { label: "Karrierlehetőségek", href: "#careers" }, { label: "Jótállás", href: "#warranty" }, { label: "Befektetői kapcsolatok", href: "#investors" }, { label: "Üzleti etika és törvényesség", href: "#compliance" }, { label: "Kapcsolatfelvétel a Steve-vel", href: "#contact" }] }
             ],
             retailNotePrefix: "További vásárlási lehetőségek: ",
             retailerLink: { label: "keress egy viszonteladót", href: "#resellers" },
@@ -901,6 +680,7 @@
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const footer = document.getElementById('steveFooter');
+        const hirekHost = document.getElementById('hirek-tartalom');
 
         let splashTimer = null;
         let wasLocked = false;
@@ -908,25 +688,92 @@
         let footerRendered = false;
         let attachedScroller = null;
         let sentinel = null;
+        let archiveLoading = false;
 
         function escapeHtml(v) {
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function syncArchiveAvailability() {
-            const archiveSection = document.querySelector('.newsroom-archive-section, .archive-panel');
+            const archiveSection = document.querySelector('.newsroom-archive-section');
             const archiveWrap = document.querySelector('.archive-action-wrap');
-            const archiveItems = document.querySelectorAll('.newsroom-archive-item, .mob-older-item');
-            const totalCards = document.querySelectorAll('.pc-card, .mob-card').length + archiveItems.length;
-            const hasEnoughContent = archiveItems.length > 0 && totalCards >= 5;
+            const archiveItems = document.querySelectorAll('.newsroom-archive-item');
+            const hasArchive = archiveItems.length > 0;
 
             if (archiveSection) {
-                archiveSection.setAttribute('data-empty', hasEnoughContent ? 'false' : 'true');
-                archiveSection.style.display = hasEnoughContent ? '' : 'none';
+                archiveSection.setAttribute('data-empty', hasArchive ? 'false' : 'true');
             }
             if (archiveWrap) {
-                archiveWrap.setAttribute('data-empty', hasEnoughContent ? 'false' : 'true');
-                archiveWrap.style.display = hasEnoughContent ? '' : 'none';
+                archiveWrap.setAttribute('data-empty', hasArchive ? 'false' : 'true');
+            }
+        }
+
+        /* KIEGÉSZÍTÉS: news-archiv.json betöltése és kirajzolása a news-scroll alján */
+        async function loadNewsArchive() {
+            if (!hirekHost || archiveLoading) return;
+            const scroller = hirekHost.querySelector('.news-scroll');
+            if (!scroller) return;
+
+            archiveLoading = true;
+            try {
+                let section = scroller.querySelector('.newsroom-archive-section');
+                if (!section) {
+                    section = document.createElement('section');
+                    section.className = 'newsroom-archive-section';
+                    section.setAttribute('data-empty', 'true');
+                    if (footer && footer.parentNode === scroller) {
+                        scroller.insertBefore(section, footer);
+                    } else {
+                        scroller.appendChild(section);
+                    }
+                }
+
+                const res = await fetch('news-archiv.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) {
+                    section.innerHTML = '';
+                    syncArchiveAvailability();
+                    return;
+                }
+
+                const list = await res.json();
+                const items = Array.isArray(list) ? list.filter(x => x && (x.title || x.id)) : [];
+                if (!items.length) {
+                    section.innerHTML = '';
+                    syncArchiveAvailability();
+                    return;
+                }
+
+                const itemsHtml = items.map(item => {
+                    const id = encodeURIComponent(item.id || 'apple-music-replay-26');
+                    const mediaHtml = item.video
+                        ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
+                        : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
+                    return `
+                        <a class="newsroom-archive-item" href="article.html?source=archive&id=${id}">
+                            <div class="newsroom-archive-thumb">${mediaHtml}</div>
+                            <div class="newsroom-archive-meta">
+                                <span class="newsroom-archive-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                                <h3 class="newsroom-archive-title">${escapeHtml(item.title || '')}</h3>
+                                <span class="newsroom-archive-date">${escapeHtml(item.date || '')}</span>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+
+                const firstId = encodeURIComponent(items[0].id || 'apple-music-replay-26');
+                section.innerHTML = `
+                    <h2 class="newsroom-archive-heading">Archívum</h2>
+                    <div class="newsroom-archive-list">${itemsHtml}</div>
+                    <div class="archive-action-wrap">
+                        <button type="button" class="archive-btn" onclick="location.href='article.html?source=archive&id=${firstId}'">Archívum megtekintése</button>
+                    </div>
+                `;
+                syncArchiveAvailability();
+                syncFooterPlacement();
+            } catch (_) {
+                syncArchiveAvailability();
+            } finally {
+                archiveLoading = false;
             }
         }
 
@@ -1074,7 +921,7 @@
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
                 if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
-                syncArchiveAvailability();
+                loadNewsArchive();
                 syncFooterPlacement();
             });
         });
@@ -1111,7 +958,7 @@
                 const rule = result.rule || {};
                 lockBadge.textContent = rule.badge || 'Időzített zárolás';
                 renderLockLines(result.lines);
-                lockClock.textContent = result.clockText || '';
+                lockClock.textContent = res.clockText || '';
                 lockScreen.classList.add('active');
                 lockScreen.setAttribute('aria-hidden', 'false');
                 wasLocked = true;
@@ -1161,6 +1008,8 @@
                 startSplash(FAST_SPLASH_MS);
             }
 
+            await loadNewsArchive();
+
             setInterval(async () => {
                 try {
                     if (window.SteveLockEngine && typeof window.SteveLockEngine.refreshRules === 'function') {
@@ -1186,14 +1035,13 @@
             if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
                 window.SteveNewsWatcher.sync(true);
             }
-            syncArchiveAvailability();
+            loadNewsArchive();
             syncFooterPlacement();
         }
 
-        const hirekHost = document.getElementById('hirek-tartalom');
         if (hirekHost) {
             new MutationObserver(() => {
-                syncArchiveAvailability();
+                loadNewsArchive();
                 syncFooterPlacement();
             }).observe(hirekHost, { childList: true, subtree: true });
         }
