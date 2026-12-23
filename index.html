@@ -668,6 +668,7 @@
 
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
+        const NEWS_VISIBLE_LIMIT = 6;
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
@@ -708,7 +709,29 @@
             }
         }
 
-        /* KIEGÉSZÍTÉS: news-archiv.json betöltése és kirajzolása a news-scroll alján */
+        function applyFeedLimitToSix(scroller) {
+            const selectors = ['.pc-featured-grid > .pc-card', '.mob-featured-list > .mob-card'];
+            selectors.forEach(sel => {
+                const cards = Array.from(scroller.querySelectorAll(sel));
+                if (!cards.length) return;
+                cards.forEach((card, idx) => {
+                    card.style.display = idx < NEWS_VISIBLE_LIMIT ? '' : 'none';
+                });
+            });
+        }
+
+        async function fetchJsonSafe(url) {
+            try {
+                const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return [];
+                const data = await res.json();
+                return Array.isArray(data) ? data.filter(x => x && (x.title || x.id)) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        /* KIEGÉSZÍTÉS: news.json > 6 esetén automatikus Archívum megtekintése gomb + többlet elemek */
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -716,6 +739,8 @@
 
             archiveLoading = true;
             try {
+                applyFeedLimitToSix(scroller);
+
                 let section = scroller.querySelector('.newsroom-archive-section');
                 if (!section) {
                     section = document.createElement('section');
@@ -728,28 +753,40 @@
                     }
                 }
 
-                const res = await fetch('news-archiv.json?t=' + Date.now(), { cache: 'no-store' });
-                if (!res.ok) {
+                const [newsList, archiveList] = await Promise.all([
+                    fetchJsonSafe('news.json'),
+                    fetchJsonSafe('news-archiv.json')
+                ]);
+
+                const hasMoreThanSixInNews = newsList.length > NEWS_VISIBLE_LIMIT;
+                const overflowFromNews = hasMoreThanSixInNews ? newsList.slice(NEWS_VISIBLE_LIMIT) : [];
+
+                const seenIds = new Set();
+                const combinedArchive = [];
+                [...overflowFromNews, ...archiveList].forEach(item => {
+                    const source = overflowFromNews.includes(item) ? 'news' : 'archive';
+                    const key = `${source}:${item.id || item.title}`;
+                    if (seenIds.has(key)) return;
+                    seenIds.add(key);
+                    combinedArchive.push({ item, source });
+                });
+
+                if (!hasMoreThanSixInNews && !archiveList.length) {
                     section.innerHTML = '';
                     syncArchiveAvailability();
                     return;
                 }
 
-                const list = await res.json();
-                const items = Array.isArray(list) ? list.filter(x => x && (x.title || x.id)) : [];
-                if (!items.length) {
-                    section.innerHTML = '';
-                    syncArchiveAvailability();
-                    return;
-                }
-
-                const itemsHtml = items.map(item => {
+                const itemsHtml = combinedArchive.map(({ item, source }) => {
                     const id = encodeURIComponent(item.id || 'apple-music-replay-26');
+                    const href = source === 'archive'
+                        ? `article.html?source=archive&id=${id}`
+                        : `article.html?id=${id}`;
                     const mediaHtml = item.video
                         ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
                         : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
                     return `
-                        <a class="newsroom-archive-item" href="article.html?source=archive&id=${id}">
+                        <a class="newsroom-archive-item" href="${href}">
                             <div class="newsroom-archive-thumb">${mediaHtml}</div>
                             <div class="newsroom-archive-meta">
                                 <span class="newsroom-archive-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
@@ -760,12 +797,17 @@
                     `;
                 }).join('');
 
-                const firstId = encodeURIComponent(items[0].id || 'apple-music-replay-26');
+                const firstEntry = combinedArchive[0] || { item: archiveList[0] || {}, source: 'archive' };
+                const firstId = encodeURIComponent(firstEntry.item.id || 'apple-music-replay-26');
+                const btnHref = firstEntry.source === 'archive'
+                    ? `article.html?source=archive&id=${firstId}`
+                    : `article.html?id=${firstId}`;
+
                 section.innerHTML = `
                     <h2 class="newsroom-archive-heading">Archívum</h2>
                     <div class="newsroom-archive-list">${itemsHtml}</div>
                     <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" onclick="location.href='article.html?source=archive&id=${firstId}'">Archívum megtekintése</button>
+                        <button type="button" class="archive-btn" onclick="location.href='${btnHref}'">Archívum megtekintése</button>
                     </div>
                 `;
                 syncArchiveAvailability();
@@ -958,7 +1000,7 @@
                 const rule = result.rule || {};
                 lockBadge.textContent = rule.badge || 'Időzített zárolás';
                 renderLockLines(result.lines);
-                lockClock.textContent = res.clockText || '';
+                lockClock.textContent = result.clockText || '';
                 lockScreen.classList.add('active');
                 lockScreen.setAttribute('aria-hidden', 'false');
                 wasLocked = true;
@@ -1041,7 +1083,8 @@
 
         if (hirekHost) {
             new MutationObserver(() => {
-                loadNewsArchive();
+                const scroller = hirekHost.querySelector('.news-scroll');
+                if (scroller) applyFeedLimitToSix(scroller);
                 syncFooterPlacement();
             }).observe(hirekHost, { childList: true, subtree: true });
         }
