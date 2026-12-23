@@ -24,14 +24,14 @@
             --accent: #0071e3;
             --track-bg: rgba(0, 0, 0, 0.08);
             --liquid-bg: rgba(255, 255, 255, 0.62);
-            --liquid-bg-strong: rgba(255, 255, 255, 0.88);
+            --liquid-bg-strong: rgba(255, 255, 255, 0.92);
             --liquid-border: rgba(255, 255, 255, 0.9);
             --liquid-ring: rgba(0, 0, 0, 0.06);
             --line-color: rgba(0, 0, 0, 0.12);
             --archive-btn-bg: #ececef;
             --liquid-shadow:
-                0 12px 32px rgba(0, 0, 0, 0.07),
-                0 2px 6px rgba(0, 0, 0, 0.04),
+                0 8px 24px rgba(0, 0, 0, 0.05),
+                0 1px 4px rgba(0, 0, 0, 0.03),
                 inset 0 1px 0 rgba(255, 255, 255, 0.96);
             --lock-lead-size: 22px;
             --lock-body-size: 14px;
@@ -46,15 +46,15 @@
             --accent: #2997ff;
             --track-bg: rgba(255, 255, 255, 0.14);
             --liquid-bg: rgba(28, 28, 32, 0.72);
-            --liquid-bg-strong: rgba(28, 28, 32, 0.92);
+            --liquid-bg-strong: rgba(24, 24, 28, 0.94);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-ring: rgba(255, 255, 255, 0.06);
             --line-color: rgba(255, 255, 255, 0.14);
             --archive-btn-bg: #242429;
             --liquid-shadow:
-                0 14px 36px rgba(0, 0, 0, 0.45),
-                0 2px 8px rgba(0, 0, 0, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+                0 12px 30px rgba(0, 0, 0, 0.42),
+                0 2px 6px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
         * {
@@ -145,8 +145,8 @@
             top: calc(12px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
-            width: min(1040px, calc(100% - 24px));
-            height: 56px;
+            width: min(980px, calc(100% - 24px));
+            height: 54px;
             padding: 0 12px 0 22px;
             border-radius: 999px;
             background: var(--liquid-bg);
@@ -159,7 +159,7 @@
             z-index: 1000;
         }
         .logo { text-decoration: none; color: var(--text); cursor: pointer; }
-        .logo-handwriting { font-family: 'Caveat', cursive; font-size: 36px; font-weight: 600; transform: rotate(-2.5deg) translateY(1px); line-height: 1; display: inline-block; }
+        .logo-handwriting { font-family: 'Caveat', cursive; font-size: 34px; font-weight: 600; transform: rotate(-2.5deg) translateY(1px); line-height: 1; display: inline-block; }
 
         .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
         .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
@@ -168,10 +168,10 @@
         .viewport-shell {
             flex: 1;
             width: 100%;
-            max-width: 1040px;
+            max-width: 980px;
             height: 100dvh;
             margin: 0 auto;
-            padding: calc(76px + env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom));
+            padding: calc(74px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -188,11 +188,11 @@
 
         .news-header {
             position: fixed;
-            top: calc(74px + env(safe-area-inset-top));
+            top: calc(72px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
-            width: min(1040px, calc(100% - 32px));
-            padding: 8px 14px;
+            width: min(980px, calc(100% - 32px));
+            padding: 7px 14px;
             border-radius: 999px;
             background: var(--liquid-bg);
             backdrop-filter: blur(20px) saturate(180%);
@@ -202,13 +202,13 @@
             justify-content: space-between;
             z-index: 950;
         }
-        .news-heading { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+        .news-heading { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
         .news-live-pill { font-size: 11px; font-weight: 600; color: var(--accent); padding: 3px 10px; border-radius: 999px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); }
 
         .news-scroll {
             flex: 1;
             width: 100%;
-            margin-top: 52px;
+            margin-top: 48px;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
@@ -218,71 +218,96 @@
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
+        /* KOMPAKT PC NEWSROOM MEGJELENÉS */
         body.device-pc .pc-featured-grid {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 20px;
+            gap: 16px;
         }
 
         body.device-pc .pc-card {
             background: var(--liquid-bg-strong);
             border: 1px solid var(--liquid-border);
-            border-radius: 22px;
+            border-radius: 18px;
             overflow: hidden;
             box-shadow: var(--liquid-shadow);
             display: flex;
             flex-direction: column;
             text-decoration: none;
             color: var(--text);
-            transition: transform 0.18s ease;
+            transition: transform 0.16s ease;
         }
         body.device-pc .pc-card:hover { transform: translateY(-2px); }
 
-        body.device-pc .pc-card--hero { grid-column: span 6; flex-direction: row; align-items: stretch; }
-        body.device-pc .pc-card--hero .pc-media { flex: 0 0 60%; min-height: 290px; padding: 18px; background: rgba(0, 0, 0, 0.04); }
+        body.device-pc .pc-card--hero {
+            grid-column: span 6;
+            flex-direction: row;
+            align-items: stretch;
+            max-height: 235px;
+        }
+        body.device-pc .pc-card--hero .pc-media {
+            flex: 0 0 64%;
+            height: 235px;
+            padding: 12px;
+            background: transparent;
+        }
         body.device-pc .pc-card--hero .pc-media img,
-        body.device-pc .pc-card--hero .pc-media video { border-radius: 14px; height: 100%; }
-        body.device-pc .pc-card--hero .pc-body { flex: 1; padding: 28px; justify-content: space-between; }
-        body.device-pc .pc-card--hero .pc-title { font-size: 30px; line-height: 1.15; }
+        body.device-pc .pc-card--hero .pc-media video {
+            border-radius: 12px;
+            height: 100%;
+        }
+        body.device-pc .pc-card--hero .pc-body {
+            flex: 1;
+            padding: 20px 24px;
+            justify-content: space-between;
+        }
+        body.device-pc .pc-card--hero .pc-title {
+            font-size: 23px;
+            line-height: 1.18;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
 
         body.device-pc .pc-card--mid { grid-column: span 3; }
-        body.device-pc .pc-card--mid .pc-media { height: 220px; }
-        body.device-pc .pc-card--mid .pc-body { padding: 22px; gap: 10px; }
-        body.device-pc .pc-card--mid .pc-title { font-size: 22px; line-height: 1.2; }
+        body.device-pc .pc-card--mid .pc-media { height: 175px; }
+        body.device-pc .pc-card--mid .pc-body { padding: 16px 18px; gap: 6px; }
+        body.device-pc .pc-card--mid .pc-title { font-size: 17px; line-height: 1.24; }
 
         body.device-pc .pc-card--small { grid-column: span 2; }
-        body.device-pc .pc-card--small .pc-media { height: 155px; }
-        body.device-pc .pc-card--small .pc-body { padding: 18px; gap: 8px; }
-        body.device-pc .pc-card--small .pc-title { font-size: 17px; line-height: 1.25; }
+        body.device-pc .pc-card--small .pc-media { height: 126px; }
+        body.device-pc .pc-card--small .pc-body { padding: 14px 16px; gap: 5px; }
+        body.device-pc .pc-card--small .pc-title { font-size: 14.5px; line-height: 1.25; }
 
         .pc-media { position: relative; width: 100%; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
         .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .pc-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
-        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+        .pc-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px; }
         .pc-title { font-weight: 700; letter-spacing: -0.02em; }
-        .pc-date { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+        .pc-date { font-size: 11.5px; color: var(--text-secondary); margin-top: 8px; }
 
-        body.device-pc .pc-older-section { margin-top: 34px; }
-        body.device-pc .pc-older-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+        body.device-pc .pc-older-section { margin-top: 24px; }
+        body.device-pc .pc-older-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
         body.device-pc .pc-older-item {
             display: flex;
             align-items: center;
-            gap: 18px;
-            padding: 20px 0;
+            gap: 14px;
+            padding: 14px 0;
             border-bottom: 1px solid var(--line-color);
             text-decoration: none;
             color: var(--text);
         }
-        body.device-pc .pc-older-thumb { width: 96px; height: 96px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: rgba(0, 0, 0, 0.06); }
+        body.device-pc .pc-older-thumb { width: 72px; height: 72px; border-radius: 12px; overflow: hidden; flex-shrink: 0; background: rgba(0, 0, 0, 0.06); }
         body.device-pc .pc-older-thumb img, body.device-pc .pc-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        body.device-pc .pc-older-meta { display: flex; flex-direction: column; gap: 4px; }
-        body.device-pc .pc-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
-        body.device-pc .pc-older-title { font-size: 17px; font-weight: 700; line-height: 1.25; }
-        body.device-pc .pc-older-date { font-size: 13px; color: var(--text-secondary); }
+        body.device-pc .pc-older-meta { display: flex; flex-direction: column; gap: 3px; }
+        body.device-pc .pc-older-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+        body.device-pc .pc-older-title { font-size: 15px; font-weight: 700; line-height: 1.24; }
+        body.device-pc .pc-older-date { font-size: 12px; color: var(--text-secondary); }
 
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 28px; }
-        .archive-btn { border: none; background: var(--archive-btn-bg); color: var(--text); font-size: 13px; font-weight: 600; padding: 11px 22px; border-radius: 999px; cursor: pointer; }
-        .archive-panel { margin-top: 18px; padding: 16px; border-radius: 18px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); display: none; }
+        .archive-action-wrap { display: flex; justify-content: center; margin-top: 22px; }
+        .archive-btn { border: none; background: var(--archive-btn-bg); color: var(--text); font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+        .archive-panel { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); display: none; }
         .archive-panel.open { display: block; }
 
         .news-empty { text-align: center; padding: 32px 16px; color: var(--text-secondary); }
@@ -295,7 +320,7 @@
             right: 0;
             z-index: 900;
             text-align: center;
-            padding: 10px 16px calc(8px + env(safe-area-inset-bottom));
+            padding: 9px 16px calc(7px + env(safe-area-inset-bottom));
             color: var(--text-secondary);
             font-size: 12px;
             background: var(--liquid-bg);
