@@ -112,5 +112,71 @@
         ]
       }
     ]
+  },
+  {
+    "id": "apple-music-selfie-sing",
+    "tag": "APPLE MUSIC",
+    "title": "Megérkezett az Apple Music Sing Selfie Sing funkciója",
+    "date": "2026. 12. 23.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/tile/Apple-Music-Selfie-Sing-lp.jpg.landing-big.jpg",
+    "video": "",
+    "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal.",
+    "gallery": [
+      {
+        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.large.jpg",
+        "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, megörökíthetik a pillanatot, és megoszthatják barátaikkal."
+      },
+      {
+        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Az Apple ma kiadta az Apple Music Sing legújabb, Selfie Sing névre hallgató funkcióját, amellyel az előfizetők kiválasztott számokat adhatnak elő, rögzíthetik a pillanatot, és megoszthatják barátaikkal. A dalszöveges nézetben megjelenő új Selfie Sing gombra koppintva aktiválódik az előlapi kamera szelfimódban, és a dalszöveg közvetlenül a képernyőre kerül."
+      },
+      {
+        "type": "p",
+        "text": "A felhasználók állíthatják az előadó éneksávjának hangerejét, effekteket rétegezhetnek a teljesítményre, és azonnal megoszthatnak klipeket Üzenetekben, közösségi oldalakon vagy más appokban."
+      },
+      {
+        "type": "media",
+        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát, és iPhone-nal javítja az éneklés élményét az Apple TV-n."
+      },
+      {
+        "type": "heading",
+        "text": "Továbbiak az Apple Music Sing élményéről"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Állítható vokálok:</strong> az eredeti éneksáv mellett te is átveheted a főszerepet, vagy szabadon keverheted a hangokat.",
+          "<strong>Valós idejű dalszöveg:</strong> az animált sorok az ének ritmusát követve mozognak.",
+          "<strong>Háttér-dalszövegek:</strong> a párhuzamosan futó vokálsorok külön kiemelést kapnak a könnyebb követhetőségért.",
+          "<strong>Duett nézet:</strong> az előadók sorai a képernyő két oldalán jelennek meg."
+        ]
+      },
+      {
+        "type": "media",
+        "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+        "caption": "A tvOS rendszerben az Apple Music Sing lehetővé teszi, hogy a barátok új dalokat vegyenek fel a sorba, és emojikkal reagáljanak."
+      },
+      {
+        "type": "heading",
+        "text": "Így indítsd el az Apple Music Singet Folytonossági kamerával"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
+          "Válaszd ki a Kamera gombot.",
+          "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
+          "Erősítsd meg a kapcsolatot a képernyőn megjelenő lépések szerint.",
+          "Helyezd az iPhone-t vagy iPadet fekvő tájolásban az Apple TV elé, majd igény szerint válts hátteret vagy szűrőt."
+        ]
+      }
+    ]
   }
 ]
