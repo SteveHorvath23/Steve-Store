@@ -26,28 +26,26 @@
 
     function resolveViewHref(item) {
         if (item && item.id) return `article.html?id=${encodeURIComponent(item.id)}`;
-        return item && item.link ? item.link : 'wallpapers.html';
+        return item && item.link ? item.link : 'article.html';
     }
 
-    function renderMedia(item, altText, className = '') {
-        const cls = className ? ` class="${className}"` : '';
-        if (item && item.video) {
-            const poster = item.image ? ` poster="${escapeHtml(item.image)}"` : '';
-            return `<video src="${escapeHtml(item.video)}"${poster}${cls} autoplay muted loop playsinline preload="metadata"></video>`;
+    function isVideoUrl(src) {
+        return /\.(mp4|webm|mov)(\?|$)/i.test(String(src || ''));
+    }
+
+    function renderMedia(item, altText) {
+        const videoSrc = item && item.video ? String(item.video).trim() : '';
+        const imageSrc = item && item.image ? String(item.image).trim() : '';
+        if (videoSrc) {
+            return `<video src="${escapeHtml(videoSrc)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
         }
-        if (item && item.image) {
-            return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(altText)}"${cls} loading="lazy">`;
+        if (imageSrc) {
+            if (isVideoUrl(imageSrc)) {
+                return `<video src="${escapeHtml(imageSrc)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+            }
+            return `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(altText)}" loading="lazy">`;
         }
         return '';
-    }
-
-    function renderLivePill() {
-        return `
-            <span class="news-live-pill" aria-label="Élő figyelés aktív">
-                <span>Élő figyelés</span>
-                <span class="live-dot" aria-hidden="true"></span>
-            </span>
-        `;
     }
 
     function renderArchivePanel(olderItems) {
@@ -91,16 +89,13 @@
     function renderPcLayout(items, container) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
-        const sizeMap = ['pc-card--hero', 'pc-card--mid', 'pc-card--mid', 'pc-card--small', 'pc-card--small', 'pc-card--small'];
 
         const featuredHtml = freshItems.map((item, idx) => `
-            <a class="pc-card ${sizeMap[idx] || 'pc-card--small'}" href="${escapeHtml(resolveViewHref(item))}">
+            <a class="pc-card ${idx === 0 ? 'pc-card--hero' : ''}" href="${escapeHtml(resolveViewHref(item))}">
                 <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
                 <div class="pc-body">
-                    <div>
-                        <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                        <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                    </div>
+                    <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
+                    <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
                     <div class="pc-date">${escapeHtml(item.date || '')}</div>
                 </div>
             </a>
@@ -125,10 +120,6 @@
 
         container.innerHTML = `
             <section class="news-section" aria-label="Közzétett újdonságok">
-                <div class="news-header">
-                    <h1 class="news-heading">Újdonságok</h1>
-                    ${renderLivePill()}
-                </div>
                 <div class="news-scroll">
                     <div class="pc-featured-grid">${featuredHtml}</div>
                     ${olderHtml}
@@ -174,10 +165,6 @@
 
         container.innerHTML = `
             <section class="news-section" aria-label="Közzétett újdonságok">
-                <div class="news-header">
-                    <h1 class="news-heading">Újdonságok</h1>
-                    ${renderLivePill()}
-                </div>
                 <div class="news-scroll">
                     <div class="mob-featured-list">${featuredHtml}</div>
                     ${olderHtml}
@@ -194,10 +181,6 @@
         if (!Array.isArray(items) || items.length === 0) {
             container.innerHTML = `
                 <section class="news-section" aria-label="Újdonságok">
-                    <div class="news-header">
-                        <h1 class="news-heading">Újdonságok</h1>
-                        ${renderLivePill()}
-                    </div>
                     <div class="news-scroll">
                         <section class="news-empty" aria-live="polite">
                             <p class="news-empty-title">Még nincs közzétett újdonság</p>
