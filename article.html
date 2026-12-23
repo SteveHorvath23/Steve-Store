@@ -173,14 +173,27 @@
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
         function stripLinks(html) { return String(html ?? '').replace(/<\/?a\b[^>]*>/gi, ''); }
-        function isVideoUrl(src) { return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(src || '')); }
 
-        function renderMediaTag(src, alt, forcedVideo = false) {
-            if (!src) return '';
-            if (forcedVideo || isVideoUrl(src)) {
-                return `<video src="${escapeHtml(src)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+        function isVideoSource(src, entry) {
+            const raw = String(src || '').trim();
+            if (!raw) return false;
+            const hint = String((entry && (entry.kind || entry.mediaType || entry.type)) || '').toLowerCase();
+            if (hint === 'video' || hint === 'mp4') return true;
+            if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
+            if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw)) return true;
+            return false;
+        }
+
+        function renderMediaTag(src, alt, entryOrForcedVideo = false) {
+            const clean = String(src || '').trim();
+            if (!clean) return '';
+            const forcedVideo =
+                entryOrForcedVideo === true ||
+                (typeof entryOrForcedVideo === 'object' && isVideoSource(clean, entryOrForcedVideo));
+            if (forcedVideo || isVideoSource(clean)) {
+                return `<video src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
             }
-            return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
+            return `<img src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
         }
 
         function enforceLoopVideos(root) {
@@ -218,13 +231,13 @@
                 if (b.type === 'media') {
                     return `
                         <div class="inline-media-block">
-                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(b.src, item.title, b.kind === 'video')}</div></div>
+                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(b.src, item.title, b)}</div></div>
                             ${renderCaptionBlock(b.caption || '', true)}
                         </div>
                     `;
                 }
                 if (b.type === 'carousel' && Array.isArray(b.items) && b.items.length) {
-                    const slides = b.items.map(g => `<div class="inline-slide">${renderMediaTag(g.src, item.title, g.kind === 'video')}</div>`).join('');
+                    const slides = b.items.map(g => `<div class="inline-slide">${renderMediaTag(g.src, item.title, g)}</div>`).join('');
                     const dots = b.items.length > 1
                         ? `<div class="carousel-dots">${b.items.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
                         : '';
@@ -249,8 +262,7 @@
                 if (!item) return;
 
                 document.title = `${item.title || 'Cikk'} — Steve`;
-                const heroMedia = item.video || item.image;
-                const heroIsVideo = Boolean(item.video);
+                const heroMedia = (item.video && String(item.video).trim()) || (item.image && String(item.image).trim()) || '';
                 const card = document.getElementById('articleCard');
                 card.innerHTML = `
                     <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
@@ -259,7 +271,7 @@
                     ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
                     ${heroMedia ? `
                         <div class="inline-media-block">
-                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, heroIsVideo)}</div></div>
+                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, item)}</div></div>
                             ${renderCaptionBlock(item.caption || '', true)}
                         </div>
                     ` : ''}
