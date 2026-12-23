@@ -731,7 +731,7 @@
             }
         }
 
-        /* KIEGÉSZÍTÉS: news.json > 6 esetén automatikus Archívum megtekintése gomb + többlet elemek */
+        /* KIZÁRÓLAG news.json: ha > 6 elem van, a többlet + "Archívum megtekintése" gomb jelenik meg */
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -753,35 +753,20 @@
                     }
                 }
 
-                const [newsList, archiveList] = await Promise.all([
-                    fetchJsonSafe('news.json'),
-                    fetchJsonSafe('news-archiv.json')
-                ]);
+                const newsList = await fetchJsonSafe('news.json');
+                const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT
+                    ? newsList.slice(NEWS_VISIBLE_LIMIT)
+                    : [];
 
-                const hasMoreThanSixInNews = newsList.length > NEWS_VISIBLE_LIMIT;
-                const overflowFromNews = hasMoreThanSixInNews ? newsList.slice(NEWS_VISIBLE_LIMIT) : [];
-
-                const seenIds = new Set();
-                const combinedArchive = [];
-                [...overflowFromNews, ...archiveList].forEach(item => {
-                    const source = overflowFromNews.includes(item) ? 'news' : 'archive';
-                    const key = `${source}:${item.id || item.title}`;
-                    if (seenIds.has(key)) return;
-                    seenIds.add(key);
-                    combinedArchive.push({ item, source });
-                });
-
-                if (!hasMoreThanSixInNews && !archiveList.length) {
+                if (!overflowFromNews.length) {
                     section.innerHTML = '';
                     syncArchiveAvailability();
                     return;
                 }
 
-                const itemsHtml = combinedArchive.map(({ item, source }) => {
+                const itemsHtml = overflowFromNews.map(item => {
                     const id = encodeURIComponent(item.id || 'apple-music-replay-26');
-                    const href = source === 'archive'
-                        ? `article.html?source=archive&id=${id}`
-                        : `article.html?id=${id}`;
+                    const href = `article.html?id=${id}`;
                     const mediaHtml = item.video
                         ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
                         : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
@@ -797,11 +782,8 @@
                     `;
                 }).join('');
 
-                const firstEntry = combinedArchive[0] || { item: archiveList[0] || {}, source: 'archive' };
-                const firstId = encodeURIComponent(firstEntry.item.id || 'apple-music-replay-26');
-                const btnHref = firstEntry.source === 'archive'
-                    ? `article.html?source=archive&id=${firstId}`
-                    : `article.html?id=${firstId}`;
+                const firstId = encodeURIComponent(overflowFromNews[0].id || 'apple-music-replay-26');
+                const btnHref = `article.html?id=${firstId}`;
 
                 section.innerHTML = `
                     <h2 class="newsroom-archive-heading">Archívum</h2>
