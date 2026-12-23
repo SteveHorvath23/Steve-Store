@@ -2,108 +2,142 @@
   {
     "id": "mls-cup-2026-apple-tv",
     "tag": "FRISSÍTÉS",
-    "title": "Nézd élőben a 2026-os MLS Cup döntőt az Apple TV-n",
-    "date": "2026. 12. 17.",
+    "title": "Watch the 2026 MLS Cup live on Apple TV",
+    "date": "17 december 2026",
+    "lead": "This Friday, Apple TV subscribers in more than 100 countries and regions can watch Vancouver Whitecaps FC and the New England Revolution compete for the championship as the Major League Soccer season reaches its conclusion",
     "image": "https://www.apple.com/newsroom/images/2026/12/mls-cup-2026/tile/Apple-TV-MLS-Cup-2026.jpg.landing-big.jpg",
     "video": "",
-    "caption": "2026. december 18-án 21:00 ET-kor kezdődik a döntő az Apple TV kínálatában.",
+    "caption": "WATCH MLS CUP DEC 18 AT 9PM ET — Apple TV",
     "blocks": [
-      { "type": "p", "text": "Ezen a pénteken az Apple TV előfizetői több mint 100 országban és régióban követhetik élőben, ahogy a Vancouver Whitecaps FC és a New England Revolution megküzd a bajnoki címért a Major League Soccer idényzáróján." },
-      { "type": "p", "text": "A mérkőzésen több mint 30 kamera, pálya melléki nézőpontok és több iPhone Pro Max készülék is segíti a közvetítést, az Apple Sports pedig élő statisztikákkal és felállásokkal egészíti ki az élményt." }
+      {
+        "type": "p",
+        "text": "A new Major League Soccer champion will be crowned tomorrow, December 18, as Vancouver Whitecaps FC host the New England Revolution for the 2026 MLS Cup presented by Audi. The match is the culmination of a landmark season and another defining moment in the rise of soccer in North America. With kickoff set for 9 p.m. ET, subscribers in more than 100 countries and regions can experience every moment of MLS's biggest night live on Apple TV; through the Apple TV app on Apple devices, Android devices, smart TVs, streaming devices, set-top boxes, and game consoles; and on the web."
+      },
+      {
+        "type": "p",
+        "text": "Both clubs will be vying for their first MLS Cup title when they meet at BC Place in Vancouver, setting the stage for a historic finish to the league's 31st season. New England advanced to its sixth MLS Cup appearance with a 2-0 victory over Charlotte FC in the Eastern Conference final, while Vancouver secured its second consecutive Western Conference title and MLS Cup appearance with a 2-0 win over St. Louis City SC."
+      },
+      {
+        "type": "p",
+        "text": "Coverage on Apple TV will begin at 7:30 p.m. ET with expanded, 90-minute editions of the pregame shows MLS Countdown and MLS La Previa live from BC Place. Two-time FIFA Women's World Cup champion Ashlyn Harris will make her debut as an MLS studio analyst, joining Kevin Egan, Bradley Wright-Phillips, Sacha Kljestan, and Dax McCarty on the English-language broadcast. Ramses Sandoval, Miguel Gallardo, and Marcelo Balboa will lead Spanish-language pregame coverage."
+      },
+      {
+        "type": "p",
+        "text": "Match commentary will be provided by Jake Zivin, Taylor Twellman, and Jillian Sakovits in English, and Sammy Sadovnik, Diego Valeri, and Antonella González in Spanish."
+      },
+      {
+        "type": "p",
+        "text": "An enhanced broadcast production for the season's finale will elevate the viewing experience on Apple TV, with more than 30 cameras capturing the intensity, excitement, and atmosphere. A referee cam will offer fans a unique perspective of the on-field action while eight iPhone 18 Pro Max devices will be strategically positioned throughout the stadium to capture dynamic angles and unique perspectives, delivering an even more immersive viewing experience."
+      },
+      {
+        "type": "p",
+        "text": "With Apple Sports, the free app for iPhone, fans around the world can stay connected to all the MLS Cup action with visual lineup formations, real-time play-by-play updates, team stats, Live Activities, and more."
+      },
+      {
+        "type": "p",
+        "text": "MLS Cup caps a transformative year for soccer in North America, with excitement surrounding last summer's FIFA World Cup fueling unprecedented momentum for the sport. Throughout the season, Apple TV has built on that momentum by making the game more accessible and creating innovative experiences that bring fans closer to the action. From making every MLS match available to Apple TV subscribers at no additional cost to delivering the first-ever live professional sporting event shot entirely on iPhone, Apple TV continues to introduce new ways for fans to watch, experience, and connect with the beautiful game."
+      }
     ]
   },
   {
     "id": "apple-music-selfie-sing",
     "tag": "FRISSÍTÉS",
     "title": "Megérkezett az Apple Music Sing Selfie Sing funkciója",
-    "date": "2026. 12. 15.",
+    "date": "15 december 2026",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/tile/Apple-Music-Selfie-Sing-lp.jpg.landing-big.jpg",
     "video": "",
     "caption": "A várva várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket énekelhetnek el, és megoszthatják barátaikkal.",
     "blocks": [
-      { "type": "p", "text": "Az Apple kiadta a Selfie Sing funkciót, amellyel a kiválasztott dalok dalszöveges nézetében azonnal bekapcsolható az előlapi kamera szelfimódja, állítható az éneksáv hangereje, és effektekkel is gazdagítható a felvétel." },
-      { "type": "heading", "text": "Továbbiak az Apple Music Sing élményéről" },
-      { "type": "ul", "items": [
-        "<strong>Állítható vokálok:</strong> átveheted a főszerepet vagy keverheted az eredeti éneksávot.",
-        "<strong>Valós idejű dalszöveg:</strong> az animált sorok követik az ének ritmusát.",
-        "<strong>Háttér-dalszövegek:</strong> a párhuzamos vokálok külön kiemelést kapnak.",
-        "<strong>Duett nézet:</strong> a sorok két oldalon jelennek meg."
-      ]},
-      { "type": "carousel", "items": [
-        { "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg", "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát az Apple TV-n." },
-        { "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg", "caption": "A tvOS felületén a barátok dalokat vehetnek fel a sorba és emojival reagálhatnak." }
-      ]},
-      { "type": "heading", "text": "Így indítsd el Folytonossági kamerával" },
-      { "type": "ol", "items": [
-        "Bekapcsolt Apple Music Sing mellett nyomd meg a Vissza gombot az Apple TV távirányítóján.",
-        "Válaszd a Kamera gombot.",
-        "Válaszd az iPhone vagy iPad csatlakoztatása lehetőséget.",
-        "Erősítsd meg a kapcsolatot a képernyőn, majd helyezd a készüléket fekvő tájolásban."
-      ]}
+      {
+        "type": "p",
+        "text": "Az Apple kiadta a Selfie Sing funkciót, amellyel a kiválasztott dalok dalszöveges nézetében azonnal bekapcsolható az előlapi kamera szelfimódja, állítható az éneksáv hangereje, és effektekkel is gazdagítható a felvétel."
+      },
+      {
+        "type": "heading",
+        "text": "Továbbiak az Apple Music Sing élményéről"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<strong>Állítható vokálok:</strong> átveheted a főszerepet vagy keverheted az eredeti éneksávot.",
+          "<strong>Valós idejű dalszöveg:</strong> az animált sorok követik az ének ritmusát.",
+          "<strong>Háttér-dalszövegek:</strong> a párhuzamos vokálok külön kiemelést kapnak.",
+          "<strong>Duett nézet:</strong> a sorok két oldalon jelennek meg."
+        ]
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+            "caption": "A Folytonossági kamera nappali színpaddá alakítja a szobát az Apple TV-n."
+          },
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "caption": "A tvOS felületén a barátok dalokat vehetnek fel a sorba és emojival reagálhatnak."
+          }
+        ]
+      }
     ]
   },
   {
     "id": "apple-watch-activity-2026",
     "tag": "FRISSÍTÉS",
     "title": "Az Apple Watch felhasználók egész évben aktívak és következetesek maradnak",
-    "date": "2026. 12. 14.",
+    "date": "14 december 2026",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-activity-2026/tile/Apple-Watch-Activity-Rings.jpg.landing-big.jpg",
     "video": "",
     "caption": "Az Apple Health Study mintájában az Apple Watch felhasználók átlagosan napi 35 percet mozogtak 2026-ban.",
     "blocks": [
-      { "type": "p", "text": "Közel 50 000 résztvevő adatainak elemzése alapján az Apple Watch felhasználók heti bontásban is következetesen túlteljesítették az ajánlott mozgásmennyiséget." },
-      { "type": "p", "text": "Az új egészségügyi érzékelőrendszer és a felkészültségi pontszám az aktivitás, az élettani jelek és az alvás alapján segít beosztani a napi terhelést." }
+      {
+        "type": "p",
+        "text": "Közel 50 000 résztvevő adatainak elemzése alapján az Apple Watch felhasználók heti bontásban is következetesen túlteljesítették az ajánlott mozgásmennyiséget."
+      }
     ]
   },
   {
     "id": "apple-arcade-sneaky-sasquatch-2026",
     "tag": "FRISSÍTÉS",
     "title": "Ünnepi meglepetéssel bővül a Sneaky Sasquatch az Apple Arcade-en",
-    "date": "2026. 12. 08.",
+    "date": "08 december 2026",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-arcade-sneaky-sasquatch/tile/Sneaky-Sasquatch-Holiday.jpg.landing-big.jpg",
     "video": "",
     "caption": "Képzeletbeli barátok, ajándékozás és korcsolyázás érkezett a Sneaky Sasquatch téli frissítésében.",
     "blocks": [
-      { "type": "p", "text": "Az Apple Arcade ünnepi frissítése új közösségi elfoglaltságokat hozott Sasquatch völgyébe: a játékosok ajándékot adhatnak egymásnak, hógolyózhatnak és a befagyott tavon korcsolyázhatnak." },
-      { "type": "heading", "text": "Elérhetőség" },
-      { "type": "ul", "items": [
-        "Az Arcade Originals játékok iPhone-on, iPaden, Macen, Apple TV-n és Apple Vision Prón is elérhetők.",
-        "Családi megosztással legfeljebb hatan férnek hozzá a katalógushoz."
-      ]}
+      {
+        "type": "p",
+        "text": "Az Apple Arcade ünnepi frissítése új közösségi elfoglaltságokat hozott Sasquatch völgyébe: a játékosok ajándékot adhatnak egymásnak, hógolyózhatnak és a befagyott tavon korcsolyázhatnak."
+      }
     ]
   },
   {
     "id": "app-store-awards-2026",
     "tag": "SAJTÓKÖZLEMÉNY",
     "title": "Az Apple kihirdette a 2026-os App Store Awards nyerteseit",
-    "date": "2026. 12. 03.",
+    "date": "03 december 2026",
     "image": "https://www.apple.com/newsroom/images/2026/12/app-store-awards-2026/tile/App-Store-Awards-2026.jpg.landing-big.jpg",
     "video": "",
     "caption": "A szerkesztők 17 kiemelkedő alkalmazást és játékot díjaztak a 2026-os évben.",
     "blocks": [
-      { "type": "p", "text": "Az Apple szerkesztői 45 döntős közül választották ki az év legmeghatározóbb iPhone-, iPad-, Mac-, Apple Watch-, Apple TV- és Apple Vision Pro-alkalmazásait, játékait, valamint a kulturális hatású nyerteseket." },
-      { "type": "heading", "text": "Kiemelt kategóriák" },
-      { "type": "ul", "items": [
-        "<strong>Év alkalmazásai:</strong> külön elismerés a kreatív fotózás, a tervezés, a feladatkezelés és a térbeli élmények területén.",
-        "<strong>Év játékai:</strong> pörgős akció, logikai kaland és részletgazdag világépítés."
-      ]}
+      {
+        "type": "p",
+        "text": "Az Apple szerkesztői 45 döntős közül választották ki az év legmeghatározóbb iPhone-, iPad-, Mac-, Apple Watch-, Apple TV- és Apple Vision Pro-alkalmazásait, játékait, valamint a kulturális hatású nyerteseket."
+      }
     ]
   },
   {
     "id": "apple-podcasts-2026-replay",
     "tag": "FRISSÍTÉS",
     "title": "Az Apple Podcasts bemutatta 2026 legnépszerűbb műsorait és a Replay funkciót",
-    "date": "2026. 11. 30.",
+    "date": "30 november 2026",
     "image": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-2026/tile/Apple-Podcasts-Top-Charts-2026.jpg.landing-big.jpg",
     "video": "",
     "caption": "A Replay ’26 személyre szabott éves összefoglalót készít a hallgatási és nézési szokásokból.",
     "blocks": [
-      { "type": "p", "text": "Az Apple Podcasts 2026-os listái a legnépszerűbb műsorok mellett a videós podcastokat és a feltörekvő csatornákat is kiemelik, a Replay pedig megosztható kártyákon mutatja meg az év kedvenceit." },
-      { "type": "heading", "text": "2026-os toplisták" },
-      { "type": "ul", "items": [
-        "Legnépszerűbb műsorok és videós podcastok.",
-        "Legnagyobb idei újdonságok és legmegosztottabb epizódok."
-      ]}
+      {
+        "type": "p",
+        "text": "Az Apple Podcasts 2026-os listái a legnépszerűbb műsorok mellett a videós podcastokat és a feltörekvő csatornákat is kiemelik, a Replay pedig megosztható kártyákon mutatja meg az év kedvenceit."
+      }
     ]
   }
 ]
