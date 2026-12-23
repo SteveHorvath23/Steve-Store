@@ -29,8 +29,16 @@
         return 'article.html';
     }
 
-    function isVideoUrl(src) {
-        return /\.(mp4|webm|mov)(\?|$)/i.test(String(src || ''));
+    function isVideoSource(src, itemOrEntry) {
+        const raw = String(src || '').trim();
+        if (!raw) return false;
+        const hint = String(
+            (itemOrEntry && (itemOrEntry.kind || itemOrEntry.mediaType || itemOrEntry.type)) || ''
+        ).toLowerCase();
+        if (hint === 'video' || hint === 'mp4') return true;
+        if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
+        if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw)) return true;
+        return false;
     }
 
     function renderMedia(item, altText) {
@@ -38,8 +46,8 @@
         const imageSrc = item && item.image ? String(item.image).trim() : '';
         const chosen = videoSrc || imageSrc;
         if (!chosen) return '';
-        if (videoSrc || isVideoUrl(chosen)) {
-            return `<video src="${escapeHtml(chosen)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+        if (videoSrc || isVideoSource(chosen, item)) {
+            return `<video src="${escapeHtml(chosen)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
         }
         return `<img src="${escapeHtml(chosen)}" alt="${escapeHtml(altText)}" loading="lazy">`;
     }
