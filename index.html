@@ -131,8 +131,76 @@
             gap: 16px;
             padding: 24px;
             text-align: center;
+            isolation: isolate;
+            overflow: hidden;
         }
         .lock-screen.active { display: flex; }
+
+        .lock-ambient {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.56;
+            filter: blur(82px) saturate(135%);
+            -webkit-filter: blur(82px) saturate(135%);
+            transform: translateZ(0);
+        }
+        body.theme-dark .lock-ambient {
+            opacity: 0.42;
+            filter: blur(90px) saturate(130%);
+            -webkit-filter: blur(90px) saturate(130%);
+        }
+        .lock-screen > *:not(.lock-ambient) { position: relative; z-index: 1; }
+        .lock-screen > .lock-theme-toggle { position: fixed; z-index: 2; }
+        .lock-screen > .lock-copyright { position: fixed; z-index: 2; }
+
+        .lock-blob { position: absolute; border-radius: 999px; will-change: transform; }
+        .lock-blob--1 {
+            width: min(72vw, 640px);
+            height: min(72vw, 640px);
+            top: -18%;
+            left: -14%;
+            background: radial-gradient(circle at 35% 35%, rgba(0, 113, 227, 0.25), rgba(0, 113, 227, 0) 72%);
+            animation: lockDriftA 28s ease-in-out infinite alternate;
+        }
+        .lock-blob--2 {
+            width: min(64vw, 560px);
+            height: min(64vw, 560px);
+            top: 16%;
+            right: -18%;
+            background: radial-gradient(circle at 50% 50%, rgba(120, 119, 198, 0.19), rgba(120, 119, 198, 0) 72%);
+            animation: lockDriftB 34s ease-in-out infinite alternate;
+        }
+        .lock-blob--3 {
+            width: min(76vw, 660px);
+            height: min(76vw, 660px);
+            bottom: -24%;
+            left: 18%;
+            background: radial-gradient(circle at 50% 50%, rgba(94, 210, 200, 0.15), rgba(94, 210, 200, 0) 72%);
+            animation: lockDriftC 40s ease-in-out infinite alternate;
+        }
+        body.theme-dark .lock-blob--1 { background: radial-gradient(circle at 35% 35%, rgba(41, 151, 255, 0.28), rgba(41, 151, 255, 0) 72%); }
+        body.theme-dark .lock-blob--2 { background: radial-gradient(circle at 50% 50%, rgba(140, 115, 255, 0.20), rgba(140, 115, 255, 0) 72%); }
+        body.theme-dark .lock-blob--3 { background: radial-gradient(circle at 50% 50%, rgba(48, 209, 185, 0.15), rgba(48, 209, 185, 0) 72%); }
+
+        @keyframes lockDriftA {
+            0%   { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(8%, 9%, 0) scale(1.07); }
+        }
+        @keyframes lockDriftB {
+            0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+            100% { transform: translate3d(-9%, 7%, 0) scale(0.96); }
+        }
+        @keyframes lockDriftC {
+            0%   { transform: translate3d(0, 0, 0) scale(0.98); }
+            100% { transform: translate3d(-7%, -8%, 0) scale(1.05); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .lock-blob { animation: none; }
+        }
+
         .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
         .lock-logo { font-family: 'Caveat', cursive; font-size: clamp(68px, 14vw, 108px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; }
         .lock-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--liquid-bg-strong); border: 1px solid var(--liquid-border); }
@@ -197,23 +265,9 @@
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
-        /* ================= PC NÉZET: LEGFRISSEBB HÍREK (2 OSZLOP) ================= */
-        body.device-pc .pc-board {
-            max-width: 920px;
-            margin: 0 auto;
-        }
-        body.device-pc .pc-board-heading {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 18px;
-            color: var(--text);
-        }
-        body.device-pc .pc-featured-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-        }
+        body.device-pc .pc-board { max-width: 920px; margin: 0 auto; }
+        body.device-pc .pc-board-heading { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
+        body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
         body.device-pc .pc-card {
             background: var(--surface);
             border: 1px solid var(--line-color);
@@ -234,15 +288,8 @@
         .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
         .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-        /* ================= TELEFON & WEBAPP NÉZET (1 OSZLOP) ================= */
         body.device-phone .mob-featured-list,
-        body.device-webapp .mob-featured-list {
-            max-width: 620px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+        body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
         body.device-phone .mob-card,
         body.device-webapp .mob-card {
             background: var(--surface);
@@ -322,6 +369,11 @@
     </div>
 
     <div class="lock-screen" id="lockScreen" aria-hidden="true">
+        <div class="lock-ambient" aria-hidden="true">
+            <span class="lock-blob lock-blob--1"></span>
+            <span class="lock-blob lock-blob--2"></span>
+            <span class="lock-blob lock-blob--3"></span>
+        </div>
         <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
