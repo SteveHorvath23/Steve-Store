@@ -18,6 +18,12 @@
         return document.getElementById('hirek-tartalom') || document.getElementById('tartalom');
     }
 
+    function getDeviceMode() {
+        if (document.body.classList.contains('device-webapp')) return 'webapp';
+        if (document.body.classList.contains('device-phone')) return 'phone';
+        return 'pc';
+    }
+
     function resolveViewHref(item) {
         if (item && item.id) return `article.html?id=${encodeURIComponent(item.id)}`;
         return item && item.link ? item.link : 'wallpapers.html';
@@ -35,11 +41,49 @@
         return '';
     }
 
+    function renderArchivePanel(olderItems) {
+        return `
+            <div class="archive-action-wrap">
+                <button type="button" class="archive-btn" id="archiveToggleBtn">
+                    ${archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése'}
+                </button>
+            </div>
+            <div class="archive-panel ${archiveOpen ? 'open' : ''}" id="archivePanel">
+                ${olderItems.length ? `
+                    <div class="mob-older-list">
+                        ${olderItems.map(item => `
+                            <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                                <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                                <div class="mob-older-meta">
+                                    <span class="mob-older-tag">${escapeHtml(item.tag || 'ARCHÍVUM')}</span>
+                                    <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                    <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
+                                </div>
+                            </a>
+                        `).join('')}
+                    </div>
+                ` : '<p class="news-empty-sub">Jelenleg nincs további archivált tartalom a 6 friss elem mellett.</p>'}
+            </div>
+        `;
+    }
+
+    function bindArchiveToggle() {
+        const btn = document.getElementById('archiveToggleBtn');
+        const panel = document.getElementById('archivePanel');
+        if (btn && panel) {
+            btn.addEventListener('click', () => {
+                archiveOpen = !archiveOpen;
+                panel.classList.toggle('open', archiveOpen);
+                btn.textContent = archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése';
+            });
+        }
+    }
+
     function renderPcLayout(items, container) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
-
         const sizeMap = ['pc-card--hero', 'pc-card--mid', 'pc-card--mid', 'pc-card--small', 'pc-card--small', 'pc-card--small'];
+
         const featuredHtml = freshItems.map((item, idx) => `
             <a class="pc-card ${sizeMap[idx] || 'pc-card--small'}" href="${escapeHtml(resolveViewHref(item))}">
                 <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
@@ -70,30 +114,6 @@
             </section>
         ` : '';
 
-        const archivePanelHtml = `
-            <div class="archive-action-wrap">
-                <button type="button" class="archive-btn" id="archiveToggleBtn">
-                    ${archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése'}
-                </button>
-            </div>
-            <div class="archive-panel ${archiveOpen ? 'open' : ''}" id="archivePanel">
-                ${olderItems.length ? `
-                    <div class="pc-older-grid">
-                        ${olderItems.map(item => `
-                            <a class="pc-older-item" href="${escapeHtml(resolveViewHref(item))}">
-                                <div class="pc-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
-                                <div class="pc-older-meta">
-                                    <span class="pc-older-tag">${escapeHtml(item.tag || 'ARCHÍVUM')}</span>
-                                    <h3 class="pc-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
-                                    <span class="pc-older-date">${escapeHtml(item.date || '')}</span>
-                                </div>
-                            </a>
-                        `).join('')}
-                    </div>
-                ` : '<p class="news-empty-sub">Jelenleg nincs további archivált tartalom a 6 friss elem mellett.</p>'}
-            </div>
-        `;
-
         container.innerHTML = `
             <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-header">
@@ -103,20 +123,60 @@
                 <div class="news-scroll">
                     <div class="pc-featured-grid">${featuredHtml}</div>
                     ${olderHtml}
-                    ${archivePanelHtml}
+                    ${renderArchivePanel(olderItems)}
                 </div>
             </section>
         `;
+        bindArchiveToggle();
+    }
 
-        const btn = document.getElementById('archiveToggleBtn');
-        const panel = document.getElementById('archivePanel');
-        if (btn && panel) {
-            btn.addEventListener('click', () => {
-                archiveOpen = !archiveOpen;
-                panel.classList.toggle('open', archiveOpen);
-                btn.textContent = archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése';
-            });
-        }
+    function renderMobileOrWebAppLayout(items, container) {
+        const freshItems = items.slice(0, 6);
+        const olderItems = items.slice(6);
+
+        const featuredHtml = freshItems.map(item => `
+            <a class="mob-card" href="${escapeHtml(resolveViewHref(item))}">
+                <div class="mob-media">${renderMedia(item, item.title || 'Tartalom')}</div>
+                <div class="mob-body">
+                    <span class="mob-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                    <h2 class="mob-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
+                    <span class="mob-date">${escapeHtml(item.date || '')}</span>
+                </div>
+            </a>
+        `).join('');
+
+        const olderHtml = olderItems.length ? `
+            <section class="mob-older-section" aria-label="Régebbi tartalmak">
+                <h2 class="mob-older-heading">További hírek</h2>
+                <div class="mob-older-list">
+                    ${olderItems.map(item => `
+                        <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                            <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                            <div class="mob-older-meta">
+                                <span class="mob-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                                <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
+                            </div>
+                        </a>
+                    `).join('')}
+                </div>
+            </section>
+        ` : '';
+
+        container.innerHTML = `
+            <section class="news-section" aria-label="Közzétett újdonságok">
+                <div class="news-header">
+                    <h1 class="news-heading">Újdonságok</h1>
+                    <span class="news-live-pill">Élő figyelés</span>
+                </div>
+                <div class="news-scroll">
+                    <div class="mob-featured-list">${featuredHtml}</div>
+                    ${olderHtml}
+                    ${renderArchivePanel(olderItems)}
+                </div>
+            </section>
+        `;
+        bindArchiveToggle();
     }
 
     function renderNews(items, container) {
@@ -140,7 +200,9 @@
             return;
         }
 
-        renderPcLayout(items, container);
+        const mode = getDeviceMode();
+        if (mode === 'pc') renderPcLayout(items, container);
+        else renderMobileOrWebAppLayout(items, container);
     }
 
     async function syncNews(force = false) {
