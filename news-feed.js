@@ -26,7 +26,7 @@
 
     function resolveViewHref(item) {
         if (item && item.id) return `article.html?id=${encodeURIComponent(item.id)}`;
-        return item && item.link ? item.link : 'article.html';
+        return 'article.html';
     }
 
     function isVideoUrl(src) {
@@ -36,19 +36,16 @@
     function renderMedia(item, altText) {
         const videoSrc = item && item.video ? String(item.video).trim() : '';
         const imageSrc = item && item.image ? String(item.image).trim() : '';
-        if (videoSrc) {
-            return `<video src="${escapeHtml(videoSrc)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+        const chosen = videoSrc || imageSrc;
+        if (!chosen) return '';
+        if (videoSrc || isVideoUrl(chosen)) {
+            return `<video src="${escapeHtml(chosen)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
         }
-        if (imageSrc) {
-            if (isVideoUrl(imageSrc)) {
-                return `<video src="${escapeHtml(imageSrc)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
-            }
-            return `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(altText)}" loading="lazy">`;
-        }
-        return '';
+        return `<img src="${escapeHtml(chosen)}" alt="${escapeHtml(altText)}" loading="lazy">`;
     }
 
     function renderArchivePanel(olderItems) {
+        if (!olderItems.length) return '';
         return `
             <div class="archive-action-wrap">
                 <button type="button" class="archive-btn" id="archiveToggleBtn">
@@ -56,20 +53,18 @@
                 </button>
             </div>
             <div class="archive-panel ${archiveOpen ? 'open' : ''}" id="archivePanel">
-                ${olderItems.length ? `
-                    <div class="mob-older-list">
-                        ${olderItems.map(item => `
-                            <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
-                                <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
-                                <div class="mob-older-meta">
-                                    <span class="mob-older-tag">${escapeHtml(item.tag || 'ARCHÍVUM')}</span>
-                                    <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
-                                    <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
-                                </div>
-                            </a>
-                        `).join('')}
-                    </div>
-                ` : '<p class="news-empty-sub">Jelenleg nincs további archivált tartalom a 6 friss elem mellett.</p>'}
+                <div class="mob-older-list">
+                    ${olderItems.map(item => `
+                        <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                            <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                            <div class="mob-older-meta">
+                                <span class="mob-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                                <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
+                            </div>
+                        </a>
+                    `).join('')}
+                </div>
             </div>
         `;
     }
@@ -90,8 +85,8 @@
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
 
-        const featuredHtml = freshItems.map((item, idx) => `
-            <a class="pc-card ${idx === 0 ? 'pc-card--hero' : ''}" href="${escapeHtml(resolveViewHref(item))}">
+        const cardsHtml = freshItems.map(item => `
+            <a class="pc-card" href="${escapeHtml(resolveViewHref(item))}">
                 <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
                 <div class="pc-body">
                     <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
@@ -101,28 +96,13 @@
             </a>
         `).join('');
 
-        const olderHtml = olderItems.length ? `
-            <section class="pc-older-section" aria-label="Régebbi tartalmak">
-                <div class="pc-older-grid">
-                    ${olderItems.map(item => `
-                        <a class="pc-older-item" href="${escapeHtml(resolveViewHref(item))}">
-                            <div class="pc-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
-                            <div class="pc-older-meta">
-                                <span class="pc-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                                <h3 class="pc-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
-                                <span class="pc-older-date">${escapeHtml(item.date || '')}</span>
-                            </div>
-                        </a>
-                    `).join('')}
-                </div>
-            </section>
-        ` : '';
-
         container.innerHTML = `
-            <section class="news-section" aria-label="Közzétett újdonságok">
+            <section class="news-section" aria-label="Legfrissebb hírek">
                 <div class="news-scroll">
-                    <div class="pc-featured-grid">${featuredHtml}</div>
-                    ${olderHtml}
+                    <div class="pc-board">
+                        <h1 class="pc-board-heading">Legfrissebb hírek</h1>
+                        <div class="pc-featured-grid">${cardsHtml}</div>
+                    </div>
                     ${renderArchivePanel(olderItems)}
                 </div>
             </section>
@@ -134,7 +114,7 @@
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
 
-        const featuredHtml = freshItems.map(item => `
+        const cardsHtml = freshItems.map(item => `
             <a class="mob-card" href="${escapeHtml(resolveViewHref(item))}">
                 <div class="mob-media">${renderMedia(item, item.title || 'Tartalom')}</div>
                 <div class="mob-body">
@@ -145,29 +125,10 @@
             </a>
         `).join('');
 
-        const olderHtml = olderItems.length ? `
-            <section class="mob-older-section" aria-label="Régebbi tartalmak">
-                <h2 class="mob-older-heading">További hírek</h2>
-                <div class="mob-older-list">
-                    ${olderItems.map(item => `
-                        <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
-                            <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
-                            <div class="mob-older-meta">
-                                <span class="mob-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                                <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
-                                <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
-                            </div>
-                        </a>
-                    `).join('')}
-                </div>
-            </section>
-        ` : '';
-
         container.innerHTML = `
             <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-scroll">
-                    <div class="mob-featured-list">${featuredHtml}</div>
-                    ${olderHtml}
+                    <div class="mob-featured-list">${cardsHtml}</div>
                     ${renderArchivePanel(olderItems)}
                 </div>
             </section>
@@ -177,7 +138,6 @@
 
     function renderNews(items, container) {
         if (!container) return;
-
         if (!Array.isArray(items) || items.length === 0) {
             container.innerHTML = `
                 <section class="news-section" aria-label="Újdonságok">
@@ -191,9 +151,7 @@
             `;
             return;
         }
-
-        const mode = getDeviceMode();
-        if (mode === 'pc') renderPcLayout(items, container);
+        if (getDeviceMode() === 'pc') renderPcLayout(items, container);
         else renderMobileOrWebAppLayout(items, container);
     }
 
