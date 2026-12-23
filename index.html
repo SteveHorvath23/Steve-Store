@@ -57,8 +57,6 @@
             background: var(--bg);
             color: var(--text);
             overflow-x: hidden;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
         }
 
         body.is-loading,
@@ -155,10 +153,8 @@
             padding: 0 16px;
         }
 
-        /* Minden nézeten (PC, telefon, WebApp) az oldal görget, nem belső doboz */
         .news-scroll {
             max-height: none;
-            height: auto;
             overflow: visible;
             padding-bottom: 24px;
         }
@@ -523,10 +519,10 @@
         </div>
     </header>
 
-    <!-- Saját szokásos betöltőoldali tartalom helye -->
+    <!-- Tartsd meg itt a saját szokásos betöltőoldali tartalmadat -->
     <div class="overlay-screen" id="loadingScreen" data-preserve-custom="true"></div>
 
-    <!-- Saját szokásos zárolási oldali tartalom helye -->
+    <!-- Tartsd meg itt a saját szokásos zárolási oldali tartalmadat -->
     <div class="overlay-screen hidden" id="lockScreen" data-preserve-custom="true"></div>
 
     <div class="page-shell">
@@ -538,6 +534,7 @@
     </footer>
 
     <script>
+        /* ITT SZERKESZTHETED A LÁBLÉC KATEGÓRIÁIT, LINKEIT ÉS SZÖVEGEIT */
         window.STEVE_FOOTER_DATA = {
             disclaimers: [
                 "A Steve TV csak előfizetéssel használható.",
@@ -657,7 +654,6 @@
             const lockScreen = document.getElementById('lockScreen');
             let footerRendered = false;
             let sentinel = null;
-            let newsStarted = false;
 
             function escapeHtml(v) {
                 return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -777,21 +773,13 @@
                 footer.classList.toggle('is-visible', nearBottom || sentinelNear);
             }
 
-            function startNewsOnce() {
-                if (newsStarted) return;
-                newsStarted = true;
-                if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
-                    window.SteveNewsWatcher.start();
-                }
-            }
-
             function showMainPage() {
                 bodyEl.classList.remove('is-loading', 'is-locked');
                 bodyEl.classList.add('is-ready');
                 bodyEl.dataset.screen = 'main';
-                if (loadingScreen) loadingScreen.classList.add('hidden');
-                if (lockScreen) lockScreen.classList.add('hidden');
-                startNewsOnce();
+                loadingScreen.classList.add('hidden');
+                lockScreen.classList.add('hidden');
+                if (window.SteveNewsWatcher) window.SteveNewsWatcher.start();
                 syncFooterState();
             }
 
@@ -800,30 +788,20 @@
                     bodyEl.classList.remove('is-ready', 'is-locked');
                     bodyEl.classList.add('is-loading');
                     bodyEl.dataset.screen = 'loading';
-                    if (loadingScreen) loadingScreen.classList.remove('hidden');
-                    if (lockScreen) lockScreen.classList.add('hidden');
+                    loadingScreen.classList.remove('hidden');
+                    lockScreen.classList.add('hidden');
                     syncFooterState();
                 },
                 showLock() {
                     bodyEl.classList.remove('is-ready', 'is-loading');
                     bodyEl.classList.add('is-locked');
                     bodyEl.dataset.screen = 'lock';
-                    if (lockScreen) lockScreen.classList.remove('hidden');
-                    if (loadingScreen) loadingScreen.classList.add('hidden');
+                    lockScreen.classList.remove('hidden');
+                    loadingScreen.classList.add('hidden');
                     syncFooterState();
                 },
                 showMain: showMainPage
             };
-
-            // Ha a saját kódod már eleve levette az is-loading / is-locked osztályt, azonnal indítja a híreket
-            const bodyObserver = new MutationObserver(() => {
-                if (!bodyEl.classList.contains('is-loading') && !bodyEl.classList.contains('is-locked')) {
-                    bodyEl.classList.add('is-ready');
-                    startNewsOnce();
-                }
-                syncFooterState();
-            });
-            bodyObserver.observe(bodyEl, { attributes: true, attributeFilter: ['class', 'data-screen'] });
 
             let savedTheme = 'auto';
             try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
@@ -839,10 +817,8 @@
             window.addEventListener('resize', () => { detectDeviceMode(); syncFooterState(); }, { passive: true });
             window.addEventListener('scroll', syncFooterState, { passive: true });
 
-            if (!bodyEl.classList.contains('is-loading') && !bodyEl.classList.contains('is-locked')) {
-                startNewsOnce();
-            }
             syncFooterState();
+            setTimeout(showMainPage, 650);
         })();
     </script>
 </body>
