@@ -174,7 +174,7 @@
             max-width: 980px;
             height: 100dvh;
             margin: 0 auto;
-            padding: calc(120px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
+            padding: calc(126px + env(safe-area-inset-top)) 16px calc(52px + env(safe-area-inset-bottom));
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -192,30 +192,48 @@
             position: relative;
         }
 
-        /* Apple Liquid Glass kapszula: Újdonságok + Élő figyelés villogó piros ponttal */
+        /* Apple Liquid Glass kapszula a képen látható arányokkal */
         .news-header {
             position: fixed;
             top: calc(74px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
             width: min(980px, calc(100% - 24px));
-            height: 44px;
-            padding: 0 14px 0 18px;
+            height: 48px;
+            padding: 0 8px 0 20px;
             border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.86) 0%,
+                rgba(255, 255, 255, 0.64) 100%
+            );
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
             border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
+            box-shadow:
+                0 10px 26px rgba(0, 0, 0, 0.06),
+                0 1px 4px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.96);
             display: flex;
             align-items: center;
             justify-content: space-between;
             z-index: 980;
         }
+        body.theme-dark .news-header {
+            background: linear-gradient(
+                180deg,
+                rgba(42, 42, 48, 0.84) 0%,
+                rgba(24, 24, 28, 0.72) 100%
+            );
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
         .news-heading {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
             color: var(--text);
         }
 
@@ -223,35 +241,57 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text);
-            padding: 4px 11px;
+            height: 34px;
+            padding: 0 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.35);
-            border: 1px solid var(--liquid-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-        }
-        body.theme-dark .news-live-pill {
-            background: rgba(255, 255, 255, 0.08);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #ff3b30;
-            box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.78);
-            animation: livePulse 1.3s ease-in-out infinite;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(255, 255, 255, 0.68) 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
             flex-shrink: 0;
         }
-        @keyframes livePulse {
-            0% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.78); }
-            70% { transform: scale(1.12); opacity: 0.75; box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
-            100% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+        body.theme-dark .news-live-pill {
+            background: linear-gradient(
+                180deg,
+                rgba(64, 64, 74, 0.72) 0%,
+                rgba(38, 38, 44, 0.62) 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
-        /* A tartalom láthatóan a két Liquid Glass sáv alatt csúszik át */
+        .live-dot {
+            position: relative;
+            z-index: 2;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff3b30;
+            flex-shrink: 0;
+            display: inline-block;
+            animation: liveDotBlink 1.15s ease-in-out infinite;
+        }
+        @keyframes liveDotBlink {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.8), 0 0 8px rgba(255, 59, 48, 0.65);
+            }
+            50% {
+                opacity: 0.28;
+                transform: scale(0.84);
+                box-shadow: 0 0 0 5px rgba(255, 59, 48, 0), 0 0 2px rgba(255, 59, 48, 0.1);
+            }
+        }
+
         .news-scroll {
             flex: 1;
             width: 100%;
@@ -481,7 +521,7 @@
         }
 
         body.device-webapp .viewport-shell {
-            padding-top: calc(126px + env(safe-area-inset-top));
+            padding-top: calc(132px + env(safe-area-inset-top));
             padding-bottom: calc(56px + env(safe-area-inset-bottom));
         }
 
@@ -685,7 +725,6 @@
             if (changed && window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
         }
 
-        /* Teljes oldalas görgetés PC-n */
         window.addEventListener('wheel', (e) => {
             if (lockScreen.classList.contains('active') || !splash.classList.contains('hidden')) return;
             if (!bodyEl.classList.contains('device-pc')) return;
