@@ -1,9 +1,14 @@
 (function () {
     const NEWS_URL = 'news.json';
     const POLL_INTERVAL_MS = 5000;
+    const SCROLL_STORAGE_KEY = 'steve_feed_scroll_top_v1';
+    const RETURN_FLAG_KEY = 'steve_feed_restore_scroll_v1';
+
     let lastSignature = '';
     let isFetching = false;
     let archiveOpen = false;
+    let savedScrollTop = 0;
+    let boundScroller = null;
 
     function escapeHtml(value) {
         return String(value ?? '')
@@ -16,6 +21,92 @@
 
     function getTargetContainer() {
         return document.getElementById('hirek-tartalom') || document.getElementById('tartalom');
+    }
+
+    function getScroller(container) {
+        const root = container || getTargetContainer();
+        return root ? root.querySelector('.news-scroll') : null;
+    }
+
+    function readStoredScroll() {
+        try {
+            const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+            const num = Number(raw);
+            return Number.isFinite(num) && num >= 0 ? num : 0;
+        } catch (_) {
+            return 0;
+        }
+    }
+
+    function writeStoredScroll(value) {
+        const safe = Math.max(0, Math.round(Number(value) || 0));
+        savedScrollTop = safe;
+        try {
+            sessionStorage.setItem(SCROLL_STORAGE_KEY, String(safe));
+        } catch (_) {}
+    }
+
+    function captureCurrentScroll(container) {
+        const scroller = getScroller(container);
+        if (scroller) {
+            writeStoredScroll(scroller.scrollTop);
+        }
+    }
+
+    function restoreScrollPosition(container, preferredTop = null) {
+        const scroller = getScroller(container);
+        if (!scroller) return;
+
+        const targetTop =
+            typeof preferredTop === 'number' && Number.isFinite(preferredTop)
+                ? Math.max(0, preferredTop)
+                : Math.max(savedScrollTop, readStoredScroll());
+
+        if (targetTop <= 0) return;
+
+        const applyNow = () => {
+            scroller.scrollTop = targetTop;
+        };
+
+        applyNow();
+        requestAnimationFrame(() => {
+            applyNow();
+            requestAnimationFrame(applyNow);
+        });
+        setTimeout(applyNow, 60);
+        setTimeout(applyNow, 220);
+    }
+
+    function attachScrollListener(container) {
+        const scroller = getScroller(container);
+        if (!scroller || scroller === boundScroller) return;
+
+        boundScroller = scroller;
+        scroller.addEventListener(
+            'scroll',
+            () => {
+                writeStoredScroll(scroller.scrollTop);
+            },
+            { passive: true }
+        );
+    }
+
+    function attachCardClickCapture(container) {
+        if (!container || container.dataset.scrollCaptureBound === '1') return;
+        container.dataset.scrollCaptureBound = '1';
+
+        container.addEventListener(
+            'click',
+            (e) => {
+                const link = e.target.closest('a.pc-card, a.mob-card, a.mob-older-item');
+                if (!link) return;
+                captureCurrentScroll(container);
+                try {
+                    sessionStorage.setItem(RETURN_FLAG_KEY, '1');
+                } catch (_) {}
+            },
+            true
+        );
     }
 
     function getDeviceMode() {
@@ -78,19 +169,21 @@
         `;
     }
 
-    function bindArchiveToggle() {
+    function bindArchiveToggle(container) {
         const btn = document.getElementById('archiveToggleBtn');
         const panel = document.getElementById('archivePanel');
         if (btn && panel) {
             btn.addEventListener('click', () => {
+                const prevScroll = getScroller(container)?.scrollTop ?? savedScrollTop;
                 archiveOpen = !archiveOpen;
                 panel.classList.toggle('open', archiveOpen);
                 btn.textContent = archiveOpen ? 'Archívum elrejtése' : 'Archívum megtekintése';
+                restoreScrollPosition(container, prevScroll);
             });
         }
     }
 
-    function renderPcLayout(items, container) {
+    function renderPcLayout(items, container, preserveTop) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
 
@@ -115,10 +208,14 @@
                 </div>
             </section>
         `;
-        bindArchiveToggle();
+        boundScroller = null;
+        attachScrollListener(container);
+        attachCardClickCapture(container);
+        bindArchiveToggle(container);
+        restoreScrollPosition(container, preserveTop);
     }
 
-    function renderMobileOrWebAppLayout(items, container) {
+    function renderMobileOrWebAppLayout(items, container, preserveTop) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
 
@@ -141,10 +238,14 @@
                 </div>
             </section>
         `;
-        bindArchiveToggle();
+        boundScroller = null;
+        attachScrollListener(container);
+        attachCardClickCapture(container);
+        bindArchiveToggle(container);
+        restoreScrollPosition(container, preserveTop);
     }
 
-    function renderNews(items, container) {
+    function renderNews(items, container, preserveTop) {
         if (!container) return;
         if (!Array.isArray(items) || items.length === 0) {
             container.innerHTML = `
@@ -157,16 +258,30 @@
                     </div>
                 </section>
             `;
+            boundScroller = null;
+            attachScrollListener(container);
             return;
         }
-        if (getDeviceMode() === 'pc') renderPcLayout(items, container);
-        else renderMobileOrWebAppLayout(items, container);
+        if (getDeviceMode() === 'pc') renderPcLayout(items, container, preserveTop);
+        else renderMobileOrWebAppLayout(items, container, preserveTop);
     }
 
     async function syncNews(force = false) {
         if (isFetching) return;
         const container = getTargetContainer();
         if (!container) return;
+
+        captureCurrentScroll(container);
+        const shouldRestore = (() => {
+            try {
+                const flag = sessionStorage.getItem(RETURN_FLAG_KEY) === '1';
+                if (flag) sessionStorage.removeItem(RETURN_FLAG_KEY);
+                return flag;
+            } catch (_) {
+                return false;
+            }
+        })();
+        const targetTop = shouldRestore ? readStoredScroll() : savedScrollTop;
 
         isFetching = true;
         try {
@@ -176,23 +291,48 @@
             });
             if (!res.ok) return;
             const rawText = await res.text();
-            if (!force && rawText === lastSignature) return;
+            if (!force && rawText === lastSignature) {
+                attachScrollListener(container);
+                attachCardClickCapture(container);
+                restoreScrollPosition(container, targetTop);
+                return;
+            }
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
-            renderNews(parsed, container);
+            renderNews(parsed, container, targetTop);
         } catch (_) {
+            restoreScrollPosition(container, targetTop);
         } finally {
             isFetching = false;
         }
     }
 
+    window.addEventListener('pageshow', () => {
+        const container = getTargetContainer();
+        if (container) {
+            attachScrollListener(container);
+            restoreScrollPosition(container, readStoredScroll());
+        }
+    });
+
+    window.addEventListener('pagehide', () => {
+        captureCurrentScroll(getTargetContainer());
+    });
+
     window.SteveNewsWatcher = {
         sync: syncNews,
+        resetScroll() {
+            writeStoredScroll(0);
+            const scroller = getScroller();
+            if (scroller) scroller.scrollTop = 0;
+        },
         start() {
+            savedScrollTop = readStoredScroll();
             syncNews(true);
             setInterval(() => syncNews(false), POLL_INTERVAL_MS);
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) syncNews(true);
+                else captureCurrentScroll(getTargetContainer());
             });
         }
     };
