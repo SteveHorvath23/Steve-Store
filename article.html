@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve — Bejegyzés</title>
+    <title>Steve — Cikk</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
             --text-secondary: #6e6e73;
             --accent: #0071e3;
             --line-color: rgba(0, 0, 0, 0.12);
-            --liquid-bg: rgba(255, 255, 255, 0.78);
+            --liquid-bg: rgba(255, 255, 255, 0.8);
             --liquid-border: rgba(255, 255, 255, 0.92);
             --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
             --caption-bg: #f2f2f4;
@@ -35,7 +35,7 @@
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
             --line-color: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.82);
+            --liquid-bg: rgba(28, 28, 32, 0.84);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
             --caption-bg: #1c1c21;
@@ -131,18 +131,24 @@
             color: #fff;
         }
 
-        /* ================= TELEFON & WEBAPP APPLE NEWSROOM OLVASÓ ================= */
-        body.device-phone .article-wrap,
-        body.device-webapp .article-wrap {
-            max-width: 620px;
+        /* Cikk-tartalom: nincs semmilyen továbblépő hivatkozás */
+        .article-wrap {
             margin: 0 auto;
         }
 
-        body.device-phone .article-card,
-        body.device-webapp .article-card {
+        body.device-phone .article-wrap,
+        body.device-webapp .article-wrap {
+            max-width: 620px;
+        }
+
+        body.device-pc .article-wrap {
+            max-width: 900px;
+        }
+
+        .article-card {
             background: var(--surface);
             border-radius: 24px;
-            padding: 18px 18px 26px;
+            padding: 20px 18px 28px;
             border: 1px solid var(--line-color);
             box-shadow: var(--liquid-shadow);
             display: flex;
@@ -150,15 +156,23 @@
             gap: 18px;
         }
 
-        body.device-phone .hero-carousel,
-        body.device-webapp .hero-carousel {
+        body.device-pc .article-card {
+            padding: 32px 38px;
+        }
+
+        .article-card a {
+            pointer-events: none;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .hero-carousel {
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        body.device-phone .hero-track,
-        body.device-webapp .hero-track {
+        .hero-track {
             display: flex;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
@@ -166,8 +180,7 @@
             border-radius: 18px;
         }
 
-        body.device-phone .hero-slide,
-        body.device-webapp .hero-slide {
+        .hero-slide {
             flex: 0 0 100%;
             scroll-snap-align: start;
             border-radius: 18px;
@@ -175,18 +188,15 @@
             background: #000;
         }
 
-        body.device-phone .hero-slide img,
-        body.device-phone .hero-slide video,
-        body.device-webapp .hero-slide img,
-        body.device-webapp .hero-slide video {
+        .hero-slide img,
+        .hero-slide video {
             width: 100%;
-            aspect-ratio: 16 / 11;
+            aspect-ratio: 16 / 10;
             object-fit: cover;
             display: block;
         }
 
-        body.device-phone .media-caption,
-        body.device-webapp .media-caption {
+        .media-caption {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
@@ -195,19 +205,17 @@
             border-radius: 12px;
             background: var(--caption-bg);
             font-size: 12.5px;
-            line-height: 1.4;
+            line-height: 1.42;
             color: var(--text-secondary);
         }
 
-        body.device-phone .carousel-dots,
-        body.device-webapp .carousel-dots {
+        .carousel-dots {
             display: flex;
             justify-content: center;
             gap: 7px;
             margin-top: 2px;
         }
-        body.device-phone .carousel-dot,
-        body.device-webapp .carousel-dot {
+        .carousel-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
@@ -215,13 +223,11 @@
             border: none;
             cursor: pointer;
         }
-        body.device-phone .carousel-dot.active,
-        body.device-webapp .carousel-dot.active {
+        .carousel-dot.active {
             background: var(--text);
         }
 
-        body.device-phone .article-kicker,
-        body.device-webapp .article-kicker {
+        .article-kicker {
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.05em;
@@ -229,22 +235,23 @@
             color: var(--text-secondary);
         }
 
-        body.device-phone .article-title,
-        body.device-webapp .article-title {
+        .article-title {
             font-size: 26px;
             font-weight: 700;
             line-height: 1.15;
             letter-spacing: -0.025em;
         }
 
-        body.device-phone .article-date,
-        body.device-webapp .article-date {
+        body.device-pc .article-title {
+            font-size: 34px;
+        }
+
+        .article-date {
             font-size: 13px;
             color: var(--text-secondary);
         }
 
-        body.device-phone .article-body,
-        body.device-webapp .article-body {
+        .article-body {
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -253,84 +260,35 @@
             color: var(--text);
         }
 
-        body.device-phone .article-body h2,
-        body.device-webapp .article-body h2 {
+        .article-body h2 {
             font-size: 21px;
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-top: 8px;
         }
 
-        body.device-phone .article-body ul,
-        body.device-webapp .article-body ul,
-        body.device-phone .article-body ol,
-        body.device-webapp .article-body ol {
+        .article-body ul,
+        .article-body ol {
             padding-left: 22px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        body.device-phone .article-body li strong,
-        body.device-webapp .article-body li strong {
-            font-weight: 700;
-        }
-
-        body.device-phone .inline-media,
-        body.device-webapp .inline-media {
+        .inline-media {
             margin: 6px 0;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        body.device-phone .inline-media img,
-        body.device-phone .inline-media video,
-        body.device-webapp .inline-media img,
-        body.device-webapp .inline-media video {
+        .inline-media img,
+        .inline-media video {
             width: 100%;
             border-radius: 16px;
             object-fit: cover;
             display: block;
             background: #000;
-        }
-
-        /* ================= PC NÉZET (KÜLÖN OLVASÓ, KÉSŐBBI FINOMÍTÁSHOZ) ================= */
-        body.device-pc .article-wrap {
-            max-width: 920px;
-            margin: 0 auto;
-        }
-        body.device-pc .article-card {
-            background: var(--surface);
-            border-radius: 24px;
-            padding: 32px 36px;
-            border: 1px solid var(--line-color);
-            box-shadow: var(--liquid-shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
-        body.device-pc .article-title { font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
-        body.device-pc .article-kicker, body.device-pc .article-date { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
-        body.device-pc .hero-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-        body.device-pc .hero-slide img, body.device-pc .hero-slide video { width: 100%; border-radius: 16px; object-fit: cover; display: block; }
-        body.device-pc .media-caption { padding: 10px 14px; border-radius: 12px; background: var(--caption-bg); font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
-        body.device-pc .carousel-dots { display: none; }
-        body.device-pc .article-body { display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.65; }
-        body.device-pc .article-body h2 { font-size: 24px; margin-top: 10px; }
-        body.device-pc .article-body ul, body.device-pc .article-body ol { padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
-        body.device-pc .inline-media img, body.device-pc .inline-media video { width: 100%; max-height: 460px; border-radius: 16px; object-fit: cover; }
-
-        .article-cta {
-            margin-top: 6px;
-            align-self: flex-start;
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #fff;
-            background: var(--accent);
-            padding: 10px 18px;
-            border-radius: 999px;
         }
 
         footer {
@@ -421,6 +379,10 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function stripTagsKeepSafe(htmlStr) {
+            return String(htmlStr ?? '').replace(/<\/?a\b[^>]*>/gi, '');
+        }
+
         function renderMediaTag(src, poster, alt) {
             if (!src) return '';
             if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
@@ -435,10 +397,10 @@
                 return blocks.map(b => {
                     if (b.type === 'heading') return `<h2>${escapeHtml(b.text || '')}</h2>`;
                     if (b.type === 'ul' && Array.isArray(b.items)) {
-                        return `<ul>${b.items.map(li => `<li>${li}</li>`).join('')}</ul>`;
+                        return `<ul>${b.items.map(li => `<li>${stripTagsKeepSafe(li)}</li>`).join('')}</ul>`;
                     }
                     if (b.type === 'ol' && Array.isArray(b.items)) {
-                        return `<ol>${b.items.map(li => `<li>${li}</li>`).join('')}</ol>`;
+                        return `<ol>${b.items.map(li => `<li>${stripTagsKeepSafe(li)}</li>`).join('')}</ol>`;
                     }
                     if (b.type === 'media') {
                         return `
@@ -466,7 +428,7 @@
                 const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
                 if (!item) return;
 
-                document.title = `${item.title || 'Bejegyzés'} — Steve`;
+                document.title = `${item.title || 'Cikk'} — Steve`;
                 const gallery = Array.isArray(item.gallery) && item.gallery.length
                     ? item.gallery
                     : (item.video || item.image ? [{ src: item.video || item.image, poster: item.image, caption: item.caption || item.summary || '' }] : []);
@@ -480,13 +442,9 @@
                     ? `<div class="carousel-dots" id="carouselDots">${gallery.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
                     : '';
 
-                const ctaHtml = item.link
-                    ? `<a class="article-cta" href="${escapeHtml(item.link)}">${escapeHtml(item.linkLabel || 'Megnyitás')}</a>`
-                    : '';
-
                 document.getElementById('articleCard').innerHTML = `
                     <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                    <h1 class="article-title">${escapeHtml(item.title || 'Bejegyzés')}</h1>
+                    <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
                     <div class="article-date">${escapeHtml(item.date || '')}</div>
                     ${slidesHtml ? `
                         <div class="hero-carousel">
@@ -496,7 +454,6 @@
                         </div>
                     ` : ''}
                     <div class="article-body">${renderBlocks(item)}</div>
-                    ${ctaHtml}
                 `;
 
                 const track = document.getElementById('heroTrack');
