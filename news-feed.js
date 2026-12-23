@@ -45,7 +45,6 @@
     }
 
     function renderArchivePanel(olderItems) {
-        if (!olderItems.length) return '';
         return `
             <div class="archive-action-wrap">
                 <button type="button" class="archive-btn" id="archiveToggleBtn">
@@ -53,18 +52,20 @@
                 </button>
             </div>
             <div class="archive-panel ${archiveOpen ? 'open' : ''}" id="archivePanel">
-                <div class="mob-older-list">
-                    ${olderItems.map(item => `
-                        <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
-                            <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
-                            <div class="mob-older-meta">
-                                <span class="mob-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                                <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
-                                <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
-                            </div>
-                        </a>
-                    `).join('')}
-                </div>
+                ${olderItems.length ? `
+                    <div class="mob-older-list">
+                        ${olderItems.map(item => `
+                            <a class="mob-older-item" href="${escapeHtml(resolveViewHref(item))}">
+                                <div class="mob-older-thumb">${renderMedia(item, item.title || 'Archív tartalom')}</div>
+                                <div class="mob-older-meta">
+                                    <span class="mob-older-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                                    <h3 class="mob-older-title">${escapeHtml(item.title || 'Új tartalom')}</h3>
+                                    <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
+                                </div>
+                            </a>
+                        `).join('')}
+                    </div>
+                ` : '<p class="news-empty-sub">Jelenleg nincs további archivált tartalom a 6 friss bejegyzés mellett.</p>'}
             </div>
         `;
     }
@@ -97,10 +98,9 @@
         `).join('');
 
         container.innerHTML = `
-            <section class="news-section" aria-label="Legfrissebb hírek">
+            <section class="news-section" aria-label="Közzétett újdonságok">
                 <div class="news-scroll">
                     <div class="pc-board">
-                        <h1 class="pc-board-heading">Legfrissebb hírek</h1>
                         <div class="pc-featured-grid">${cardsHtml}</div>
                     </div>
                     ${renderArchivePanel(olderItems)}
