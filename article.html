@@ -165,8 +165,14 @@
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
         document.getElementById('backBtn').addEventListener('click', () => {
-            if (window.history.length > 1 && document.referrer) window.history.back();
-            else window.location.replace('index.html');
+            try {
+                sessionStorage.setItem('steve_feed_restore_scroll_v1', '1');
+            } catch (_) {}
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.replace('index.html');
+            }
         });
 
         function escapeHtml(v) {
