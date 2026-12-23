@@ -24,9 +24,9 @@
             --text-secondary: #6e6e73;
             --accent: #0071e3;
             --track-bg: rgba(0, 0, 0, 0.08);
-            --liquid-bg: rgba(255, 255, 255, 0.78);
-            --liquid-bg-strong: rgba(255, 255, 255, 0.94);
-            --liquid-border: rgba(255, 255, 255, 0.92);
+            --liquid-bg: rgba(255, 255, 255, 0.84);
+            --liquid-bg-strong: rgba(255, 255, 255, 0.96);
+            --liquid-border: rgba(255, 255, 255, 0.94);
             --liquid-ring: rgba(0, 0, 0, 0.06);
             --line-color: rgba(0, 0, 0, 0.12);
             --archive-btn-bg: #ececef;
@@ -47,8 +47,8 @@
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
             --track-bg: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.82);
-            --liquid-bg-strong: rgba(24, 24, 28, 0.94);
+            --liquid-bg: rgba(28, 28, 32, 0.86);
+            --liquid-bg-strong: rgba(24, 24, 28, 0.96);
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-ring: rgba(255, 255, 255, 0.06);
             --line-color: rgba(255, 255, 255, 0.14);
@@ -152,8 +152,8 @@
             padding: 0 12px 0 22px;
             border-radius: 999px;
             background: var(--liquid-bg);
-            backdrop-filter: blur(26px) saturate(195%);
-            -webkit-backdrop-filter: blur(26px) saturate(195%);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow), 0 0 0 0.5px var(--liquid-ring);
             display: flex;
@@ -168,7 +168,6 @@
         .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
         .theme-seg-btn.active { background: var(--accent); color: #fff; }
 
-        /* Teljes magasságú görgető: a tartalom a fejléc és lábléc mögött megy végig */
         .viewport-shell {
             position: fixed;
             inset: 0;
@@ -184,19 +183,20 @@
             overflow: hidden;
         }
 
+        .news-header { display: none !important; }
+
         .news-scroll {
             width: 100%;
             height: 100%;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            padding: calc(82px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));
+            padding: calc(82px + env(safe-area-inset-top)) 16px calc(128px + env(safe-area-inset-bottom));
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
-        /* ================= PC NÉZET (CIKKOLDALI KÁRTYÁK) ================= */
         body.device-pc .pc-featured-grid {
             max-width: 900px;
             margin: 0 auto;
@@ -204,7 +204,6 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
-
         body.device-pc .pc-card {
             background: var(--surface);
             border: 1px solid var(--line-color);
@@ -218,54 +217,16 @@
             transition: transform 0.16s ease;
         }
         body.device-pc .pc-card:hover { transform: translateY(-2px); }
+        body.device-pc .pc-card--hero { grid-column: span 2; }
+        body.device-pc .pc-card--hero .pc-media { aspect-ratio: 16 / 9; }
+        body.device-pc .pc-card--hero .pc-title { font-size: 28px; line-height: 1.15; }
 
-        body.device-pc .pc-card--hero {
-            grid-column: span 2;
-        }
-        body.device-pc .pc-card--hero .pc-media {
-            aspect-ratio: 16 / 9;
-        }
-        body.device-pc .pc-card--hero .pc-title {
-            font-size: 28px;
-            line-height: 1.15;
-        }
-
-        .pc-media {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            background: #000;
-        }
-        .pc-media img, .pc-media video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .pc-body {
-            padding: 20px 22px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .pc-tag {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-        }
-        .pc-title {
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-        .pc-date {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
+        .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pc-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
+        .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+        .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
         body.device-pc .pc-older-section {
             max-width: 900px;
@@ -276,40 +237,15 @@
             padding: 8px 22px;
             box-shadow: var(--liquid-shadow);
         }
-        body.device-pc .pc-older-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: 28px;
-        }
-        body.device-pc .pc-older-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--line-color);
-            text-decoration: none;
-            color: var(--text);
-        }
-        body.device-pc .pc-older-thumb {
-            width: 72px;
-            height: 72px;
-            border-radius: 14px;
-            overflow: hidden;
-            flex-shrink: 0;
-            background: #000;
-        }
-        body.device-pc .pc-older-thumb img, body.device-pc .pc-older-thumb video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        body.device-pc .pc-older-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+        body.device-pc .pc-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); }
+        body.device-pc .pc-older-thumb { width: 72px; height: 72px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #000; }
+        body.device-pc .pc-older-thumb img, body.device-pc .pc-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
         body.device-pc .pc-older-meta { display: flex; flex-direction: column; gap: 3px; }
         body.device-pc .pc-older-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
         body.device-pc .pc-older-title { font-size: 15px; font-weight: 700; line-height: 1.24; }
         body.device-pc .pc-older-date { font-size: 12px; color: var(--text-secondary); }
 
-        /* ================= TELEFON & WEBAPP NÉZET (CIKKOLDALI KÁRTYÁK) ================= */
         body.device-phone .mob-featured-list,
         body.device-webapp .mob-featured-list {
             max-width: 620px;
@@ -318,7 +254,6 @@
             flex-direction: column;
             gap: 18px;
         }
-
         body.device-phone .mob-card,
         body.device-webapp .mob-card {
             background: var(--surface);
@@ -331,55 +266,15 @@
             display: flex;
             flex-direction: column;
         }
+        body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+        body.device-phone .mob-media img, body.device-phone .mob-media video,
+        body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        body.device-phone .mob-body, body.device-webapp .mob-body { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+        body.device-phone .mob-tag, body.device-webapp .mob-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+        body.device-phone .mob-title, body.device-webapp .mob-title { font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; }
+        body.device-phone .mob-date, body.device-webapp .mob-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-        body.device-phone .mob-media,
-        body.device-webapp .mob-media {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            background: #000;
-        }
-        body.device-phone .mob-media img,
-        body.device-phone .mob-media video,
-        body.device-webapp .mob-media img,
-        body.device-webapp .mob-media video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        body.device-phone .mob-body,
-        body.device-webapp .mob-body {
-            padding: 18px 18px 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        body.device-phone .mob-tag,
-        body.device-webapp .mob-tag {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-        }
-        body.device-phone .mob-title,
-        body.device-webapp .mob-title {
-            font-size: 22px;
-            font-weight: 700;
-            line-height: 1.18;
-            letter-spacing: -0.025em;
-        }
-        body.device-phone .mob-date,
-        body.device-webapp .mob-date {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        body.device-phone .mob-older-section,
-        body.device-webapp .mob-older-section {
+        body.device-phone .mob-older-section, body.device-webapp .mob-older-section {
             max-width: 620px;
             margin: 26px auto 0;
             background: var(--surface);
@@ -388,82 +283,35 @@
             padding: 18px 18px 8px;
             box-shadow: var(--liquid-shadow);
         }
-        body.device-phone .mob-older-heading,
-        body.device-webapp .mob-older-heading {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-        body.device-phone .mob-older-list,
-        body.device-webapp .mob-older-list {
-            display: flex;
-            flex-direction: column;
-        }
-        body.device-phone .mob-older-item,
-        body.device-webapp .mob-older-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--line-color);
-            text-decoration: none;
-            color: var(--text);
-        }
-        body.device-phone .mob-older-item:last-child,
-        body.device-webapp .mob-older-item:last-child {
-            border-bottom: none;
-        }
-        body.device-phone .mob-older-thumb,
-        body.device-webapp .mob-older-thumb {
-            width: 80px;
-            height: 80px;
-            border-radius: 14px;
-            overflow: hidden;
-            flex-shrink: 0;
-            background: #000;
-        }
-        body.device-phone .mob-older-thumb img,
-        body.device-phone .mob-older-thumb video,
-        body.device-webapp .mob-older-thumb img,
-        body.device-webapp .mob-older-thumb video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        body.device-phone .mob-older-meta,
-        body.device-webapp .mob-older-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        body.device-phone .mob-older-tag,
-        body.device-webapp .mob-older-tag {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-        }
-        body.device-phone .mob-older-title,
-        body.device-webapp .mob-older-title {
-            font-size: 16px;
-            font-weight: 700;
-            line-height: 1.24;
-        }
-        body.device-phone .mob-older-date,
-        body.device-webapp .mob-older-date {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
+        body.device-phone .mob-older-heading, body.device-webapp .mob-older-heading { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+        body.device-phone .mob-older-list, body.device-webapp .mob-older-list { display: flex; flex-direction: column; }
+        body.device-phone .mob-older-item, body.device-webapp .mob-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); }
+        body.device-phone .mob-older-item:last-child, body.device-webapp .mob-older-item:last-child { border-bottom: none; }
+        body.device-phone .mob-older-thumb, body.device-webapp .mob-older-thumb { width: 80px; height: 80px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #000; }
+        body.device-phone .mob-older-thumb img, body.device-phone .mob-older-thumb video,
+        body.device-webapp .mob-older-thumb img, body.device-webapp .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        body.device-phone .mob-older-meta, body.device-webapp .mob-older-meta { display: flex; flex-direction: column; gap: 4px; }
+        body.device-phone .mob-older-tag, body.device-webapp .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+        body.device-phone .mob-older-title, body.device-webapp .mob-older-title { font-size: 16px; font-weight: 700; line-height: 1.24; }
+        body.device-phone .mob-older-date, body.device-webapp .mob-older-date { font-size: 13px; color: var(--text-secondary); }
 
         body.device-webapp .news-scroll {
             padding-top: calc(88px + env(safe-area-inset-top));
-            padding-bottom: calc(84px + env(safe-area-inset-bottom));
+            padding-bottom: calc(136px + env(safe-area-inset-bottom));
         }
 
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; }
-        .archive-btn { border: none; background: var(--archive-btn-bg); color: var(--text); font-size: 13px; font-weight: 600; padding: 11px 22px; border-radius: 999px; cursor: pointer; }
+        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
+        .archive-btn {
+            border: 1px solid var(--line-color);
+            background: var(--archive-btn-bg);
+            color: var(--text);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
         .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line-color); display: none; }
         body.device-pc .archive-panel { max-width: 900px; }
         .archive-panel.open { display: block; }
@@ -526,7 +374,7 @@
     <footer><p>Copyright © 2026 Steve Store. Minden jog fenntartva.</p></footer>
 
     <script src="lock-schedule.js"></script>
-    <script src="news-feed.js"></script>
+    <script src="news-feed.js?v=2"></script>
 
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
@@ -549,14 +397,12 @@
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
         let splashTimer = null;
-        let splashFinished = false;
         let wasLocked = false;
         let currentDeviceMode = 'pc';
 
         function hideSplashFast() {
             clearTimeout(splashTimer);
             splashTimer = null;
-            splashFinished = true;
             splash.classList.add('hidden');
             htmlEl.classList.remove('is-loading');
             bodyEl.classList.remove('is-loading');
@@ -564,7 +410,6 @@
 
         function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
             clearTimeout(splashTimer);
-            splashFinished = false;
             document.documentElement.style.setProperty('--splash-duration', (durationMs / 1000) + 's');
             htmlEl.classList.add('is-loading');
             bodyEl.classList.add('is-loading');
@@ -663,7 +508,6 @@
             if (changed && window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
         }
 
-        /* Teljes oldalas görgetés PC-n */
         window.addEventListener('wheel', (e) => {
             if (lockScreen.classList.contains('active') || !splash.classList.contains('hidden')) return;
             if (!bodyEl.classList.contains('device-pc')) return;
