@@ -2,64 +2,116 @@
   {
     "id": "apple-music-replay-26",
     "tag": "FRISSÍTÉS",
-    "date": "2026. november 30.",
-    "title": "Az Apple Music Replay újratervezett kiemelt összeállítással és minden idők nézetével indul",
+    "title": "Az Apple Music Replay ’26 újratervezett kiemelt összeállítással és minden idők nézetével indul",
+    "date": "30 november 2026",
     "lead": "Az előfizetők bármikor elérhetik a teljes zenei előzményeiket; az Apple Music és a Shazam az év végi listákat is bemutatta.",
-    "image": "assets/replay-26-thumb.jpg",
-    "musicEmbeds": [
-      {
-        "title": "Replay 2026 — Legjobb dalok",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      },
-      {
-        "title": "Top 100: Globális 2026",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      },
-      {
-        "title": "Top 100: Dalszövegek 2026",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      },
-      {
-        "title": "Top 100: Éneklés 2026",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      },
-      {
-        "title": "Top 100: Shazam 2026",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      },
-      {
-        "title": "Top 100: Edzés (Fitness) 2026",
-        "src": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
-      }
-    ],
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-2026/tile/Apple-Music-Replay-26-lp.jpg.landing-big.jpg",
+    "video": "",
+    "caption": "Replay ’26 — személyre szabott éves összefoglaló és minden idők nézet az Apple Music felületén.",
     "blocks": [
       {
-        "type": "paragraph",
-        "text": "Az Apple Music bemutatta a Replay ’26 kiadást, valamint elindította a Replay All Time nézetet, amellyel a jogosult előfizetők az első lejátszástól napjainkig visszanézhetik zenei történetüket."
+        "type": "p",
+        "text": "Az Apple Music ma bemutatta a Replay ’26 kiadást — a zenei visszatekintés újratervezett formáját —, valamint elindította a Replay All Time nézetet, amely lehetővé teszi a jogosult előfizetők számára, hogy az első lejátszástól napjainkig áttekintsék teljes zenei előzményeiket. Az Apple Music emellett kiadta 2026-os év végi listáit, amelyek élén Ella Langley „Choosin’ Texas” című dala áll az év legnagyobb slágereként."
       },
       {
         "type": "heading",
-        "text": "Apple Music Replay ’26 és All Time"
+        "text": "Apple Music Replay ’26"
       },
       {
-        "type": "paragraph",
-        "text": "Az újratervezett kiemelt összeállítás túlmutat a puszta toplistákon, az előadói látványvilágot építi be, és képként vagy videóként is menthető. A Replay All Time egész évben mutatja a teljes hallgatási időt, valamint a leggyakrabban visszatérő előadókat, dalokat és albumokat."
-      },
-      {
-        "type": "heading",
-        "text": "Replay ’26 előadóknak és a Replay Galéria"
-      },
-      {
-        "type": "paragraph",
-        "text": "Az alkotók mérföldköveket, Shazam-városokat és hallgatói növekedést látnak, a Replay Galéria pedig Gabriel Moses fotós és filmes munkáival kapcsolja össze a zenei előzményeket."
+        "type": "p",
+        "text": "Az Apple Music Replay újratervezett kiemelt összeállítással tér vissza, amely a toplistákon túlmutatva meséli el az előfizető zenei évét. A vadonatúj előadói és albumoldalak által ihletett vizuális megoldások közvetlenül az egyes összeállításokba épülnek, így ez az eddigi legmagával ragadóbb Replay élmény. Az előfizetők minden összeállítást képként vagy videóként elmenthetnek, és megoszthatják a közösségi felületeiken."
       },
       {
         "type": "heading",
-        "text": "2026 év végi Apple Music és Shazam listák"
+        "text": "Replay All Time, bármikor"
       },
       {
-        "type": "paragraph",
-        "text": "Az év legnagyobb dala Ella Langley „Choosin’ Texas” című száma lett, Olivia Dean az év előadója, Bad Bunny pedig több listán is kiemelkedett. A Shazam év végi rangsorában HUGEL „Jamaican (Bam Bam)” és „Movin’ To The Sun” című dalai végeztek az első két helyen."
+        "type": "p",
+        "text": "Az idei újdonság, a Replay All Time olyan vezérlőpultot ad a jogosult előfizetőknek, amely az első lejátszástól napjainkig mutatja a teljes Apple Music hallgatási előzményeket. A minden idők statisztikái egész évben elérhetők, és tartalmazzák a teljes hallgatási időt, valamint azokat az előadókat, dalokat és albumokat, amelyekhez az előfizetés teljes élettartama alatt a legtöbbször tértek vissza."
+      },
+      {
+        "type": "heading",
+        "text": "Replay ’26 előadóknak"
+      },
+      {
+        "type": "p",
+        "text": "Az előadók saját Replay kiemelt összeállítást kapnak, amely összegzi a hallgatókra ható dalokat, a visszatérő rajongókat és az évet meghatározó pillanatokat. A Replay ’26 segítségével új mérföldköveket fedezhetnek fel — például a legfőbb Shazam-várost és azokat a városokat, ahol a legtöbbet játszották a zenéiket."
+      },
+      {
+        "type": "heading",
+        "text": "A Replay Galéria"
+      },
+      {
+        "type": "p",
+        "text": "A Replay 26 alkalmából az Apple Music a Miami Art Week keretében visszahozza a Replay Galériát. A magával ragadó hang- és látványélmény Gabriel Moses fotós és filmes új munkáit mutatja be, amelyek zenei előzményei köré épülnek."
+      },
+      {
+        "type": "heading",
+        "text": "Az Apple Music és a Shazam év végi toplistái"
+      },
+      {
+        "type": "p",
+        "text": "2026 végéhez közeledve az Apple Music a lejátszások, Shazam-felismerések, rádiós játszások és dalszöveg-megtekintések alapján ünnepli az év legsikeresebb dalait és előadóit."
+      },
+      {
+        "type": "music",
+        "title": "Top Songs of 2026: Global",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+      },
+      {
+        "type": "heading",
+        "text": "Olivia Dean az Apple Music év előadója"
+      },
+      {
+        "type": "p",
+        "text": "Olivia Dean a „Man I Need” című sikerével hódította meg a világot 2026-ban, amely több év végi rangsorban is előkelő helyen szerepel."
+      },
+      {
+        "type": "music",
+        "title": "Radio Chart 2026: Global",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+      },
+      {
+        "type": "heading",
+        "text": "A világ Bad Bunnyval ünnepel"
+      },
+      {
+        "type": "p",
+        "text": "Bad Bunny kiemelkedő dala, a „DtMF” nemcsak a Top Songs of 2026: Global listán szerepel, hanem a Shazam és a dalszöveges rangsorokban is az élmezőnyben végzett."
+      },
+      {
+        "type": "music",
+        "title": "Top 100 2026: Most-Read Lyrics",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+      },
+      {
+        "type": "music",
+        "title": "Top 100 2026: Sing",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+      },
+      {
+        "type": "heading",
+        "text": "Klasszikus visszatérők a Shazam év végi toplistáin"
+      },
+      {
+        "type": "p",
+        "text": "HUGEL „Jamaican (Bam Bam)” és „Movin’ To The Sun” című dalai szerezték meg az 1. és 2. helyet a Shazam év végi toplistáján."
+      },
+      {
+        "type": "music",
+        "title": "Top 100 2026: Shazam",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
+      },
+      {
+        "type": "music",
+        "title": "Top 100 2026: Fitness",
+        "subtitle": "Apple Music",
+        "embedUrl": "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82"
       }
     ]
   }
