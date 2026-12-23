@@ -122,7 +122,7 @@
             border: 1px solid var(--liquid-border);
             box-shadow: var(--liquid-shadow);
         }
-        .article-card img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+        .article-card img, .article-card video { width: 100%; max-height: 420px; object-fit: cover; display: block; background: #000; }
         .article-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
         .article-meta { font-size: 12px; color: var(--accent); font-weight: 600; }
         .article-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
@@ -229,13 +229,15 @@
                 if (!item) return;
 
                 document.title = `${item.title || 'Bejegyzés'} — Steve`;
-                const imgHtml = item.image ? `<img src="${item.image}" alt="${item.title || ''}">` : '';
+                const mediaHtml = item.video
+                    ? `<video src="${item.video}" ${item.image ? `poster="${item.image}"` : ''} controls autoplay muted loop playsinline></video>`
+                    : (item.image ? `<img src="${item.image}" alt="${item.title || ''}">` : '');
                 const ctaHtml = item.link
                     ? `<a class="article-cta" href="${item.link}">${item.linkLabel || 'Megnyitás'}</a>`
                     : '';
 
                 document.getElementById('articleCard').innerHTML = `
-                    ${imgHtml}
+                    ${mediaHtml}
                     <div class="article-body">
                         <div class="article-meta">${item.tag || 'Újdonság'}${item.date ? ' • ' + item.date : ''}</div>
                         <h1 class="article-title">${item.title || 'Bejegyzés'}</h1>
