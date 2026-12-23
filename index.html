@@ -429,6 +429,88 @@
         body.device-pc .archive-panel { max-width: 920px; }
         .archive-panel.open { display: block; }
 
+        /* ================= APPLE NEWSROOM ARCHÍVUM STÍLUS ================= */
+        .newsroom-archive-section {
+            max-width: 620px;
+            margin: 34px auto 0;
+            padding-top: 8px;
+        }
+        body.device-pc .newsroom-archive-section {
+            max-width: 920px;
+        }
+        .newsroom-archive-heading {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .newsroom-archive-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .newsroom-archive-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line-color);
+            text-decoration: none;
+            color: var(--text);
+        }
+        .newsroom-archive-item:last-child {
+            border-bottom: none;
+        }
+        .newsroom-archive-thumb {
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .newsroom-archive-thumb img,
+        .newsroom-archive-thumb video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .newsroom-archive-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+        .newsroom-archive-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        .newsroom-archive-title {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: -0.015em;
+            color: var(--text);
+        }
+        .newsroom-archive-date {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .archive-action-wrap[data-empty="true"],
+        .archive-panel:empty,
+        .newsroom-archive-section[data-empty="true"] {
+            display: none !important;
+        }
+
         .news-empty { text-align: center; padding: 48px 16px; color: var(--text-secondary); }
         .news-empty-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
 
@@ -831,6 +913,23 @@
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        function syncArchiveAvailability() {
+            const archiveSection = document.querySelector('.newsroom-archive-section, .archive-panel');
+            const archiveWrap = document.querySelector('.archive-action-wrap');
+            const archiveItems = document.querySelectorAll('.newsroom-archive-item, .mob-older-item');
+            const totalCards = document.querySelectorAll('.pc-card, .mob-card').length + archiveItems.length;
+            const hasEnoughContent = archiveItems.length > 0 && totalCards >= 5;
+
+            if (archiveSection) {
+                archiveSection.setAttribute('data-empty', hasEnoughContent ? 'false' : 'true');
+                archiveSection.style.display = hasEnoughContent ? '' : 'none';
+            }
+            if (archiveWrap) {
+                archiveWrap.setAttribute('data-empty', hasEnoughContent ? 'false' : 'true');
+                archiveWrap.style.display = hasEnoughContent ? '' : 'none';
+            }
+        }
+
         function renderFooterContent() {
             if (footerRendered || !footer || !window.STEVE_FOOTER_DATA) return;
             const d = window.STEVE_FOOTER_DATA;
@@ -975,6 +1074,7 @@
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
                 if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
+                syncArchiveAvailability();
                 syncFooterPlacement();
             });
         });
@@ -1036,6 +1136,7 @@
         }
 
         async function initApp() {
+            syncArchiveAvailability();
             syncFooterPlacement();
             try {
                 if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
@@ -1085,12 +1186,16 @@
             if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
                 window.SteveNewsWatcher.sync(true);
             }
+            syncArchiveAvailability();
             syncFooterPlacement();
         }
 
         const hirekHost = document.getElementById('hirek-tartalom');
         if (hirekHost) {
-            new MutationObserver(() => syncFooterPlacement()).observe(hirekHost, { childList: true, subtree: true });
+            new MutationObserver(() => {
+                syncArchiveAvailability();
+                syncFooterPlacement();
+            }).observe(hirekHost, { childList: true, subtree: true });
         }
 
         window.addEventListener('wheel', (e) => {
