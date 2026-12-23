@@ -232,7 +232,6 @@
             lastSignature = rawText;
             renderNews(parsed, container);
         } catch (_) {
-            // Hiba esetén a meglévő tartalom megmarad
         } finally {
             isFetching = false;
         }
