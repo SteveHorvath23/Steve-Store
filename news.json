@@ -159,15 +159,47 @@
   {
     "id": "apple-arcade-sneaky-sasquatch-2026",
     "tag": "FRISSÍTÉS",
-    "title": "Ünnepi meglepetéssel bővül a Sneaky Sasquatch az Apple Arcade-en",
+    "title": "Apple Arcade unwraps a festive holiday surprise for Sneaky Sasquatch",
     "date": "08 december 2026",
+    "lead": "",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-arcade-sneaky-sasquatch/tile/Sneaky-Sasquatch-Holiday.jpg.landing-big.jpg",
     "video": "",
-    "caption": "Képzeletbeli barátok, ajándékozás és korcsolyázás érkezett a Sneaky Sasquatch téli frissítésében.",
+    "caption": "Képzeletbeli barátok érkeztek Sasquatch-völgybe a Sneaky Sasquatch játékban, amelyet az Apple fejlesztett.",
     "blocks": [
       {
         "type": "p",
-        "text": "Az Apple Arcade ünnepi frissítése új közösségi elfoglaltságokat hozott Sasquatch völgyébe: a játékosok ajándékot adhatnak egymásnak, hógolyózhatnak és a befagyott tavon korcsolyázhatnak."
+        "text": "Az Apple Arcade ünnepi meglepetéssel csomagolja ki a Sneaky Sasquatch frissítését: december 15-én a játék bemutatja a Képzeletbeli barátok (Imaginary Friends) módot, egy teljesen új közös játéklehetőséget Sasquatch-völgyben. A játékosok észrevehetik egymást a völgyben, és bekapcsolódhatnak az ünnepi mókába: különlegesen csomagolt ajándékokat adhatnak egymásnak, hógolyózhatnak, és korcsolyát húzva siklhatnak a befagyott tavon, íveket húzva, piruettekkel és ugrásokkal. Hangulatos, új módja annak, hogy a barátokkal töltsd az ünnepeket."
+      },
+      {
+        "type": "p",
+        "text": "A Sneaky Sasquatch rajongói világszerte ellátogathatnak kiválasztott Apple Store üzletekbe, és jelentkezhetnek a Today at Apple: Rajzolj Sneaky Sasquatch-csal foglalkozásra, ahol a résztvevők ünnepi jelenetet rajzolhatnak Sneaky Sasquatch-csal iPaden. Ezek az alkalmak január 6-ig minden hétvégén zajlanak."
+      },
+      {
+        "type": "carousel",
+        "items": [
+          {
+            "src": "https://www.apple.com/newsroom/images/2026/12/apple-arcade-sneaky-sasquatch/article/Sneaky-Sasquatch-Holiday-Gift.jpg.large.jpg",
+            "caption": "A Sneaky Sasquatch téli ünnepi átalakulást kap éppen az ajándékozási szezon kezdetére."
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Los Angelesben a Sneaky Sasquatch világa az Apple The Grove üzletben kel életre egy szórakoztató, interaktív ünnepi pop-up eseményen, amely december 12-én, szombaton és december 13-án, vasárnap várja a látogatókat. A résztvevők fotózkodhatnak Sasquatch-csal, nyereményekért játszhatnak, ingyenes finomságokkal kényeztethetik magukat, és némi ünnepi csínytevésben is részt vehetnek."
+      },
+      {
+        "type": "heading",
+        "text": "Árak és elérhetőség"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Az Apple Arcade havi 6,99 USD-ért érhető el, egy hónapos ingyenes próbaidőszakkal. Az új iPhone, iPad, Mac vagy Apple TV vásárlói három hónapig ingyenesen vehetik igénybe az Apple Arcade-et.",
+          "Az Apple Arcade az Apple One Egyéni (21,95 USD), Családi (27,95 USD) és Premier (39,95 USD) csomagjainak is része, egy hónapos ingyenes próbaidőszakkal.",
+          "Az Arcade Originals játékok iPhone-on, iPaden, Macen, Apple TV-n és Apple Vision Prón játszhatók. Az App Store Greats iPhone-on, iPaden és Apple Vision Prón érhető el.",
+          "Az Apple Arcade előfizetés a család legfeljebb hat tagjának biztosít korlátlan hozzáférést a katalógus összes játékához.",
+          "A több mint 200 játék elérhetősége a hardvertől és a szoftvertől függően eszközönként eltérő. Egyes tartalmak nem minden régióban érhetők el."
+        ]
       }
     ]
   },
