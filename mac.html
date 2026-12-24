@@ -3,13 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="globalnav-store-key" content="SFX9YPYY9PPXCU9KH">
     <title>MacBook Pro PROLED XDR-kijelzővel — Steve Áruház</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-    <meta name="theme-color" content="#0b0b0d">
+    <meta name="theme-color" content="#050507">
 
     <style>
         :root {
@@ -19,25 +14,25 @@
             --text: #1d1d1f;
             --text-secondary: #6e6e73;
             --accent: #0071e3;
-            --line-color: rgba(0, 0, 0, 0.12);
-            --liquid-bg: rgba(255, 255, 255, 0.84);
-            --liquid-border: rgba(255, 255, 255, 0.94);
-            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            --line: rgba(0, 0, 0, 0.10);
+            --glass: rgba(255, 255, 255, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.92);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
             --hero-bg: #050507;
             --hero-text: #f5f5f7;
             --scroll-p: 0;
         }
         body.theme-dark {
-            --bg: #0b0b0d;
-            --surface: #141418;
-            --surface-soft: #1d1d22;
+            --bg: #000000;
+            --surface: #111114;
+            --surface-soft: #1a1a1f;
             --text: #f5f5f7;
             --text-secondary: #a1a1a6;
             --accent: #2997ff;
-            --line-color: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(24, 24, 28, 0.84);
-            --liquid-border: rgba(255, 255, 255, 0.16);
-            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+            --line: rgba(255, 255, 255, 0.14);
+            --glass: rgba(20, 20, 24, 0.82);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
         }
         * {
             margin: 0;
@@ -51,50 +46,49 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100dvh;
-            padding: calc(78px + env(safe-area-inset-top)) 16px calc(56px + env(safe-area-inset-bottom));
+            padding: calc(74px + env(safe-area-inset-top)) 14px calc(56px + env(safe-area-inset-bottom));
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Felső görgetés-indikátor */
         .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
             width: calc(var(--scroll-p) * 100%);
-            background: linear-gradient(90deg, #38bdf8, var(--accent), #818cf8);
-            z-index: 1100;
+            background: linear-gradient(90deg, #38bdf8, var(--accent), #a78bfa);
+            z-index: 1200;
             pointer-events: none;
         }
 
-        /* Felső folyékony üveg sáv */
+        /* Felső Steve üvegsáv */
         .steve-topbar {
             position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
+            top: calc(10px + env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
-            width: min(1040px, calc(100% - 24px));
-            height: 54px;
+            width: min(1160px, calc(100% - 20px));
+            height: 52px;
             padding: 0 12px;
             border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(26px) saturate(200%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow);
+            background: var(--glass);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             z-index: 1000;
         }
         .back-btn, .buy-pill {
-            border: 1px solid var(--line-color);
+            border: 1px solid var(--line);
             background: var(--surface);
             color: var(--text);
             font-size: 13px;
             font-weight: 600;
-            padding: 8px 15px;
+            padding: 7px 14px;
             border-radius: 999px;
             text-decoration: none;
             cursor: pointer;
@@ -108,22 +102,22 @@
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
         .theme-segmented {
             display: inline-flex;
             padding: 2px;
             border-radius: 999px;
             border: 1.5px solid var(--accent);
-            background: var(--liquid-bg);
+            background: var(--glass);
         }
         .theme-seg-btn {
             border: none;
             background: transparent;
             color: var(--accent);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 5px 9px;
+            padding: 5px 8px;
             border-radius: 999px;
             cursor: pointer;
         }
@@ -132,41 +126,43 @@
             color: #fff;
         }
 
-        .page-wrap {
-            max-width: 1040px;
+        .container {
+            max-width: 1160px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
         }
 
-        /* Localnav */
+        /* Belső ragadós navigáció */
         .localnav {
             position: sticky;
-            top: calc(74px + env(safe-area-inset-top));
+            top: calc(68px + env(safe-area-inset-top));
             z-index: 900;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 10px 18px;
+            gap: 14px;
+            padding: 10px 16px;
             border-radius: 999px;
-            background: var(--liquid-bg);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid var(--liquid-border);
-            box-shadow: var(--liquid-shadow);
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
             overflow-x: auto;
+            scrollbar-width: none;
         }
+        .localnav::-webkit-scrollbar { display: none; }
         .localnav-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             white-space: nowrap;
         }
         .localnav-links {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             font-size: 12.5px;
         }
         .localnav-links a {
@@ -176,50 +172,55 @@
         }
         .localnav-links a:hover { color: var(--text); }
 
-        /* Hero */
+        /* Hero (Mobil-első, PC-n széles) */
         .hero {
-            background: radial-gradient(circle at 50% 0%, #24334d 0%, #090b10 58%, var(--hero-bg) 100%);
+            background: radial-gradient(circle at 50% 0%, #1d2d4a 0%, #090b10 56%, var(--hero-bg) 100%);
             color: var(--hero-text);
-            border-radius: 32px;
-            padding: 56px 28px 44px;
+            border-radius: 28px;
+            padding: 40px 20px 30px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
         }
         .eyebrow {
             display: inline-block;
             font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             color: #6cb4ff;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .hero h1 {
-            font-size: clamp(32px, 5.5vw, 56px);
+            font-size: clamp(32px, 5.5vw, 58px);
             line-height: 1.06;
             letter-spacing: -0.03em;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
-        .hero p {
-            max-width: 680px;
-            margin: 0 auto 24px;
-            font-size: 17px;
-            line-height: 1.55;
-            color: #c7c7cc;
+        .hero-sub {
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 600;
+            color: #e5e5ea;
+            margin-bottom: 8px;
         }
-        .hero-cta-row {
+        .hero-price {
+            font-size: 16px;
+            color: #a1a1a6;
+            margin-bottom: 22px;
+        }
+        .hero-cta {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 12px;
-            margin-bottom: 34px;
+            gap: 10px;
+            margin-bottom: 28px;
         }
         .btn-primary {
             background: #0071e3;
             color: #fff;
-            padding: 12px 22px;
+            padding: 11px 20px;
             border-radius: 999px;
             font-size: 14px;
             font-weight: 600;
@@ -228,188 +229,149 @@
         .btn-ghost {
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: #f5f5f7;
-            padding: 12px 22px;
+            padding: 11px 20px;
             border-radius: 999px;
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
         }
 
-        /* Vizuális keret + scroll parallax */
         .visual-stage {
-            border-radius: 24px;
-            overflow: hidden;
-            background: linear-gradient(145deg, #111622 0%, #07080c 100%);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #101622 0%, #07080c 100%);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 20px;
+            padding: 14px;
         }
         .visual-stage svg {
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 16px;
-            transform: translateY(calc(var(--scroll-p) * -28px)) scale(calc(1 + var(--scroll-p) * 0.04));
+            transform: translateY(calc(var(--scroll-p) * -22px)) scale(calc(1 + var(--scroll-p) * 0.035));
             transform-origin: center bottom;
             transition: transform 0.08s linear;
         }
 
-        /* Szekciók + scroll reveal */
-        .section-card {
+        /* Általános szekció kártya */
+        .section {
             background: var(--surface);
-            border: 1px solid var(--line-color);
-            border-radius: 28px;
-            padding: 32px 26px;
-            box-shadow: var(--liquid-shadow);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 28px 20px;
+            box-shadow: var(--shadow);
             opacity: 0;
-            transform: translateY(28px) scale(0.985);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .section-card.is-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .section-head {
-            max-width: 720px;
-            margin-bottom: 24px;
-        }
-        .section-head h2 {
-            font-size: clamp(24px, 3.6vw, 38px);
-            letter-spacing: -0.025em;
-            margin-bottom: 8px;
-        }
-        .section-head p {
-            color: var(--text-secondary);
-            font-size: 16px;
-            line-height: 1.55;
-        }
-
-        /* Bento / kártyarács */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 18px;
-        }
-        .feature-box {
-            background: var(--surface-soft);
-            border: 1px solid var(--line-color);
-            border-radius: 22px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .section-card.is-visible .feature-box {
+        .section.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .section-card.is-visible .feature-box:nth-child(2) { transition-delay: 0.08s; }
-        .section-card.is-visible .feature-box:nth-child(3) { transition-delay: 0.16s; }
-        .metric {
-            font-size: 32px;
+        .section-kicker {
+            font-size: 12px;
             font-weight: 700;
-            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
             color: var(--accent);
+            margin-bottom: 6px;
         }
-        .feature-box h3 {
-            font-size: 18px;
-            font-weight: 600;
+        .section h2 {
+            font-size: clamp(26px, 4vw, 42px);
+            line-height: 1.08;
+            letter-spacing: -0.028em;
+            margin-bottom: 12px;
         }
-        .feature-box p {
-            font-size: 14.5px;
-            line-height: 1.55;
+        .section p.lead {
             color: var(--text-secondary);
+            font-size: 15.5px;
+            line-height: 1.55;
+            max-width: 780px;
+            margin-bottom: 18px;
         }
 
-        /* Interaktív konfigurátor */
-        .picker-bar {
+        .pill-row {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-top: 8px;
         }
-        .picker-btn {
-            border: 1px solid var(--line-color);
+        .info-pill {
             background: var(--surface-soft);
-            color: var(--text);
-            padding: 9px 15px;
+            border: 1px solid var(--line);
             border-radius: 999px;
+            padding: 8px 14px;
             font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .picker-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-        .config-panel {
-            background: var(--surface-soft);
-            border: 1px solid var(--line-color);
-            border-radius: 22px;
-            padding: 24px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            align-items: center;
-        }
-        .price-tag {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-weight: 500;
         }
 
-        /* Spec táblázat */
-        .spec-list {
+        /* Kártyarácsok (mobilon 1 oszlop, PC-n 2-3) */
+        .grid-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 16px;
         }
-        .spec-card {
+        .stat-card {
             background: var(--surface-soft);
-            border: 1px solid var(--line-color);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+        }
+        .stat-big {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        .stat-card p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .sub-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
             border-radius: 20px;
             padding: 20px;
         }
-        .spec-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
+        .sub-card h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
         }
-        .spec-card ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .sub-card p {
             font-size: 14px;
+            line-height: 1.52;
             color: var(--text-secondary);
-            line-height: 1.45;
         }
 
         .footnote {
             font-size: 12px;
             color: var(--text-secondary);
-            line-height: 1.55;
+            text-align: center;
+            padding: 8px 12px;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .section-card, .feature-box, .visual-stage svg {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-            }
+        /* PC nézet finomítás */
+        @media (min-width: 760px) {
+            body { padding-top: calc(82px + env(safe-area-inset-top)); }
+            .hero { padding: 64px 48px 42px; border-radius: 32px; }
+            .section { padding: 40px 38px; border-radius: 30px; }
+            .grid-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .split-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (min-width: 1024px) {
+            .grid-stats.cols-4 { grid-template-columns: repeat(4, 1fr); }
         }
     </style>
 </head>
-<body class="page-overview page-overview-macbook-pro-proled-xdr-display globalheader-dark" data-component-list="FocusManager LocalnavTrigger LocalnavThemeChanger MediaHero TextGlow HeroGlowTrigger WelcomeLayout" data-localnav-trigger-anchor=".main" data-localnav-trigger-distance="-50vh" data-anim-scroll-group="body">
-    <meta name="globalnav-store-key" content="SFX9YPYY9PPXCU9KH">
+<body class="theme-dark">
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <div class="steve-topbar">
@@ -417,185 +379,186 @@
         <div class="topbar-actions">
             <div class="theme-segmented" role="group" aria-label="Téma választása">
                 <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-                <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-                <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+                <button type="button" class="theme-seg-btn active" data-theme="dark">Sötét</button>
+                <button type="button" class="theme-seg-btn" data-theme="auto">Auto</button>
             </div>
             <a class="buy-pill" href="https://www.apple.com/hu/shop/buy-mac/macbook-pro-proled-xdr" target="_blank" rel="noopener">Vásárlás</a>
         </div>
     </div>
 
-    <div class="page-wrap">
+    <div class="container">
         <nav class="localnav" aria-label="Oldalon belüli navigáció">
             <span class="localnav-title">MacBook Pro PROLED XDR</span>
             <div class="localnav-links">
+                <a href="#dizajn">Dizájn</a>
                 <a href="#kijelzo">Kijelző</a>
-                <a href="#erintes">Érintés &amp; Dynamic Island</a>
-                <a href="#teljesitmeny">M5 Pro / M5 Max</a>
-                <a href="#konfiguracio">Modellek &amp; Árak</a>
-                <a href="#adatok">Technikai adatok</a>
+                <a href="#erintes">Érintőkijelző</a>
+                <a href="#teljesitmeny">M5 Pro / Max</a>
+                <a href="#ai">AI</a>
+                <a href="#akku">Akkumulátor</a>
+                <a href="#audio">Audio &amp; Kamera</a>
             </div>
         </nav>
 
-        <header class="hero main">
-            <span class="eyebrow">Tandem OLED • Érintésvezérlés • Dynamic Island</span>
+        <!-- HERO -->
+        <header class="hero">
+            <span class="eyebrow">Ettől olyan nagyszerű</span>
             <h1>MacBook Pro<br>PROLED XDR-kijelzővel</h1>
-            <p>Akár 2000 nites csúcsfényerő, 10 000 000:1 kontrasztarány, 120 Hz-es ProMotion, először érintésre is reagáló Mac-kijelző és M5 Pro vagy M5 Max chip.</p>
-            <div class="hero-cta-row">
-                <a class="btn-primary" href="#konfiguracio">Konfigurációk (1 299 990 Ft-tól)</a>
-                <a class="btn-ghost" href="#adatok">Technikai adatok</a>
+            <p class="hero-sub">Életre kel a kijelződ.</p>
+            <p class="hero-price">Indulóár: 1 299 990 Ft</p>
+            <div class="hero-cta">
+                <a class="btn-primary" href="#kijelzo">PROLED XDR-kijelző</a>
+                <a class="btn-ghost" href="https://www.apple.com/hu/macbook-pro/proled-xdr-display/" target="_blank" rel="noopener">Hivatalos Apple oldal</a>
             </div>
-
             <div class="visual-stage">
-                <svg viewBox="0 0 960 420" role="img" aria-label="MacBook Pro PROLED XDR-kijelző bemutató illusztráció">
+                <svg viewBox="0 0 960 400" role="img" aria-label="MacBook Pro PROLED XDR-kijelző illusztráció">
                     <defs>
-                        <linearGradient id="screenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#1d4ed8"/>
-                            <stop offset="45%" stop-color="#0ea5e9"/>
-                            <stop offset="100%" stop-color="#111827"/>
-                        </linearGradient>
-                        <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#3f444e"/>
-                            <stop offset="100%" stop-color="#1c1f24"/>
+                            <stop offset="50%" stop-color="#0ea5e9"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
                         </linearGradient>
                     </defs>
-                    <rect x="170" y="24" width="620" height="336" rx="22" fill="#0e1116" stroke="#4b5563" stroke-width="3"/>
-                    <rect x="188" y="42" width="584" height="300" rx="12" fill="url(#screenGlow)"/>
-                    <rect x="425" y="54" width="110" height="22" rx="11" fill="#050507" stroke="rgba(255,255,255,0.2)"/>
-                    <circle cx="518" cy="65" r="4" fill="#38bdf8"/>
-                    <text x="480" y="175" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="700">PROLED XDR</text>
-                    <text x="480" y="214" text-anchor="middle" fill="#dbeafe" font-size="17">10 000 000:1 kontraszt • Akár 2000 nit • ProMotion</text>
-                    <path d="M80 364 H880 L928 394 H32 Z" fill="url(#chassisGrad)"/>
-                    <rect x="420" y="364" width="120" height="7" rx="3.5" fill="#111317"/>
+                    <rect x="165" y="18" width="630" height="330" rx="22" fill="#0d1016" stroke="#4b5563" stroke-width="3"/>
+                    <rect x="183" y="36" width="594" height="294" rx="12" fill="url(#glow)"/>
+                    <rect x="424" y="48" width="112" height="22" rx="11" fill="#050507" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="480" y="170" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">PROLED XDR</text>
+                    <text x="480" y="208" text-anchor="middle" fill="#dbeafe" font-size="16">Élethű színek, rendkívüli fényerő és kontraszt.</text>
+                    <path d="M80 352 H880 L928 384 H32 Z" fill="#2c3038"/>
+                    <rect x="420" y="352" width="120" height="7" rx="3.5" fill="#111317"/>
                 </svg>
             </div>
         </header>
 
-        <section id="kijelzo" class="section-card">
-            <div class="section-head">
-                <span class="eyebrow">Kijelzőtechnológia</span>
-                <h2>Tandem OLED referencia-szinten</h2>
-                <p>Minden réteget a fényerő- és szürkeárnyalat-egyenletességre hangoltak, gyári kalibrációval, P3 és Adobe RGB színtérrel, valamint opcionális nanotexturált üveggel.</p>
-            </div>
-            <div class="grid-3">
-                <article class="feature-box">
-                    <div class="metric">10 000 000:1</div>
-                    <h3>Kontrasztarány</h3>
-                    <p>Mély feketék és megőrzött részletek a legsötétebb árnyékokban is.</p>
-                </article>
-                <article class="feature-box">
-                    <div class="metric">2000 nit</div>
-                    <h3>Csúcsfényerő</h3>
-                    <p>Akár 1000 nites tartós teljes kijelzős fényerő, és akár 2000 nites csúcs HDR- és kültéri SDR-tartalomnál.</p>
-                </article>
-                <article class="feature-box">
-                    <div class="metric">120 Hz</div>
-                    <h3>ProMotion</h3>
-                    <p>10 és 120 Hz között változó frissítési gyakoriság a folyamatos mozgásért és az energiatakarékosságért.</p>
-                </article>
+        <!-- DIZÁJN -->
+        <section id="dizajn" class="section">
+            <div class="section-kicker">Dizájn</div>
+            <h2>Lenyűgöző látványosság.</h2>
+            <p class="lead">Bemutatkozik a MacBook Pro PROLED XDR-kijelzővel. Korszakalkotó tandem OLED-érintőkijelző, Dynamic Island, áttervezett hűtőrendszer, továbbfejlesztett hangrendszer és vékonyabb kijelzőszegély — mindez könnyű kialakításban. Ez a pro sorozatunk csúcsa.</p>
+            <div class="pill-row">
+                <span class="info-pill">Nézd meg a saját környezetedben</span>
+                <span class="info-pill">Méret és tömeg</span>
+                <span class="info-pill">Színek</span>
+                <span class="info-pill">A MacBook Pro-modellek összehasonlítása +</span>
             </div>
         </section>
 
-        <section id="erintes" class="section-card">
-            <div class="section-head">
-                <span class="eyebrow">Újdonságok</span>
-                <h2>Érintésvezérlés és Dynamic Island</h2>
-                <p>A panelbe épített érintésérzékelés alacsony késleltetésű görgetést, nagyítást és ablakmozgatást ad, a Dynamic Island pedig a Spotlight, az Élő tevékenységek és a Siri AI visszajelzéseit fogja össze.</p>
-            </div>
-            <div class="grid-2">
-                <article class="feature-box">
-                    <h3>Profi kalibráció és workflow</h3>
-                    <p>Apple Pro Display Calibrator, DICOM orvosi képalkotó üzemmódok (nem diagnosztikai, kutatási/oktatási célra), Apple Color Matching Function 2026 és Genlock támogatás.</p>
-                </article>
-                <article class="feature-box">
-                    <h3>Vékonyabb és könnyebb ház</h3>
-                    <p>Keskenyebb káva 14,2 és 16,3 hüvelykes méretben; a 14 hüvelykes modell (M5 Pro) tömege körülbelül 1,38 kg, a 16 hüvelykes változat 1 549 990 Ft-tól indul.</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="teljesitmeny" class="section-card">
-            <div class="section-head">
-                <span class="eyebrow">Apple Silicon</span>
-                <h2>M5 Pro és M5 Max teljesítmény</h2>
-                <p>Akár 128 GB egyesített memória, 1 TB–16 TB SSD-tárhely, hardveres gyorsítású sugárkövetés és Neural Acceleratorok.</p>
-            </div>
-            <div class="grid-3">
-                <article class="feature-box">
-                    <h3>12 MP Center Stage</h3>
-                    <p>Íróasztal nézetet támogató kamera, 1080p HD-videó és stúdióminőségű hárommikrofonos tömb.</p>
-                </article>
-                <article class="feature-box">
-                    <h3>Portok és csatlakozás</h3>
-                    <p>Thunderbolt 5 (DisplayPort 2.1), HDMI, SDXC-kártyaolvasó, MagSafe, Wi-Fi 7 és 3,5 mm-es fejhallgató-csatlakozó.</p>
-                </article>
-                <article class="feature-box">
-                    <h3>Hangrendszer</h3>
-                    <p>Hat hangszórós rendszer mélyebb basszussal, Dolby Atmos és térhangzás támogatással.</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="konfiguracio" class="section-card">
-            <div class="section-head">
-                <span class="eyebrow">Változatok</span>
-                <h2>Modellek és indulóárak</h2>
-                <p>Válts a fő konfigurációk között, hogy lásd a hivatalos magyar indulóárakat és az üvegopciókat.</p>
-            </div>
-            <div class="picker-bar" id="modelPicker">
-                <button type="button" class="picker-btn active" data-model="14-m5pro">14" • M5 Pro</button>
-                <button type="button" class="picker-btn" data-model="16-m5pro">16" • M5 Pro</button>
-                <button type="button" class="picker-btn" data-model="m5max">M5 Max konfiguráció</button>
-            </div>
-            <div class="config-panel" id="modelPanel">
-                <div>
-                    <div class="eyebrow" id="modelBadge">14 hüvelykes modell</div>
-                    <div class="price-tag" id="modelPrice">1 299 990 Ft-tól</div>
+        <!-- PROLED XDR-KIJELZŐ -->
+        <section id="kijelzo" class="section">
+            <div class="section-kicker">PROLED XDR-kijelző</div>
+            <h2>Briliáns alkotás az ujjad hegyén.</h2>
+            <p class="lead">A PROLED XDR-kijelző a korszakalkotó tandem OLED technológiát fejlett kijelzővezérlő-algoritmusokkal ötvözi az extrém dinamikatartományú és elképesztő vizuális hűségű megjelenítésért. Kiemelkedően precíz, referenciaminőségű kijelzőként filmkészítéshez, tervezéshez és fotószerkesztéshez is tökéletes.</p>
+            <div class="grid-stats cols-4">
+                <div class="stat-card">
+                    <div class="stat-big">1000 nit</div>
+                    <p>Tartós teljes kijelzős fényerő a legigényesebb munkafolyamatokhoz.</p>
                 </div>
-                <div>
-                    <h3 id="modelTitle">M5 Pro chip</h3>
-                    <p id="modelDesc">Normál vagy nanotexturált üveggel, asztrofekete és ezüst kivitelben.</p>
+                <div class="stat-card">
+                    <div class="stat-big">2000 nit</div>
+                    <p>HDR- és kültéri SDR-csúcsfényerő a kiemelkedő részletességért.</p>
                 </div>
-                <div>
-                    <a class="btn-primary" href="https://www.apple.com/hu/shop/buy-mac/macbook-pro-proled-xdr" target="_blank" rel="noopener">Összeállítás az Apple Store-ban</a>
+                <div class="stat-card">
+                    <div class="stat-big">10 000 000:1</div>
+                    <p>Extrém kontrasztarány mélyebb feketékkel és élesebb árnyalatokkal.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-big">ProMotion</div>
+                    <p>True Tone technológia, P3 + Adobe RGB színtartomány és adaptív frissítési gyakoriság.</p>
                 </div>
             </div>
         </section>
 
-        <section id="adatok" class="section-card">
-            <div class="section-head">
-                <span class="eyebrow">Részletek</span>
-                <h2>Technikai adatok (összefoglaló)</h2>
+        <!-- ÉRINTŐKIJELZŐ -->
+        <section id="erintes" class="section">
+            <div class="section-kicker">Érintőkijelző</div>
+            <h2>Varázslat egy érintésre.</h2>
+            <p class="lead">A közvetlenül a kijelzőpanelbe épített érintésérzékelőnek köszönhetően csökken a késleltetés, ezért olyan érzés használni, mintha tényleg megérintenéd a kijelződön megjelenő dolgokat.</p>
+            <div class="split-grid">
+                <div class="sub-card">
+                    <h3>Természetes gesztusok</h3>
+                    <p>A görgetés és a csippentéssel nagyítás gyors és reszponzív, emellett térbeli objektumokat mozgathatsz, vagy virtuális hangszereken játszhatsz.</p>
+                </div>
+                <div class="sub-card">
+                    <h3>Profi érintésvezérlés</h3>
+                    <p>Közvetlenül a kijelzőn rajzolhatsz, skiccelhetsz, jegyzetelhetsz, vagy kezelheted a keverőszabályzókat a kreatív alkalmazásokban.</p>
+                </div>
             </div>
-            <div class="spec-list">
-                <article class="spec-card">
-                    <h3>Kijelző</h3>
-                    <ul>
-                        <li>14,2" tandem OLED (3024 × 1986, 254 ppi)</li>
-                        <li>1 nites minimális fényerő</li>
-                        <li>Normál üveg vagy nanotexturált üveg</li>
-                    </ul>
-                </article>
-                <article class="spec-card">
-                    <h3>Akkumulátor és töltés</h3>
-                    <ul>
-                        <li>72,6 Wh lítium-polimer (14" alap)</li>
-                        <li>Ajánlott min. 70 W, gyorstöltés 96 W+ USB PD</li>
-                        <li>Hálózati adapter külön választható</li>
-                    </ul>
-                </article>
-                <article class="spec-card">
-                    <h3>Fenntarthatóság</h3>
-                    <ul>
-                        <li>55% újrahasznosított anyag (14" modell)</li>
-                        <li>100% újrahasznosított alumínium ház</li>
-                        <li>100% újrahasznosított kobalt, 95% lítium</li>
-                    </ul>
-                </article>
-            </div>
-            <p class="footnote" style="margin-top: 18px;">
-                Megjegyzés: az árak és a szállítási idők a konfigurációtól és a készlettől függően változhatnak; a DICOM mód nem diagnosztikai célú.
-            </p>
         </section>
+
+        <!-- TELJESÍTMÉNY -->
+        <section id="teljesitmeny" class="section">
+            <div class="section-kicker">Teljesítmény</div>
+            <h2>M5 Pro. M5 Max. Erős játékosok.</h2>
+            <p class="lead">Gyorsabb egyesített memória, lehengerlő egy- és többszálas CPU-teljesítmény, Neural Acceleratorok minden GPU-magban, akár kétszer gyorsabb, 16 TB-ig konfigurálható adattároló és áttervezett hőkezelési architektúra.</p>
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <div class="stat-big">3. gen.</div>
+                    <p>Fejlettebb shader magok és harmadik generációs sugárkövetés a GPU-ban.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-big">Dynamic Caching</div>
+                    <p>Nagyobb GPU-kihasználtság a Blender, Unity Editor és AAA játékok számára.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-big">Akár 10,9×</div>
+                    <p>Gyorsabb teljesítmény a nagy gépigényű tudományos és fejlesztői feladatokban.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI -->
+        <section id="ai" class="section">
+            <div class="section-kicker">AI</div>
+            <h2>Csúcsra járathatod a mesterséges intelligenciát.</h2>
+            <p class="lead">Az Apple chipek hardver- és szoftverelemei átfogóan kapcsolódnak össze az energiahatékony, eszközön futó AI-feladatokért — beépített biztonsággal és adatvédelemmel.</p>
+            <div class="split-grid">
+                <div class="sub-card">
+                    <h3>Helyben futó AI-alkalmazások</h3>
+                    <p>Comfy Desktop képgenerálás, Msty Studio és LM Studio LLM-ekhez, TouchDesigner, valamint Topaz Video videófeljavítás.</p>
+                </div>
+                <div class="sub-card">
+                    <h3>Beépített AI a profi appokban</h3>
+                    <p>A Logic Pro hangsáv-elkülönítése és az Adobe Photoshop komplex képmódosításai másodpercek alatt elkészülnek.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AKKUMULÁTOR -->
+        <section id="akku" class="section">
+            <div class="section-kicker">Akkumulátor</div>
+            <h2>Akár 24 órás üzemidő. Hajnaltól leadásig tolhatod.</h2>
+            <p class="lead">Mindkét modell ugyanazt a kiváló teljesítményt nyújtja akkumulátorról is, mint áramforráshoz csatlakoztatva.</p>
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <div class="stat-big">24 óra</div>
+                    <p>Akár egész napos akkumulátoros üzemidő útközben.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-big">+13 óra</div>
+                    <p>Akár 13 órával hosszabb üzemidő a korábbi generációkhoz képest.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-big">50% / 30 perc</div>
+                    <p>Gyorstöltéssel 30 perc alatt 50%-ra tölthető.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFI MUNKAFOLYAMATOK -->
+        <section class="section">
+            <div class="section-kicker">Profi munkafolyamatok</div>
+            <h2>Fantasztikusan gördülékeny.</h2>
+            <p class="lead">A kijelző kalibrálást és a filmkészítők, fotósok és grafikusok igényeinek is megfelelő, iparági szabványú referenciamódokat kínál. A macOS a legtöbbet hozza ki az Apple chipek grafikai, memória- és gépi tanulási képességeiből.</p>
+        </section>
+
+        <!-- AUDIORENDSZER ÉS KAMERA -->
+        <section id="audio" class="section">
+            <div class="section-kicker">Audiorendszer és kamera</div>
+            <h2>Stúdióminőségű hangszórók. Döbbenetes basszusok.</h2>
+            <p class="lead">Az áttervezett mélynyomók és magassugárzók, a hat hangszórós rendszer, a kiváló minőségű kamera és a Beszédhang izolálása funkció jóvoltából profin látszol és hallatszol útközben is — térbeli hangzással és Dolby Atmos támogatással.</p>
+        </section>
+
+        <p class="footnote">Steve Store • Áruház előnézet (reszponzív mobil, webapp és PC nézet).</p>
     </div>
 
     <script>
@@ -608,13 +571,13 @@
             const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
             const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
             bodyEl.classList.toggle('theme-dark', isDark);
-            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
+            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#000000' : '#f5f5f7');
             themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
             try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
         }
 
-        let savedTheme = 'auto';
-        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'dark'; } catch (_) {}
         applyTheme(savedTheme);
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
@@ -627,74 +590,32 @@
             }
         });
 
-        /* Görgetéshez kötött haladás és parallax */
         let rafId = null;
-        function updateScrollProgress() {
+        function updateScroll() {
             rafId = null;
-            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const p = Math.min(1, Math.max(0, window.scrollY / max));
             document.documentElement.style.setProperty('--scroll-p', p.toFixed(4));
         }
         window.addEventListener('scroll', () => {
-            if (!rafId) rafId = requestAnimationFrame(updateScrollProgress);
+            if (!rafId) rafId = requestAnimationFrame(updateScroll);
         }, { passive: true });
-        updateScrollProgress();
+        updateScroll();
 
-        /* Szekciók belépő animációja */
-        const sections = document.querySelectorAll('.section-card');
+        const sections = document.querySelectorAll('.section');
         if ('IntersectionObserver' in window) {
             const io = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        io.unobserve(entry.target);
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        io.unobserve(e.target);
                     }
                 });
-            }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0.12 });
             sections.forEach(s => io.observe(s));
         } else {
             sections.forEach(s => s.classList.add('is-visible'));
         }
-
-        const models = {
-            '14-m5pro': {
-                badge: '14 hüvelykes modell',
-                price: '1 299 990 Ft-tól',
-                title: 'M5 Pro chip',
-                desc: 'Lehengerlő teljesítmény és sebesség, normál vagy nanotexturált PROLED XDR-kijelzővel.'
-            },
-            '16-m5pro': {
-                badge: '16 hüvelykes modell',
-                price: '1 549 990 Ft-tól',
-                title: 'M5 Pro chip',
-                desc: 'Nagyobb munkaterület és kijelző, asztrofekete és ezüst kivitelben.'
-            },
-            'm5max': {
-                badge: '14" / 16" modell',
-                price: '2 069 990 Ft-tól',
-                title: 'M5 Max chip',
-                desc: 'Extrém GPU- és memóriasávszélesség a legösszetettebb kreatív és AI-feladatokhoz.'
-            }
-        };
-
-        const pickerButtons = document.querySelectorAll('#modelPicker .picker-btn');
-        const modelBadge = document.getElementById('modelBadge');
-        const modelPrice = document.getElementById('modelPrice');
-        const modelTitle = document.getElementById('modelTitle');
-        const modelDesc = document.getElementById('modelDesc');
-
-        pickerButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                pickerButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const m = models[btn.dataset.model];
-                if (!m) return;
-                modelBadge.textContent = m.badge;
-                modelPrice.textContent = m.price;
-                modelTitle.textContent = m.title;
-                modelDesc.textContent = m.desc;
-            });
-        });
     </script>
 </body>
 </html>
