@@ -29,8 +29,6 @@
             --liquid-border: rgba(255, 255, 255, 0.94);
             --liquid-ring: rgba(0, 0, 0, 0.06);
             --entry-glass-border: rgba(255, 255, 255, 0.88);
-            --entry-glass-outer-ring: rgba(15, 23, 42, 0.16);
-            --entry-glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 0 0 1px var(--entry-glass-outer-ring), inset 0 1px 0 rgba(255, 255, 255, 0.92);
             --glass-surface-strong: rgba(255, 255, 255, 0.92);
             --line-color: rgba(0, 0, 0, 0.12);
             --archive-btn-bg: #ececef;
@@ -53,8 +51,6 @@
             --liquid-border: rgba(255, 255, 255, 0.18);
             --liquid-ring: rgba(255, 255, 255, 0.06);
             --entry-glass-border: rgba(255, 255, 255, 0.44);
-            --entry-glass-outer-ring: rgba(255, 255, 255, 0.14);
-            --entry-glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--entry-glass-outer-ring), inset 0 1px 0 rgba(255, 255, 255, 0.48);
             --glass-surface-strong: rgba(245, 245, 247, 0.95);
             --line-color: rgba(255, 255, 255, 0.14);
             --archive-btn-bg: #242429;
@@ -237,7 +233,7 @@
             background: transparent;
         }
 
-        /* ================= NEWS1.JSON BEJEGYZÉS — MINIMÁLIS LIQUID GLASS KERET ================= */
+        /* ================= NEWS1.JSON BEJEGYZÉS — MINIMÁLIS LIQUID GLASS KERET, SZÍNTELEN VEZÉRLŐK ================= */
         .steve-hero-carousel {
             width: calc(100% + 32px);
             max-width: none;
@@ -254,7 +250,7 @@
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             scrollbar-width: none;
-            padding: 6px calc(50% - 460px);
+            padding: 2px calc(50% - 460px);
             touch-action: pan-x pan-y;
             -webkit-overflow-scrolling: touch;
             background: transparent;
@@ -276,7 +272,7 @@
             color: #fff;
             background: transparent;
             border: 1px solid var(--entry-glass-border);
-            box-shadow: var(--entry-glass-shadow);
+            box-shadow: none;
             cursor: pointer;
         }
         .sc-slide::before {
@@ -333,14 +329,14 @@
             padding: 11px 22px;
             border-radius: 999px;
             white-space: nowrap;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            box-shadow: none;
         }
         .sc-copy { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85); }
         .sc-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
         .sc-sep { opacity: 0.75; }
         .sc-subtitle { font-size: 18px; font-weight: 500; opacity: 0.96; }
 
-        .sc-controls { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .sc-controls { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 12px; background: transparent; }
         .sc-dots {
             display: inline-flex;
             align-items: center;
@@ -348,10 +344,10 @@
             height: 44px;
             padding: 0 18px;
             border-radius: 999px;
-            background: var(--liquid-bg);
-            border: 1px solid var(--liquid-border);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
-            backdrop-filter: blur(24px) saturate(190%);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
         }
         .sc-dot { position: relative; width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(128, 128, 136, 0.45); cursor: pointer; overflow: hidden; transition: width 0.28s ease, background-color 0.2s ease; }
         .sc-dot.is-active { width: 54px; background: rgba(128, 128, 136, 0.32); }
@@ -359,18 +355,18 @@
         .sc-toggle {
             width: 44px;
             height: 44px;
-            border: 1px solid var(--liquid-border);
+            border: none;
             border-radius: 999px;
-            background: var(--liquid-bg);
+            background: transparent;
             color: var(--text);
             display: grid;
             place-items: center;
             cursor: pointer;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
-            backdrop-filter: blur(24px) saturate(190%);
+            box-shadow: none;
+            backdrop-filter: none;
         }
 
-        body.device-phone .sc-track, body.device-webapp .sc-track { gap: 12px; padding: 6px calc(50% - 178px); }
+        body.device-phone .sc-track, body.device-webapp .sc-track { gap: 12px; padding: 2px calc(50% - 178px); }
         body.device-phone .sc-slide, body.device-webapp .sc-slide { flex: 0 0 356px; height: 520px; padding: 2px; border-radius: 28px; }
         body.device-phone .sc-slide img, body.device-phone .sc-slide video, body.device-webapp .sc-slide img, body.device-webapp .sc-slide video { border-radius: 26px; }
         body.device-phone .sc-scrim, body.device-webapp .sc-scrim { left: 2px; right: 2px; bottom: 2px; height: 52%; border-radius: 0 0 26px 26px; }
@@ -381,7 +377,7 @@
         body.device-phone .sc-subtitle, body.device-webapp .sc-subtitle { font-size: 16px; }
 
         @media (max-width: 820px) {
-            .sc-track { gap: 12px; padding: 6px calc(50% - 178px); }
+            .sc-track { gap: 12px; padding: 2px calc(50% - 178px); }
             .sc-slide { flex: 0 0 356px; height: 520px; padding: 2px; border-radius: 28px; }
             .sc-slide img, .sc-slide video { border-radius: 26px; }
             .sc-scrim { left: 2px; right: 2px; bottom: 2px; height: 52%; border-radius: 0 0 26px 26px; }
