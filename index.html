@@ -370,6 +370,7 @@
             scrollbar-width: none;
             padding: 4px calc(50% - 460px);
             touch-action: pan-x pan-y;
+            -webkit-overflow-scrolling: touch;
         }
         .sc-track::-webkit-scrollbar { display: none; }
         .sc-track.dragging,
@@ -385,6 +386,7 @@
             position: relative;
             overflow: hidden;
             scroll-snap-align: center;
+            scroll-snap-stop: always;
             text-decoration: none;
             color: #fff;
             background: #0d1020;
@@ -1002,6 +1004,7 @@
             if (carouselState.itemsSignature !== sig) {
                 carouselState.itemsSignature = sig;
                 carouselState.activeIndex = 0;
+                carouselState.isPaused = false;
                 carouselState.elapsed = 0;
             }
 
@@ -1012,11 +1015,22 @@
             let startX = 0;
             let startScrollLeft = 0;
             let isWrapping = false;
+            let isProgrammaticScroll = false;
+            let programmaticTimer = null;
 
             function getSlideLeft(idx) {
                 const target = slides[idx];
                 if (!target) return 0;
                 return Math.max(0, target.offsetLeft - (track.clientWidth - target.clientWidth) / 2);
+            }
+
+            function scrollTrackTo(left, smooth) {
+                isProgrammaticScroll = true;
+                clearTimeout(programmaticTimer);
+                track.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+                programmaticTimer = setTimeout(() => {
+                    isProgrammaticScroll = false;
+                }, smooth ? 520 : 90);
             }
 
             function syncToggleUi() {
@@ -1051,7 +1065,7 @@
                     isWrapping = true;
                     trackPosIndex += count;
                     track.classList.add('no-snap');
-                    track.scrollLeft = getSlideLeft(trackPosIndex);
+                    scrollTrackTo(getSlideLeft(trackPosIndex), false);
                     requestAnimationFrame(() => {
                         track.classList.remove('no-snap');
                         isWrapping = false;
@@ -1060,7 +1074,7 @@
                     isWrapping = true;
                     trackPosIndex -= count;
                     track.classList.add('no-snap');
-                    track.scrollLeft = getSlideLeft(trackPosIndex);
+                    scrollTrackTo(getSlideLeft(trackPosIndex), false);
                     requestAnimationFrame(() => {
                         track.classList.remove('no-snap');
                         isWrapping = false;
@@ -1072,7 +1086,7 @@
                 const normalized = ((realIndex % count) + count) % count;
                 carouselState.activeIndex = normalized;
                 trackPosIndex = cloneCount + normalized;
-                track.scrollTo({ left: getSlideLeft(trackPosIndex), behavior: smooth ? 'smooth' : 'auto' });
+                scrollTrackTo(getSlideLeft(trackPosIndex), smooth);
                 if (resetElapsed) carouselState.elapsed = 0;
                 updateDots(carouselState.isPaused ? Math.max(carouselState.elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
             }
@@ -1081,22 +1095,30 @@
                 const nextPos = trackPosIndex + 1;
                 carouselState.activeIndex = (carouselState.activeIndex + 1) % count;
                 trackPosIndex = nextPos;
-                track.scrollTo({ left: getSlideLeft(trackPosIndex), behavior: 'smooth' });
+                scrollTrackTo(getSlideLeft(trackPosIndex), true);
                 carouselState.elapsed = 0;
                 updateDots(0);
                 setTimeout(() => {
                     if (trackPosIndex >= cloneCount + count) {
                         trackPosIndex -= count;
                         track.classList.add('no-snap');
-                        track.scrollLeft = getSlideLeft(trackPosIndex);
+                        scrollTrackTo(getSlideLeft(trackPosIndex), false);
                         requestAnimationFrame(() => track.classList.remove('no-snap'));
                     }
-                }, 460);
+                }, 480);
+            }
+
+            function centerNearestSlide() {
+                syncActiveFromScroll();
+                const targetLeft = getSlideLeft(trackPosIndex);
+                if (Math.abs(track.scrollLeft - targetLeft) > 2) {
+                    scrollTrackTo(targetLeft, true);
+                }
             }
 
             syncToggleUi();
             track.classList.add('no-snap');
-            track.scrollLeft = getSlideLeft(trackPosIndex);
+            scrollTrackTo(getSlideLeft(trackPosIndex), false);
             requestAnimationFrame(() => track.classList.remove('no-snap'));
             updateDots(carouselState.isPaused ? Math.max(carouselState.elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
 
@@ -1106,7 +1128,10 @@
             });
 
             dots.forEach(dot => {
-                dot.addEventListener('click', () => goToReal(Number(dot.dataset.index), true, true));
+                dot.addEventListener('click', () => {
+                    setPaused(true);
+                    goToReal(Number(dot.dataset.index), true, true);
+                });
             });
 
             track.addEventListener('wheel', (e) => {
@@ -1140,13 +1165,20 @@
                 if (!isPointerDown) return;
                 isPointerDown = false;
                 track.classList.remove('dragging');
-                syncActiveFromScroll();
+                centerNearestSlide();
                 wrapIfNeeded();
             });
 
             track.addEventListener('touchstart', () => {
                 setPaused(true);
                 updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
+            }, { passive: true });
+
+            track.addEventListener('touchend', () => {
+                setTimeout(() => {
+                    centerNearestSlide();
+                    wrapIfNeeded();
+                }, 60);
             }, { passive: true });
 
             slides.forEach(slide => {
@@ -1180,14 +1212,16 @@
 
             let scrollTimer = null;
             track.addEventListener('scroll', () => {
-                if (!isWrapping && !isPointerDown && !carouselState.isPaused) {
+                if (!isWrapping && !isProgrammaticScroll && isPointerDown && !carouselState.isPaused) {
                     setPaused(true);
                 }
                 clearTimeout(scrollTimer);
                 scrollTimer = setTimeout(() => {
-                    syncActiveFromScroll();
                     wrapIfNeeded();
-                }, 110);
+                    if (!isPointerDown && !isProgrammaticScroll) {
+                        centerNearestSlide();
+                    }
+                }, 130);
             }, { passive: true });
 
             if (carouselRafId) cancelAnimationFrame(carouselRafId);
@@ -1543,7 +1577,7 @@
             if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
                 window.SteveNewsWatcher.sync(true);
             }
-            loadNewsArchive();
+            if (changed) loadNewsArchive();
             syncFooterPlacement();
         }
 
