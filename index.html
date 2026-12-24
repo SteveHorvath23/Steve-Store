@@ -530,6 +530,21 @@
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        function isCompactMediaMode() {
+            return bodyEl.classList.contains('device-phone') || bodyEl.classList.contains('device-webapp');
+        }
+
+        function resolveSlideMedia(item) {
+            const compact = isCompactMediaMode();
+            const image = compact
+                ? (item.mobileImage || item.image || item.pcImage || '')
+                : (item.pcImage || item.image || item.mobileImage || '');
+            const video = compact
+                ? (item.mobileVideo || item.video || item.pcVideo || '')
+                : (item.pcVideo || item.video || item.mobileVideo || '');
+            return { image, video };
+        }
+
         function syncArchiveAvailability() {
             const archiveSection = document.querySelector('.newsroom-archive-section');
             const archiveWrap = document.querySelector('.archive-action-wrap');
@@ -551,7 +566,9 @@
                 const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) return [];
                 const data = await res.json();
-                return Array.isArray(data) ? data.filter(x => x && (x.title || x.id || x.image || x.video)) : [];
+                return Array.isArray(data)
+                    ? data.filter(x => x && (x.title || x.id || x.image || x.video || x.pcImage || x.mobileImage || x.pcVideo || x.mobileVideo))
+                    : [];
             } catch (_) {
                 return [];
             }
@@ -562,7 +579,12 @@
             const slideItems = items.slice(0, 7);
             const count = slideItems.length;
             const cloneCount = Math.min(2, count);
-            const sig = JSON.stringify(slideItems.map(x => [x.id, x.title, x.subtitle, x.cta, x.image, x.video, x.url]));
+            const sig = JSON.stringify(slideItems.map(x => [
+                x.id, x.title, x.subtitle, x.cta,
+                x.image, x.video,
+                x.pcImage, x.mobileImage, x.pcVideo, x.mobileVideo,
+                x.url
+            ]));
 
             const slot = scroller.querySelector('#steve-carousel-slot') || scroller;
             let section = slot.querySelector('.steve-hero-carousel');
@@ -602,9 +624,10 @@
                 const href = item.url || `article.html?id=${encodeURIComponent(item.id || 'swift-student-challenge-2027')}`;
                 const cta = item.cta || 'Learn more';
                 const subtitle = item.subtitle || item.lead || item.tag || item.date || '';
-                const media = item.video
-                    ? `<video src="${escapeHtml(item.video)}" ${item.image ? `poster="${escapeHtml(item.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
-                    : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="${eager ? 'eager' : 'lazy'}">`;
+                const { image, video } = resolveSlideMedia(item);
+                const media = video
+                    ? `<video src="${escapeHtml(video)}" ${image ? `poster="${escapeHtml(image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
+                    : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="${eager ? 'eager' : 'lazy'}">`;
                 return `
                     <a class="sc-slide" href="${escapeHtml(href)}" data-real-index="${realIndex}">
                         ${media}
@@ -873,9 +896,10 @@
                 const itemsHtml = overflowFromNews.map(item => {
                     const id = encodeURIComponent(item.id || 'apple-music-replay-26');
                     const href = `article.html?id=${id}`;
-                    const mediaHtml = item.video
-                        ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
-                        : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
+                    const { image, video } = resolveSlideMedia(item);
+                    const mediaHtml = video
+                        ? `<video src="${escapeHtml(video)}" muted loop playsinline autoplay preload="metadata"></video>`
+                        : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
                     return `
                         <a class="newsroom-archive-item" href="${href}">
                             <div class="newsroom-archive-thumb">${mediaHtml}</div>
@@ -1003,6 +1027,8 @@
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
                 if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
+                const existingCarousel = document.querySelector('.steve-hero-carousel');
+                if (existingCarousel) existingCarousel.dataset.mountedSig = '';
                 carouselState.itemsSignature = '';
                 loadNewsArchive();
                 syncFooterPlacement();
@@ -1112,7 +1138,12 @@
             if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
                 window.SteveNewsWatcher.sync(true);
             }
-            if (changed) loadNewsArchive();
+            if (changed) {
+                const existingCarousel = document.querySelector('.steve-hero-carousel');
+                if (existingCarousel) existingCarousel.dataset.mountedSig = '';
+                carouselState.itemsSignature = '';
+                loadNewsArchive();
+            }
             syncFooterPlacement();
         }
 
