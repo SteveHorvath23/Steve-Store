@@ -353,7 +353,7 @@
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
-        /* ================= KIEMELT KARUSSZEL (HERO) ================= */
+        /* ================= KIEMELT KARUSSZEL (news1.json) ================= */
         .steve-hero-carousel {
             width: 100%;
             max-width: 1240px;
@@ -842,7 +842,9 @@
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
         const NEWS_VISIBLE_LIMIT = 6;
+        const CAROUSEL_JSON_URL = 'news1.json';
         const CAROUSEL_INTERVAL_MS = 5000;
+
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
@@ -864,8 +866,13 @@
         let attachedScroller = null;
         let sentinel = null;
         let archiveLoading = false;
-        let carouselInitialized = false;
         let carouselRafId = null;
+        let carouselState = {
+            itemsSignature: '',
+            activeIndex: 0,
+            isPaused: false,
+            elapsed: 0
+        };
 
         function escapeHtml(v) {
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -896,12 +903,12 @@
             });
         }
 
-        async function fetchNewsJson() {
+        async function fetchJsonArray(url) {
             try {
-                const res = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
+                const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) return [];
                 const data = await res.json();
-                return Array.isArray(data) ? data.filter(x => x && (x.title || x.id)) : [];
+                return Array.isArray(data) ? data.filter(x => x && (x.title || x.id || x.image || x.video)) : [];
             } catch (_) {
                 return [];
             }
@@ -910,6 +917,7 @@
         function mountHeroCarousel(scroller, items) {
             if (!scroller || !Array.isArray(items) || !items.length) return;
             const slideItems = items.slice(0, 7);
+            const sig = JSON.stringify(slideItems.map(x => [x.id, x.title, x.subtitle, x.cta, x.image, x.video, x.url]));
 
             let section = scroller.querySelector('.steve-hero-carousel');
             if (!section) {
@@ -917,10 +925,11 @@
                 section.className = 'steve-hero-carousel';
                 section.setAttribute('aria-label', 'Kiemelt bejegyzések');
                 scroller.insertBefore(section, scroller.firstChild);
-            } else if (carouselInitialized) {
+            } else if (section.dataset.mountedSig === sig && section.querySelector('#scTrack')) {
                 return;
             }
 
+            section.dataset.mountedSig = sig;
             section.innerHTML = `
                 <div class="sc-track" id="scTrack" tabindex="0"></div>
                 <div class="sc-controls">
@@ -944,15 +953,14 @@
             const playIcon = section.querySelector('#scIconPlay');
 
             track.innerHTML = slideItems.map((item, i) => {
-                const id = encodeURIComponent(item.id || 'apple-music-replay-26');
-                const href = `article.html?id=${id}`;
-                const cta = item.cta || 'Tovább';
-                const subtitle = item.subtitle || item.tag || item.date || '';
+                const href = item.url || `article.html?id=${encodeURIComponent(item.id || 'swift-student-challenge-2027')}`;
+                const cta = item.cta || 'Learn more';
+                const subtitle = item.subtitle || item.lead || item.tag || item.date || '';
                 const media = item.video
-                    ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
+                    ? `<video src="${escapeHtml(item.video)}" ${item.image ? `poster="${escapeHtml(item.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
                     : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
                 return `
-                    <a class="sc-slide" href="${href}" data-index="${i}">
+                    <a class="sc-slide" href="${escapeHtml(href)}" data-index="${i}">
                         ${media}
                         <div class="sc-scrim"></div>
                         <div class="sc-overlay">
@@ -974,54 +982,66 @@
 
             const slides = Array.from(track.querySelectorAll('.sc-slide'));
             const dots = Array.from(dotsEl.querySelectorAll('.sc-dot'));
-            let activeIndex = 0;
-            let isPaused = false;
-            let elapsed = 0;
+
+            if (carouselState.itemsSignature !== sig) {
+                carouselState.itemsSignature = sig;
+                carouselState.activeIndex = 0;
+                carouselState.elapsed = 0;
+            }
+
             let lastTick = performance.now();
             let isPointerDown = false;
             let didDrag = false;
             let startX = 0;
             let startScrollLeft = 0;
 
-            function setPaused(paused) {
-                isPaused = paused;
+            function syncToggleUi() {
+                const paused = carouselState.isPaused;
                 toggleBtn.setAttribute('aria-pressed', String(paused));
                 toggleBtn.setAttribute('aria-label', paused ? 'Lejátszás' : 'Leállítás');
                 pauseIcon.style.display = paused ? 'none' : 'block';
                 playIcon.style.display = paused ? 'block' : 'none';
+            }
+
+            function setPaused(paused) {
+                carouselState.isPaused = paused;
+                syncToggleUi();
                 if (!paused) lastTick = performance.now();
             }
 
             function updateDots(ratio) {
                 dots.forEach((dot, i) => {
                     const fill = dot.querySelector('.sc-dot-fill');
-                    const active = i === activeIndex;
+                    const active = i === carouselState.activeIndex;
                     dot.classList.toggle('is-active', active);
                     if (!fill) return;
                     if (!active) fill.style.width = '0%';
-                    else if (isPaused) fill.style.width = `${Math.min(100, Math.max(18, ratio * 100))}%`;
+                    else if (carouselState.isPaused) fill.style.width = `${Math.min(100, Math.max(18, ratio * 100))}%`;
                     else fill.style.width = `${Math.min(100, ratio * 100)}%`;
                 });
             }
 
-            function goTo(index, resetElapsed = true) {
-                activeIndex = (index + slideItems.length) % slideItems.length;
-                const target = slides[activeIndex];
+            function goTo(index, resetElapsed = true, smooth = true) {
+                carouselState.activeIndex = (index + slideItems.length) % slideItems.length;
+                const target = slides[carouselState.activeIndex];
                 if (target) {
                     const left = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
-                    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                    track.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
                 }
-                if (resetElapsed) elapsed = 0;
-                updateDots(isPaused ? Math.max(elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
+                if (resetElapsed) carouselState.elapsed = 0;
+                updateDots(carouselState.isPaused ? Math.max(carouselState.elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
             }
 
+            syncToggleUi();
+            goTo(carouselState.activeIndex, false, false);
+
             toggleBtn.addEventListener('click', () => {
-                setPaused(!isPaused);
-                updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+                setPaused(!carouselState.isPaused);
+                updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
             });
 
             dots.forEach(dot => {
-                dot.addEventListener('click', () => goTo(Number(dot.dataset.index), true));
+                dot.addEventListener('click', () => goTo(Number(dot.dataset.index), true, true));
             });
 
             track.addEventListener('pointerdown', (e) => {
@@ -1062,7 +1082,7 @@
 
             function syncActiveFromScroll() {
                 const center = track.scrollLeft + track.clientWidth / 2;
-                let bestIdx = activeIndex;
+                let bestIdx = carouselState.activeIndex;
                 let bestDist = Infinity;
                 slides.forEach((s, i) => {
                     const d = Math.abs((s.offsetLeft + s.clientWidth / 2) - center);
@@ -1071,11 +1091,11 @@
                         bestIdx = i;
                     }
                 });
-                if (bestIdx !== activeIndex) {
-                    activeIndex = bestIdx;
-                    elapsed = 0;
+                if (bestIdx !== carouselState.activeIndex) {
+                    carouselState.activeIndex = bestIdx;
+                    carouselState.elapsed = 0;
                 }
-                updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+                updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
             }
 
             let scrollTimer = null;
@@ -1088,20 +1108,18 @@
             function tick(now) {
                 const dt = now - lastTick;
                 lastTick = now;
-                if (!isPaused && !isPointerDown && !lockScreen.classList.contains('active')) {
-                    elapsed += dt;
-                    if (elapsed >= CAROUSEL_INTERVAL_MS) {
-                        elapsed = 0;
-                        goTo(activeIndex + 1, false);
+                if (!carouselState.isPaused && !isPointerDown && !lockScreen.classList.contains('active')) {
+                    carouselState.elapsed += dt;
+                    if (carouselState.elapsed >= CAROUSEL_INTERVAL_MS) {
+                        carouselState.elapsed = 0;
+                        goTo(carouselState.activeIndex + 1, false, true);
                     }
-                    updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+                    updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
                 }
                 carouselRafId = requestAnimationFrame(tick);
             }
 
-            updateDots(0);
             carouselRafId = requestAnimationFrame(tick);
-            carouselInitialized = true;
         }
 
         async function loadNewsArchive() {
@@ -1113,6 +1131,15 @@
             try {
                 applyFeedLimitToSix(scroller);
 
+                const [carouselItems, newsList] = await Promise.all([
+                    fetchJsonArray(CAROUSEL_JSON_URL),
+                    fetchJsonArray('news.json')
+                ]);
+
+                if (carouselItems.length) {
+                    mountHeroCarousel(scroller, carouselItems);
+                }
+
                 let section = scroller.querySelector('.newsroom-archive-section');
                 if (!section) {
                     section = document.createElement('section');
@@ -1123,11 +1150,6 @@
                     } else {
                         scroller.appendChild(section);
                     }
-                }
-
-                const newsList = await fetchNewsJson();
-                if (newsList.length) {
-                    mountHeroCarousel(scroller, newsList);
                 }
 
                 const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT
@@ -1321,7 +1343,7 @@
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
                 if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
-                carouselInitialized = false;
+                carouselState.itemsSignature = '';
                 loadNewsArchive();
                 syncFooterPlacement();
             });
