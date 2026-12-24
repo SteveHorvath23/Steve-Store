@@ -353,6 +353,187 @@
         }
         .news-scroll::-webkit-scrollbar { display: none; }
 
+        /* ================= KIEMELT KARUSSZEL (HERO) ================= */
+        .steve-hero-carousel {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto 28px;
+            position: relative;
+        }
+        .sc-track {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 4px calc(50% - 460px);
+            touch-action: pan-x pan-y;
+        }
+        .sc-track::-webkit-scrollbar { display: none; }
+        .sc-track.dragging {
+            scroll-behavior: auto;
+            scroll-snap-type: none;
+            cursor: grabbing;
+        }
+        .sc-slide {
+            flex: 0 0 920px;
+            height: 500px;
+            border-radius: 28px;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: center;
+            text-decoration: none;
+            color: #fff;
+            background: #0d1020;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+            cursor: pointer;
+        }
+        .sc-slide img,
+        .sc-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .sc-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.04) 45%, rgba(0,0,0,0.72) 100%);
+            pointer-events: none;
+        }
+        .sc-overlay {
+            position: absolute;
+            left: 32px;
+            right: 32px;
+            bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            z-index: 2;
+        }
+        .sc-cta {
+            flex: 0 0 auto;
+            background: #ffffff;
+            color: #1d1d1f;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 11px 22px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        }
+        .sc-copy {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+        }
+        .sc-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+        .sc-sep { opacity: 0.7; }
+        .sc-subtitle { font-size: 18px; font-weight: 500; opacity: 0.95; }
+
+        .sc-controls {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .sc-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: rgba(44, 44, 48, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .sc-dot {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.42);
+            cursor: pointer;
+            overflow: hidden;
+            transition: width 0.28s ease, background-color 0.2s ease;
+        }
+        .sc-dot.is-active {
+            width: 54px;
+            background: rgba(255, 255, 255, 0.34);
+        }
+        .sc-dot-fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 0%;
+            background: #ffffff;
+            border-radius: 999px;
+        }
+        .sc-toggle {
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(58, 58, 62, 0.92);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        body.device-phone .sc-track,
+        body.device-webapp .sc-track {
+            gap: 12px;
+            padding: 4px calc(50% - 178px);
+        }
+        body.device-phone .sc-slide,
+        body.device-webapp .sc-slide {
+            flex: 0 0 356px;
+            height: 520px;
+            border-radius: 26px;
+        }
+        body.device-phone .sc-overlay,
+        body.device-webapp .sc-overlay {
+            left: 20px;
+            right: 20px;
+            bottom: 28px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+        body.device-phone .sc-copy,
+        body.device-webapp .sc-copy {
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        body.device-phone .sc-sep,
+        body.device-webapp .sc-sep { display: none; }
+        body.device-phone .sc-title,
+        body.device-webapp .sc-title { font-size: 20px; }
+        body.device-phone .sc-subtitle,
+        body.device-webapp .sc-subtitle { font-size: 16px; }
+
+        @media (max-width: 820px) {
+            .sc-track { gap: 12px; padding: 4px calc(50% - 178px); }
+            .sc-slide { flex: 0 0 356px; height: 520px; border-radius: 26px; }
+            .sc-overlay { left: 20px; right: 20px; bottom: 28px; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+            .sc-copy { flex-direction: column; align-items: center; gap: 4px; }
+            .sc-sep { display: none; }
+            .sc-title { font-size: 20px; }
+            .sc-subtitle { font-size: 16px; }
+        }
+
         body.device-pc .pc-board { max-width: 920px; margin: 0 auto; }
         body.device-pc .pc-board-heading { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 18px; color: var(--text); }
         body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -661,6 +842,7 @@
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
         const NEWS_VISIBLE_LIMIT = 6;
+        const CAROUSEL_INTERVAL_MS = 5000;
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
         const splash = document.getElementById('splashScreen');
@@ -682,6 +864,8 @@
         let attachedScroller = null;
         let sentinel = null;
         let archiveLoading = false;
+        let carouselInitialized = false;
+        let carouselRafId = null;
 
         function escapeHtml(v) {
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -723,6 +907,203 @@
             }
         }
 
+        function mountHeroCarousel(scroller, items) {
+            if (!scroller || !Array.isArray(items) || !items.length) return;
+            const slideItems = items.slice(0, 7);
+
+            let section = scroller.querySelector('.steve-hero-carousel');
+            if (!section) {
+                section = document.createElement('section');
+                section.className = 'steve-hero-carousel';
+                section.setAttribute('aria-label', 'Kiemelt bejegyzések');
+                scroller.insertBefore(section, scroller.firstChild);
+            } else if (carouselInitialized) {
+                return;
+            }
+
+            section.innerHTML = `
+                <div class="sc-track" id="scTrack" tabindex="0"></div>
+                <div class="sc-controls">
+                    <div class="sc-dots" id="scDots" role="tablist" aria-label="Bejegyzések"></div>
+                    <button type="button" class="sc-toggle" id="scToggle" aria-label="Leállítás" aria-pressed="false">
+                        <svg id="scIconPause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                            <rect x="2" y="1.5" width="3.3" height="11" rx="1"/>
+                            <rect x="8.7" y="1.5" width="3.3" height="11" rx="1"/>
+                        </svg>
+                        <svg id="scIconPlay" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style="display:none">
+                            <path d="M3.2 2.1c0-.6.65-.97 1.17-.66l7.6 4.55c.5.3.5 1.02 0 1.32l-7.6 4.55c-.52.31-1.17-.06-1.17-.66V2.1z"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+
+            const track = section.querySelector('#scTrack');
+            const dotsEl = section.querySelector('#scDots');
+            const toggleBtn = section.querySelector('#scToggle');
+            const pauseIcon = section.querySelector('#scIconPause');
+            const playIcon = section.querySelector('#scIconPlay');
+
+            track.innerHTML = slideItems.map((item, i) => {
+                const id = encodeURIComponent(item.id || 'apple-music-replay-26');
+                const href = `article.html?id=${id}`;
+                const cta = item.cta || 'Tovább';
+                const subtitle = item.subtitle || item.tag || item.date || '';
+                const media = item.video
+                    ? `<video src="${escapeHtml(item.video)}" muted loop playsinline autoplay preload="metadata"></video>`
+                    : `<img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.title || '')}" loading="${i === 0 ? 'eager' : 'lazy'}">`;
+                return `
+                    <a class="sc-slide" href="${href}" data-index="${i}">
+                        ${media}
+                        <div class="sc-scrim"></div>
+                        <div class="sc-overlay">
+                            <span class="sc-cta">${escapeHtml(cta)}</span>
+                            <div class="sc-copy">
+                                <span class="sc-title">${escapeHtml(item.title || '')}</span>
+                                ${subtitle ? `<span class="sc-sep">•</span><span class="sc-subtitle">${escapeHtml(subtitle)}</span>` : ''}
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            dotsEl.innerHTML = slideItems.map((_, i) => `
+                <button type="button" class="sc-dot ${i === 0 ? 'is-active' : ''}" data-index="${i}" aria-label="${i + 1}. bejegyzés">
+                    <span class="sc-dot-fill"></span>
+                </button>
+            `).join('');
+
+            const slides = Array.from(track.querySelectorAll('.sc-slide'));
+            const dots = Array.from(dotsEl.querySelectorAll('.sc-dot'));
+            let activeIndex = 0;
+            let isPaused = false;
+            let elapsed = 0;
+            let lastTick = performance.now();
+            let isPointerDown = false;
+            let didDrag = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            function setPaused(paused) {
+                isPaused = paused;
+                toggleBtn.setAttribute('aria-pressed', String(paused));
+                toggleBtn.setAttribute('aria-label', paused ? 'Lejátszás' : 'Leállítás');
+                pauseIcon.style.display = paused ? 'none' : 'block';
+                playIcon.style.display = paused ? 'block' : 'none';
+                if (!paused) lastTick = performance.now();
+            }
+
+            function updateDots(ratio) {
+                dots.forEach((dot, i) => {
+                    const fill = dot.querySelector('.sc-dot-fill');
+                    const active = i === activeIndex;
+                    dot.classList.toggle('is-active', active);
+                    if (!fill) return;
+                    if (!active) fill.style.width = '0%';
+                    else if (isPaused) fill.style.width = `${Math.min(100, Math.max(18, ratio * 100))}%`;
+                    else fill.style.width = `${Math.min(100, ratio * 100)}%`;
+                });
+            }
+
+            function goTo(index, resetElapsed = true) {
+                activeIndex = (index + slideItems.length) % slideItems.length;
+                const target = slides[activeIndex];
+                if (target) {
+                    const left = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+                    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                }
+                if (resetElapsed) elapsed = 0;
+                updateDots(isPaused ? Math.max(elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                setPaused(!isPaused);
+                updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => goTo(Number(dot.dataset.index), true));
+            });
+
+            track.addEventListener('pointerdown', (e) => {
+                isPointerDown = true;
+                didDrag = false;
+                startX = e.clientX;
+                startScrollLeft = track.scrollLeft;
+                track.classList.add('dragging');
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isPointerDown) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 6) {
+                    didDrag = true;
+                    setPaused(true);
+                }
+                track.scrollLeft = startScrollLeft - dx;
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!isPointerDown) return;
+                isPointerDown = false;
+                track.classList.remove('dragging');
+                syncActiveFromScroll();
+            });
+
+            track.addEventListener('touchstart', () => setPaused(true), { passive: true });
+
+            slides.forEach(slide => {
+                slide.addEventListener('click', (e) => {
+                    if (didDrag) {
+                        e.preventDefault();
+                        didDrag = false;
+                    }
+                });
+            });
+
+            function syncActiveFromScroll() {
+                const center = track.scrollLeft + track.clientWidth / 2;
+                let bestIdx = activeIndex;
+                let bestDist = Infinity;
+                slides.forEach((s, i) => {
+                    const d = Math.abs((s.offsetLeft + s.clientWidth / 2) - center);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestIdx = i;
+                    }
+                });
+                if (bestIdx !== activeIndex) {
+                    activeIndex = bestIdx;
+                    elapsed = 0;
+                }
+                updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+            }
+
+            let scrollTimer = null;
+            track.addEventListener('scroll', () => {
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(syncActiveFromScroll, 90);
+            }, { passive: true });
+
+            if (carouselRafId) cancelAnimationFrame(carouselRafId);
+            function tick(now) {
+                const dt = now - lastTick;
+                lastTick = now;
+                if (!isPaused && !isPointerDown && !lockScreen.classList.contains('active')) {
+                    elapsed += dt;
+                    if (elapsed >= CAROUSEL_INTERVAL_MS) {
+                        elapsed = 0;
+                        goTo(activeIndex + 1, false);
+                    }
+                    updateDots(elapsed / CAROUSEL_INTERVAL_MS);
+                }
+                carouselRafId = requestAnimationFrame(tick);
+            }
+
+            updateDots(0);
+            carouselRafId = requestAnimationFrame(tick);
+            carouselInitialized = true;
+        }
+
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -745,6 +1126,10 @@
                 }
 
                 const newsList = await fetchNewsJson();
+                if (newsList.length) {
+                    mountHeroCarousel(scroller, newsList);
+                }
+
                 const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT
                     ? newsList.slice(NEWS_VISIBLE_LIMIT)
                     : [];
@@ -936,6 +1321,7 @@
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
                 if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
+                carouselInitialized = false;
                 loadNewsArchive();
                 syncFooterPlacement();
             });
