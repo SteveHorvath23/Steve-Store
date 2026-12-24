@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="globalnav-store-key" content="SFX9YPYY9PPXCU9KH">
+    <title>Steve — Áruház</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f5f5f7">
+
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --surface: #ffffff;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent: #0071e3;
+            --line-color: rgba(0, 0, 0, 0.12);
+            --liquid-bg: rgba(255, 255, 255, 0.84);
+            --liquid-border: rgba(255, 255, 255, 0.94);
+            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            --nav-bg: rgba(22, 22, 23, 0.92);
+            --nav-text: #f5f5f7;
+            --nav-muted: #a1a1a6;
+        }
+        body.theme-dark {
+            --bg: #0b0b0d;
+            --surface: #151519;
+            --text: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent: #2997ff;
+            --line-color: rgba(255, 255, 255, 0.14);
+            --liquid-bg: rgba(28, 28, 32, 0.86);
+            --liquid-border: rgba(255, 255, 255, 0.18);
+            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100dvh;
+            padding: calc(82px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Steve felső lebegő sáv */
+        .steve-topbar {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(980px, calc(100% - 24px));
+            height: 54px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+        .back-btn {
+            border: 1px solid var(--line-color);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .theme-segmented {
+            display: inline-flex;
+            padding: 2px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            background: var(--liquid-bg);
+        }
+        .theme-seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .theme-seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Globalnav megjelenítés a Steve keretén belül */
+        .store-shell {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        #globalheader {
+            background: var(--nav-bg);
+            color: var(--nav-text);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: var(--liquid-shadow);
+            overflow: visible;
+            position: relative;
+        }
+        .globalmessage-segment,
+        .globalnav-menuback,
+        .globalnav-submenu-trigger-item:nth-child(2),
+        .globalnav-link-chevron {
+            display: none;
+        }
+        .globalnav-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 14px;
+            min-height: 48px;
+        }
+        .globalnav-item {
+            position: relative;
+        }
+        .globalnav-submenu-trigger-group {
+            list-style: none;
+        }
+        .globalnav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 48px;
+            padding: 0 12px;
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .globalnav-link:hover {
+            color: #ffffff;
+        }
+        .globalnav-link-image {
+            display: inline-flex;
+            align-items: center;
+            fill: currentColor;
+        }
+        .globalnav-image-compact {
+            display: none;
+        }
+
+        /* Submenu lenyitás */
+        .globalnav-flyout.globalnav-submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 240px;
+            background: #161617;
+            color: var(--nav-text);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            z-index: 900;
+        }
+        .globalnav-item-menu.is-open .globalnav-flyout.globalnav-submenu {
+            display: block;
+        }
+        .globalnav-submenu-header {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--nav-muted);
+            margin: 10px 0 6px;
+        }
+        .globalnav-submenu-header:first-child {
+            margin-top: 0;
+        }
+        .globalnav-submenu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .globalnav-submenu-link {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .globalnav-submenu-link:hover {
+            color: var(--accent);
+        }
+
+        .main.overview-card {
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: var(--liquid-shadow);
+        }
+        .main.overview-card h1 {
+            font-size: 32px;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+        .main.overview-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="page-overview page-overview-macbook-pro-proled-xdr-display globalheader-dark" data-component-list="FocusManager LocalnavTrigger LocalnavThemeChanger MediaHero TextGlow HeroGlowTrigger WelcomeLayout" data-localnav-trigger-anchor=".main" data-localnav-trigger-distance="-50vh" data-anim-scroll-group="body">
+    <div class="steve-topbar">
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
+        <div class="theme-segmented" role="group" aria-label="Téma választása">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+        </div>
+    </div>
+
+    <div class="store-shell">
+        <div id="globalheader">
+            <aside id="globalmessage-segment" lang="hu-HU" dir="ltr" class="globalmessage-segment">
+                <ul data-strings="{&quot;view&quot;:&quot;{%STOREFRONT%} Store kezdőlapja&quot;,&quot;segments&quot;:{&quot;eduInd&quot;:&quot;Oktatási áruház kezdőlapja&quot;,&quot;other&quot;:&quot;Store kezdőlapja&quot;},&quot;exit&quot;:&quot;Kilépés&quot;}" class="globalmessage-segment-content"></ul>
+            </aside>
+            <nav id="globalnav" lang="hu-HU" dir="ltr" aria-label="Globális" data-analytics-element-engagement-start="globalnav:onFlyoutOpen" data-analytics-element-engagement-end="globalnav:onFlyoutClose" data-store-api="/[storefront]/shop/bag/status" data-analytics-activitymap-region-id="global nav" data-analytics-region="global nav" class="globalnav js" style="--r-globalnav-text-zoom-scale: 1;">
+                <div class="globalnav-content">
+                    <div class="globalnav-item globalnav-menuback">
+                        <button aria-label="Főmenü" class="globalnav-menuback-button">
+                            <span aria-hidden="true" class="globalnav-chevron-icon"><svg height="48" viewBox="0 0 9 48" width="9" xmlns="http://www.w3.org/2000/svg"><path d="m1.5618 24.0621 6.5581-6.4238c.2368-.2319.2407-.6118.0088-.8486-.2324-.2373-.6123-.2407-.8486-.0088l-7 6.8569c-.1157.1138-.1807.2695-.1802.4316.001.1621.0674.3174.1846.4297l7 6.7241c.1162.1118.2661.1675.4155.1675.1577 0 .3149-.062.4326-.1846.2295-.2388.2222-.6187-.0171-.8481z"></path></svg></span>
+                        </button>
+                    </div>
+                    <ul id="globalnav-list" class="globalnav-list">
+                        <li data-analytics-element-engagement="globalnav hover - apple" class="globalnav-item globalnav-item-apple">
+                            <a href="index.html" data-globalnav-item-name="apple" data-analytics-title="apple home" aria-label="Apple" class="globalnav-link globalnav-link-apple">
+                                <span aria-hidden="true" class="globalnav-image-regular globalnav-link-image"><svg height="44" viewBox="0 0 14 44" width="14" xmlns="http://www.w3.org/2000/svg"><path d="m13.0729 17.6825a3.61 3.61 0 0 0 -1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1 -1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1 -1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0 -.031-.32 3.5686 3.5686 0 0 0 -2.3445 1.2084 3.4629 3.4629 0 0 0 -.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"></path></svg></span>
+                                <span aria-hidden="true" class="globalnav-image-compact globalnav-link-image"><svg height="48" viewBox="0 0 17 48" width="17" xmlns="http://www.w3.org/2000/svg"><path d="m15.5752 19.0792a4.2055 4.2055 0 0 0 -2.01 3.5376 4.0931 4.0931 0 0 0 2.4908 3.7542 9.7779 9.7779 0 0 1 -1.2755 2.6351c-.7941 1.1431-1.6244 2.2862-2.8878 2.2862s-1.5883-.734-3.0443-.734c-1.42 0-1.9252.7581-3.08.7581s-1.9611-1.0589-2.8876-2.3584a11.3987 11.3987 0 0 1 -1.9373-6.1487c0-3.61 2.3464-5.523 4.6566-5.523 1.2274 0 2.25.8062 3.02.8062.734 0 1.8771-.8543 3.2729-.8543a4.3778 4.3778 0 0 1 3.6822 1.841zm-6.8586-2.0456a1.3865 1.3865 0 0 1 -.2527-.024 1.6557 1.6557 0 0 1 -.0361-.337 4.0341 4.0341 0 0 1 1.0228-2.5148 4.1571 4.1571 0 0 1 2.7314-1.4078 1.7815 1.7815 0 0 1 .0361.373 4.1487 4.1487 0 0 1 -.9867 2.587 3.6039 3.6039 0 0 1 -2.5148 1.3236z"></path></svg></span>
+                                <span class="globalnav-link-text">Apple</span>
+                            </a>
+                        </li>
+
+                        <li data-topnav-flyout-item="menu" data-topnav-flyout-label="Menu" class="globalnav-item globalnav-menu">
+                            <div data-topnav-flyout="menu" class="globalnav-flyout" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+                                <div class="globalnav-menu-list" style="--r-globalnav-flyout-item-total: 10;">
+
+                                    <div data-analytics-element-engagement="globalnav hover - store" class="globalnav-item globalnav-item-store globalnav-item-menu globalnav-item-submenu" style="--r-globalnav-flyout-item-number: 0;" data-topnav-flyout-label="Store menü">
+                                        <ul class="globalnav-submenu-trigger-group">
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <a href="https://www.apple.com/hu/shop/goto/store" target="_blank" rel="noopener" data-globalnav-item-name="store" data-topnav-flyout-trigger-compact="true" data-analytics-title="store" data-analytics-element-engagement="hover - store" aria-label="Áruház" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-store">
+                                                    <span class="globalnav-link-text-container"><span class="globalnav-link-text">Áruház</span></span>
+                                                </a>
+                                            </li>
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <button id="globalnav-menubutton-link-store" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-store" aria-label="Store menü" data-topnav-flyout-trigger-regular="true"></button>
+                                            </li>
+                                        </ul>
+                                        <div id="globalnav-submenu-link-store" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 452px; --r-globalnav-flyout-rate: 240ms;">
+                                            <div class="globalnav-flyout-scroll-container">
+                                                <div class="globalnav-flyout-content globalnav-submenu-content">
+                                                    <div class="globalnav-submenu-group globalnav-submenu-group-elevated" data-analytics-region="explore shop">
+                                                        <h2 class="globalnav-submenu-header" id="f6b6c69c">Nézz körül</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/store" target="_blank" rel="noopener" class="globalnav-submenu-link">Nézz körül az újdonságok között</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_mac" target="_blank" rel="noopener" class="globalnav-submenu-link">Mac</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_ipad" target="_blank" rel="noopener" class="globalnav-submenu-link">iPad</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_iphone" target="_blank" rel="noopener" class="globalnav-submenu-link">iPhone</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_watch" target="_blank" rel="noopener" class="globalnav-submenu-link">Apple Watch</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/airpods/accessories" target="_blank" rel="noopener" class="globalnav-submenu-link">AirPods</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_accessories" target="_blank" rel="noopener" class="globalnav-submenu-link">Kiegészítők</a></li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="globalnav-submenu-group" data-analytics-region="quick links - store">
+                                                        <h2 class="globalnav-submenu-header" id="8f541eeb">Gyorshivatkozások</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/order/list" target="_blank" rel="noopener" class="globalnav-submenu-link">Rendelés állapota</a></li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="globalnav-submenu-group" data-analytics-region="shop special stores">
+                                                        <h2 class="globalnav-submenu-header" id="9139215e">Nézz körül speciális áruházainkban</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/educationrouting" target="_blank" rel="noopener" class="globalnav-submenu-link">Oktatás</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div data-analytics-element-engagement="globalnav hover - mac" class="globalnav-item globalnav-item-mac globalnav-item-menu globalnav-item-submenu" style="--r-globalnav-flyout-item-number: 1;" data-topnav-flyout-label="Mac menü">
+                                        <ul class="globalnav-submenu-trigger-group">
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <a href="https://www.apple.com/hu/mac/" target="_blank" rel="noopener" data-globalnav-item-name="mac" data-topnav-flyout-trigger-compact="true" data-analytics-title="mac" data-analytics-element-engagement="hover - mac" aria-label="Mac" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-mac">
+                                                    <span class="globalnav-link-text-container"><span class="globalnav-link-text">Mac</span></span>
+                                                </a>
+                                            </li>
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <button id="globalnav-menubutton-link-mac" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-mac" aria-label="Mac menü" data-topnav-flyout-trigger-regular="true"></button>
+                                            </li>
+                                        </ul>
+                                        <div id="globalnav-submenu-link-mac" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 552px; --r-globalnav-flyout-rate: 254ms;">
+                                            <div class="globalnav-flyout-scroll-container">
+                                                <div class="globalnav-flyout-content globalnav-submenu-content">
+                                                    <div class="globalnav-submenu-group globalnav-submenu-group-elevated" data-analytics-region="explore mac">
+                                                        <h2 class="globalnav-submenu-header" id="9d24c939">Ismerd meg a&nbsp;Macet</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/mac/" target="_blank" rel="noopener" class="globalnav-submenu-link">Az összes Mac-modell</a></li>
+                                                            <li><a href="https://www.apple.com/hu/macbook-neo/" target="_blank" rel="noopener" class="globalnav-submenu-link">MacBook Neo</a></li>
+                                                            <li><a href="https://www.apple.com/hu/macbook-air/" target="_blank" rel="noopener" class="globalnav-submenu-link">MacBook Air</a></li>
+                                                            <li><a href="https://www.apple.com/hu/macbook-pro/" target="_blank" rel="noopener" class="globalnav-submenu-link">MacBook Pro</a></li>
+                                                            <li><a href="https://www.apple.com/hu/imac/" target="_blank" rel="noopener" class="globalnav-submenu-link">iMac</a></li>
+                                                            <li><a href="https://www.apple.com/hu/mac-mini/" target="_blank" rel="noopener" class="globalnav-submenu-link">Mac&nbsp;mini</a></li>
+                                                            <li><a href="https://www.apple.com/hu/mac-studio/" target="_blank" rel="noopener" class="globalnav-submenu-link">Mac&nbsp;Studio</a></li>
+                                                            <li><a href="https://www.apple.com/hu/displays/" target="_blank" rel="noopener" class="globalnav-submenu-link">Kijelzők</a></li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="globalnav-submenu-group" data-analytics-region="shop mac">
+                                                        <h2 class="globalnav-submenu-header" id="236a381e">Mac – nézz körül</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_mac" target="_blank" rel="noopener" class="globalnav-submenu-link">Mac vásárlása</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/mac/accessories" target="_blank" rel="noopener" class="globalnav-submenu-link">Mac-kiegészítők</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div data-analytics-element-engagement="globalnav hover - ipad" class="globalnav-item globalnav-item-ipad globalnav-item-menu globalnav-item-submenu" style="--r-globalnav-flyout-item-number: 2;" data-topnav-flyout-label="iPad menü">
+                                        <ul class="globalnav-submenu-trigger-group">
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <a href="https://www.apple.com/hu/ipad/" target="_blank" rel="noopener" data-globalnav-item-name="ipad" data-topnav-flyout-trigger-compact="true" data-analytics-title="ipad" data-analytics-element-engagement="hover - ipad" aria-label="iPad" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-ipad">
+                                                    <span class="globalnav-link-text-container"><span class="globalnav-link-text">iPad</span></span>
+                                                </a>
+                                            </li>
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <button id="globalnav-menubutton-link-ipad" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-ipad" aria-label="iPad menü" data-topnav-flyout-trigger-regular="true"></button>
+                                            </li>
+                                        </ul>
+                                        <div id="globalnav-submenu-link-ipad" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0; --r-globalnav-flyout-height: 490px; --r-globalnav-flyout-rate: 240ms;">
+                                            <div class="globalnav-flyout-scroll-container">
+                                                <div class="globalnav-flyout-content globalnav-submenu-content">
+                                                    <div class="globalnav-submenu-group globalnav-submenu-group-elevated" data-analytics-region="explore ipad">
+                                                        <h2 class="globalnav-submenu-header" id="71f0cde7">Ismerd meg az iPadet</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/ipad/" target="_blank" rel="noopener" class="globalnav-submenu-link">Az összes iPad-modell</a></li>
+                                                            <li><a href="https://www.apple.com/hu/ipad-pro/" target="_blank" rel="noopener" class="globalnav-submenu-link">iPad&nbsp;Pro</a></li>
+                                                            <li><a href="https://www.apple.com/hu/ipad-air/" target="_blank" rel="noopener" class="globalnav-submenu-link">iPad&nbsp;Air</a></li>
+                                                            <li><a href="https://www.apple.com/hu/ipad-11/" target="_blank" rel="noopener" class="globalnav-submenu-link">iPad</a></li>
+                                                            <li><a href="https://www.apple.com/hu/ipad-mini/" target="_blank" rel="noopener" class="globalnav-submenu-link">iPad&nbsp;mini</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div data-analytics-element-engagement="globalnav hover - iphone" class="globalnav-item globalnav-item-iphone globalnav-item-menu globalnav-item-submenu" style="--r-globalnav-flyout-item-number: 3;" data-topnav-flyout-label="iPhone menü">
+                                        <ul class="globalnav-submenu-trigger-group">
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <a href="https://www.apple.com/hu/iphone/" target="_blank" rel="noopener" data-globalnav-item-name="iphone" data-topnav-flyout-trigger-compact="true" data-analytics-title="iphone" data-analytics-element-engagement="hover - iphone" aria-label="iPhone" class="globalnav-link globalnav-submenu-trigger-link globalnav-link-iphone">
+                                                    <span class="globalnav-link-text-container"><span class="globalnav-link-text">iPhone</span></span>
+                                                </a>
+                                            </li>
+                                            <li class="globalnav-submenu-trigger-item">
+                                                <button id="globalnav-menubutton-link-iphone" class="globalnav-submenu-trigger-button" aria-expanded="false" aria-controls="globalnav-submenu-link-iphone" aria-label="iPhone menü" data-topnav-flyout-trigger-regular="true"></button>
+                                            </li>
+                                        </ul>
+                                        <div id="globalnav-submenu-link-iphone" class="globalnav-flyout globalnav-submenu" style="--r-globalnav-flyout-item-total: 0; --r-globalnav-flyout-group-number: 0;">
+                                            <div class="globalnav-flyout-scroll-container">
+                                                <div class="globalnav-flyout-content globalnav-submenu-content">
+                                                    <div class="globalnav-submenu-group globalnav-submenu-group-elevated" data-analytics-region="explore iphone">
+                                                        <h2 class="globalnav-submenu-header">Ismerd meg az iPhone-t</h2>
+                                                        <ul class="globalnav-submenu-list">
+                                                            <li><a href="https://www.apple.com/hu/iphone/" target="_blank" rel="noopener" class="globalnav-submenu-link">Az összes iPhone-modell</a></li>
+                                                            <li><a href="https://www.apple.com/hu/shop/goto/buy_iphone" target="_blank" rel="noopener" class="globalnav-submenu-link">iPhone vásárlása</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <main class="main overview-card">
+            <h1>Steve Store — Áruház</h1>
+            <p>A fenti globális menüpontokra (Áruház, Mac, iPad, iPhone) kattintva vagy föléjük víve megnyílnak az almenük.</p>
+        </main>
+    </div>
+
+    <script>
+        const bodyEl = document.body;
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        const themeButtons = document.querySelectorAll('.theme-seg-btn');
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function applyTheme(mode) {
+            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
+            bodyEl.classList.toggle('theme-dark', isDark);
+            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
+            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
+        }
+
+        let savedTheme = 'auto';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        applyTheme(savedTheme);
+        themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            try {
+                sessionStorage.setItem('steve_feed_restore_scroll_v1', '1');
+            } catch (_) {}
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.replace('index.html');
+            }
+        });
+
+        const submenuItems = document.querySelectorAll('.globalnav-item-menu.globalnav-item-submenu');
+        submenuItems.forEach(item => {
+            const link = item.querySelector('.globalnav-submenu-trigger-link');
+            if (!link) return;
+            item.addEventListener('mouseenter', () => {
+                submenuItems.forEach(other => other.classList.remove('is-open'));
+                item.classList.add('is-open');
+            });
+            link.addEventListener('click', (e) => {
+                if (!item.classList.contains('is-open')) {
+                    e.preventDefault();
+                    submenuItems.forEach(other => other.classList.remove('is-open'));
+                    item.classList.add('is-open');
+                }
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#globalheader')) {
+                submenuItems.forEach(item => item.classList.remove('is-open'));
+            }
+        });
+    </script>
+</body>
+</html>
