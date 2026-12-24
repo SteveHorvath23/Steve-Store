@@ -241,6 +241,7 @@
             display: flex;
             gap: 18px;
             overflow-x: auto;
+            overscroll-behavior-x: contain;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             scrollbar-width: none;
@@ -684,12 +685,14 @@
             let trackPosIndex = cloneCount + (((carouselState.activeIndex % count) + count) % count);
             let lastTick = performance.now();
             let isPointerDown = false;
+            let touchActive = false;
             let didDrag = false;
             let startX = 0;
             let startScrollLeft = 0;
             let isWrapping = false;
             let isProgrammaticScroll = false;
             let programmaticTimer = null;
+            let scrollSettleTimer = null;
 
             function getSlideLeft(idx) {
                 const target = slides[idx];
@@ -730,19 +733,28 @@
             }
 
             function wrapIfNeeded() {
-                if (isWrapping || count <= 1) return;
+                if (isWrapping || touchActive || isPointerDown || count <= 1) return;
+                const currentScroll = track.scrollLeft;
                 if (trackPosIndex < cloneCount) {
                     isWrapping = true;
                     trackPosIndex += count;
+                    const delta = getSlideLeft(trackPosIndex) - getSlideLeft(trackPosIndex - count);
                     track.classList.add('no-snap');
-                    scrollTrackTo(getSlideLeft(trackPosIndex), false);
-                    requestAnimationFrame(() => { track.classList.remove('no-snap'); isWrapping = false; });
+                    track.scrollLeft = currentScroll + delta;
+                    requestAnimationFrame(() => {
+                        track.classList.remove('no-snap');
+                        isWrapping = false;
+                    });
                 } else if (trackPosIndex >= cloneCount + count) {
                     isWrapping = true;
                     trackPosIndex -= count;
+                    const delta = getSlideLeft(trackPosIndex + count) - getSlideLeft(trackPosIndex);
                     track.classList.add('no-snap');
-                    scrollTrackTo(getSlideLeft(trackPosIndex), false);
-                    requestAnimationFrame(() => { track.classList.remove('no-snap'); isWrapping = false; });
+                    track.scrollLeft = currentScroll - delta;
+                    requestAnimationFrame(() => {
+                        track.classList.remove('no-snap');
+                        isWrapping = false;
+                    });
                 }
             }
 
@@ -789,12 +801,6 @@
                 updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
             }
 
-            function centerNearestSlide() {
-                syncActiveFromScroll();
-                const targetLeft = getSlideLeft(trackPosIndex);
-                if (Math.abs(track.scrollLeft - targetLeft) > 2) scrollTrackTo(targetLeft, true);
-            }
-
             syncToggleUi();
             track.classList.add('no-snap');
             scrollTrackTo(getSlideLeft(trackPosIndex), false);
@@ -819,6 +825,7 @@
             }, { passive: true });
 
             track.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'touch') return;
                 isPointerDown = true;
                 didDrag = false;
                 startX = e.clientX;
@@ -837,38 +844,52 @@
                 if (!isPointerDown) return;
                 isPointerDown = false;
                 track.classList.remove('dragging');
-                centerNearestSlide();
-                wrapIfNeeded();
+                clearTimeout(scrollSettleTimer);
+                scrollSettleTimer = setTimeout(() => {
+                    syncActiveFromScroll();
+                    wrapIfNeeded();
+                }, 220);
             });
 
             track.addEventListener('touchstart', () => {
+                touchActive = true;
+                clearTimeout(scrollSettleTimer);
                 setPaused(true);
                 updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
             }, { passive: true });
 
             track.addEventListener('touchend', () => {
-                setTimeout(() => { centerNearestSlide(); wrapIfNeeded(); }, 60);
+                touchActive = false;
+                clearTimeout(scrollSettleTimer);
+                scrollSettleTimer = setTimeout(() => {
+                    syncActiveFromScroll();
+                    wrapIfNeeded();
+                }, 220);
             }, { passive: true });
 
             slides.forEach(slide => slide.addEventListener('click', (e) => {
                 if (didDrag) { e.preventDefault(); didDrag = false; }
             }));
 
-            let scrollTimer = null;
             track.addEventListener('scroll', () => {
-                if (!isWrapping && !isProgrammaticScroll && isPointerDown && !carouselState.isPaused) setPaused(true);
-                clearTimeout(scrollTimer);
-                scrollTimer = setTimeout(() => {
-                    wrapIfNeeded();
-                    if (!isPointerDown && !isProgrammaticScroll) centerNearestSlide();
-                }, 130);
+                if (isWrapping) return;
+                if (!isProgrammaticScroll && (isPointerDown || touchActive) && !carouselState.isPaused) {
+                    setPaused(true);
+                }
+                syncActiveFromScroll();
+                clearTimeout(scrollSettleTimer);
+                scrollSettleTimer = setTimeout(() => {
+                    if (!touchActive && !isPointerDown && !isProgrammaticScroll) {
+                        wrapIfNeeded();
+                    }
+                }, 240);
             }, { passive: true });
 
             if (carouselRafId) cancelAnimationFrame(carouselRafId);
             function tick(now) {
                 const dt = now - lastTick;
                 lastTick = now;
-                if (!carouselState.isPaused && !isPointerDown && !lockScreen.classList.contains('active')) {
+                if (!carouselState.isPaused && !isPointerDown && !touchActive && !lockScreen.classList.contains('active')) {
                     carouselState.elapsed += dt;
                     if (carouselState.elapsed >= CAROUSEL_INTERVAL_MS) stepForwardCircular();
                     updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
