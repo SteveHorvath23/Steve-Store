@@ -5,109 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>A sütik használata a Steve-nél</title>
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
         body {
             margin: 0;
-            padding: 36px 22px 64px;
+            padding: 48px 22px 80px;
             background: #ffffff;
             color: #1d1d1f;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        .news-article {
+        .article-wrap {
             max-width: 720px;
             margin: 0 auto;
         }
-        .news-meta {
+        .eyebrow {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-size: 13px;
             font-weight: 600;
+            letter-spacing: -0.01em;
             color: #6e6e73;
-            margin-bottom: 8px;
+            margin: 0 0 10px;
+            text-transform: uppercase;
         }
-        .news-article h1 {
-            font-size: clamp(28px, 5vw, 40px);
-            line-height: 1.12;
-            letter-spacing: -0.025em;
+        h1 {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: clamp(32px, 5.5vw, 44px);
+            line-height: 1.08;
+            letter-spacing: -0.028em;
             font-weight: 700;
+            color: #1d1d1f;
             margin: 0 0 28px;
         }
-        .news-article h2 {
-            font-size: clamp(20px, 3vw, 24px);
-            line-height: 1.25;
-            letter-spacing: -0.015em;
-            font-weight: 700;
-            margin: 32px 0 12px;
+        .divider {
+            height: 1px;
+            background: #d2d2d7;
+            margin: 0 0 32px;
+            border: 0;
         }
-        .news-article p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin: 0 0 18px;
+        h2 {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: clamp(21px, 3vw, 24px);
+            line-height: 1.2;
+            letter-spacing: -0.018em;
+            font-weight: 700;
             color: #1d1d1f;
+            margin: 36px 0 12px;
+        }
+        p {
+            font-size: 17px;
+            line-height: 1.58;
+            letter-spacing: -0.012em;
+            color: #1d1d1f;
+            margin: 0 0 20px;
         }
     </style>
 </head>
 <body>
-    <article id="news-post" class="news-article" aria-live="polite"></article>
+    <main class="article-wrap">
+        <p class="eyebrow">Adatvédelem</p>
+        <h1>A sütik használata a Steve-nél</h1>
+        <hr class="divider">
 
-    <script>
-        (async function () {
-            const targetId = new URLSearchParams(location.search).get("id") || "sutik-hasznalata";
-            const fallbackPost = {
-                category: "Adatvédelem",
-                title: "A sütik használata a Steve-nél",
-                blocks: [
-                    { type: "paragraph", text: "Az Steve webhelyei és online szolgáltatásai esetenként használhatnak úgynevezett „sütiket”. A sütik teszik lehetővé például a bevásárlókosár használatát és webhelyeink működésének személyre szabását, emellett adatokkal szolgálnak arról, hogy a webhelyek mely részét hányan látogatják, segítenek felmérni a reklámok és a webes keresések hatékonyságát, és segítenek feltérképezni a felhasználói szokásokat, aminek révén tovább növelhetjük termékeink és tájékoztató anyagaink minőségét." },
-                    { type: "paragraph", text: "Ha Safari böngészőben le szeretné tiltani a sütik használatát, nyisd meg a Beállítások panelt, és az Adatvédelem lapon válaszd ki a sütik blokkolására vonatkozó beállítást. iPad, iPhone vagy iPod touch használata esetén lépj a Beállítások képernyőre, válaszd ki a Safari lehetőséget, és lépj a sütikre vonatkozó részre. Egyéb böngésző használata esetén a szolgáltatótól érdeklődj meg, hogyan blokkolhatod a sütiket." },
-                    { type: "paragraph", text: "Mivel webhelyeink számos oldala használ sütiket, a blokkolásuk azzal járhat, hogy a webhelyek egyes részein bizonyos funkciók elérhetetlenné válnak." },
-                    { type: "paragraph", text: "A webhelyeinken használt sütiket a Nemzetközi Kereskedelmi Kamara egyesült királyságbeli sütihasználati előírásai alapján kategorizáltuk. Webhelyeinkre és egyéb online szolgáltatásainkra az alábbi kategóriák érvényesek:" },
-                    { type: "heading", text: "1. kategória – Nélkülözhetetlen sütik" },
-                    { type: "paragraph", text: "Ezek a sütik alapvető fontosságúak ahhoz, hogy látogatóink böngészhessék a webhelyeket és használhassák azok funkcióit. E sütik nélkül nem biztosíthatók az olyan szolgáltatások, mint a bevásárlókosár és az elektronikus számlázás." },
-                    { type: "heading", text: "2. kategória – Fejlesztést elősegítő sütik" },
-                    { type: "paragraph", text: "Ezek a sütik információt gyűjtenek arról, hogy Ön hogyan használja a webhelyeinket – például, hogy melyik oldalakat látogatja a leggyakrabban. Ezen adatok alapján tovább javíthatjuk webhelyeink felépítését annak érdekében, hogy a felhasználók könnyebben eligazodjanak rajtuk. Emellett társvállalataink ezeken a sütiken keresztül értesülnek arról, ha valaki az ő webhelyükről jutott el valamelyik webhelyünkre, és ha a látogatás során megvásárolta valamelyik termékünket vagy szolgáltatásunkat. A sütik a megvásárolt termék vagy szolgáltatás adatait is továbbítják. Ezek a sütik nem gyűjtenek személyazonosításra alkalmas adatokat. Az általuk gyűjtött összes adat ömlesztett, ennékfogva névtelen." },
-                    { type: "heading", text: "3. kategória – Használati élményt javító sütik" },
-                    { type: "paragraph", text: "Webhelyeink ezeknek a sütiknek a segítségével jegyzik meg, hogy a látogató milyen lehetőségeket választott ki. Például egy ilyen süti tárolhatja a látogató földrajzi tartózkodási helyét, aminek alapján az adott helyhez honosított webhelyváltozatot jelenítjük meg számára. Olyan beállításokat is tárolhatnak ezek a sütik, mint a szövegméret, a betűtípus és a webhely egyéb módosítható jellemzői. A webhelyek ezenkívül arra is használják őket, hogy az ismétlődés elkerülése érdekében megjegyezzék, a látogató mely kiemelt termékeket vagy videókat nézte már meg. Az e sütik gyűjtötte adatok nem alkalmasak a látogató személy szerinti azonosítására, és az Steve-webhelyeken kívüli böngészési tevékenység sem követhető nyomon a segítségükkel." }
-                ]
-            };
+        <p>Az Steve webhelyei és online szolgáltatásai esetenként használhatnak úgynevezett „sütiket”. A sütik teszik lehetővé például a bevásárlókosár használatát és webhelyeink működésének személyre szabását, emellett adatokkal szolgálnak arról, hogy a webhelyek mely részét hányan látogatják, segítenek felmérni a reklámok és a webes keresések hatékonyságát, és segítenek feltérképezni a felhasználói szokásokat, aminek révén tovább növelhetjük termékeink és tájékoztató anyagaink minőségét.</p>
 
-            let post = fallbackPost;
-            try {
-                const res = await fetch("news.json", { cache: "no-store" });
-                if (res.ok) {
-                    const data = await res.json();
-                    const items = Array.isArray(data) ? data : (data.items || data.articles || []);
-                    const found = items.find(item => item.id === targetId || item.slug === targetId);
-                    if (found && Array.isArray(found.blocks)) post = found;
-                }
-            } catch (_) {}
+        <p>Ha Safari böngészőben le szeretné tiltani a sütik használatát, nyisd meg a Beállítások panelt, és az Adatvédelem lapon válaszd ki a sütik blokkolására vonatkozó beállítást. iPad, iPhone vagy iPod touch használata esetén lépj a Beállítások képernyőre, válaszd ki a Safari lehetőséget, és lépj a sütikre vonatkozó részre. Egyéb böngésző használata esetén a szolgáltatótól érdeklődj meg, hogyan blokkolhatod a sütiket.</p>
 
-            const container = document.getElementById("news-post");
-            const frag = document.createDocumentFragment();
+        <p>Mivel webhelyeink számos oldala használ sütiket, a blokkolásuk azzal járhat, hogy a webhelyek egyes részein bizonyos funkciók elérhetetlenné válnak.</p>
 
-            if (post.category) {
-                const meta = document.createElement("div");
-                meta.className = "news-meta";
-                meta.textContent = post.category;
-                frag.appendChild(meta);
-            }
+        <p>A webhelyeinken használt sütiket a Nemzetközi Kereskedelmi Kamara egyesült királyságbeli sütihasználati előírásai alapján kategorizáltuk. Webhelyeinkre és egyéb online szolgáltatásainkra az alábbi kategóriák érvényesek:</p>
 
-            const h1 = document.createElement("h1");
-            h1.textContent = post.title;
-            frag.appendChild(h1);
+        <h2>1. kategória – Nélkülözhetetlen sütik</h2>
+        <p>Ezek a sütik alapvető fontosságúak ahhoz, hogy látogatóink böngészhessék a webhelyeket és használhassák azok funkcióit. E sütik nélkül nem biztosíthatók az olyan szolgáltatások, mint a bevásárlókosár és az elektronikus számlázás.</p>
 
-            for (const block of post.blocks) {
-                if (block.type === "heading") {
-                    const h2 = document.createElement("h2");
-                    h2.textContent = block.text;
-                    frag.appendChild(h2);
-                } else if (block.type === "paragraph") {
-                    const p = document.createElement("p");
-                    p.textContent = block.text;
-                    frag.appendChild(p);
-                }
-            }
+        <h2>2. kategória – Fejlesztést elősegítő sütik</h2>
+        <p>Ezek a sütik információt gyűjtenek arról, hogy Ön hogyan használja a webhelyeinket – például, hogy melyik oldalakat látogatja a leggyakrabban. Ezen adatok alapján tovább javíthatjuk webhelyeink felépítését annak érdekében, hogy a felhasználók könnyebben eligazodjanak rajtuk. Emellett társvállalataink ezeken a sütiken keresztül értesülnek arról, ha valaki az ő webhelyükről jutott el valamelyik webhelyünkre, és ha a látogatás során megvásárolta valamelyik termékünket vagy szolgáltatásunkat. A sütik a megvásárolt termék vagy szolgáltatás adatait is továbbítják. Ezek a sütik nem gyűjtenek személyazonosításra alkalmas adatokat. Az általuk gyűjtött összes adat ömlesztett, ennékfogva névtelen.</p>
 
-            container.replaceChildren(frag);
-        })();
-    </script>
+        <h2>3. kategória – Használati élményt javító sütik</h2>
+        <p>Webhelyeink ezeknek a sütiknek a segítségével jegyzik meg, hogy a látogató milyen lehetőségeket választott ki. Például egy ilyen süti tárolhatja a látogató földrajzi tartózkodási helyét, aminek alapján az adott helyhez honosított webhelyváltozatot jelenítjük meg számára. Olyan beállításokat is tárolhatnak ezek a sütik, mint a szövegméret, a betűtípus és a webhely egyéb módosítható jellemzői. A webhelyek ezenkívül arra is használják őket, hogy az ismétlődés elkerülése érdekében megjegyezzék, a látogató mely kiemelt termékeket vagy videókat nézte már meg. Az e sütik gyűjtötte adatok nem alkalmasak a látogató személy szerinti azonosítására, és az Steve-webhelyeken kívüli böngészési tevékenység sem követhető nyomon a segítségükkel.</p>
+    </main>
 </body>
 </html>
