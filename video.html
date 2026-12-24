@@ -39,12 +39,13 @@
             align-items: center;
             gap: 8px;
             color: #fff;
-            text-decoration: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
             font-size: 14px;
             font-weight: 600;
             padding: 8px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
         }
         .title-wrap {
             min-width: 0;
@@ -72,9 +73,12 @@
             transform: rotate(-2.5deg);
             line-height: 1;
             color: #fff;
-            text-decoration: none;
+            border: none;
+            background: transparent;
+            cursor: pointer;
         }
         .player-shell {
+            position: relative;
             width: 100%;
             height: 100%;
             display: flex;
@@ -89,6 +93,27 @@
             background: #000;
             box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
         }
+        .sound-gate {
+            position: fixed;
+            left: 50%;
+            bottom: calc(36px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            z-index: 30;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(20, 20, 24, 0.88);
+            backdrop-filter: blur(18px);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .sound-gate.show { display: inline-flex; }
         .error-box {
             display: none;
             text-align: center;
@@ -114,16 +139,17 @@
 </head>
 <body>
     <header class="topbar">
-        <a href="index.html" class="back-btn" id="backBtn">← Vissza</a>
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
         <div class="title-wrap">
             <div class="video-title" id="videoTitle">Videólejátszó</div>
             <div class="video-sub" id="videoSub">Steve Store</div>
         </div>
-        <a href="index.html" class="brand">Steve</a>
+        <button type="button" class="brand" id="brandBtn" aria-label="Vissza a főoldalra">Steve</button>
     </header>
 
     <main class="player-shell">
         <video id="player" controls autoplay playsinline preload="metadata"></video>
+        <button type="button" class="sound-gate" id="soundGate">Hang bekapcsolása</button>
         <div class="error-box" id="errorBox">
             <p>A videó nem tölthető be beágyazva ezen az eszközön.</p>
             <a id="directLink" href="#" target="_blank" rel="noopener">Megnyitás külső linkként</a>
@@ -142,8 +168,32 @@
         document.getElementById('videoSub').textContent = subtitle || 'Steve Videó';
 
         const player = document.getElementById('player');
+        const soundGate = document.getElementById('soundGate');
         const errorBox = document.getElementById('errorBox');
         const directLink = document.getElementById('directLink');
+
+        function goBackLikeBrowser() {
+            player.pause();
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.replace('index.html');
+            }
+        }
+
+        document.getElementById('backBtn').addEventListener('click', goBackLikeBrowser);
+        document.getElementById('brandBtn').addEventListener('click', goBackLikeBrowser);
+
+        soundGate.addEventListener('click', () => {
+            player.muted = false;
+            player.volume = 1;
+            soundGate.classList.remove('show');
+            player.play().catch(() => {});
+        });
+
+        player.addEventListener('volumechange', () => {
+            if (!player.muted) soundGate.classList.remove('show');
+        });
 
         if (!src) {
             player.style.display = 'none';
@@ -152,12 +202,21 @@
         } else {
             directLink.href = src;
             if (poster) player.poster = poster;
+            player.muted = false;
+            player.volume = 1;
             player.src = src;
-            player.play().catch(() => {
+
+            player.play().then(() => {
+                soundGate.classList.remove('show');
+            }).catch(() => {
+                // Böngésző által tiltott hangos autoplay esetén némítva indítjuk, és felajánljuk a hangot
                 player.muted = true;
+                soundGate.classList.add('show');
                 player.play().catch(() => {});
             });
+
             player.addEventListener('error', () => {
+                soundGate.classList.remove('show');
                 player.style.display = 'none';
                 errorBox.classList.add('show');
             });
