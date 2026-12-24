@@ -253,7 +253,7 @@
 </head>
 <body>
     <header>
-        <a href="index.html" class="back-btn" id="backBtn">← Vissza</a>
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
         <div class="theme-segmented" role="group" id="themeGroup" aria-label="Téma választása">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
@@ -266,7 +266,7 @@
             <div class="localnav-title" id="localnavTitle">Helykereső</div>
             <h1 class="widget__heading" id="widgetHeading">Értékesítés</h1>
             <p class="widget__description" id="widgetDesc">Az Apple hivatalos viszonteladói</p>
-            <a href="index.html" class="home-link" id="homeLink"></a>
+            <a href="index.html" class="home-link" id="homeLink">‹ Vissza a kezdőlapra</a>
 
             <form novalidate class="sales-form" id="salesForm">
                 <div class="field-wrap">
@@ -382,6 +382,17 @@
         try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
         applyTheme(savedTheme);
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            try {
+                sessionStorage.setItem('steve_feed_restore_scroll_v1', '1');
+            } catch (_) {}
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.replace('index.html');
+            }
+        });
 
         const RESELLERS = [
             { name: "iSTYLE WestEnd", address: "1062 Budapest, Váci út 1–3.", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" },
