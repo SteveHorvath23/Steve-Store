@@ -229,7 +229,6 @@
             background: transparent;
         }
 
-        /* ================= KIEMELT KARUSSZEL — FINOM SÖTÉT ÁTMENET A GOMB ÉS SZÖVEG ALATT ================= */
         .steve-hero-carousel {
             width: calc(100% + 32px);
             max-width: none;
@@ -321,20 +320,9 @@
             .sc-subtitle { font-size: 16px; }
         }
 
-        /* ================= KÁRTYÁK — CSUPASZ TARTALOM, HÁTTÉRSZÍN ÉS KERET NÉLKÜL ================= */
         body.device-pc .pc-board { max-width: 920px; margin: 0 auto; background: transparent; }
         body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; background: transparent; }
-        body.device-pc .pc-card {
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            overflow: visible;
-            box-shadow: none;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: var(--text);
-        }
+        body.device-pc .pc-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
         .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
         .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
         .pc-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
@@ -343,17 +331,7 @@
         .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
         body.device-phone .mob-featured-list, body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; background: transparent; }
-        body.device-phone .mob-card, body.device-webapp .mob-card {
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            overflow: visible;
-            box-shadow: none;
-            text-decoration: none;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-        }
+        body.device-phone .mob-card, body.device-webapp .mob-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
         body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
         body.device-phone .mob-media img, body.device-phone .mob-media video, body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
         body.device-phone .mob-body, body.device-webapp .mob-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
@@ -553,6 +531,12 @@
             return bodyEl.classList.contains('device-phone') || bodyEl.classList.contains('device-webapp');
         }
 
+        function isVideoUrl(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return false;
+            return /\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(raw) || /[?&]dl=1(&|$)/i.test(raw);
+        }
+
         function resolveSlideMedia(item) {
             const compact = isCompactMediaMode();
             const image = compact
@@ -562,6 +546,20 @@
                 ? (item.mobileVideo || item.video || item.pcVideo || '')
                 : (item.pcVideo || item.video || item.mobileVideo || '');
             return { image, video };
+        }
+
+        function resolveActionHref(item, image) {
+            const rawUrl = String(item.url || '').trim();
+            if (isVideoUrl(rawUrl)) {
+                const q = new URLSearchParams({
+                    src: rawUrl,
+                    title: item.title || 'Videólejátszó',
+                    subtitle: item.subtitle || item.lead || item.tag || '',
+                    poster: image || ''
+                });
+                return `video.html?${q.toString()}`;
+            }
+            return rawUrl || `article.html?id=${encodeURIComponent(item.id || 'swift-student-challenge-2027')}`;
         }
 
         function syncArchiveAvailability() {
@@ -640,10 +638,10 @@
             const playIcon = section.querySelector('#scIconPlay');
 
             function renderSlideHtml(item, realIndex, eager) {
-                const href = item.url || `article.html?id=${encodeURIComponent(item.id || 'swift-student-challenge-2027')}`;
+                const { image, video } = resolveSlideMedia(item);
+                const href = resolveActionHref(item, image);
                 const cta = item.cta || 'Learn more';
                 const subtitle = item.subtitle || item.lead || item.tag || item.date || '';
-                const { image, video } = resolveSlideMedia(item);
                 const media = video
                     ? `<video src="${escapeHtml(video)}" ${image ? `poster="${escapeHtml(image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
                     : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="${eager ? 'eager' : 'lazy'}">`;
@@ -914,14 +912,13 @@
                 }
 
                 const itemsHtml = overflowFromNews.map(item => {
-                    const id = encodeURIComponent(item.id || 'apple-music-replay-26');
-                    const href = `article.html?id=${id}`;
                     const { image, video } = resolveSlideMedia(item);
+                    const href = resolveActionHref(item, image);
                     const mediaHtml = video
                         ? `<video src="${escapeHtml(video)}" muted loop playsinline autoplay preload="metadata"></video>`
                         : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
                     return `
-                        <a class="newsroom-archive-item" href="${href}">
+                        <a class="newsroom-archive-item" href="${escapeHtml(href)}">
                             <div class="newsroom-archive-thumb">${mediaHtml}</div>
                             <div class="newsroom-archive-meta">
                                 <span class="newsroom-archive-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
@@ -932,12 +929,12 @@
                     `;
                 }).join('');
 
-                const firstId = encodeURIComponent(overflowFromNews[0].id || 'apple-music-replay-26');
+                const firstHref = escapeHtml(resolveActionHref(overflowFromNews[0], resolveSlideMedia(overflowFromNews[0]).image));
                 section.innerHTML = `
                     <h2 class="newsroom-archive-heading">Archívum</h2>
                     <div class="newsroom-archive-list">${itemsHtml}</div>
                     <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" onclick="location.href='article.html?id=${firstId}'">Archívum megtekintése</button>
+                        <button type="button" class="archive-btn" onclick="location.href='${firstHref}'">Archívum megtekintése</button>
                     </div>
                 `;
                 syncArchiveAvailability();
