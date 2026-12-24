@@ -242,6 +242,7 @@
         .country-selector a {
             color: var(--accent);
             text-decoration: none;
+            cursor: pointer;
         }
         .country-selector a.selected {
             color: var(--text);
@@ -252,8 +253,8 @@
 </head>
 <body>
     <header>
-        <a href="index.html" class="back-btn">← Vissza</a>
-        <div class="theme-segmented" role="group" aria-label="Téma választása">
+        <a href="index.html" class="back-btn" id="backBtn">← Vissza</a>
+        <div class="theme-segmented" role="group" id="themeGroup" aria-label="Téma választása">
             <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
             <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
             <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
@@ -262,21 +263,21 @@
 
     <div id="root">
         <main class="locator-shell">
-            <div class="localnav-title">Helykereső</div>
-            <h1 class="widget__heading">Értékesítés</h1>
-            <p class="widget__description">Az Apple hivatalos viszonteladói</p>
-            <a href="index.html" class="home-link">‹ Vissza a kezdőlapra</a>
+            <div class="localnav-title" id="localnavTitle">Helykereső</div>
+            <h1 class="widget__heading" id="widgetHeading">Értékesítés</h1>
+            <p class="widget__description" id="widgetDesc">Az Apple hivatalos viszonteladói</p>
+            <a href="index.html" class="home-link" id="homeLink">‹ Vissza a kezdőlapra</a>
 
             <form novalidate class="sales-form" id="salesForm">
                 <div class="field-wrap">
-                    <label class="field-label" for="sales-address">Cím vagy irányítószám megadása</label>
+                    <label class="field-label" for="sales-address" id="addressLabel">Cím vagy irányítószám megadása</label>
                     <input id="sales-address" type="text" class="form-input" placeholder="Pl. Budapest, 9024 vagy Győr" autocomplete="off">
                 </div>
 
                 <div class="field-wrap">
-                    <label class="field-label" for="sales-products">Válassz terméket</label>
+                    <label class="field-label" for="sales-products" id="productsLabel">Válassz terméket</label>
                     <select class="form-select" id="sales-products" name="products">
-                        <option value="Minden termék">Minden termék</option>
+                        <option value="all" id="optAll">Minden termék</option>
                         <option value="iPhone">iPhone</option>
                         <option value="Mac">Mac</option>
                         <option value="iPad">iPad</option>
@@ -293,20 +294,80 @@
             <div class="results-page" id="resultsPage"></div>
 
             <div class="country-selector">
-                <p lang="hu">Válassza ki a kívánt nyelvet</p>
+                <p id="langPrompt">Válassza ki a kívánt nyelvet</p>
                 <p class="selector">
-                    <a role="button" lang="hu" aria-disabled="true" class="selected" href="#">Magyar</a>
-                    <a role="button" lang="en" href="#">English</a>
+                    <a role="button" lang="hu" data-lang="hu" class="lang-link selected" href="#">Magyar</a>
+                    <a role="button" lang="en" data-lang="en" class="lang-link" href="#">English</a>
                 </p>
             </div>
         </main>
     </div>
 
     <script>
+        const I18N = {
+            hu: {
+                pageTitle: "Steve — Helykereső és viszonteladók",
+                backBtn: "← Vissza",
+                themeAria: "Téma választása",
+                themeLight: "Világos",
+                themeDark: "Sötét",
+                themeAuto: "Auto",
+                localnavTitle: "Helykereső",
+                widgetHeading: "Értékesítés",
+                widgetDesc: "Az Apple hivatalos viszonteladói",
+                homeLink: "‹ Vissza a kezdőlapra",
+                addressLabel: "Cím vagy irányítószám megadása",
+                addressPlaceholder: "Pl. Budapest, 9024 vagy Győr",
+                productsLabel: "Válassz terméket",
+                optAll: "Minden termék",
+                resetBtn: "Visszaállítás",
+                searchBtn: "Keresés",
+                langPrompt: "Válassza ki a kívánt nyelvet",
+                resellerTag: "Hivatalos viszonteladó",
+                noResultsTitle: (q) => `Nincs közvetlen találat a(z) „${q}” kifejezésre.`,
+                noResultsSub: "Próbálj rákeresni pl. Győr, Szombathely vagy Budapest városokra."
+            },
+            en: {
+                pageTitle: "Steve — Locate Stores and Resellers",
+                backBtn: "← Back",
+                themeAria: "Theme selection",
+                themeLight: "Light",
+                themeDark: "Dark",
+                themeAuto: "Auto",
+                localnavTitle: "Find Locations",
+                widgetHeading: "Sales",
+                widgetDesc: "Apple Authorized Resellers",
+                homeLink: "‹ Back to Home",
+                addressLabel: "Enter an address or postal code",
+                addressPlaceholder: "e.g. Budapest, 9027 or Győr",
+                productsLabel: "Choose a product",
+                optAll: "All Products",
+                resetBtn: "Reset",
+                searchBtn: "Search",
+                langPrompt: "Select your preferred language",
+                resellerTag: "Authorized Reseller",
+                noResultsTitle: (q) => `No direct results found for “${q}”.`,
+                noResultsSub: "Try searching for cities like Győr, Szombathely, or Budapest."
+            }
+        };
+
         const bodyEl = document.body;
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
+        const langLinks = document.querySelectorAll('.lang-link');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const addressInput = document.getElementById('sales-address');
+        const productSelect = document.getElementById('sales-products');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultsPage = document.getElementById('resultsPage');
+
+        let currentLang = 'hu';
+        try {
+            const savedLang = localStorage.getItem('steve_sales_lang');
+            if (savedLang === 'en' || savedLang === 'hu') currentLang = savedLang;
+        } catch (_) {}
 
         function applyTheme(mode) {
             const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
@@ -323,35 +384,20 @@
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
         const RESELLERS = [
-            { name: "iSTYLE WestEnd", address: "1062 Budapest, Váci út 1–3.", products: ["Minden termék", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" },
-            { name: "iSTYLE Árkád", address: "1106 Budapest, Örs vezér tere 25/A", products: ["Minden termék", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" },
-            { name: "iSTYLE Árkád Győr", address: "9027 Győr, Budai út 1.", products: ["Minden termék", "iPhone", "Mac", "iPad", "Apple Watch"], city: "győr" },
-            { name: "iSTYLE Szombathely", address: "9700 Szombathely, Savaria Plaza", products: ["Minden termék", "iPhone", "Mac", "iPad", "Apple Watch"], city: "szombathely" },
-            { name: "iCentre Allee", address: "1117 Budapest, Október huszonharmadika u. 8–10.", products: ["Minden termék", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" }
+            { name: "iSTYLE WestEnd", address: "1062 Budapest, Váci út 1–3.", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" },
+            { name: "iSTYLE Árkád", address: "1106 Budapest, Örs vezér tere 25/A", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" },
+            { name: "iSTYLE Árkád Győr", address: "9027 Győr, Budai út 1.", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "győr" },
+            { name: "iSTYLE Szombathely", address: "9700 Szombathely, Savaria Plaza", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "szombathely" },
+            { name: "iCentre Allee", address: "1117 Budapest, Október huszonharmadika u. 8–10.", products: ["all", "iPhone", "Mac", "iPad", "Apple Watch"], city: "budapest" }
         ];
 
-        const addressInput = document.getElementById('sales-address');
-        const productSelect = document.getElementById('sales-products');
-        const searchBtn = document.getElementById('searchBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const resultsPage = document.getElementById('resultsPage');
-
-        addressInput.addEventListener('input', () => {
-            searchBtn.disabled = addressInput.value.trim().length === 0;
-        });
-
-        resetBtn.addEventListener('click', () => {
-            addressInput.value = '';
-            productSelect.value = 'Minden termék';
-            searchBtn.disabled = true;
-            resultsPage.classList.remove('visible');
-            resultsPage.innerHTML = '';
-        });
-
-        document.getElementById('salesForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const q = addressInput.value.trim().toLowerCase();
+        function renderResults() {
+            const rawQ = addressInput.value.trim();
+            if (!rawQ) return;
+            const q = rawQ.toLowerCase();
             const prod = productSelect.value;
+            const t = I18N[currentLang];
+            const prodLabel = prod === 'all' ? t.optAll : prod;
 
             const matches = RESELLERS.filter(r => {
                 const textMatch = r.name.toLowerCase().includes(q) || r.address.toLowerCase().includes(q) || r.city.includes(q);
@@ -360,18 +406,81 @@
             });
 
             if (!matches.length) {
-                resultsPage.innerHTML = `<div class="result-card"><span class="result-name">Nincs közvetlen találat a(z) „${addressInput.value.trim()}” kifejezésre.</span><span class="result-addr">Próbálj rákeresni pl. Győr, Szombathely vagy Budapest városokra.</span></div>`;
+                resultsPage.innerHTML = `<div class="result-card"><span class="result-name">${t.noResultsTitle(rawQ)}</span><span class="result-addr">${t.noResultsSub}</span></div>`;
             } else {
                 resultsPage.innerHTML = matches.map(r => `
                     <div class="result-card">
                         <span class="result-name">${r.name}</span>
                         <span class="result-addr">${r.address}</span>
-                        <span class="result-tag">Hivatalos viszonteladó • ${prod}</span>
+                        <span class="result-tag">${t.resellerTag} • ${prodLabel}</span>
                     </div>
                 `).join('');
             }
             resultsPage.classList.add('visible');
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'hu';
+            const t = I18N[currentLang];
+
+            document.documentElement.lang = currentLang;
+            document.title = t.pageTitle;
+            document.getElementById('backBtn').textContent = t.backBtn;
+            document.getElementById('themeGroup').setAttribute('aria-label', t.themeAria);
+            document.querySelector('[data-theme="light"]').textContent = t.themeLight;
+            document.querySelector('[data-theme="dark"]').textContent = t.themeDark;
+            document.querySelector('[data-theme="auto"]').textContent = t.themeAuto;
+
+            document.getElementById('localnavTitle').textContent = t.localnavTitle;
+            document.getElementById('widgetHeading').textContent = t.widgetHeading;
+            document.getElementById('widgetDesc').textContent = t.widgetDesc;
+            document.getElementById('homeLink').textContent = t.homeLink;
+            document.getElementById('addressLabel').textContent = t.addressLabel;
+            addressInput.placeholder = t.addressPlaceholder;
+            document.getElementById('productsLabel').textContent = t.productsLabel;
+            document.getElementById('optAll').textContent = t.optAll;
+            resetBtn.textContent = t.resetBtn;
+            searchBtn.textContent = t.searchBtn;
+            document.getElementById('langPrompt').textContent = t.langPrompt;
+
+            langLinks.forEach(link => {
+                const isSelected = link.dataset.lang === currentLang;
+                link.classList.toggle('selected', isSelected);
+                link.setAttribute('aria-disabled', String(isSelected));
+            });
+
+            try { localStorage.setItem('steve_sales_lang', currentLang); } catch (_) {}
+
+            if (resultsPage.classList.contains('visible')) {
+                renderResults();
+            }
+        }
+
+        langLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                applyLanguage(link.dataset.lang);
+            });
         });
+
+        addressInput.addEventListener('input', () => {
+            searchBtn.disabled = addressInput.value.trim().length === 0;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            addressInput.value = '';
+            productSelect.value = 'all';
+            searchBtn.disabled = true;
+            resultsPage.classList.remove('visible');
+            resultsPage.innerHTML = '';
+        });
+
+        document.getElementById('salesForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            renderResults();
+        });
+
+        applyLanguage(currentLang);
     </script>
 </body>
 </html>
