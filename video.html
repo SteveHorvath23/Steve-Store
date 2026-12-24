@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Steve — Videólejátszó</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            height: 100%;
+            background: #07070a;
+            color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+        .topbar {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(980px, calc(100% - 24px));
+            height: 54px;
+            padding: 0 16px;
+            border-radius: 999px;
+            background: rgba(28, 28, 32, 0.82);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 20;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .title-wrap {
+            min-width: 0;
+            text-align: center;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-sub {
+            font-size: 12px;
+            color: #a1a1a6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .brand {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 600;
+            transform: rotate(-2.5deg);
+            line-height: 1;
+            color: #fff;
+            text-decoration: none;
+        }
+        .player-shell {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(82px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+        }
+        video {
+            width: min(1240px, 100%);
+            max-height: 100%;
+            border-radius: 22px;
+            background: #000;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        }
+        .error-box {
+            display: none;
+            text-align: center;
+            max-width: 480px;
+            padding: 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .error-box.show { display: block; }
+        .error-box a {
+            display: inline-block;
+            margin-top: 14px;
+            color: #fff;
+            background: #0071e3;
+            padding: 10px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="index.html" class="back-btn" id="backBtn">← Vissza</a>
+        <div class="title-wrap">
+            <div class="video-title" id="videoTitle">Videólejátszó</div>
+            <div class="video-sub" id="videoSub">Steve Store</div>
+        </div>
+        <a href="index.html" class="brand">Steve</a>
+    </header>
+
+    <main class="player-shell">
+        <video id="player" controls autoplay playsinline preload="metadata"></video>
+        <div class="error-box" id="errorBox">
+            <p>A videó nem tölthető be beágyazva ezen az eszközön.</p>
+            <a id="directLink" href="#" target="_blank" rel="noopener">Megnyitás külső linkként</a>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const src = (params.get('src') || '').trim();
+        const title = (params.get('title') || 'Videólejátszó').trim();
+        const subtitle = (params.get('subtitle') || '').trim();
+        const poster = (params.get('poster') || '').trim();
+
+        document.title = `${title} — Steve`;
+        document.getElementById('videoTitle').textContent = title;
+        document.getElementById('videoSub').textContent = subtitle || 'Steve Videó';
+
+        const player = document.getElementById('player');
+        const errorBox = document.getElementById('errorBox');
+        const directLink = document.getElementById('directLink');
+
+        if (!src) {
+            player.style.display = 'none';
+            errorBox.classList.add('show');
+            directLink.style.display = 'none';
+        } else {
+            directLink.href = src;
+            if (poster) player.poster = poster;
+            player.src = src;
+            player.play().catch(() => {
+                player.muted = true;
+                player.play().catch(() => {});
+            });
+            player.addEventListener('error', () => {
+                player.style.display = 'none';
+                errorBox.classList.add('show');
+            });
+        }
+    </script>
+</body>
+</html>
