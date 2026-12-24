@@ -1,168 +1,80 @@
-<!DOCTYPE html>
-<html lang="hu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve One — Az Apple legjobbjai. Egyben.</title>
-    <meta name="theme-color" content="#ffffff">
-
+<!-- Steve One — csak tartalom (külső fejléc/témaváltó/Vissza gomb nélkül) -->
+<section id="steve-one-content" class="steve-one-wrap">
     <style>
-        :root {
-            --bg: #ffffff;
-            --surface: #f5f5f7;
-            --text: #1d1d1f;
-            --muted: #6e6e73;
-            --accent: #0071e3;
-            --gold: #d97706;
-            --line: rgba(0, 0, 0, 0.12);
-            --faq-bg: #000000;
-            --faq-text: #f5f5f7;
-            --faq-line: rgba(255, 255, 255, 0.18);
-        }
-        body.theme-dark {
-            --bg: #0b0b0d;
-            --surface: #16161a;
-            --text: #f5f5f7;
-            --muted: #a1a1a6;
-            --accent: #2997ff;
-            --gold: #f59e0b;
-            --line: rgba(255, 255, 255, 0.14);
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-        html { scroll-behavior: smooth; }
-        body {
-            background: var(--bg);
-            color: var(--text);
+        .steve-one-wrap {
+            --so-surface: var(--surface, #f5f5f7);
+            --so-text: var(--text, #1d1d1f);
+            --so-muted: var(--text-secondary, #6e6e73);
+            --so-accent: var(--accent, #0071e3);
+            --so-line: var(--line-color, rgba(0, 0, 0, 0.12));
+            color: var(--so-text);
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
         }
-
-        /* Felső promó sáv + Steve gyorsvezérlő */
-        .promo-bar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--line);
-            padding: 10px 16px;
-            font-size: 12.5px;
-            color: var(--muted);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .promo-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .back-btn {
-            border: 1px solid var(--line);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .promo-link { color: var(--accent); text-decoration: none; font-weight: 500; }
-        .theme-seg {
-            display: inline-flex;
-            padding: 2px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: var(--bg);
-        }
-        .theme-seg button {
-            border: none;
-            background: transparent;
-            color: var(--muted);
-            font-size: 11.5px;
-            font-weight: 600;
-            padding: 4px 9px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .theme-seg button.active {
-            background: var(--text);
-            color: var(--bg);
-        }
-
-        /* Hero */
-        .hero {
+        .so-hero {
             max-width: 760px;
             margin: 0 auto;
-            padding: 44px 20px 28px;
+            padding: 36px 20px 24px;
             text-align: center;
         }
-        .one-mark {
+        .so-mark {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 700;
             letter-spacing: -0.02em;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        .hero h1 {
-            font-size: clamp(38px, 8vw, 64px);
+        .so-hero h1 {
+            font-size: clamp(36px, 7.5vw, 62px);
             line-height: 1.04;
             letter-spacing: -0.035em;
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
-        .hero p {
-            font-size: 16.5px;
+        .so-hero p {
+            font-size: 16px;
             line-height: 1.52;
-            color: var(--muted);
+            color: var(--so-muted);
             max-width: 620px;
-            margin: 0 auto 24px;
+            margin: 0 auto 22px;
         }
-        .cta-pill {
+        .so-cta {
             display: inline-block;
-            background: var(--text);
-            color: var(--bg);
+            background: var(--so-text);
+            color: var(--surface, #ffffff);
             text-decoration: none;
             font-size: 14.5px;
             font-weight: 600;
             padding: 12px 24px;
             border-radius: 999px;
         }
-
-        /* 3 soros tartalom-szalag (marquee) */
-        .marquee-wrap {
+        .so-marquee {
             position: relative;
-            margin: 26px 0 18px;
+            margin: 22px 0 16px;
             display: flex;
             flex-direction: column;
             gap: 12px;
             overflow: hidden;
         }
-        .marquee-row {
+        .so-row {
             display: flex;
             gap: 12px;
             width: max-content;
-            animation: scrollLeft 34s linear infinite;
+            animation: soScroll 34s linear infinite;
         }
-        .marquee-row.reverse {
+        .so-row.reverse {
             animation-direction: reverse;
             animation-duration: 42s;
         }
-        .marquee-wrap.paused .marquee-row {
+        .so-marquee.paused .so-row {
             animation-play-state: paused;
         }
-        @keyframes scrollLeft {
+        @keyframes soScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-        .tile {
+        .so-tile {
             width: 196px;
             height: 118px;
             border-radius: 14px;
@@ -172,66 +84,62 @@
             flex-direction: column;
             justify-content: space-between;
             flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
         }
-        .tile .tag {
+        .so-tile .tag {
             font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             opacity: 0.9;
         }
-        .tile .title {
+        .so-tile .title {
             font-size: 17px;
             font-weight: 700;
             line-height: 1.15;
         }
-        .t1 { background: linear-gradient(135deg, #1e293b, #0f172a); }
-        .t2 { background: linear-gradient(135deg, #be185d, #4c1d95); }
-        .t3 { background: linear-gradient(135deg, #0284c7, #1d4ed8); }
-        .t4 { background: linear-gradient(135deg, #b45309, #78350f); }
-        .t5 { background: linear-gradient(135deg, #0f766e, #115e59); }
-        .t6 { background: linear-gradient(135deg, #4338ca, #1e1b4b); }
-
-        .pause-btn {
+        .so-t1 { background: linear-gradient(135deg, #1e293b, #0f172a); }
+        .so-t2 { background: linear-gradient(135deg, #be185d, #4c1d95); }
+        .so-t3 { background: linear-gradient(135deg, #0284c7, #1d4ed8); }
+        .so-t4 { background: linear-gradient(135deg, #b45309, #78350f); }
+        .so-t5 { background: linear-gradient(135deg, #0f766e, #115e59); }
+        .so-t6 { background: linear-gradient(135deg, #4338ca, #1e1b4b); }
+        .so-pause {
             align-self: flex-end;
             margin-right: 16px;
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--text);
+            border: 1px solid var(--so-line);
+            background: var(--so-surface);
+            color: var(--so-text);
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
         }
-
-        /* Szolgáltatások szekció */
-        .section {
+        .so-section {
             max-width: 980px;
             margin: 0 auto;
-            padding: 64px 20px;
+            padding: 56px 20px;
         }
-        .section h2 {
+        .so-section h2 {
             text-align: center;
             font-size: clamp(30px, 5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.08;
-            margin-bottom: 42px;
+            margin-bottom: 38px;
         }
-        .services-grid {
+        .so-services {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 36px;
+            gap: 32px;
             text-align: center;
         }
-        .service-item {
+        .so-service {
             max-width: 420px;
             margin: 0 auto;
         }
-        .service-badge {
+        .so-badge {
             width: 54px;
             height: 40px;
             margin: 0 auto 12px;
@@ -242,52 +150,50 @@
             font-size: 13px;
             color: #fff;
         }
-        .b-icloud { background: linear-gradient(180deg, #38bdf8, #0284c7); }
-        .b-tv { background: #111113; }
-        .b-music { background: linear-gradient(135deg, #fb7185, #e11d48); }
-        .b-arcade { background: linear-gradient(135deg, #f97316, #ea580c); }
-        .service-item h3 {
+        .so-b-icloud { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+        .so-b-tv { background: #111113; }
+        .so-b-music { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .so-b-arcade { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .so-service h3 {
             font-size: 20px;
             font-weight: 700;
             margin-bottom: 8px;
         }
-        .service-item p {
+        .so-service p {
             font-size: 14.5px;
             line-height: 1.52;
-            color: var(--muted);
+            color: var(--so-muted);
             margin-bottom: 10px;
         }
-        .service-item a {
-            color: var(--accent);
+        .so-service a {
+            color: var(--so-accent);
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
         }
-
-        /* Árazás */
-        .plans-grid {
+        .so-plans {
             display: grid;
             grid-template-columns: 1fr;
             gap: 20px;
             max-width: 820px;
             margin: 0 auto;
         }
-        .plan-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
+        .so-plan {
+            background: var(--so-surface);
+            border: 1px solid var(--so-line);
             border-radius: 24px;
             padding: 28px 24px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
-        .plan-tier { font-size: 15px; font-weight: 600; color: var(--muted); }
-        .plan-price { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--gold); }
-        .plan-price span { font-size: 22px; font-weight: 600; }
-        .plan-save { font-size: 14px; line-height: 1.45; color: var(--muted); }
-        .plan-save strong { color: var(--gold); font-weight: 600; }
-        .plan-meta { font-size: 13px; color: var(--muted); }
-        .plan-list {
+        .so-tier { font-size: 15px; font-weight: 600; color: var(--so-muted); }
+        .so-price { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; color: #d97706; }
+        .so-price span { font-size: 22px; font-weight: 600; }
+        .so-save { font-size: 14px; line-height: 1.45; color: var(--so-muted); }
+        .so-save strong { color: #d97706; }
+        .so-meta { font-size: 13px; color: var(--so-muted); }
+        .so-list {
             list-style: none;
             display: flex;
             flex-direction: column;
@@ -296,54 +202,51 @@
             font-weight: 600;
             margin: 6px 0 10px;
         }
-        .chip {
+        .so-chip {
             display: inline-block;
-            background: var(--accent);
+            background: var(--so-accent);
             color: #fff;
             font-size: 11px;
             font-weight: 700;
             padding: 2px 7px;
             border-radius: 6px;
             margin-left: 6px;
-            vertical-align: middle;
         }
-        .plan-btn {
+        .so-plan-btn {
             align-self: flex-start;
-            border: 1px solid var(--line);
-            background: var(--bg);
-            color: var(--text);
+            border: 1px solid var(--so-line);
+            background: transparent;
+            color: var(--so-text);
             font-size: 13.5px;
             font-weight: 600;
             padding: 9px 16px;
             border-radius: 999px;
             cursor: pointer;
         }
-
-        /* GYIK (fekete szekció, mint a képeken) */
-        .faq-band {
-            background: var(--faq-bg);
-            color: var(--faq-text);
-            padding: 72px 20px 88px;
+        .so-faq {
+            background: #000000;
+            color: #f5f5f7;
+            padding: 64px 20px 80px;
         }
-        .faq-inner {
+        .so-faq-inner {
             max-width: 900px;
             margin: 0 auto;
         }
-        .faq-band h2 {
+        .so-faq h2 {
             text-align: center;
             font-size: clamp(30px, 5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.03em;
-            margin-bottom: 42px;
+            margin-bottom: 38px;
         }
-        .faq-item {
-            border-bottom: 1px solid var(--faq-line);
+        .so-faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
         }
-        .faq-trigger {
+        .so-faq-trigger {
             width: 100%;
             background: transparent;
             border: none;
-            color: var(--faq-text);
+            color: #f5f5f7;
             padding: 20px 4px;
             display: flex;
             align-items: center;
@@ -354,7 +257,7 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .faq-icon {
+        .so-faq-icon {
             width: 24px;
             height: 24px;
             border-radius: 50%;
@@ -365,228 +268,180 @@
             flex-shrink: 0;
             transition: transform 0.2s ease;
         }
-        .faq-item.open .faq-icon { transform: rotate(45deg); }
-        .faq-panel {
+        .so-faq-item.open .so-faq-icon { transform: rotate(45deg); }
+        .so-faq-panel {
             display: none;
             padding: 0 4px 22px;
             font-size: 15px;
             line-height: 1.6;
             color: #d1d1d6;
         }
-        .faq-item.open .faq-panel { display: block; }
-
-        /* PC nézet (>= 900px) — 3. kép alapján */
+        .so-faq-item.open .so-faq-panel { display: block; }
         @media (min-width: 900px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 44px 56px;
-            }
-            .plans-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 24px;
-            }
-            .tile {
-                width: 248px;
-                height: 142px;
-            }
+            .so-services { grid-template-columns: repeat(2, 1fr); gap: 44px 56px; }
+            .so-plans { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .so-tile { width: 248px; height: 142px; }
         }
     </style>
-</head>
-<body>
-    <div class="promo-bar">
-        <div class="promo-left">
-            <button type="button" class="back-btn" id="backBtn">← Vissza</button>
-            <span>Három hónapig ingyen jár a Steve One minden új iPhone, iPad és Mac mellé.</span>
-            <a class="promo-link" href="#arazas">Bővebben ↗</a>
-        </div>
-        <div class="theme-seg" role="group" aria-label="Téma">
-            <button type="button" data-theme="light" class="active">Világos</button>
-            <button type="button" data-theme="dark">Sötét</button>
-            <button type="button" data-theme="auto">Auto</button>
-        </div>
-    </div>
 
-    <header class="hero">
-        <div class="one-mark"> One <span style="color:var(--muted);font-weight:500;font-size:15px;">Steve One</span></div>
+    <div class="so-hero">
+        <div class="so-mark">One <span style="color:var(--so-muted);font-weight:500;font-size:15px;">Steve One</span></div>
         <h1>Az Apple legjobbjai.<br>Egyben.</h1>
-        <p>A Steve One négy előfizetést és 200 GB iCloud+-tárhelyet kombinál egy kedvezőbb árú havi díjas csomagban. A Családi csomaggal pedig akár öt másik felhasználót is meghívhatsz – és mindannyian privát hozzáféréssel élvezhetitek a szolgáltatásokat bármelyik eszközötökön. Ilyen egyszerűen még sosem kaphattál többet kevesebbért.</p>
-        <a class="cta-pill" href="#arazas">Próbáld ki ingyen a Steve One-t</a>
-    </header>
-
-    <div class="marquee-wrap" id="marqueeWrap">
-        <div class="marquee-row">
-            <div class="tile t1"><span class="tag">TV</span><span class="title">Where’s Wanda?</span></div>
-            <div class="tile t2"><span class="tag">Music</span><span class="title">Best Songs of 2026</span></div>
-            <div class="tile t3"><span class="tag">Arcade</span><span class="title">Hello Kitty Island</span></div>
-            <div class="tile t4"><span class="tag">TV</span><span class="title">Rossz Majom</span></div>
-            <div class="tile t1"><span class="tag">TV</span><span class="title">Where’s Wanda?</span></div>
-            <div class="tile t2"><span class="tag">Music</span><span class="title">Best Songs of 2026</span></div>
-            <div class="tile t3"><span class="tag">Arcade</span><span class="title">Hello Kitty Island</span></div>
-            <div class="tile t4"><span class="tag">TV</span><span class="title">Rossz Majom</span></div>
-        </div>
-        <div class="marquee-row reverse">
-            <div class="tile t5"><span class="tag">Arcade</span><span class="title">Madden 27</span></div>
-            <div class="tile t6"><span class="tag">TV</span><span class="title">12 12 12</span></div>
-            <div class="tile t3"><span class="tag">Arcade</span><span class="title">Sasquatch</span></div>
-            <div class="tile t1"><span class="tag">TV</span><span class="title">Stick</span></div>
-            <div class="tile t5"><span class="tag">Arcade</span><span class="title">Madden 27</span></div>
-            <div class="tile t6"><span class="tag">TV</span><span class="title">12 12 12</span></div>
-            <div class="tile t3"><span class="tag">Arcade</span><span class="title">Sasquatch</span></div>
-            <div class="tile t1"><span class="tag">TV</span><span class="title">Stick</span></div>
-        </div>
-        <div class="marquee-row">
-            <div class="tile t4"><span class="tag">Arcade</span><span class="title">NBA 2K27</span></div>
-            <div class="tile t2"><span class="tag">Music</span><span class="title">Bruno Mars &amp; Zane Lowe</span></div>
-            <div class="tile t5"><span class="tag">TV</span><span class="title">Widow’s Bay</span></div>
-            <div class="tile t6"><span class="tag">TV</span><span class="title">For All Mankind</span></div>
-            <div class="tile t4"><span class="tag">Arcade</span><span class="title">NBA 2K27</span></div>
-            <div class="tile t2"><span class="tag">Music</span><span class="title">Bruno Mars &amp; Zane Lowe</span></div>
-            <div class="tile t5"><span class="tag">TV</span><span class="title">Widow’s Bay</span></div>
-            <div class="tile t6"><span class="tag">TV</span><span class="title">For All Mankind</span></div>
-        </div>
-        <button type="button" class="pause-btn" id="pauseBtn" aria-label="Szüneteltetés">II</button>
+        <p>Az Apple One négy Apple-előfizetést és 200 GB iCloud+-tárhelyet kombinál egy kedvezőbb árú havi díjas csomagban. A Családi csomaggal pedig akár öt másik felhasználót is meghívhatsz – és mindannyian privát hozzáféréssel élvezhetitek a szolgáltatásokat bármelyik eszközötökön. Ilyen egyszerűen még sosem kaphattál többet kevesebbért.</p>
+        <a class="so-cta" href="#so-arazas">Próbáld ki ingyen a Steve One-t</a>
     </div>
 
-    <section class="section" id="szolgaltatasok">
+    <div class="so-marquee" id="soMarquee">
+        <div class="so-row">
+            <div class="so-tile so-t1"><span class="tag">TV</span><span class="title">Where’s Wanda?</span></div>
+            <div class="so-tile so-t2"><span class="tag">Music</span><span class="title">Best Songs of 2026</span></div>
+            <div class="so-tile so-t3"><span class="tag">Arcade</span><span class="title">Hello Kitty Island</span></div>
+            <div class="so-tile so-t4"><span class="tag">TV</span><span class="title">Rossz Majom</span></div>
+            <div class="so-tile so-t1"><span class="tag">TV</span><span class="title">Where’s Wanda?</span></div>
+            <div class="so-tile so-t2"><span class="tag">Music</span><span class="title">Best Songs of 2026</span></div>
+            <div class="so-tile so-t3"><span class="tag">Arcade</span><span class="title">Hello Kitty Island</span></div>
+            <div class="so-tile so-t4"><span class="tag">TV</span><span class="title">Rossz Majom</span></div>
+        </div>
+        <div class="so-row reverse">
+            <div class="so-tile so-t5"><span class="tag">Arcade</span><span class="title">Madden 27</span></div>
+            <div class="so-tile so-t6"><span class="tag">TV</span><span class="title">12 12 12</span></div>
+            <div class="so-tile so-t3"><span class="tag">Arcade</span><span class="title">Sasquatch</span></div>
+            <div class="so-tile so-t1"><span class="tag">TV</span><span class="title">Stick</span></div>
+            <div class="so-tile so-t5"><span class="tag">Arcade</span><span class="title">Madden 27</span></div>
+            <div class="so-tile so-t6"><span class="tag">TV</span><span class="title">12 12 12</span></div>
+            <div class="so-tile so-t3"><span class="tag">Arcade</span><span class="title">Sasquatch</span></div>
+            <div class="so-tile so-t1"><span class="tag">TV</span><span class="title">Stick</span></div>
+        </div>
+        <div class="so-row">
+            <div class="so-tile so-t4"><span class="tag">Arcade</span><span class="title">NBA 2K27</span></div>
+            <div class="so-tile so-t2"><span class="tag">Music</span><span class="title">Bruno Mars &amp; Zane Lowe</span></div>
+            <div class="so-tile so-t5"><span class="tag">TV</span><span class="title">Widow’s Bay</span></div>
+            <div class="so-tile so-t6"><span class="tag">TV</span><span class="title">For All Mankind</span></div>
+            <div class="so-tile so-t4"><span class="tag">Arcade</span><span class="title">NBA 2K27</span></div>
+            <div class="so-tile so-t2"><span class="tag">Music</span><span class="title">Bruno Mars &amp; Zane Lowe</span></div>
+            <div class="so-tile so-t5"><span class="tag">TV</span><span class="title">Widow’s Bay</span></div>
+            <div class="so-tile so-t6"><span class="tag">TV</span><span class="title">For All Mankind</span></div>
+        </div>
+        <button type="button" class="so-pause" id="soPauseBtn" aria-label="Szüneteltetés">II</button>
+    </div>
+
+    <div class="so-section" id="so-szolgaltatasok">
         <h2>Világszínvonalú<br>szórakozás vár.</h2>
-        <div class="services-grid">
-            <article class="service-item">
-                <div class="service-badge b-icloud">☁</div>
+        <div class="so-services">
+            <div class="so-service">
+                <div class="so-badge so-b-icloud">iC+</div>
                 <h3>iCloud+</h3>
                 <p>Akár 2 TB tárhely minden adatodnak a fotóktól és videóktól a biztonsági mentéseken át a biztonsági kamerák felvételéig, minden eszközödön szinkronizálva, nagyszerű adatvédelmi funkciókkal.</p>
-                <a href="#arazas">Bővebben ›</a>
-            </article>
-            <article class="service-item">
-                <div class="service-badge b-tv">tv</div>
+                <a href="#so-arazas">Bővebben ›</a>
+            </div>
+            <div class="so-service">
+                <div class="so-badge so-b-tv">tv</div>
                 <h3>Apple TV</h3>
                 <p>Sorozatok, filmek, gyerekműsorok és sok minden más a tévé és a mozi világának legkreatívabb alkotóitól, minden hónapban új Apple Originals-tartalmakkal.</p>
-                <a href="#arazas">Bővebben ›</a>
-            </article>
-            <article class="service-item">
-                <div class="service-badge b-music">♪</div>
+                <a href="#so-arazas">Bővebben ›</a>
+            </div>
+            <div class="so-service">
+                <div class="so-badge so-b-music">♪</div>
                 <h3>Apple Music</h3>
                 <p>Több mint 100 millió streamelhető és letölthető dal és 30 ezer lejátszási lista. Térbeli hangzás, élő Apple Music Rádió és a világ legnagyobb komolyzenei felhozatala – mindez reklámok nélkül.</p>
-                <a href="#arazas">Bővebben ›</a>
-            </article>
-            <article class="service-item">
-                <div class="service-badge b-arcade">▶</div>
+                <a href="#so-arazas">Bővebben ›</a>
+            </div>
+            <div class="so-service">
+                <div class="so-badge so-b-arcade">▶</div>
                 <h3>Apple Arcade</h3>
                 <p>Korlátlan hozzáférés több mint 200 elképesztően izgalmas játékhoz reklámok és appon belüli vásárlások nélkül. Játssz online és offline, bármely kedvenc Apple eszközödön.</p>
-                <a href="#arazas">Bővebben ›</a>
-            </article>
+                <a href="#so-arazas">Bővebben ›</a>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <section class="section" id="arazas">
+    <div class="so-section" id="so-arazas">
         <h2>A tökéletes ár-<br>élmény arány.</h2>
-        <div class="plans-grid">
-            <article class="plan-card">
-                <div class="plan-tier">Egyéni</div>
-                <div class="plan-price">4590 Ft<span>/hó</span></div>
-                <p class="plan-save">Havi <strong>3579 Ft</strong> megtakarítás kedvenc tartalmaid és iCloud+-tárhelyed árából.</p>
-                <ul class="plan-list">
-                    <li> iCloud+ <span class="chip">50 GB</span></li>
-                    <li> tv</li>
-                    <li> Music</li>
-                    <li> Arcade</li>
+        <div class="so-plans">
+            <div class="so-plan">
+                <div class="so-tier">Egyéni</div>
+                <div class="so-price">4590 Ft<span>/hó</span></div>
+                <p class="so-save">Havi <strong>3579 Ft</strong> megtakarítás kedvenc tartalmaid és iCloud+-tárhelyed árából.</p>
+                <ul class="so-list">
+                    <li>iCloud+ <span class="so-chip">50 GB</span></li>
+                    <li>tv</li>
+                    <li>Music</li>
+                    <li>Arcade</li>
                 </ul>
-                <button type="button" class="plan-btn" data-plan="Egyéni (4590 Ft/hó)">Részletes árlista +</button>
-            </article>
-
-            <article class="plan-card">
-                <div class="plan-tier">Családi</div>
-                <div class="plan-price">6290 Ft<span>/hó</span></div>
-                <p class="plan-save">Havi <strong>4270 Ft</strong> megtakarítás még több iCloud+-tárhely és tartalom árából az egész családnak.</p>
-                <p class="plan-meta">Akár öt családtagoddal is megoszthatod</p>
-                <ul class="plan-list">
-                    <li> iCloud+ <span class="chip">200 GB</span></li>
-                    <li> tv</li>
-                    <li> Music</li>
-                    <li> Arcade</li>
+                <button type="button" class="so-plan-btn" data-plan="Egyéni (4590 Ft/hó)">Részletes árlista +</button>
+            </div>
+            <div class="so-plan">
+                <div class="so-tier">Családi</div>
+                <div class="so-price">6290 Ft<span>/hó</span></div>
+                <p class="so-save">Havi <strong>4270 Ft</strong> megtakarítás még több iCloud+-tárhely és tartalom árából az egész családnak.</p>
+                <p class="so-meta">Akár öt családtagoddal is megoszthatod</p>
+                <ul class="so-list">
+                    <li>iCloud+ <span class="so-chip">200 GB</span></li>
+                    <li>tv</li>
+                    <li>Music</li>
+                    <li>Arcade</li>
                 </ul>
-                <button type="button" class="plan-btn" data-plan="Családi (6290 Ft/hó)">Részletes árlista +</button>
-            </article>
+                <button type="button" class="so-plan-btn" data-plan="Családi (6290 Ft/hó)">Részletes árlista +</button>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <section class="faq-band" id="gyik">
-        <div class="faq-inner">
+    <div class="so-faq" id="so-gyik">
+        <div class="so-faq-inner">
             <h2>Válaszok<br>a kérdéseidre.</h2>
-
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Hogyan regisztrálhatok az Apple One-ra?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">Nyisd meg a Beállítások &gt; Fiók &gt; Előfizetések kezelése menüt, vagy regisztrálj az App Store-on keresztül.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Hogyan regisztrálhatok az Apple One-ra?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">Nyisd meg a Beállítások &gt; Fiók &gt; Előfizetések kezelése menüt, vagy regisztrálj az App Store-on keresztül.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Mennyibe kerül? Havi vagy éves előfizetéssel használhatom?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">Havi díjas csomagként érhető el hűségidő nélkül: Egyéni 4590 Ft/hó, Családi 6290 Ft/hó.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Mennyibe kerül? Havi vagy éves előfizetéssel használhatom?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">Havi díjas csomagként érhető el hűségidő nélkül: Egyéni 4590 Ft/hó, Családi 6290 Ft/hó.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Hogy érhetem el az Apple One-előfizetéseimet?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">A csomagban foglalt szolgáltatásokat minden támogatott eszközön és a weben is elérheted ugyanazzal a fiókkal.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Hogy érhetem el az Apple One-előfizetéseimet?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">A csomagban foglalt szolgáltatásokat minden támogatott eszközön és a weben is elérheted ugyanazzal a fiókkal.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Ki lehet próbálni ingyen? Ha igen, mire terjed ki az ingyenes próba?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">Az első hónapban azokra a szolgáltatásokra érvényes az ingyenes próba, amelyeknek korábban még nem voltál előfizetője.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Ki lehet próbálni ingyen? Ha igen, mire terjed ki az ingyenes próba?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">Az első hónapban azokra a szolgáltatásokra érvényes az ingyenes próba, amelyeknek korábban még nem voltál előfizetője.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Mit tehetek, ha nagyobb iCloud-tárhelyre van szükségem?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">A csomag mellé bármikor vásárolhatsz kiegészítő iCloud+-tárhelyet.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Mit tehetek, ha nagyobb iCloud-tárhelyre van szükségem?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">A csomag mellé bármikor vásárolhatsz kiegészítő iCloud+-tárhelyet.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Megoszthatom az előfizetést a családommal? Hogy tudom ezt beállítani?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">A Családi csomag legfeljebb öt családtaggal osztható meg, mindenki saját privát fiókjával és adataival.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Megoszthatom az előfizetést a családommal? Hogy tudom ezt beállítani?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">A Családi csomag legfeljebb öt családtaggal osztható meg, mindenki saját privát fiókjával és adataival.</div>
             </div>
-            <div class="faq-item">
-                <button type="button" class="faq-trigger"><span>Hogy tudok váltani az önálló előfizetések és az Apple One-előfizetések között?</span><span class="faq-icon">+</span></button>
-                <div class="faq-panel">A meglévő előfizetéseid automatikusan átkerülnek a csomagba, és bármikor lemondhatod vagy módosíthatod őket.</div>
+            <div class="so-faq-item">
+                <button type="button" class="so-faq-trigger"><span>Hogy tudok váltani az önálló előfizetések és az Apple One-előfizetések között?</span><span class="so-faq-icon">+</span></button>
+                <div class="so-faq-panel">A meglévő előfizetéseid automatikusan átkerülnek a csomagba, és bármikor lemondhatod vagy módosíthatod őket.</div>
             </div>
         </div>
-    </section>
+    </div>
 
     <script>
-        const bodyEl = document.body;
-        const themeBtns = document.querySelectorAll('.theme-seg button');
-        const mq = window.matchMedia('(prefers-color-scheme: dark)');
-
-        function applyTheme(mode) {
-            const isDark = mode === 'dark' || (mode === 'auto' && mq.matches);
-            bodyEl.classList.toggle('theme-dark', isDark);
-            themeBtns.forEach(b => b.classList.toggle('active', b.dataset.theme === mode));
-            try { localStorage.setItem('steve_one_theme', mode); } catch (_) {}
-        }
-        let savedMode = 'light';
-        try { savedMode = localStorage.getItem('steve_one_theme') || 'light'; } catch (_) {}
-        applyTheme(savedMode);
-        themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
-
-        document.getElementById('backBtn').addEventListener('click', () => {
-            try { sessionStorage.setItem('steve_feed_restore_scroll_v1', '1'); } catch (_) {}
-            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
-                window.history.back();
-            } else {
-                window.location.replace('index.html');
+        (function () {
+            const root = document.getElementById('steve-one-content');
+            if (!root) return;
+            const marquee = root.querySelector('#soMarquee');
+            const pauseBtn = root.querySelector('#soPauseBtn');
+            if (marquee && pauseBtn) {
+                pauseBtn.addEventListener('click', () => {
+                    const paused = marquee.classList.toggle('paused');
+                    pauseBtn.textContent = paused ? '▶' : 'II';
+                });
             }
-        });
-
-        const marqueeWrap = document.getElementById('marqueeWrap');
-        const pauseBtn = document.getElementById('pauseBtn');
-        pauseBtn.addEventListener('click', () => {
-            const paused = marqueeWrap.classList.toggle('paused');
-            pauseBtn.textContent = paused ? '▶' : 'II';
-        });
-
-        document.querySelectorAll('.faq-trigger').forEach(btn => {
-            btn.addEventListener('click', () => {
-                btn.parentElement.classList.toggle('open');
+            root.querySelectorAll('.so-faq-trigger').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    btn.parentElement.classList.toggle('open');
+                });
             });
-        });
-
-        document.querySelectorAll('.plan-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                alert(btn.dataset.plan + ' — részletes árlista előnézet a Steve One oldalhoz.');
+            root.querySelectorAll('.so-plan-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    alert(btn.dataset.plan + ' — részletes árlista előnézet.');
+                });
             });
-        });
+        })();
     </script>
-</body>
-</html>
+</section>
