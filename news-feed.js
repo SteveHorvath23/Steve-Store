@@ -98,7 +98,7 @@
         container.addEventListener(
             'click',
             (e) => {
-                const link = e.target.closest('a.pc-card, a.mob-card, a.mob-older-item');
+                const link = e.target.closest('a.pc-card, a.mob-card, a.mob-older-item, a.sc-slide');
                 if (!link) return;
                 captureCurrentScroll(container);
                 try {
@@ -183,9 +183,23 @@
         }
     }
 
+    function preserveCarouselBeforeRender(container) {
+        const existing = container ? container.querySelector('.steve-hero-carousel') : null;
+        return existing ? existing.cloneNode(true) : null;
+    }
+
+    function reattachCarouselAfterRender(container, savedCarousel) {
+        const scroller = getScroller(container);
+        if (!scroller || !savedCarousel) return;
+        if (!scroller.querySelector('.steve-hero-carousel')) {
+            scroller.insertBefore(savedCarousel, scroller.firstChild);
+        }
+    }
+
     function renderPcLayout(items, container, preserveTop) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
+        const savedCarousel = preserveCarouselBeforeRender(container);
 
         const cardsHtml = freshItems.map(item => `
             <a class="pc-card" href="${escapeHtml(resolveViewHref(item))}">
@@ -208,6 +222,7 @@
                 </div>
             </section>
         `;
+        reattachCarouselAfterRender(container, savedCarousel);
         boundScroller = null;
         attachScrollListener(container);
         attachCardClickCapture(container);
@@ -218,6 +233,7 @@
     function renderMobileOrWebAppLayout(items, container, preserveTop) {
         const freshItems = items.slice(0, 6);
         const olderItems = items.slice(6);
+        const savedCarousel = preserveCarouselBeforeRender(container);
 
         const cardsHtml = freshItems.map(item => `
             <a class="mob-card" href="${escapeHtml(resolveViewHref(item))}">
@@ -238,6 +254,7 @@
                 </div>
             </section>
         `;
+        reattachCarouselAfterRender(container, savedCarousel);
         boundScroller = null;
         attachScrollListener(container);
         attachCardClickCapture(container);
@@ -248,6 +265,7 @@
     function renderNews(items, container, preserveTop) {
         if (!container) return;
         if (!Array.isArray(items) || items.length === 0) {
+            const savedCarousel = preserveCarouselBeforeRender(container);
             container.innerHTML = `
                 <section class="news-section" aria-label="Újdonságok">
                     <div class="news-scroll">
@@ -258,6 +276,7 @@
                     </div>
                 </section>
             `;
+            reattachCarouselAfterRender(container, savedCarousel);
             boundScroller = null;
             attachScrollListener(container);
             return;
@@ -300,6 +319,7 @@
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
             renderNews(parsed, container, targetTop);
+            document.dispatchEvent(new CustomEvent('steve:news-synced', { detail: { items: parsed } }));
         } catch (_) {
             restoreScrollPosition(container, targetTop);
         } finally {
