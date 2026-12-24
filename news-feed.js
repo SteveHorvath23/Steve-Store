@@ -48,9 +48,7 @@
 
     function captureCurrentScroll(container) {
         const scroller = getScroller(container);
-        if (scroller) {
-            writeStoredScroll(scroller.scrollTop);
-        }
+        if (scroller) writeStoredScroll(scroller.scrollTop);
     }
 
     function restoreScrollPosition(container, preferredTop = null) {
@@ -64,10 +62,7 @@
 
         if (targetTop <= 0) return;
 
-        const applyNow = () => {
-            scroller.scrollTop = targetTop;
-        };
-
+        const applyNow = () => { scroller.scrollTop = targetTop; };
         applyNow();
         requestAnimationFrame(() => {
             applyNow();
@@ -80,33 +75,19 @@
     function attachScrollListener(container) {
         const scroller = getScroller(container);
         if (!scroller || scroller === boundScroller) return;
-
         boundScroller = scroller;
-        scroller.addEventListener(
-            'scroll',
-            () => {
-                writeStoredScroll(scroller.scrollTop);
-            },
-            { passive: true }
-        );
+        scroller.addEventListener('scroll', () => writeStoredScroll(scroller.scrollTop), { passive: true });
     }
 
     function attachCardClickCapture(container) {
         if (!container || container.dataset.scrollCaptureBound === '1') return;
         container.dataset.scrollCaptureBound = '1';
-
-        container.addEventListener(
-            'click',
-            (e) => {
-                const link = e.target.closest('a.pc-card, a.mob-card, a.mob-older-item, a.sc-slide');
-                if (!link) return;
-                captureCurrentScroll(container);
-                try {
-                    sessionStorage.setItem(RETURN_FLAG_KEY, '1');
-                } catch (_) {}
-            },
-            true
-        );
+        container.addEventListener('click', (e) => {
+            const link = e.target.closest('a.pc-card, a.mob-card, a.mob-older-item, a.sc-slide');
+            if (!link) return;
+            captureCurrentScroll(container);
+            try { sessionStorage.setItem(RETURN_FLAG_KEY, '1'); } catch (_) {}
+        }, true);
     }
 
     function getDeviceMode() {
@@ -116,8 +97,7 @@
     }
 
     function resolveViewHref(item) {
-        if (item && item.id) return `article.html?id=${encodeURIComponent(item.id)}`;
-        return 'article.html';
+        return item && item.id ? `article.html?id=${encodeURIComponent(item.id)}` : 'article.html';
     }
 
     function isVideoSource(src, itemOrEntry) {
@@ -128,8 +108,7 @@
         ).toLowerCase();
         if (hint === 'video' || hint === 'mp4') return true;
         if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
-        if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw)) return true;
-        return false;
+        return /\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw);
     }
 
     function renderMedia(item, altText) {
@@ -183,106 +162,80 @@
         }
     }
 
-    function preserveCarouselBeforeRender(container) {
-        const existing = container ? container.querySelector('.steve-hero-carousel') : null;
-        return existing ? existing.cloneNode(true) : null;
-    }
-
-    function reattachCarouselAfterRender(container, savedCarousel) {
-        const scroller = getScroller(container);
-        if (!scroller || !savedCarousel) return;
-        if (!scroller.querySelector('.steve-hero-carousel')) {
-            scroller.insertBefore(savedCarousel, scroller.firstChild);
-        }
-    }
-
-    function renderPcLayout(items, container, preserveTop) {
-        const freshItems = items.slice(0, 6);
-        const olderItems = items.slice(6);
-        const savedCarousel = preserveCarouselBeforeRender(container);
-
-        const cardsHtml = freshItems.map(item => `
-            <a class="pc-card" href="${escapeHtml(resolveViewHref(item))}">
-                <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
-                <div class="pc-body">
-                    <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                    <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                    <div class="pc-date">${escapeHtml(item.date || '')}</div>
-                </div>
-            </a>
-        `).join('');
-
-        container.innerHTML = `
-            <section class="news-section" aria-label="Közzétett újdonságok">
-                <div class="news-scroll">
-                    <div class="pc-board">
-                        <div class="pc-featured-grid">${cardsHtml}</div>
+    function ensureFeedShell(container) {
+        let section = container.querySelector('.news-section');
+        if (!section) {
+            container.innerHTML = `
+                <section class="news-section" aria-label="Közzétett újdonságok">
+                    <div class="news-scroll">
+                        <div id="steve-carousel-slot"></div>
+                        <div id="steve-feed-body"></div>
                     </div>
-                    ${renderArchivePanel(olderItems)}
-                </div>
-            </section>
-        `;
-        reattachCarouselAfterRender(container, savedCarousel);
-        boundScroller = null;
-        attachScrollListener(container);
-        attachCardClickCapture(container);
-        bindArchiveToggle(container);
-        restoreScrollPosition(container, preserveTop);
-    }
-
-    function renderMobileOrWebAppLayout(items, container, preserveTop) {
-        const freshItems = items.slice(0, 6);
-        const olderItems = items.slice(6);
-        const savedCarousel = preserveCarouselBeforeRender(container);
-
-        const cardsHtml = freshItems.map(item => `
-            <a class="mob-card" href="${escapeHtml(resolveViewHref(item))}">
-                <div class="mob-media">${renderMedia(item, item.title || 'Tartalom')}</div>
-                <div class="mob-body">
-                    <span class="mob-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                    <h2 class="mob-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                    <span class="mob-date">${escapeHtml(item.date || '')}</span>
-                </div>
-            </a>
-        `).join('');
-
-        container.innerHTML = `
-            <section class="news-section" aria-label="Közzétett újdonságok">
-                <div class="news-scroll">
-                    <div class="mob-featured-list">${cardsHtml}</div>
-                    ${renderArchivePanel(olderItems)}
-                </div>
-            </section>
-        `;
-        reattachCarouselAfterRender(container, savedCarousel);
-        boundScroller = null;
-        attachScrollListener(container);
-        attachCardClickCapture(container);
-        bindArchiveToggle(container);
-        restoreScrollPosition(container, preserveTop);
+                </section>
+            `;
+        }
+        return container.querySelector('#steve-feed-body');
     }
 
     function renderNews(items, container, preserveTop) {
         if (!container) return;
+        const bodyHost = ensureFeedShell(container);
+        if (!bodyHost) return;
+
         if (!Array.isArray(items) || items.length === 0) {
-            const savedCarousel = preserveCarouselBeforeRender(container);
-            container.innerHTML = `
-                <section class="news-section" aria-label="Újdonságok">
-                    <div class="news-scroll">
-                        <section class="news-empty" aria-live="polite">
-                            <p class="news-empty-title">Még nincs közzétett újdonság</p>
-                            <p class="news-empty-sub">Amint frissül a tartalom, itt azonnal megjelenik.</p>
-                        </section>
-                    </div>
+            bodyHost.innerHTML = `
+                <section class="news-empty" aria-live="polite">
+                    <p class="news-empty-title">Még nincs közzétett újdonság</p>
+                    <p class="news-empty-sub">Amint frissül a tartalom, itt azonnal megjelenik.</p>
                 </section>
             `;
-            reattachCarouselAfterRender(container, savedCarousel);
-            boundScroller = null;
-            attachScrollListener(container);
-            return;
+        } else {
+            const freshItems = items.slice(0, 6);
+            const olderItems = items.slice(6);
+
+            if (getDeviceMode() === 'pc') {
+                const cardsHtml = freshItems.map(item => `
+                    <a class="pc-card" href="${escapeHtml(resolveViewHref(item))}">
+                        <div class="pc-media">${renderMedia(item, item.title || 'Tartalom')}</div>
+                        <div class="pc-body">
+                            <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
+                            <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
+                            <div class="pc-date">${escapeHtml(item.date || '')}</div>
+                        </div>
+                    </a>
+                `).join('');
+
+                bodyHost.innerHTML = `
+                    <div class="pc-board">
+                        <div class="pc-featured-grid">${cardsHtml}</div>
+                    </div>
+                    ${renderArchivePanel(olderItems)}
+                `;
+            } else {
+                const cardsHtml = freshItems.map(item => `
+                    <a class="mob-card" href="${escapeHtml(resolveViewHref(item))}">
+                        <div class="mob-media">${renderMedia(item, item.title || 'Tartalom')}</div>
+                        <div class="mob-body">
+                            <span class="mob-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                            <h2 class="mob-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
+                            <span class="mob-date">${escapeHtml(item.date || '')}</span>
+                        </div>
+                    </a>
+                `).join('');
+
+                bodyHost.innerHTML = `
+                    <div class="mob-featured-list">${cardsHtml}</div>
+                    ${renderArchivePanel(olderItems)}
+                `;
+            }
         }
-        if (getDeviceMode() === 'pc') renderPcLayout(items, container, preserveTop);
-        else renderMobileOrWebAppLayout(items, container, preserveTop);
+
+        boundScroller = null;
+        attachScrollListener(container);
+        attachCardClickCapture(container);
+        bindArchiveToggle(container);
+        restoreScrollPosition(container, preserveTop);
+        document.dispatchEvent(new CustomEvent('steve:news-synced', { detail: { items } }));
     }
 
     async function syncNews(force = false) {
@@ -319,7 +272,6 @@
             const parsed = JSON.parse(rawText);
             lastSignature = rawText;
             renderNews(parsed, container, targetTop);
-            document.dispatchEvent(new CustomEvent('steve:news-synced', { detail: { items: parsed } }));
         } catch (_) {
             restoreScrollPosition(container, targetTop);
         } finally {
