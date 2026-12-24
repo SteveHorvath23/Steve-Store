@@ -1,0 +1,65 @@
+[
+  {
+    "id": "swift-student-challenge-2027",
+    "cta": "Learn more",
+    "title": "Swift Student Challenge",
+    "subtitle": "Build an app for any Apple platform.",
+    "image": "https://www.apple.com/newsroom/images/2026/02/apple-announces-swift-student-challenge-winners-and-next-challenge/article/Apple-Swift-Student-Challenge-hero_big.jpg.large.jpg",
+    "video": "",
+    "url": "article.html?id=swift-student-challenge-2027"
+  },
+  {
+    "id": "apple-music-replay-2026-embed",
+    "cta": "Megnézem",
+    "title": "Apple Music Replay",
+    "subtitle": "Top Songs of 2026: Global lejátszó.",
+    "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+    "video": "",
+    "url": "article.html?id=apple-music-replay-2026-embed"
+  },
+  {
+    "id": "mls-cup-2026-apple-tv",
+    "cta": "Élőben",
+    "title": "MLS Cup 2026",
+    "subtitle": "Nézd élőben az Apple TV-n.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+    "video": "",
+    "url": "article.html?id=mls-cup-2026-apple-tv"
+  },
+  {
+    "id": "apple-music-selfie-sing",
+    "cta": "Részletek",
+    "title": "Selfie Sing",
+    "subtitle": "Énekelj és oszd meg a videót.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+    "video": "",
+    "url": "article.html?id=apple-music-selfie-sing"
+  },
+  {
+    "id": "apple-watch-activity-2026",
+    "cta": "Megnézem",
+    "title": "Apple Watch",
+    "subtitle": "Aktív év a gyűrűkkel.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+    "video": "",
+    "url": "article.html?id=apple-watch-activity-2026"
+  },
+  {
+    "id": "apple-arcade-sneaky-sasquatch-2026",
+    "cta": "Lejátszás",
+    "title": "Sneaky Sasquatch",
+    "subtitle": "Ünnepi meglepetés az Arcade-en.",
+    "image": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+    "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026"
+  },
+  {
+    "id": "app-store-awards-2026",
+    "cta": "Nyertesek",
+    "title": "App Store Awards",
+    "subtitle": "2026 legjobb appjai és játékai.",
+    "image": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+    "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+    "url": "article.html?id=app-store-awards-2026"
+  }
+]
