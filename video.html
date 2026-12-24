@@ -172,17 +172,24 @@
         const errorBox = document.getElementById('errorBox');
         const directLink = document.getElementById('directLink');
 
-        function goBackLikeBrowser() {
-            player.pause();
-            if (window.history.length > 1) {
+        function handleBackClick(e) {
+            e.preventDefault();
+            const sameOriginRef = document.referrer && new URL(document.referrer).origin === location.origin;
+            if (window.history.length > 1 || sameOriginRef) {
                 window.history.back();
             } else {
-                window.location.replace('index.html');
+                window.location.href = 'index.html';
             }
         }
 
-        document.getElementById('backBtn').addEventListener('click', goBackLikeBrowser);
-        document.getElementById('brandBtn').addEventListener('click', goBackLikeBrowser);
+        document.getElementById('backBtn').addEventListener('click', handleBackClick);
+        document.getElementById('brandBtn').addEventListener('click', handleBackClick);
+
+        window.addEventListener('pagehide', () => {
+            try {
+                player.pause();
+            } catch (_) {}
+        });
 
         soundGate.addEventListener('click', () => {
             player.muted = false;
@@ -209,7 +216,6 @@
             player.play().then(() => {
                 soundGate.classList.remove('show');
             }).catch(() => {
-                // Böngésző által tiltott hangos autoplay esetén némítva indítjuk, és felajánljuk a hangot
                 player.muted = true;
                 soundGate.classList.add('show');
                 player.play().catch(() => {});
