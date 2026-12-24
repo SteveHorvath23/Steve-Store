@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Steve — Áruház</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f5f5f7">
+
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --surface: #ffffff;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent: #0071e3;
+            --line-color: rgba(0, 0, 0, 0.12);
+            --liquid-bg: rgba(255, 255, 255, 0.84);
+            --liquid-border: rgba(255, 255, 255, 0.94);
+            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            --card-bg: #ffffff;
+        }
+        body.theme-dark {
+            --bg: #0b0b0d;
+            --surface: #151519;
+            --text: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent: #2997ff;
+            --line-color: rgba(255, 255, 255, 0.14);
+            --liquid-bg: rgba(28, 28, 32, 0.86);
+            --liquid-border: rgba(255, 255, 255, 0.18);
+            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            --card-bg: #1c1c21;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100dvh;
+            padding: calc(82px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        header {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(980px, calc(100% - 24px));
+            height: 54px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: var(--liquid-bg);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid var(--liquid-border);
+            box-shadow: var(--liquid-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+        .back-btn {
+            border: 1px solid var(--line-color);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .theme-segmented {
+            display: inline-flex;
+            padding: 2px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            background: var(--liquid-bg);
+        }
+        .theme-seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .theme-seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .store-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Ünnepi fejléc sáv */
+        .holiday-banner {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            padding: 26px 24px;
+            background: linear-gradient(125deg, #b91c1c 0%, #9d174d 48%, #4338ca 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: var(--liquid-shadow);
+        }
+        .holiday-banner-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 560px;
+        }
+        .holiday-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+        .holiday-title {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+        }
+        .holiday-sub {
+            font-size: 15px;
+            opacity: 0.92;
+        }
+        .holiday-logo-box {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .holiday-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+        }
+
+        /* Áruház fejléc + ügyfélszolgálat */
+        .store-hero {
+            background: var(--surface);
+            border: 1px solid var(--line-color);
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: var(--liquid-shadow);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .store-h1 {
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+        .store-lead {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+        .store-chat-box {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--line-color);
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+        .store-chat-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .store-chat-box a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Terméksáv */
+        .shelf-section {
+            position: relative;
+        }
+        .shelf-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            padding: 4px 2px 12px;
+            scrollbar-width: none;
+        }
+        .shelf-track::-webkit-scrollbar { display: none; }
+        .shelf-item {
+            flex: 0 0 132px;
+            scroll-snap-align: start;
+            background: var(--card-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 18px;
+            padding: 14px 10px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: transform 0.16s ease, border-color 0.16s ease;
+        }
+        .shelf-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        .shelf-item img {
+            width: 96px;
+            height: 62px;
+            object-fit: contain;
+            display: block;
+        }
+        .shelf-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .shelf-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .paddle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid var(--line-color);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 720px) {
+            .store-hero {
+                grid-template-columns: 1fr;
+            }
+            .holiday-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
+        <div class="theme-segmented" role="group" aria-label="Téma választása">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+        </div>
+    </header>
+
+    <div class="rs-storehome store-wrap" role="main">
+        <section class="holiday-banner" aria-label="Ünnepi ajánlatok">
+            <div class="holiday-banner-copy">
+                <span class="holiday-kicker">Steve Store • Ünnepi kiadás</span>
+                <h2 class="holiday-title">Ünnepi ajándékok, amiket imádni fog.</h2>
+                <p class="holiday-sub">Válogass a legújabb készülékek és kiegészítők közül.</p>
+            </div>
+            <div class="holiday-logo-box" aria-hidden="true">
+                <img
+                    src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-logo-holiday-2026?wid=61500&hei=410&fmt=png-alpha&.v=VFB3bXpoQjZVSkl1UFg4VC9EV0N2SU0wTmZqRDBHN1U2OENCZ3BMc0QvVjNBNTB2aVFkSUdjRVF6dHAwa3dKM1FiRlFiZXBlcUtJeHVjM0I1VWhZWVNYUXUyZ0dYRHM0VFcwQ3ZXb3BaOEk"
+                    alt=""
+                    loading="lazy"
+                >
+            </div>
+        </section>
+
+        <section class="store-hero as-l-container rs-shop-container">
+            <div>
+                <h1 class="store-h1 rs-shop-header">Áruház</h1>
+            </div>
+            <div class="rs-shop-chatstore-section">
+                <p class="store-lead rs-shop-subheader">Válassz ünnepi ajándékokat, amiket imádni fog.</p>
+                <div class="store-chat-box">
+                    <div class="store-chat-title">Elakadtál a vásárlásban?</div>
+                    <div>Hívj bennünket: <a href="tel:0680983824">06 80 983 824</a>.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="shelf-section rs-cardsshelf" aria-label="Termékek">
+            <div class="shelf-track" id="shelfTrack" role="list">
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/buy-mac" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-mac-nav-202610?wid=400&hei=260&fmt=png-alpha&.v=M1Q3OGxnb1lBaHhqNjZ2OVRXZmx4VXlOaitvdEVRSWRBNTlPWUlJbm9KbisrUlZaSVRoWVYzU0Qra0FoTmUwNng2bitObzZwQzk4cEorV1dZdzhIazVTZkhrTTRlN1JTQnk2V0RRREs3SEU" alt="Mac" loading="lazy">
+                    <span class="shelf-label">Mac</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/buy-iphone" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-iphone-nav-202609?wid=400&hei=260&fmt=png-alpha&.v=dW5XbHI1eDVpd01qWUU4bFRtWGZXMWdGVG1nbG0xL1p6dm9DRUFPZ0dweDVoZlhhY1p4QWdsTjFNaGRHM3FYWW15d1FhSDJ0bkR0ZGZtUjZJNmFveFRpdVN1Mm5aL2Jjb3FkdWtkdGZFdDA" alt="iPhone" loading="lazy">
+                    <span class="shelf-label">iPhone</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/buy-ipad" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-ipad-nav-202405?wid=400&hei=260&fmt=png-alpha&.v=dW5XbHI1eDVpd01qWUU4bFRtWGZXNGFLQTJVNnlNQmQrVmRBYnZYei9jckUzelNmMnRxajE0NHhmMWtLazl6eG53M0FRZHBXNTh1U1lFVEtSR2YzTm5qbE56RWRpRFNIRXZvbkd2S0l5dTg" alt="iPad" loading="lazy">
+                    <span class="shelf-label">iPad</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/buy-watch" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-watch-nav-202609?wid=400&hei=260&fmt=png-alpha&.v=S0tSVzBtSkRkSFFhMm1zS1NmeWtkM1krTnlTbUtyb2RYcy9TNU5WVjJnckh5NTJ6cGtEemJOblBHR043ZjFkZzAzOVFHb3N0MkVmS01ZcFh0d1Y4R2xNNk5EeU96U2xtVU02aW1OVTdLdVE" alt="Apple Watch" loading="lazy">
+                    <span class="shelf-label">Apple Watch</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/apple-tv-4k" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-appletv-nav-202610?wid=240&hei=156&fmt=png-alpha&.v=T0wvM1N3YUcxQ09qK0VNRkl1RU1BUnVrbms0N1lwUmlGeUdYZ0JzVEVzUzZKYXNvN1AyRFI4L1hPbTVrazl4UlM0TjRWdzF2UjRGVEY0c3dBQVZ6VGJoYTEyWUxCWTNWOVUrOFNPS2o1Sjg" alt="Otthon" loading="lazy">
+                    <span class="shelf-label">Otthon</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/airpods" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-airpods-nav-202509?wid=400&hei=260&fmt=png-alpha&.v=Q0Z1bWFqMUpRRnp3T0Y0VWJpdk1yMDhFUStvWHB3SDlDa3VrdUZORWRqeld1aTN5QlRYNG5PRjJxc2d1RklXbVM0TjRWdzF2UjRGVEY0c3dBQVZ6VGZUMjJQZFhhT2thWmkxZjhra3FyZEk" alt="AirPods" loading="lazy">
+                    <span class="shelf-label">AirPods</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/airtag/accessories/airtag" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-airtags-nav-202601_GEO_EMEA?wid=400&hei=260&fmt=png-alpha&.v=Q0Z1bWFqMUpRRnp3T0Y0VWJpdk1yL1FqZ2pobDV2bDUyWU1XVmNnMmx3UkVjSmllQXpwWTBRczlMeWhqTlFoMVNDTW5PVW1JWGViV2ZFWGUvK1pLTk9aU3hFVlk5T3h2U1piVWkrbWVuUFpGWWFhTEQzY1NGcHphNFJ6bEx5Vzc" alt="AirTag" loading="lazy">
+                    <span class="shelf-label">AirTag</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/accessories/all" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-accessories-nav-202609?wid=240&hei=156&fmt=png-alpha&.v=QnhsNk96S0o4R1dkN2FveStNM1hwNzZGMHVrNGw2NTM5Vmk2bHZzMXQ3andmemN3dmNHVFJjenRQYk1lUFpSRHcrNWczbnhVYSs0Zms4d0lUWlFkbkE0M0syUXJrTTZWZjNsYllxMC9vL09ZUU1YR1VFWnRxditwZEVpU1JYTGQ" alt="Tartozékok" loading="lazy">
+                    <span class="shelf-label">Tartozékok</span>
+                </a>
+                <a class="shelf-item" role="listitem" href="https://www.apple.com/hu/shop/gift-cards" target="_blank" rel="noopener">
+                    <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/store-card-13-holiday-giftcards-asc-nav-202111_GEO_HU?wid=400&hei=260&fmt=png-alpha&.v=WVcvamRucHVMMWs5SXZ3bVJ3Q2hpWWJZU3c1a04rNW9Zem5ScTRJL25qWk9CdmNpQUNvczd1cDg4clhsK3BueEhCRGtKU3YyeXMxMmRkT0YyajA1ODNQUzhIeGxQT284YUhCSlIrdTVrd3V0aEpSS0UyY2JwcWRKTUNHLy9iRVF1UUQxRS9qSUJMQ0RBdGZ5bWdTOERn" alt="Apple-ajándékkártyák" loading="lazy">
+                    <span class="shelf-label">Apple-ajándékkártyák</span>
+                </a>
+            </div>
+            <div class="shelf-controls">
+                <button type="button" class="paddle-btn" id="shelfPrev" aria-label="Előző termék">‹</button>
+                <button type="button" class="paddle-btn" id="shelfNext" aria-label="Következő termék">›</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const bodyEl = document.body;
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        const themeButtons = document.querySelectorAll('.theme-seg-btn');
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function applyTheme(mode) {
+            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
+            bodyEl.classList.toggle('theme-dark', isDark);
+            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
+            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
+        }
+
+        let savedTheme = 'auto';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        applyTheme(savedTheme);
+        themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            try {
+                sessionStorage.setItem('steve_feed_restore_scroll_v1', '1');
+            } catch (_) {}
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.replace('index.html');
+            }
+        });
+
+        const shelfTrack = document.getElementById('shelfTrack');
+        document.getElementById('shelfPrev').addEventListener('click', () => {
+            shelfTrack.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+        document.getElementById('shelfNext').addEventListener('click', () => {
+            shelfTrack.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
