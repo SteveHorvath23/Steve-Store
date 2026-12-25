@@ -9,41 +9,72 @@
     "pcVideo": "",
     "mobileVideo": "",
     "url": "article.html?id=swift-student-challenge-2027",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Merülj el az ágensalapú programozásban",
+      "paragraphs": [
+        "Fedezd fel, mi szükséges ahhoz, hogy hatékonyan dolgozhass együtt ügynökökkel."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    },
     "episodes": [
       {
         "title": "Beyond the task | Agentic coding practice (Episode 5)",
         "subtitle": "Tech Talks",
         "duration": "25:01",
-        "image": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
-        "video": "https://devstreaming-cdn.apple.com/videos/tech-talks/111478/1/6a838d72-c8b9-4538-af86-2efc38050052/downloads/tech-talks-111478_hd.mp4?dl=1"
+        "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
+        "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
+        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111478/1/6a838d72-c8b9-4538-af86-2efc38050052/downloads/tech-talks-111478_hd.mp4?dl=1",
+        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111478/1/6a838d72-c8b9-4538-af86-2efc38050052/downloads/tech-talks-111478_hd.mp4?dl=1"
       },
       {
         "title": "Performance is the feature | Agentic coding practice (Episode 4)",
         "subtitle": "Tech Talks",
         "duration": "19:54",
-        "image": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-        "video": "https://devstreaming-cdn.apple.com/videos/tech-talks/111476/1/2a028c01-cb51-4a32-8a1d-534d08ad666c/downloads/tech-talks-111476_hd.mp4?dl=1"
+        "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
+        "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
+        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111476/1/2a028c01-cb51-4a32-8a1d-534d08ad666c/downloads/tech-talks-111476_hd.mp4?dl=1",
+        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111476/1/2a028c01-cb51-4a32-8a1d-534d08ad666c/downloads/tech-talks-111476_hd.mp4?dl=1"
       },
       {
         "title": "Plans and Validations | Agentic coding practice (Episode 3)",
         "subtitle": "Tech Talks",
         "duration": "37:39",
-        "image": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
-        "video": "https://devstreaming-cdn.apple.com/videos/tech-talks/111472/1/74608bc8-9eae-40a1-922b-08a9ba6dc724/downloads/tech-talks-111472_hd.mp4?dl=1"
+        "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+        "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
+        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111472/1/74608bc8-9eae-40a1-922b-08a9ba6dc724/downloads/tech-talks-111472_hd.mp4?dl=1",
+        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111472/1/74608bc8-9eae-40a1-922b-08a9ba6dc724/downloads/tech-talks-111472_hd.mp4?dl=1"
       },
       {
         "title": "Prototype with intention | Agentic coding practice (Episode 2)",
         "subtitle": "Tech Talks",
         "duration": "17:59",
-        "image": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
-        "video": "https://devstreaming-cdn.apple.com/videos/tech-talks/111471/1/544156c4-17cd-4411-b3cf-e880b7b7b50a/downloads/tech-talks-111471_hd.mp4?dl=1"
+        "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
+        "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
+        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111471/1/544156c4-17cd-4411-b3cf-e880b7b7b50a/downloads/tech-talks-111471_hd.mp4?dl=1",
+        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111471/1/544156c4-17cd-4411-b3cf-e880b7b7b50a/downloads/tech-talks-111471_hd.mp4?dl=1"
       },
       {
         "title": "What has changed? | Agentic coding practice (Episode 1)",
         "subtitle": "Tech Talks",
         "duration": "22:27",
-        "image": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-        "video": "https://devstreaming-cdn.apple.com/videos/tech-talks/111470/1/bb9a529a-c7bf-4cd3-8752-2c18001bb315/downloads/tech-talks-111470_hd.mp4?dl=1"
+        "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+        "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111470/1/bb9a529a-c7bf-4cd3-8752-2c18001bb315/downloads/tech-talks-111470_hd.mp4?dl=1",
+        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111470/1/bb9a529a-c7bf-4cd3-8752-2c18001bb315/downloads/tech-talks-111470_hd.mp4?dl=1"
       }
     ]
   },
@@ -66,22 +97,16 @@
         "A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról."
       ],
       "showPlatforms": true,
-      "heroImage": "",
-      "pcHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
-      "mobileHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
-      "webappHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
-      "heroVideo": "",
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
       "pcHeroVideo": "",
       "mobileHeroVideo": "",
-      "webappHeroVideo": "",
-      "photo": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
       "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
       "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-      "webappPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-      "video": "",
       "pcVideo": "",
       "mobileVideo": "",
-      "webappVideo": "",
       "photoAlt": "A 2026-os kiemelt nyertesek az Apple vezetőivel a WWDC konferencián",
       "photoCaption": "A 2026-os kiemelt nyertesek az Apple vezetőivel a Worldwide Developers Conference eseményén."
     }
@@ -95,7 +120,28 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=mls-cup-2026-apple-tv"
+    "url": "article.html?id=mls-cup-2026-apple-tv",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "MLS Cup 2026",
+      "paragraphs": [
+        "Nézd élőben az Apple TV-n."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    }
   },
   {
     "id": "apple-music-selfie-sing",
@@ -106,7 +152,28 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-music-selfie-sing"
+    "url": "article.html?id=apple-music-selfie-sing",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Selfie Sing",
+      "paragraphs": [
+        "Énekelj és oszd meg a videót."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    }
   },
   {
     "id": "apple-watch-activity-2026",
@@ -117,7 +184,28 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-watch-activity-2026"
+    "url": "article.html?id=apple-watch-activity-2026",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Apple Watch",
+      "paragraphs": [
+        "Aktív év a gyűrűkkel."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    }
   },
   {
     "id": "apple-arcade-sneaky-sasquatch-2026",
@@ -128,7 +216,28 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026"
+    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Sneaky Sasquatch",
+      "paragraphs": [
+        "Ünnepi meglepetés az Arcade-en."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    }
   },
   {
     "id": "app-store-awards-2026",
@@ -139,6 +248,27 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=app-store-awards-2026"
+    "url": "article.html?id=app-store-awards-2026",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "App Store Awards",
+      "paragraphs": [
+        "2026 legjobb appjai és játékai."
+      ],
+      "showPlatforms": true,
+      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
+      "pcHeroImage": "",
+      "mobileHeroImage": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "pcPhoto": "",
+      "mobilePhoto": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "photoAlt": "",
+      "photoCaption": ""
+    }
   }
 ]
