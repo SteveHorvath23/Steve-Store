@@ -91,47 +91,48 @@
         );
     }
 
-    function findNews1Container() {
-        const selectors = [
-            '#news1Feed',
-            '#news1List',
-            '[data-feed="news1"]',
-            '.news1-feed',
-            '.news-feed',
-            '#newsFeed',
-            'main'
-        ];
-        let best = null;
-        let bestCount = -1;
+    function getOrCreateNews1Container() {
+        let host =
+            document.getElementById('news1Feed') ||
+            document.getElementById('news1List') ||
+            document.querySelector('[data-feed="news1"]') ||
+            document.querySelector('.news1-feed') ||
+            document.querySelector('#newsFeed') ||
+            document.querySelector('.news-feed');
 
-        for (const sel of selectors) {
-            const els = document.querySelectorAll(sel);
-            for (const el of els) {
-                if (el.id === 'news2Section' || el.closest('#news2Section')) continue;
-                const count = el.querySelectorAll('.news-card, article, .card, .slide, li').length;
-                if (count > bestCount) {
-                    best = el;
-                    bestCount = count;
-                }
-            }
+        if (host) return host;
+
+        const main = document.querySelector('main') || document.body;
+        host = document.createElement('section');
+        host.id = 'news1Feed';
+        host.className = 'steve-news1-feed';
+        host.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:100%;max-width:980px;margin:0 auto 20px;padding:0 16px;box-sizing:border-box;';
+
+        const footer = findFooterElement();
+        if (footer && footer.parentNode === main) {
+            main.insertBefore(host, footer);
+        } else {
+            main.prepend(host);
         }
-        return best;
+        return host;
     }
 
-    function renderFallbackNews1(items) {
+    function renderNews1(items) {
         if (!Array.isArray(items) || !items.length) return;
+
         if (typeof window.renderNews1Feed === 'function') {
             window.renderNews1Feed(items);
         }
 
-        const host = findNews1Container();
+        const host = getOrCreateNews1Container();
         if (!host) return;
-        const existingCards = host.querySelectorAll('.news-card, article, .card, .slide').length;
+
+        const existingCards = host.querySelectorAll('.news-card, .news1-card, article, .card, .slide').length;
         if (existingCards > 0) return;
 
         const wrap = document.createElement('div');
-        wrap.className = 'steve-news1-fallback';
-        wrap.style.cssText = 'display:flex;flex-direction:column;gap:16px;padding:0 16px;margin:12px auto 20px;max-width:980px;';
+        wrap.className = 'steve-news1-list';
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:100%;';
 
         items.forEach(item => {
             const card = document.createElement('a');
@@ -396,19 +397,19 @@
     }
 
     function placeSectionBelowNews1(section) {
-        const anchor = findNews1Container();
+        const news1Host = getOrCreateNews1Container();
         const footer = findFooterElement();
 
-        if (anchor && anchor.parentNode) {
-            if (footer && footer.parentNode === anchor.parentNode) {
-                const afterAnchor = anchor.nextElementSibling;
-                if (afterAnchor !== section && afterAnchor !== footer) {
-                    anchor.insertAdjacentElement('afterend', section);
-                } else if (afterAnchor === footer) {
-                    anchor.parentNode.insertBefore(section, footer);
+        if (news1Host && news1Host.parentNode) {
+            if (footer && footer.parentNode === news1Host.parentNode) {
+                const next = news1Host.nextElementSibling;
+                if (next !== section && next !== footer) {
+                    news1Host.insertAdjacentElement('afterend', section);
+                } else if (next === footer) {
+                    news1Host.parentNode.insertBefore(section, footer);
                 }
-            } else if (anchor.nextElementSibling !== section) {
-                anchor.insertAdjacentElement('afterend', section);
+            } else if (news1Host.nextElementSibling !== section) {
+                news1Host.insertAdjacentElement('afterend', section);
             }
             return;
         }
@@ -444,7 +445,7 @@
                 'display:block',
                 'width:100%',
                 'max-width:100%',
-                'margin:18px 0 0',
+                'margin:24px 0 0',
                 'padding:0',
                 'clear:both',
                 'overflow:hidden',
@@ -488,7 +489,7 @@
         const news1 = await fetchJsonArray(NEWS1_URL);
         const news2 = await fetchJsonArray(NEWS2_URL);
 
-        renderFallbackNews1(news1);
+        renderNews1(news1);
         renderNews2(news2);
         observeFeedLayout();
 
