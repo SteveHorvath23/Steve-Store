@@ -78,12 +78,10 @@
             let open = false;
 
             document.getElementById('backBtn').addEventListener('click', () => {
-                if (window.opener && !window.opener.closed) {
-                    window.close();
-                } else if (window.history.length > 1) {
+                if (window.history.length > 1) {
                     window.history.back();
                 } else {
-                    window.location.replace('index.html');
+                    window.location.href = 'index.html';
                 }
             });
 
@@ -160,6 +158,14 @@
             refreshFromJson();
             setInterval(tickClock, 1000);
             setInterval(refreshFromJson, 60000);
+
+            window.addEventListener('pageshow', (e) => {
+                tickClock();
+                refreshFromJson();
+                if (e.persisted) {
+                    panelEl.classList.toggle('is-open', open);
+                }
+            });
         })();
     </script>
 </body>
