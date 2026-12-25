@@ -233,7 +233,6 @@
             background: transparent;
         }
 
-        /* ================= NEWS1.JSON BEJEGYZÉS — MINIMÁLIS LIQUID GLASS KERET, ÜVEGES VEZÉRLŐK ================= */
         .steve-hero-carousel {
             width: calc(100% + 32px);
             max-width: none;
@@ -400,42 +399,6 @@
             .sc-subtitle { font-size: 16px; }
         }
 
-        body.device-pc .pc-board { max-width: 920px; margin: 0 auto; background: transparent; }
-        body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; background: transparent; }
-        body.device-pc .pc-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
-        .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
-        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .pc-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-        .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-        body.device-phone .mob-featured-list, body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; background: transparent; }
-        body.device-phone .mob-card, body.device-webapp .mob-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
-        body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
-        body.device-phone .mob-media img, body.device-phone .mob-media video, body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        body.device-phone .mob-body, body.device-webapp .mob-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        body.device-phone .mob-tag, body.device-webapp .mob-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
-        body.device-phone .mob-title, body.device-webapp .mob-title { font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; }
-        body.device-phone .mob-date, body.device-webapp .mob-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-        body.device-webapp .news-scroll { padding-top: calc(90px + env(safe-area-inset-top)); padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
-
-        .mob-older-list { display: flex; flex-direction: column; }
-        .mob-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); background: transparent; }
-        .mob-older-item:last-child { border-bottom: none; }
-        .mob-older-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: transparent; }
-        .mob-older-thumb img, .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .mob-older-meta { display: flex; flex-direction: column; gap: 4px; }
-        .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
-        .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
-        .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
-
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
-        .archive-btn { border: 1px solid var(--line-color); background: var(--archive-btn-bg); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
-        .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 4px; border: none; background: transparent; display: none; }
-        body.device-pc .archive-panel { max-width: 920px; }
-        .archive-panel.open { display: block; }
-
         .newsroom-archive-section { max-width: 620px; margin: 34px auto 0; padding-top: 8px; background: transparent; }
         body.device-pc .newsroom-archive-section { max-width: 920px; }
         .newsroom-archive-heading { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px; }
@@ -449,49 +412,14 @@
         .newsroom-archive-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
         .newsroom-archive-title { font-size: 19px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere; }
         .newsroom-archive-date { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
-        .archive-action-wrap[data-empty="true"], .archive-panel:empty, .newsroom-archive-section[data-empty="true"] { display: none !important; }
+        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
+        .archive-btn { border: 1px solid var(--line-color); background: var(--archive-btn-bg); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
+        .archive-action-wrap[data-empty="true"], .newsroom-archive-section[data-empty="true"] { display: none !important; }
 
         footer.steve-footer--hidden { display: none; }
         footer.steve-footer--flow { position: relative; width: 100%; margin: 28px auto 0; max-width: 980px; background: transparent; color: var(--text-secondary); border-top: 1px solid var(--line-color); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease; }
         footer.steve-footer--flow.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
         .steve-footer-inner { padding: 18px 8px calc(10px + env(safe-area-inset-bottom)); font-size: 12px; line-height: 1.48; }
-        .steve-footer-notes { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line-color); }
-        .steve-acc-group { display: flex; flex-direction: column; }
-        .steve-acc-item { border-bottom: 1px solid var(--line-color); }
-        .steve-acc-trigger { width: 100%; background: transparent; border: none; color: var(--text); padding: 10px 2px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; cursor: pointer; text-align: left; }
-        .steve-acc-chevron { font-size: 15px; color: var(--text-secondary); transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .steve-acc-item.open .steve-acc-chevron { transform: rotate(180deg); }
-        .steve-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .steve-acc-item.open .steve-acc-panel { grid-template-rows: 1fr; }
-        .steve-acc-panel-inner { overflow: hidden; }
-        .steve-acc-list { list-style: none; padding: 2px 0 12px 10px; display: flex; flex-direction: column; gap: 6px; }
-        .steve-acc-list a { color: var(--text); opacity: 0.84; text-decoration: none; font-size: 11.5px; }
-        .steve-pc-grid { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 20px 0 8px; }
-        .steve-pc-col { display: flex; flex-direction: column; gap: 20px; }
-        .steve-pc-group-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-        .steve-pc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-        .steve-pc-list a { color: var(--text-secondary); text-decoration: none; font-size: 12px; line-height: 1.38; }
-        .steve-pc-list a:hover { color: var(--text); text-decoration: underline; }
-        body.device-pc .steve-acc-group { display: none; }
-        body.device-pc .steve-pc-grid { display: grid; }
-        .steve-footer-retail { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-color); }
-        .steve-footer-retail a { color: var(--accent); text-decoration: underline; }
-        .steve-footer-region { margin-top: 12px; color: var(--text); }
-        .steve-footer-bottom { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-        body.device-pc .steve-footer-region { display: none; }
-        body.device-pc .steve-footer-bottom { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; }
-        body.device-pc .steve-footer-bottom-left { display: flex; flex-direction: column; gap: 6px; }
-        .steve-footer-region-pc { display: none; }
-        body.device-pc .steve-footer-region-pc { display: block; color: var(--text-secondary); white-space: nowrap; }
-        .steve-footer-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .steve-footer-legal a { color: inherit; text-decoration: none; }
-        .steve-footer-legal a:hover { text-decoration: underline; }
-        .steve-legal-sep { opacity: 0.45; }
-        body.device-phone .steve-footer-inner, body.device-webapp .steve-footer-inner { font-size: 11px; line-height: 1.4; padding: 16px 4px calc(8px + env(safe-area-inset-bottom)); }
-        body.device-phone .steve-acc-trigger, body.device-webapp .steve-acc-trigger { font-size: 11.5px; padding: 9px 2px; }
-        body.device-phone .steve-acc-list, body.device-webapp .steve-acc-list { gap: 5px; padding: 2px 0 10px 8px; }
-        body.device-phone .steve-acc-list a, body.device-webapp .steve-acc-list a { font-size: 11px; }
-        @media (max-width: 820px) { .steve-pc-grid { display: none !important; } .steve-acc-group { display: flex !important; } }
     </style>
 </head>
 <body class="device-pc is-loading">
@@ -531,7 +459,16 @@
     </header>
 
     <div class="viewport-shell">
-        <main id="tartalom"><div id="hirek-tartalom"><div class="news-section"><div class="news-scroll" id="newsScroll"><div id="steve-carousel-slot"></div></div></div></div></main>
+        <main id="tartalom">
+            <div id="hirek-tartalom">
+                <div class="news-section">
+                    <div class="news-scroll" id="newsScroll">
+                        <div id="steve-carousel-slot"></div>
+                        <section class="newsroom-archive-section" id="steveNewsJsonSection" data-empty="true"></section>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 
     <footer id="steveFooter" class="steve-footer--hidden" data-steve-footer></footer>
@@ -540,11 +477,6 @@
     <script src="news-feed.js?v=3"></script>
 
     <script>
-        document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
-        document.addEventListener('selectstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('copy', e => e.preventDefault());
-
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
         const NEWS_VISIBLE_LIMIT = 6;
@@ -612,22 +544,6 @@
                 return `video.html?${q.toString()}`;
             }
             return rawUrl || `article.html?id=${encodeURIComponent(item.id || 'swift-student-challenge-2027')}`;
-        }
-
-        function syncArchiveAvailability() {
-            const archiveSection = document.querySelector('.newsroom-archive-section');
-            const archiveWrap = document.querySelector('.archive-action-wrap');
-            const archiveItems = document.querySelectorAll('.newsroom-archive-item');
-            const hasArchive = archiveItems.length > 0;
-            if (archiveSection) archiveSection.setAttribute('data-empty', hasArchive ? 'false' : 'true');
-            if (archiveWrap) archiveWrap.setAttribute('data-empty', hasArchive ? 'false' : 'true');
-        }
-
-        function applyFeedLimitToSix(scroller) {
-            ['.pc-featured-grid > .pc-card', '.mob-featured-list > .mob-card'].forEach(sel => {
-                const cards = Array.from(scroller.querySelectorAll(sel));
-                cards.forEach((card, idx) => { card.style.display = idx < NEWS_VISIBLE_LIMIT ? '' : 'none'; });
-            });
         }
 
         async function fetchJsonArray(url) {
@@ -961,8 +877,6 @@
 
             archiveLoading = true;
             try {
-                applyFeedLimitToSix(scroller);
-
                 const [carouselItems, newsList] = await Promise.all([
                     fetchJsonArray(CAROUSEL_JSON_URL),
                     fetchJsonArray(NEWS_JSON_URL)
@@ -971,27 +885,24 @@
                 const heroSource = carouselItems.length ? carouselItems : newsList;
                 if (heroSource.length) mountHeroCarousel(scroller, heroSource);
 
-                let section = scroller.querySelector('.newsroom-archive-section');
+                let section = scroller.querySelector('#steveNewsJsonSection') || scroller.querySelector('.newsroom-archive-section');
                 if (!section) {
                     section = document.createElement('section');
+                    section.id = 'steveNewsJsonSection';
                     section.className = 'newsroom-archive-section';
-                    section.setAttribute('data-empty', 'true');
                     if (footer && footer.parentNode === scroller) scroller.insertBefore(section, footer);
                     else scroller.appendChild(section);
                 }
 
-                // Ha a news.json-ban 6-nál kevesebb elem is van, a főoldalon akkor is jelenjen meg
-                const archiveSource = newsList.length > NEWS_VISIBLE_LIMIT
-                    ? newsList.slice(NEWS_VISIBLE_LIMIT)
-                    : newsList;
-
-                if (!archiveSource.length) {
+                const listSource = newsList.length > NEWS_VISIBLE_LIMIT ? newsList.slice(NEWS_VISIBLE_LIMIT) : newsList;
+                if (!listSource.length) {
                     section.innerHTML = '';
-                    syncArchiveAvailability();
+                    section.setAttribute('data-empty', 'true');
+                    syncFooterPlacement();
                     return;
                 }
 
-                const itemsHtml = archiveSource.map(item => {
+                const itemsHtml = listSource.map(item => {
                     const { image, video } = resolveSlideMedia(item);
                     const href = resolveActionHref(item, image);
                     const mediaHtml = video
@@ -1009,10 +920,11 @@
                     `;
                 }).join('');
 
-                const firstHref = escapeHtml(resolveActionHref(archiveSource[0], resolveSlideMedia(archiveSource[0]).image));
+                const firstHref = escapeHtml(resolveActionHref(listSource[0], resolveSlideMedia(listSource[0]).image));
                 const headingText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum' : 'Hírek';
                 const btnText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum megtekintése' : 'Megnyitás';
 
+                section.setAttribute('data-empty', 'false');
                 section.innerHTML = `
                     <h2 class="newsroom-archive-heading">${headingText}</h2>
                     <div class="newsroom-archive-list">${itemsHtml}</div>
@@ -1020,10 +932,7 @@
                         <button type="button" class="archive-btn" onclick="location.href='${firstHref}'">${btnText}</button>
                     </div>
                 `;
-                syncArchiveAvailability();
                 syncFooterPlacement();
-            } catch (_) {
-                syncArchiveAvailability();
             } finally {
                 archiveLoading = false;
             }
@@ -1094,7 +1003,6 @@
             startSplash(LOGO_SPLASH_MS, () => {
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
-                if (window.SteveNewsWatcher) window.SteveNewsWatcher.sync(true);
                 const existingCarousel = document.querySelector('.steve-hero-carousel');
                 if (existingCarousel) existingCarousel.dataset.mountedSig = '';
                 carouselState.itemsSignature = '';
@@ -1162,7 +1070,6 @@
         });
 
         async function initApp() {
-            syncArchiveAvailability();
             syncFooterPlacement();
             try {
                 if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
@@ -1203,9 +1110,6 @@
             currentDeviceMode = mode;
             bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
             bodyEl.classList.add('device-' + mode);
-            if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
-                window.SteveNewsWatcher.sync(true);
-            }
             if (changed) {
                 const existingCarousel = document.querySelector('.steve-hero-carousel');
                 if (existingCarousel) existingCarousel.dataset.mountedSig = '';
@@ -1213,14 +1117,6 @@
                 loadNewsArchive();
             }
             syncFooterPlacement();
-        }
-
-        if (hirekHost) {
-            new MutationObserver(() => {
-                const scroller = hirekHost.querySelector('.news-scroll');
-                if (scroller) applyFeedLimitToSix(scroller);
-                syncFooterPlacement();
-            }).observe(hirekHost, { childList: true, subtree: true });
         }
 
         detectDeviceMode();
