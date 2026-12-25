@@ -30,8 +30,9 @@
         .article-scroll {
             height: 100dvh;
             overflow-y: auto;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
-            padding: calc(84px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+            padding: calc(84px + env(safe-area-inset-top)) 0 calc(36px + env(safe-area-inset-bottom));
         }
         header.article-header {
             position: fixed;
@@ -71,9 +72,13 @@
             max-width: 68%;
         }
         .dev-centers {
+            width: 100%;
+            text-align: center;
+        }
+        .dc-top {
             max-width: 720px;
             margin: 0 auto;
-            text-align: center;
+            padding: 0 18px;
         }
         .dc-pin-wrap {
             width: 88px;
@@ -109,24 +114,32 @@
             color: var(--text);
             font-weight: 500;
         }
+        /* Teljes képernyő szélességű fotó (PC-n és telefonon is kifut a széléig) */
         .dc-photo-frame {
-            width: 100%;
-            border-radius: 22px;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            width: 100vw;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            border-radius: 0;
             overflow: hidden;
-            border: 1px solid var(--line);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
             background: #111114;
             margin-bottom: 34px;
         }
         .dc-photo-frame img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
+            width: 100vw;
+            max-width: none;
+            height: clamp(260px, 52vw, 620px);
             object-fit: cover;
             display: block;
         }
         .dc-quote-wrap {
             max-width: 600px;
             margin: 0 auto;
-            padding-top: 26px;
+            padding: 26px 18px 0;
             border-top: 1px solid var(--line);
         }
         .dc-quote {
@@ -215,15 +228,17 @@
 
                 contentEl.innerHTML = `
                     <article class="dev-centers">
-                        <div class="dc-pin-wrap" aria-hidden="true">
-                            <span class="dc-pin-icon">
-                                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
-                                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
-                                </svg>
-                            </span>
+                        <div class="dc-top">
+                            <div class="dc-pin-wrap" aria-hidden="true">
+                                <span class="dc-pin-icon">
+                                    <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                                        <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <h1 class="dc-title">${escapeHtml(title)}</h1>
+                            ${desc ? `<p class="dc-desc">${escapeHtml(desc)}</p>` : ''}
                         </div>
-                        <h1 class="dc-title">${escapeHtml(title)}</h1>
-                        ${desc ? `<p class="dc-desc">${escapeHtml(desc)}</p>` : ''}
                         ${photoUrl ? `
                             <div class="dc-photo-frame">
                                 <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(alt)}" loading="eager">
