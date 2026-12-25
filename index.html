@@ -451,6 +451,55 @@
         .news-empty-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
         .news-empty-sub { font-size: 13.5px; color: var(--text-secondary); }
     </style>
+
+    <style id="steve-guard-style">
+        html, body, * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-user-drag: none !important;
+        }
+        body.steve-capture-shield {
+            opacity: 0 !important;
+            filter: blur(24px) !important;
+            transition: opacity 0.1s ease, filter 0.1s ease;
+        }
+        @media print {
+            body { display: none !important; }
+        }
+    </style>
+    <script id="steve-guard-script">
+        (() => {
+            const stop = (e) => { e.preventDefault(); e.stopPropagation(); return false; };
+            ['contextmenu', 'selectstart', 'dragstart', 'copy', 'cut', 'paste'].forEach((ev) => {
+                document.addEventListener(ev, stop, { capture: true, passive: false });
+            });
+            const shield = () => {
+                document.body.classList.add('steve-capture-shield');
+                setTimeout(() => document.body.classList.remove('steve-capture-shield'), 1600);
+            };
+            document.addEventListener('keydown', (e) => {
+                const k = (e.key || '').toLowerCase();
+                const isPrtSc = e.key === 'PrintScreen' || e.keyCode === 44;
+                const isBlockedCombo = (e.ctrlKey || e.metaKey) && (
+                    k === 'c' || k === 'x' || k === 'a' || k === 's' || k === 'u' || k === 'p' ||
+                    (e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 's'))
+                );
+                if (isPrtSc || isBlockedCombo || e.key === 'F12') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (isPrtSc || ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 's')) shield();
+                    return false;
+                }
+            }, { capture: true });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) document.body.classList.add('steve-capture-shield');
+                else setTimeout(() => document.body.classList.remove('steve-capture-shield'), 250);
+            });
+        })();
+    </script>
 </head>
 <body class="device-pc is-loading">
     <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
