@@ -1,6 +1,7 @@
 (function () {
     const NEWS1_URL = 'news1.json';
     const NEWS2_URL = 'news2.json';
+    const ARTICLE_PAGE = 'article.html';
 
     let cachedNews2 = [];
     let isSyncingDom = false;
@@ -90,7 +91,7 @@
         );
     }
 
-    function findNews1Anchor() {
+    function findNews1Container() {
         const selectors = [
             '#news1Feed',
             '#news1List',
@@ -115,6 +116,87 @@
             }
         }
         return best;
+    }
+
+    function renderFallbackNews1(items) {
+        if (!Array.isArray(items) || !items.length) return;
+        if (typeof window.renderNews1Feed === 'function') {
+            window.renderNews1Feed(items);
+        }
+
+        const host = findNews1Container();
+        if (!host) return;
+        const existingCards = host.querySelectorAll('.news-card, article, .card, .slide').length;
+        if (existingCards > 0) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'steve-news1-fallback';
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:16px;padding:0 16px;margin:12px auto 20px;max-width:980px;';
+
+        items.forEach(item => {
+            const card = document.createElement('a');
+            card.className = 'news-card news1-card';
+            const id = encodeURIComponent(String(item.id || ''));
+            card.href = `${ARTICLE_PAGE}?id=${id}`;
+            card.style.cssText = [
+                'display:flex',
+                'flex-direction:column',
+                'text-decoration:none',
+                'color:inherit',
+                'border-radius:22px',
+                'overflow:hidden',
+                'border:1px solid rgba(128,128,128,0.18)',
+                'background:var(--surface,rgba(255,255,255,0.92))',
+                'box-shadow:0 10px 26px rgba(0,0,0,0.06)'
+            ].join(';');
+
+            const vid = pickMedia(item, 'pcVideo', 'mobileVideo', 'video');
+            const img = pickMedia(item, 'pcImage', 'mobileImage', 'image');
+            const media = vid || img;
+
+            if (media) {
+                const mWrap = document.createElement('div');
+                mWrap.style.cssText = 'width:100%;aspect-ratio:16/9;background:#111;overflow:hidden;';
+                if (vid || isVideoUrl(media)) {
+                    const video = document.createElement('video');
+                    video.src = media;
+                    video.autoplay = true;
+                    video.muted = true;
+                    video.defaultMuted = true;
+                    video.loop = true;
+                    video.playsInline = true;
+                    video.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;';
+                    mWrap.appendChild(video);
+                } else {
+                    const image = document.createElement('img');
+                    image.src = media;
+                    image.alt = String(item.title || '');
+                    image.loading = 'lazy';
+                    image.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+                    mWrap.appendChild(image);
+                }
+                card.appendChild(mWrap);
+            }
+
+            const body = document.createElement('div');
+            body.style.cssText = 'padding:16px 18px;display:flex;flex-direction:column;gap:6px;';
+            if (item.title) {
+                const title = document.createElement('div');
+                title.textContent = String(item.title);
+                title.style.cssText = 'font-size:19px;font-weight:700;line-height:1.25;';
+                body.appendChild(title);
+            }
+            if (item.subtitle || item.lead) {
+                const sub = document.createElement('div');
+                sub.textContent = String(item.subtitle || item.lead);
+                sub.style.cssText = 'font-size:14px;opacity:0.78;line-height:1.42;';
+                body.appendChild(sub);
+            }
+            card.appendChild(body);
+            wrap.appendChild(card);
+        });
+
+        host.appendChild(wrap);
     }
 
     function renderUsersIcon() {
@@ -193,7 +275,7 @@
                 'border-radius:0',
                 'border:0',
                 'margin:0',
-                'padding:clamp(52px,7vw,92px) clamp(22px,5vw,64px)',
+                'padding:clamp(56px,7vw,92px) clamp(22px,5vw,64px)',
                 'display:flex',
                 'flex-direction:column',
                 'align-items:center',
@@ -314,7 +396,7 @@
     }
 
     function placeSectionBelowNews1(section) {
-        const anchor = findNews1Anchor();
+        const anchor = findNews1Container();
         const footer = findFooterElement();
 
         if (anchor && anchor.parentNode) {
@@ -362,10 +444,11 @@
                 'display:block',
                 'width:100%',
                 'max-width:100%',
-                'margin:32px 0 0',
+                'margin:18px 0 0',
                 'padding:0',
                 'clear:both',
-                'overflow:hidden'
+                'overflow:hidden',
+                'scroll-margin-top:96px'
             ].join(';');
 
             section.innerHTML = '';
@@ -405,10 +488,7 @@
         const news1 = await fetchJsonArray(NEWS1_URL);
         const news2 = await fetchJsonArray(NEWS2_URL);
 
-        if (typeof window.renderNews1Feed === 'function') {
-            window.renderNews1Feed(news1);
-        }
-
+        renderFallbackNews1(news1);
         renderNews2(news2);
         observeFeedLayout();
 
