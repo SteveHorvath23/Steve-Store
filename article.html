@@ -84,6 +84,18 @@
             width: 88px;
             height: 104px;
             margin: 8px auto 22px;
+            display: grid;
+            place-items: center;
+        }
+        .dc-pin-img {
+            width: 88px;
+            height: 104px;
+            object-fit: contain;
+            display: block;
+        }
+        .dc-pin-fallback {
+            width: 88px;
+            height: 104px;
             background: #ffffff;
             color: #000000;
             border-radius: 44px 44px 44px 10px;
@@ -114,7 +126,6 @@
             color: var(--text);
             font-weight: 500;
         }
-        /* Teljes képernyő szélességű fotó (PC-n és telefonon is kifut a széléig) */
         .dc-photo-frame {
             position: relative;
             left: 50%;
@@ -213,10 +224,11 @@
 
             function renderDeveloperCenters(item) {
                 const dc = item.developerCenters || {};
+                const badgeImage = String(dc.badgeImage || '').trim();
                 const photoUrl = isMobileViewport()
                     ? (dc.mobilePhoto || dc.pcPhoto || item.mobileImage || item.pcImage || '')
                     : (dc.pcPhoto || dc.mobilePhoto || item.pcImage || item.mobileImage || '');
-                const title = dc.title || item.title || 'Apple Developer Centers';
+                const title = dc.title || item.title || 'Apple fejlesztői központok';
                 const desc = dc.description || item.subtitle || '';
                 const quote = dc.quote || '';
                 const author = dc.quoteAuthor || '';
@@ -226,16 +238,22 @@
                 document.title = `${title} — Steve`;
                 headerTitleEl.textContent = title;
 
+                const badgeHtml = badgeImage
+                    ? `<div class="dc-pin-wrap" aria-hidden="true"><img class="dc-pin-img" src="${escapeHtml(badgeImage)}" alt=""></div>`
+                    : `<div class="dc-pin-wrap" aria-hidden="true">
+                        <div class="dc-pin-fallback">
+                            <span class="dc-pin-icon">
+                                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>`;
+
                 contentEl.innerHTML = `
                     <article class="dev-centers">
                         <div class="dc-top">
-                            <div class="dc-pin-wrap" aria-hidden="true">
-                                <span class="dc-pin-icon">
-                                    <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
-                                        <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
-                                    </svg>
-                                </span>
-                            </div>
+                            ${badgeHtml}
                             <h1 class="dc-title">${escapeHtml(title)}</h1>
                             ${desc ? `<p class="dc-desc">${escapeHtml(desc)}</p>` : ''}
                         </div>
