@@ -175,7 +175,7 @@
             text-align: center;
         }
 
-        .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; padding: 0 16px 28px; }
+        .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
         .episode-card {
             display: flex; flex-direction: column; text-decoration: none; color: var(--text);
             background: var(--surface); border: 1px solid var(--line-color); border-radius: 22px;
@@ -253,6 +253,7 @@
     <script src="steve.footer.js?v=1"></script>
     <script>
         const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
+        const EPISODE_COLLECTION_ID = "swift-student-challenge-2027";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -274,8 +275,8 @@
         function pickDeviceMedia(obj, keys) {
             if (!obj) return '';
             const order = isPcMode()
-                ? [keys.pc, keys.base, keys.mobile]
-                : [keys.mobile, keys.base, keys.pc];
+                ? [keys.pc, keys.mobile, keys.base]
+                : [keys.mobile, keys.pc, keys.base];
             for (const k of order) {
                 if (!k) continue;
                 const val = String(obj[k] || '').trim();
@@ -389,7 +390,7 @@
                     const mediaSrc = mediaVideo || mediaImg || pickDeviceMedia(b, { pc: 'pcSrc', mobile: 'mobileSrc', base: 'src' });
                     return `
                         <div class="inline-media-block">
-                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(mediaSrc, item.title, Boolean(mediaVideo) || b)}</div></div>
+                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(mediaSrc, item.title, mediaVideo ? true : b)}</div></div>
                             ${renderCaptionBlock(b.caption || '', true)}
                         </div>
                     `;
@@ -399,7 +400,7 @@
                         const gVideo = pickDeviceMedia(g, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
                         const gImg = pickDeviceMedia(g, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
                         const gSrc = gVideo || gImg || pickDeviceMedia(g, { pc: 'pcSrc', mobile: 'mobileSrc', base: 'src' });
-                        return `<div class="inline-slide">${renderMediaTag(gSrc, item.title, Boolean(gVideo) || g)}</div>`;
+                        return `<div class="inline-slide">${renderMediaTag(gSrc, item.title, gVideo ? true : g)}</div>`;
                     }).join('');
                     const dots = b.items.length > 1
                         ? `<div class="carousel-dots">${b.items.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
@@ -429,6 +430,42 @@
             return `video.html?${q.toString()}`;
         }
 
+        function renderEpisodeCollection(card, item) {
+            bodyEl.classList.remove('ssc-fullbleed');
+            card.classList.remove('ssc-showcase-card');
+            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
+
+            const episodes = Array.isArray(item.episodes) && item.episodes.length ? item.episodes.slice(0, 5) : [];
+            document.title = `${item.title || 'Epizódok'} — Steve`;
+            card.innerHTML = `
+                <div class="article-kicker">TECH TALKS</div>
+                <h1 class="article-title">${escapeHtml(item.title || 'Epizódok')}</h1>
+                ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
+                <div class="episode-list">
+                    ${episodes.map(ep => {
+                        const epThumb = pickDeviceMedia(ep, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
+                        const epVid = pickDeviceMedia(ep, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
+                        const thumb = epThumb
+                            ? `<img src="${escapeHtml(epThumb)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
+                            : `<video class="loop-bg" src="${escapeHtml(epVid)}" muted playsinline preload="metadata"></video>`;
+                        return `
+                            <a class="episode-card" href="${escapeHtml(buildVideoHref(ep, item))}">
+                                <div class="thumb-wrap">
+                                    ${thumb}
+                                    ${ep.duration ? `<span class="duration-badge">${escapeHtml(ep.duration)}</span>` : ''}
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-title">${escapeHtml(ep.title || '')}</div>
+                                    <div class="card-sub">${escapeHtml(ep.subtitle || 'Tech Talks')}</div>
+                                </div>
+                            </a>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            enforceLoopVideos(card);
+        }
+
         function renderNews1Showcase(card, item) {
             const sc = (item && item.showcase) || {};
             const isFullbleed = sc.layout !== 'card';
@@ -453,10 +490,6 @@
                 pc: 'pcHeroImage',
                 mobile: 'mobileHeroImage',
                 base: 'heroImage'
-            }) || pickDeviceMedia(sc, {
-                pc: 'pcImage',
-                mobile: 'mobileImage',
-                base: 'image'
             }) || pickDeviceMedia(item, {
                 pc: 'pcImage',
                 mobile: 'mobileImage',
@@ -480,31 +513,6 @@
                 ? sc.paragraphs
                 : (item.subtitle ? [item.subtitle] : []);
 
-            const episodes = Array.isArray(item.episodes) && item.episodes.length ? item.episodes.slice(0, 5) : [];
-            const episodesHtml = episodes.length ? `
-                <div class="episode-list">
-                    ${episodes.map(ep => {
-                        const epThumb = pickDeviceMedia(ep, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-                        const epVid = pickDeviceMedia(ep, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-                        const thumb = epThumb
-                            ? `<img src="${escapeHtml(epThumb)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
-                            : `<video class="loop-bg" src="${escapeHtml(epVid)}" muted playsinline preload="metadata"></video>`;
-                        return `
-                            <a class="episode-card" href="${escapeHtml(buildVideoHref(ep, item))}">
-                                <div class="thumb-wrap">
-                                    ${thumb}
-                                    ${ep.duration ? `<span class="duration-badge">${escapeHtml(ep.duration)}</span>` : ''}
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title">${escapeHtml(ep.title || '')}</div>
-                                    <div class="card-sub">${escapeHtml(ep.subtitle || 'Tech Talks')}</div>
-                                </div>
-                            </a>
-                        `;
-                    }).join('')}
-                </div>
-            ` : '';
-
             card.innerHTML = `
                 <section class="ssc-hero">
                     ${heroMedia ? renderMediaTag(heroMedia, titleText, Boolean(heroVideo), 'ssc-hero-img') : ''}
@@ -527,7 +535,6 @@
                         ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${escapeHtml(sc.photoCaption)}</figcaption>` : ''}
                     </figure>
                 ` : ''}
-                ${episodesHtml}
             `;
             enforceLoopVideos(card);
         }
@@ -539,12 +546,20 @@
             const { id, item1, list, card } = currentLoadedData;
 
             if (item1) {
-                renderNews1Showcase(card, item1);
+                if (id === EPISODE_COLLECTION_ID && Array.isArray(item1.episodes) && item1.episodes.length) {
+                    renderEpisodeCollection(card, item1);
+                } else {
+                    renderNews1Showcase(card, item1);
+                }
                 if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                     window.SteveFooter.sync();
                 }
                 return;
             }
+
+            bodyEl.classList.remove('ssc-fullbleed');
+            card.classList.remove('ssc-showcase-card');
+            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
 
             const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
             if (!item) return;
@@ -560,7 +575,7 @@
                 ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
                 ${heroMedia ? `
                     <div class="inline-media-block">
-                        <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, Boolean(heroVideo) || item)}</div></div>
+                        <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, heroVideo ? true : item)}</div></div>
                         ${renderCaptionBlock(item.caption || '', true)}
                     </div>
                 ` : ''}
