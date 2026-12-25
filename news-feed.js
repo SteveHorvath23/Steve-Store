@@ -61,6 +61,20 @@
         }
     }
 
+    function removeLegacyNewsErrorCards() {
+        const nodes = document.querySelectorAll('section, article, div, .news-card, .error-card');
+        nodes.forEach(el => {
+            if (el.id === 'news2Section' || el.closest('#news2Section')) return;
+            const text = (el.textContent || '').trim();
+            if (
+                /news\.json\s+nem\s+tölthető\s+be/i.test(text) ||
+                (/news\.json/i.test(text) && /404/i.test(text) && text.length < 180)
+            ) {
+                el.remove();
+            }
+        });
+    }
+
     function removeNews2Section() {
         const el = document.getElementById('news2Section');
         if (el) el.remove();
@@ -312,6 +326,7 @@
     }
 
     function renderNews2(items) {
+        removeLegacyNewsErrorCards();
         cachedNews2 = Array.isArray(items) ? items.filter(hasValidItem) : [];
         if (!cachedNews2.length) {
             removeNews2Section();
@@ -351,11 +366,13 @@
 
     function observeFeedLayout() {
         const observer = new MutationObserver(() => {
-            if (isSyncingDom || !cachedNews2.length) return;
-            const section = document.getElementById('news2Section');
-            if (!section) return;
+            if (isSyncingDom) return;
             isSyncingDom = true;
             try {
+                removeLegacyNewsErrorCards();
+                if (!cachedNews2.length) return;
+                const section = document.getElementById('news2Section');
+                if (!section) return;
                 placeSectionBelowNews1(section);
             } finally {
                 setTimeout(() => {
@@ -368,6 +385,7 @@
     }
 
     async function init() {
+        removeLegacyNewsErrorCards();
         const news1 = await fetchJsonArray(NEWS1_URL);
         const news2 = await fetchJsonArray(NEWS2_URL);
 
@@ -383,6 +401,7 @@
         }
 
         setTimeout(() => {
+            removeLegacyNewsErrorCards();
             if (cachedNews2.length) {
                 renderNews2(cachedNews2);
                 if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
