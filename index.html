@@ -538,7 +538,7 @@
     <div class="splash-screen animate" id="splashScreen" aria-label="Oldal betöltése">
         <span class="splash-logo">Steve</span>
         <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>
-        <p class="splash-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+        <p class="splash-copyright" data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
     <div class="lock-screen" id="lockScreen" aria-hidden="true">
@@ -556,7 +556,7 @@
         <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
         <div class="lock-messages" id="lockMessages"></div>
         <span class="lock-clock" id="lockClock"></span>
-        <p class="lock-copyright">Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+        <p class="lock-copyright" data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
     <header>
@@ -585,7 +585,7 @@
 
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=3"></script>
-    <script src="steve.footer.js?v=3"></script>
+    <script src="steve.footer.js?v=4"></script>
 
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
@@ -620,7 +620,15 @@
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
 
+        function syncDynamicCopyright() {
+            const text = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
+            document.querySelectorAll('[data-dynamic-copyright]').forEach(el => {
+                if (el.textContent !== text) el.textContent = text;
+            });
+        }
+
         function syncFooter() {
+            syncDynamicCopyright();
             if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                 window.SteveFooter.sync();
             }
@@ -1170,6 +1178,7 @@
 
         function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
             clearTimeout(splashTimer);
+            syncDynamicCopyright();
             document.documentElement.style.setProperty('--splash-duration', (durationMs / 1000) + 's');
             htmlEl.classList.add('is-loading');
             bodyEl.classList.add('is-loading');
@@ -1229,6 +1238,7 @@
 
         function applyLockState(result) {
             const locked = Boolean(result && result.locked);
+            syncDynamicCopyright();
             if (locked) {
                 hideSplashFast();
                 const rule = result.rule || {};
@@ -1289,6 +1299,7 @@
                     }
                 } catch (_) {}
                 tickSecondLockCheck();
+                syncDynamicCopyright();
             }, 1000);
         }
 
