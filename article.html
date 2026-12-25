@@ -75,7 +75,7 @@
             display: flex; flex-direction: column; gap: 14px;
         }
         body.device-pc .article-card { padding: 36px 42px; }
-        .article-card a { pointer-events: none; color: inherit; text-decoration: none; }
+        .article-card a:not(.episode-card) { pointer-events: none; color: inherit; text-decoration: none; }
 
         .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
         .article-date { font-size: 13.5px; color: var(--text-secondary); margin-top: -8px; }
@@ -83,30 +83,36 @@
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
 
-        /* Apple Music beágyazott lejátszókeret — szoros, üres alsó sáv nélkül */
+        /* Epizódlista (Tech Talks / news1.json első bejegyzés) */
+        .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
+        .episode-card {
+            display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+            background: var(--surface); border: 1px solid var(--line-color); border-radius: 22px;
+            overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            transition: transform 0.18s ease;
+        }
+        .episode-card:active { transform: scale(0.985); }
+        .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
+        .thumb-wrap img, .thumb-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .duration-badge {
+            position: absolute; right: 10px; bottom: 10px;
+            background: rgba(0, 0, 0, 0.78); color: #fff;
+            font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+        }
+        .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+        .card-title { font-size: 17px; font-weight: 700; line-height: 1.28; }
+        .card-sub { font-size: 14px; color: var(--text-secondary); }
+
+        /* Apple Music beágyazott lejátszókeret */
         .apple-music-embed-box {
-            width: 100%;
-            margin: 6px 0;
-            padding: 0;
-            border-radius: 18px;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            overflow: hidden;
+            width: 100%; margin: 6px 0; padding: 0; border-radius: 18px;
+            background: transparent; border: 0; box-shadow: none;
+            display: flex; flex-direction: column; gap: 0; overflow: hidden;
         }
         .apple-music-embed-header { display: none; }
-        .apple-music-embed-title { font-size: 15px; font-weight: 700; color: var(--text); }
-        .apple-music-embed-sub { font-size: 12px; color: var(--text-secondary); }
         .apple-music-embed-frame {
-            width: 100%;
-            height: 415px;
-            border: 0;
-            border-radius: 18px;
-            display: block;
-            background: var(--surface);
+            width: 100%; height: 415px; border: 0; border-radius: 18px;
+            display: block; background: var(--surface);
         }
         body.device-webapp .apple-music-embed-frame { height: 425px; }
         body.device-pc .apple-music-embed-frame { height: 450px; }
@@ -186,9 +192,7 @@
         themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
         document.getElementById('backBtn').addEventListener('click', () => {
-            try {
-                sessionStorage.setItem('steve_feed_restore_scroll_v1', '1');
-            } catch (_) {}
+            try { sessionStorage.setItem('steve_feed_restore_scroll_v1', '1'); } catch (_) {}
             if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
                 window.history.back();
             } else {
@@ -224,7 +228,7 @@
         }
 
         function enforceLoopVideos(root) {
-            root.querySelectorAll('video').forEach(video => {
+            root.querySelectorAll('video.loop-bg').forEach(video => {
                 video.controls = false; video.muted = true; video.defaultMuted = true;
                 video.loop = true; video.playsInline = true; video.disablePictureInPicture = true;
                 video.setAttribute('controlslist', 'nodownload noplaybackrate nofullscreen noremoteplayback');
@@ -259,10 +263,6 @@
                     const src = String(b.embedUrl || b.src || DEFAULT_APPLE_MUSIC_EMBED).trim();
                     return `
                         <div class="apple-music-embed-box">
-                            <div class="apple-music-embed-header">
-                                <span class="apple-music-embed-title">${escapeHtml(b.title || 'Apple Music')}</span>
-                                <span class="apple-music-embed-sub">${escapeHtml(b.subtitle || 'Apple Music')}</span>
-                            </div>
                             <iframe
                                 class="apple-music-embed-frame"
                                 allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
@@ -299,9 +299,107 @@
             }).join('');
         }
 
+        function buildVideoHref(ep, fallbackItem) {
+            const q = new URLSearchParams({
+                src: ep.video || ep.url || fallbackItem.url || '',
+                title: ep.title || fallbackItem.title || 'Videólejátszó',
+                subtitle: ep.subtitle || fallbackItem.subtitle || '',
+                poster: ep.image || fallbackItem.pcImage || fallbackItem.mobileImage || ''
+            });
+            return `video.html?${q.toString()}`;
+        }
+
+        function renderEpisodeCollection(card, item) {
+            const episodes = Array.isArray(item.episodes) && item.episodes.length
+                ? item.episodes.slice(0, 5)
+                : [
+                    {
+                        title: 'Beyond the task | Agentic coding practice (Episode 5)',
+                        subtitle: 'Tech Talks',
+                        duration: '25:01',
+                        image: item.pcImage || item.mobileImage || '',
+                        video: item.url || ''
+                    },
+                    {
+                        title: 'Performance is the feature | Agentic coding practice (Episode 4)',
+                        subtitle: 'Tech Talks',
+                        duration: '19:54',
+                        image: 'https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg',
+                        video: item.url || ''
+                    },
+                    {
+                        title: 'Plans and Validations | Agentic coding practice (Episode 3)',
+                        subtitle: 'Tech Talks',
+                        duration: '37:39',
+                        image: 'https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg',
+                        video: item.url || ''
+                    },
+                    {
+                        title: 'Prototype with intention | Agentic coding practice (Episode 2)',
+                        subtitle: 'Tech Talks',
+                        duration: '17:59',
+                        image: 'https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png',
+                        video: item.url || ''
+                    },
+                    {
+                        title: 'What has changed? | Agentic coding practice (Episode 1)',
+                        subtitle: 'Tech Talks',
+                        duration: '22:27',
+                        image: 'https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png',
+                        video: item.url || ''
+                    }
+                ];
+
+            document.title = `${item.title || 'Epizódok'} — Steve`;
+            card.innerHTML = `
+                <div class="article-kicker">TECH TALKS</div>
+                <h1 class="article-title">${escapeHtml(item.title || 'Epizódok')}</h1>
+                ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
+                <div class="episode-list">
+                    ${episodes.map(ep => {
+                        const thumb = ep.image
+                            ? `<img src="${escapeHtml(ep.image)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
+                            : `<video class="loop-bg" src="${escapeHtml(ep.video || '')}" muted playsinline preload="metadata"></video>`;
+                        return `
+                            <a class="episode-card" href="${escapeHtml(buildVideoHref(ep, item))}">
+                                <div class="thumb-wrap">
+                                    ${thumb}
+                                    ${ep.duration ? `<span class="duration-badge">${escapeHtml(ep.duration)}</span>` : ''}
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-title">${escapeHtml(ep.title || '')}</div>
+                                    <div class="card-sub">${escapeHtml(ep.subtitle || 'Tech Talks')}</div>
+                                </div>
+                            </a>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            enforceLoopVideos(card);
+        }
+
         async function loadArticle() {
             const params = new URLSearchParams(window.location.search);
             const id = params.get('id');
+            const card = document.getElementById('articleCard');
+
+            // 1. Ha a news1.json-ban van ilyen id (pl. swift-student-challenge-2027), epizódlistaként jelenik meg
+            try {
+                const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (res1.ok) {
+                    const list1 = await res1.json();
+                    const item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                    if (item1) {
+                        renderEpisodeCollection(card, item1);
+                        if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                            window.SteveFooter.sync();
+                        }
+                        return;
+                    }
+                }
+            } catch (_) {}
+
+            // 2. Egyébként a szokásos news.json cikk-nézet
             try {
                 const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
                 const list = await res.json();
@@ -310,7 +408,6 @@
 
                 document.title = `${item.title || 'Cikk'} — Steve`;
                 const heroMedia = (item.video && String(item.video).trim()) || (item.image && String(item.image).trim()) || '';
-                const card = document.getElementById('articleCard');
                 card.innerHTML = `
                     <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
                     <div class="article-date">${escapeHtml(item.date || '')}</div>
