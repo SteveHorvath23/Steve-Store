@@ -94,6 +94,7 @@
     "url": "article.html?id=mls-cup-2026-apple-tv",
     "developerCenters": {
       "badgeType": "apple-pin",
+      "badgeImage": "https://developer.apple.com/assets/elements/icons/symbols/apple-logo-pin.svg",
       "title": "Apple fejlesztői központok",
       "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben. Az Apple Fejlesztői Központok otthont ad személyes Apple fejlesztői üléseknek, laboroknak, workshopoknak és időpontoknak számos kategóriában.",
       "pcPhoto": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
