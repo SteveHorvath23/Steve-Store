@@ -435,20 +435,10 @@
         body.device-pc .archive-panel { max-width: 920px; }
         .archive-panel.open { display: block; }
 
-        .newsroom-archive-section { max-width: 620px; margin: 34px auto 0; padding-top: 8px; background: transparent; }
-        body.device-pc .newsroom-archive-section { max-width: 920px; }
-        .newsroom-archive-heading { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px; }
-        .newsroom-archive-list { display: flex; flex-direction: column; }
-        body.device-pc .newsroom-archive-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
-        .newsroom-archive-item { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); min-width: 0; background: transparent; }
-        .newsroom-archive-item:last-child { border-bottom: none; }
-        .newsroom-archive-thumb { width: 84px; height: 84px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: transparent; border: none; display: flex; align-items: center; justify-content: center; }
-        .newsroom-archive-thumb img, .newsroom-archive-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .newsroom-archive-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-        .newsroom-archive-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .newsroom-archive-title { font-size: 19px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere; }
-        .newsroom-archive-date { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
-        .archive-action-wrap[data-empty="true"], .archive-panel:empty, .newsroom-archive-section[data-empty="true"] { display: none !important; }
+        .newsroom-archive-section,
+        #steveNewsJsonSection {
+            display: none !important;
+        }
 
         .news-empty { max-width: 620px; margin: 24px auto; padding: 20px; border-radius: 20px; border: 1px solid var(--line-color); text-align: center; }
         .news-empty-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
@@ -520,7 +510,6 @@
                     <div class="news-scroll" id="newsScroll">
                         <div id="steve-carousel-slot"></div>
                         <div id="steve-feed-body"></div>
-                        <section class="newsroom-archive-section" id="steveNewsJsonSection" data-empty="true"></section>
                     </div>
                 </div>
             </div>
@@ -1027,53 +1016,9 @@
                     renderFallbackFeed(scroller, newsList, newsRes.error);
                 }
 
-                let section = scroller.querySelector('#steveNewsJsonSection') || scroller.querySelector('.newsroom-archive-section');
-                if (!section) {
-                    section = document.createElement('section');
-                    section.id = 'steveNewsJsonSection';
-                    section.className = 'newsroom-archive-section';
-                    if (footer && footer.parentNode === scroller) scroller.insertBefore(section, footer);
-                    else scroller.appendChild(section);
-                }
+                const legacySection = scroller.querySelector('#steveNewsJsonSection');
+                if (legacySection) legacySection.remove();
 
-                const listSource = newsList.length > NEWS_VISIBLE_LIMIT ? newsList.slice(NEWS_VISIBLE_LIMIT) : newsList;
-                if (!listSource.length) {
-                    section.innerHTML = '';
-                    section.setAttribute('data-empty', 'true');
-                    syncFooterPlacement();
-                    return;
-                }
-
-                const itemsHtml = listSource.map(item => {
-                    const { image, video } = resolveSlideMedia(item);
-                    const href = resolveActionHref(item, image);
-                    const mediaHtml = video
-                        ? `<video src="${escapeHtml(video)}" muted loop playsinline autoplay preload="metadata"></video>`
-                        : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
-                    return `
-                        <a class="newsroom-archive-item" href="${escapeHtml(href)}">
-                            <div class="newsroom-archive-thumb">${mediaHtml}</div>
-                            <div class="newsroom-archive-meta">
-                                <span class="newsroom-archive-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                                <h3 class="newsroom-archive-title">${escapeHtml(item.title || '')}</h3>
-                                <span class="newsroom-archive-date">${escapeHtml(item.date || '')}</span>
-                            </div>
-                        </a>
-                    `;
-                }).join('');
-
-                const firstHref = escapeHtml(resolveActionHref(listSource[0], resolveSlideMedia(listSource[0]).image));
-                const headingText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum' : 'Hírek';
-                const btnText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum megtekintése' : 'Megnyitás';
-
-                section.setAttribute('data-empty', 'false');
-                section.innerHTML = `
-                    <h2 class="newsroom-archive-heading">${headingText}</h2>
-                    <div class="newsroom-archive-list">${itemsHtml}</div>
-                    <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" onclick="location.href='${firstHref}'">${btnText}</button>
-                    </div>
-                `;
                 syncFooterPlacement();
             } finally {
                 archiveLoading = false;
