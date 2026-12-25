@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Steve — Hírek 2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f5f5f7">
+
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --surface: #ffffff;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent: #0071e3;
+            --line-color: rgba(0, 0, 0, 0.12);
+            --liquid-bg: rgba(255, 255, 255, 0.84);
+            --liquid-border: rgba(255, 255, 255, 0.94);
+            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+            --caption-bg: #f2f2f4;
+        }
+        body.theme-dark {
+            --bg: #0b0b0d;
+            --surface: #151519;
+            --text: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent: #2997ff;
+            --line-color: rgba(255, 255, 255, 0.14);
+            --liquid-bg: rgba(28, 28, 32, 0.86);
+            --liquid-border: rgba(255, 255, 255, 0.18);
+            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            --caption-bg: #1c1c21;
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+            scrollbar-width: none; -ms-overflow-style: none;
+        }
+        *::-webkit-scrollbar { display: none; }
+        body {
+            background: var(--bg); color: var(--text); min-height: 100dvh;
+            padding: calc(82px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+        }
+        header {
+            position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+            width: min(980px, calc(100% - 24px)); height: 54px; padding: 0 12px; border-radius: 999px;
+            background: var(--liquid-bg); backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid var(--liquid-border); box-shadow: var(--liquid-shadow);
+            display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+        }
+        .back-btn {
+            border: 1px solid var(--liquid-border); background: var(--surface); color: var(--text);
+            font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+        }
+        .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
+        .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+        .theme-seg-btn.active { background: var(--accent); color: #fff; }
+
+        .article-wrap { margin: 0 auto; max-width: 640px; }
+        body.device-pc .article-wrap { max-width: 900px; }
+
+        .article-card {
+            background: var(--surface); border-radius: 26px; padding: 24px 20px 32px;
+            border: 1px solid var(--line-color); box-shadow: var(--liquid-shadow);
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        body.device-pc .article-card { padding: 36px 42px; }
+
+        .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+        .article-date { font-size: 13.5px; color: var(--text-secondary); margin-top: -6px; }
+        .article-title { font-size: 30px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+        body.device-pc .article-title { font-size: 38px; }
+        .article-lead { font-size: 18.5px; line-height: 1.38; color: var(--text-secondary); font-weight: 500; }
+
+        .hero-box {
+            width: 100%; border-radius: 20px; overflow: hidden;
+            border: 1px solid var(--line-color); background: #111;
+        }
+        .hero-box img, .hero-box video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+        .caption-box {
+            padding: 12px 14px; border-radius: 14px; background: var(--caption-bg);
+            font-size: 13px; line-height: 1.48; color: var(--text-secondary);
+        }
+
+        .article-body { display: flex; flex-direction: column; gap: 15px; font-size: 16.5px; line-height: 1.62; margin-top: 4px; }
+        .article-body h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
+        .article-body ul, .article-body ol { padding-left: 22px; display: flex; flex-direction: column; gap: 9px; }
+
+        .embed-frame {
+            width: 100%; height: 430px; border: 0; border-radius: 18px;
+            background: var(--surface); display: block;
+        }
+
+        .episode-list { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+        .episode-card {
+            display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+            background: var(--surface); border: 1px solid var(--line-color); border-radius: 20px; overflow: hidden;
+        }
+        .episode-card img, .episode-card video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+        .episode-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+        .episode-title { font-size: 17px; font-weight: 700; }
+        .episode-sub { font-size: 13.5px; color: var(--text-secondary); }
+
+        .cta-link {
+            align-self: flex-start; margin-top: 6px; padding: 10px 18px; border-radius: 999px;
+            background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+        }
+    </style>
+</head>
+<body class="device-pc">
+    <header>
+        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
+        <div class="theme-segmented" role="group" aria-label="Téma választása">
+            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+        </div>
+    </header>
+    <main class="article-wrap">
+        <article class="article-card" id="articleCard"><p class="article-title">Betöltés...</p></article>
+    </main>
+
+    <script src="../steve.footer.js?v=1"></script>
+    <script>
+        const bodyEl = document.body;
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const themeButtons = document.querySelectorAll('.theme-seg-btn');
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+        function detectDeviceMode() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true;
+            const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+            const isSmallCoarse = window.matchMedia('(max-width: 820px)').matches && window.matchMedia('(pointer: coarse)').matches;
+            const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
+            bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
+            bodyEl.classList.add('device-' + mode);
+        }
+
+        function isPcMode() {
+            return bodyEl.classList.contains('device-pc');
+        }
+
+        function pickMedia(obj, pcKey, mobileKey, fallbackKey) {
+            if (!obj) return '';
+            const order = isPcMode() ? [pcKey, mobileKey, fallbackKey] : [mobileKey, pcKey, fallbackKey];
+            for (const key of order) {
+                if (!key) continue;
+                const val = String(obj[key] || '').trim();
+                if (val) return val;
+            }
+            return '';
+        }
+
+        function applyTheme(mode) {
+            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
+            bodyEl.classList.toggle('theme-dark', isDark);
+            if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
+            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
+            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
+        }
+
+        let savedTheme = 'auto';
+        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
+        applyTheme(savedTheme);
+        themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            try { sessionStorage.setItem('steve_feed_restore_scroll_v1', '1'); } catch (_) {}
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.replace('../index.html');
+            }
+        });
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function isVideoSource(src) {
+            const raw = String(src || '').trim();
+            if (!raw) return false;
+            return /^data:video\/|^blob:.*video/i.test(raw) || /\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw);
+        }
+
+        function renderMediaTag(src, alt, forcedVideo = false) {
+            const clean = String(src || '').trim();
+            if (!clean) return '';
+            if (forcedVideo || isVideoSource(clean)) {
+                return `<video src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata"></video>`;
+            }
+            return `<img src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
+        }
+
+        function renderBlocks(item) {
+            const blocks = Array.isArray(item.blocks) ? item.blocks : [];
+            return blocks.map(b => {
+                if (!b || typeof b !== 'object') return '';
+                if (b.type === 'heading') return `<h2>${escapeHtml(b.text || '')}</h2>`;
+                if (b.type === 'ul' && Array.isArray(b.items)) return `<ul>${b.items.map(li => `<li>${escapeHtml(li)}</li>`).join('')}</ul>`;
+                if (b.type === 'ol' && Array.isArray(b.items)) return `<ol>${b.items.map(li => `<li>${escapeHtml(li)}</li>`).join('')}</ol>`;
+                if (b.type === 'embed' && b.url) {
+                    return `<iframe class="embed-frame" src="${escapeHtml(b.url)}" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *"></iframe>`;
+                }
+                if (b.type === 'media') {
+                    const vid = pickMedia(b, 'pcVideo', 'mobileVideo', 'video');
+                    const img = pickMedia(b, 'pcImage', 'mobileImage', 'image') || pickMedia(b, 'pcSrc', 'mobileSrc', 'src');
+                    const src = vid || img;
+                    return `
+                        <div class="hero-box">${renderMediaTag(src, item.title, Boolean(vid))}</div>
+                        ${b.caption ? `<div class="caption-box">${escapeHtml(b.caption)}</div>` : ''}
+                    `;
+                }
+                return `<p>${escapeHtml(b.text || '')}</p>`;
+            }).join('');
+        }
+
+        function renderEpisodes(item) {
+            const episodes = Array.isArray(item.episodes) ? item.episodes : [];
+            if (!episodes.length) return '';
+            return `
+                <div class="episode-list">
+                    ${episodes.map(ep => {
+                        const vid = pickMedia(ep, 'pcVideo', 'mobileVideo', 'video');
+                        const img = pickMedia(ep, 'pcImage', 'mobileImage', 'image');
+                        const href = vid ? `../video.html?${new URLSearchParams({ src: vid, title: ep.title || item.title || '', subtitle: ep.subtitle || '', poster: img }).toString()}` : '#';
+                        return `
+                            <a class="episode-card" href="${escapeHtml(href)}">
+                                ${renderMediaTag(vid || img, ep.title || '', Boolean(vid))}
+                                <div class="episode-body">
+                                    <div class="episode-title">${escapeHtml(ep.title || '')}</div>
+                                    ${ep.subtitle ? `<div class="episode-sub">${escapeHtml(ep.subtitle)}${ep.duration ? ' • ' + escapeHtml(ep.duration) : ''}</div>` : ''}
+                                </div>
+                            </a>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        let currentItem = null;
+
+        function renderItem() {
+            const card = document.getElementById('articleCard');
+            if (!currentItem) {
+                card.innerHTML = `<h1 class="article-title">A bejegyzés nem található a news2.json fájlban.</h1>`;
+                return;
+            }
+
+            const item = currentItem;
+            document.title = `${item.title || 'Bejegyzés'} — Steve`;
+            const vid = pickMedia(item, 'pcVideo', 'mobileVideo', 'video');
+            const img = pickMedia(item, 'pcImage', 'mobileImage', 'image');
+            const heroSrc = vid || img;
+
+            card.innerHTML = `
+                <div class="article-kicker">${escapeHtml(item.tag || 'NEWS 2')}</div>
+                ${item.date ? `<div class="article-date">${escapeHtml(item.date)}</div>` : ''}
+                <h1 class="article-title">${escapeHtml(item.title || 'Bejegyzés')}</h1>
+                ${item.subtitle || item.lead ? `<p class="article-lead">${escapeHtml(item.subtitle || item.lead)}</p>` : ''}
+                ${heroSrc ? `<div class="hero-box">${renderMediaTag(heroSrc, item.title, Boolean(vid))}</div>` : ''}
+                ${item.caption ? `<div class="caption-box">${escapeHtml(item.caption)}</div>` : ''}
+                <div class="article-body">${renderBlocks(item)}</div>
+                ${renderEpisodes(item)}
+                ${item.externalUrl ? `<a class="cta-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener">Megnyitás</a>` : ''}
+            `;
+
+            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                window.SteveFooter.sync();
+            }
+        }
+
+        async function loadNews2() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            try {
+                const res = await fetch(`../news2.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const list = await res.json();
+                    if (Array.isArray(list) && list.length) {
+                        currentItem = id ? (list.find(x => x && x.id === id) || null) : list[0];
+                    }
+                }
+            } catch (_) {}
+            renderItem();
+        }
+
+        detectDeviceMode();
+        window.addEventListener('resize', () => {
+            const prevPc = isPcMode();
+            detectDeviceMode();
+            if (prevPc !== isPcMode()) renderItem();
+        }, { passive: true });
+        loadNews2();
+    </script>
+</body>
+</html>
