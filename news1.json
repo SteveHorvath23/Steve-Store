@@ -56,7 +56,35 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-music-replay-2026-embed"
+    "url": "article.html?id=apple-music-replay-2026-embed",
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Swift Student Challenge",
+      "paragraphs": [
+        "Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal. A kihívás lehetőséget ad a világ diákjainak, hogy megmutassák kreativitásukat és alkalmazásfejlesztési tudásukat.",
+        "A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról."
+      ],
+      "showPlatforms": true,
+      "heroImage": "",
+      "pcHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
+      "mobileHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
+      "webappHeroImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
+      "heroVideo": "",
+      "pcHeroVideo": "",
+      "mobileHeroVideo": "",
+      "webappHeroVideo": "",
+      "photo": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "webappPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "video": "",
+      "pcVideo": "",
+      "mobileVideo": "",
+      "webappVideo": "",
+      "photoAlt": "A 2026-os kiemelt nyertesek az Apple vezetőivel a WWDC konferencián",
+      "photoCaption": "A 2026-os kiemelt nyertesek az Apple vezetőivel a Worldwide Developers Conference eseményén."
+    }
   },
   {
     "id": "mls-cup-2026-apple-tv",
