@@ -89,6 +89,7 @@
         <p class="updated" id="updatedText"></p>
     </div>
 
+    <script src="steve.footer.js?v=20261225-footer"></script>
     <script>
         (function () {
             const blockEvent = (e) => {
@@ -122,12 +123,6 @@
                         triggerCaptureShield();
                     }
                     return false;
-                }
-            }, { capture: true });
-
-            window.addEventListener('keyup', (e) => {
-                if (e.key === 'PrintScreen' || e.keyCode === 44) {
-                    triggerCaptureShield();
                 }
             }, { capture: true });
 
@@ -223,6 +218,9 @@
                     summaryEl.textContent = 'A status.json nem tölthető be.';
                 }
                 updatedEl.textContent = formatUpdated(now);
+                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                    window.SteveFooter.sync();
+                }
             }
 
             function tickClock() { clockEl.textContent = formatClock(new Date()); }
