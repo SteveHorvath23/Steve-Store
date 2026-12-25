@@ -83,7 +83,6 @@
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
 
-        /* Epizódlista (Tech Talks / news1.json első bejegyzés) */
         .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
         .episode-card {
             display: flex; flex-direction: column; text-decoration: none; color: var(--text);
@@ -103,7 +102,6 @@
         .card-title { font-size: 17px; font-weight: 700; line-height: 1.28; }
         .card-sub { font-size: 14px; color: var(--text-secondary); }
 
-        /* Apple Music beágyazott lejátszókeret */
         .apple-music-embed-box {
             width: 100%; margin: 6px 0; padding: 0; border-radius: 18px;
             background: transparent; border: 0; box-shadow: none;
@@ -163,6 +161,7 @@
     <script src="steve.footer.js?v=1"></script>
     <script>
         const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
+        const EPISODE_COLLECTION_ID = "swift-student-challenge-2027";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -383,23 +382,23 @@
             const id = params.get('id');
             const card = document.getElementById('articleCard');
 
-            // 1. Ha a news1.json-ban van ilyen id (pl. swift-student-challenge-2027), epizódlistaként jelenik meg
-            try {
-                const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (res1.ok) {
-                    const list1 = await res1.json();
-                    const item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
-                    if (item1) {
-                        renderEpisodeCollection(card, item1);
-                        if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                            window.SteveFooter.sync();
+            if (id === EPISODE_COLLECTION_ID) {
+                try {
+                    const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (res1.ok) {
+                        const list1 = await res1.json();
+                        const item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                        if (item1) {
+                            renderEpisodeCollection(card, item1);
+                            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                                window.SteveFooter.sync();
+                            }
+                            return;
                         }
-                        return;
                     }
-                }
-            } catch (_) {}
+                } catch (_) {}
+            }
 
-            // 2. Egyébként a szokásos news.json cikk-nézet
             try {
                 const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
                 const list = await res.json();
