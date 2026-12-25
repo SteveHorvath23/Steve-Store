@@ -1,6 +1,7 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
+    const RENDER_VERSION = '2';
 
     function injectStyles() {
         if (document.getElementById('steveSharedFooterStyles')) return;
@@ -34,7 +35,7 @@
             }
             .steve-footer-bottom {
                 display: flex;
-                flex-direction: column;
+                flex-direction: column-reverse;
                 align-items: flex-start;
                 gap: 8px;
             }
@@ -95,7 +96,7 @@
     }
 
     function renderFooterContent(footer) {
-        if (footer.dataset.steveRendered === '1') {
+        if (footer.dataset.steveRendered === RENDER_VERSION) {
             bindFooterNavHandlers(footer);
             return;
         }
@@ -112,7 +113,7 @@
             </div>
         `;
         bindFooterNavHandlers(footer);
-        footer.dataset.steveRendered = '1';
+        footer.dataset.steveRendered = RENDER_VERSION;
     }
 
     function getScrollContainer() {
