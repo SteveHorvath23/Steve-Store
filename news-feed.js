@@ -1,7 +1,6 @@
 (function () {
     const NEWS1_URL = 'news1.json';
     const NEWS2_URL = 'news2.json';
-    const ARTICLE_PAGE = 'article.html';
 
     function detectDeviceMode() {
         const isStandalone =
@@ -68,12 +67,109 @@
         );
     }
 
+    function renderUsersIcon() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 120 64');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', '#ffffff');
+        svg.setAttribute('stroke-width', '4.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.style.cssText = 'width:96px;height:52px;display:block;margin:0 auto 14px;';
+
+        const specs = [
+            { cx: 60, cy: 17, r: 9.5, d: 'M36 53c0-11 10.5-19.5 24-19.5S84 42 84 53' },
+            { cx: 31, cy: 23, r: 7.5, d: 'M14 53c0-8.5 7.5-15 17-15 3.6 0 7 1 9.7 2.8' },
+            { cx: 89, cy: 23, r: 7.5, d: 'M79.3 40.8c2.7-1.8 6.1-2.8 9.7-2.8 9.5 0 17 6.5 17 15' }
+        ];
+
+        specs.forEach(s => {
+            const c = document.createElementNS(svgNS, 'circle');
+            c.setAttribute('cx', String(s.cx));
+            c.setAttribute('cy', String(s.cy));
+            c.setAttribute('r', String(s.r));
+            const p = document.createElementNS(svgNS, 'path');
+            p.setAttribute('d', s.d);
+            svg.appendChild(c);
+            svg.appendChild(p);
+        });
+
+        return svg;
+    }
+
     function createNews2Card(item) {
-        const id = encodeURIComponent(String(item.id || ''));
-        const link = document.createElement('a');
-        link.className = 'news-card news2-card';
-        link.href = `${ARTICLE_PAGE}?source=news2&id=${id}`;
-        link.style.cssText = [
+        const sc = (item && typeof item.showcase === 'object' && item.showcase) || {};
+        const isFullbleed =
+            item.layout === 'fullbleed' ||
+            item.fullBleed === true ||
+            item.edgeToEdge === true ||
+            sc.layout === 'fullbleed' ||
+            sc.edgeToEdge === true;
+        const isNonInteractive =
+            item.noArticle === true ||
+            item.openArticle === false ||
+            item.clickable === false;
+
+        const host = document.createElement(isNonInteractive ? 'article' : 'a');
+        host.className = 'news-card news2-card' + (isFullbleed ? ' news2-fullbleed' : '');
+
+        if (!isNonInteractive) {
+            const customUrl = String(item.url || '').trim();
+            if (customUrl) {
+                host.href = customUrl;
+            } else {
+                host.removeAttribute('href');
+                host.setAttribute('aria-disabled', 'true');
+            }
+        }
+
+        if (isFullbleed) {
+            host.style.cssText = [
+                'grid-column:1 / -1',
+                'width:100vw',
+                'max-width:100vw',
+                'margin-left:calc(50% - 50vw)',
+                'margin-right:calc(50% - 50vw)',
+                'border-radius:0',
+                'border:0',
+                'overflow:hidden',
+                'display:flex',
+                'flex-direction:column',
+                'align-items:center',
+                'justify-content:center',
+                'text-align:center',
+                'color:#ffffff',
+                'background:' + String(sc.gradient || 'linear-gradient(180deg,#b858c8 0%,#6d47c8 48%,#4732a8 100%)'),
+                'padding:clamp(48px,8vw,96px) clamp(20px,5vw,48px)',
+                'box-shadow:none',
+                'cursor:default'
+            ].join(';');
+
+            if (sc.icon === 'users') {
+                host.appendChild(renderUsersIcon());
+            }
+
+            const titleText = String(sc.title || item.title || '').trim();
+            if (titleText) {
+                const title = document.createElement('h2');
+                title.textContent = titleText;
+                title.style.cssText = 'margin:0 0 14px;font-size:clamp(28px,4.5vw,48px);font-weight:700;line-height:1.12;letter-spacing:-0.02em;color:#ffffff;';
+                host.appendChild(title);
+            }
+
+            const bodyText = String(sc.text || item.subtitle || item.lead || '').trim();
+            if (bodyText) {
+                const p = document.createElement('p');
+                p.textContent = bodyText;
+                p.style.cssText = 'margin:0 auto;max-width:min(760px,100%);font-size:clamp(16px,2.2vw,24px);font-weight:500;line-height:1.45;color:rgba(255,255,255,0.96);';
+                host.appendChild(p);
+            }
+
+            return host;
+        }
+
+        host.style.cssText = [
             'display:flex',
             'flex-direction:column',
             'text-decoration:none',
@@ -110,7 +206,7 @@
                 image.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
                 wrap.appendChild(image);
             }
-            link.appendChild(wrap);
+            host.appendChild(wrap);
         }
 
         const body = document.createElement('div');
@@ -135,8 +231,8 @@
             body.appendChild(cta);
         }
 
-        link.appendChild(body);
-        return link;
+        host.appendChild(body);
+        return host;
     }
 
     let cachedNews2 = [];
@@ -156,11 +252,12 @@
             section.className = 'steve-news2-section';
             section.style.cssText = [
                 'width:100%',
-                'max-width:1120px',
-                'margin:28px auto 48px',
-                'padding:0 16px',
+                'max-width:100%',
+                'margin:28px 0 48px',
+                'padding:0',
+                'overflow-x:clip',
                 'display:grid',
-                'grid-template-columns:repeat(auto-fit,minmax(260px,1fr))',
+                'grid-template-columns:minmax(0,1fr)',
                 'gap:18px'
             ].join(';');
             if (anchor && anchor.parentNode) anchor.insertAdjacentElement('afterend', section);
