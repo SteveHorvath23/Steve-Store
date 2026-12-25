@@ -1,11 +1,16 @@
 {
-  "name": "Steve",
+  "name": "Steve — Weboldal Tervezés & Fejlesztés",
   "short_name": "Steve",
   "start_url": "./index.html",
-  "scope": "./",
-  "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
-  "orientation": "any",
-  "background_color": "#07070a",
-  "theme_color": "#07070a"
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2323252a'/%3E%3Cstop offset='100%25' stop-color='%230b0b0d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='10' y='10' width='492' height='492' rx='102' fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='8'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Brush Script MT, Segoe Script, Caveat, cursive' font-size='210' font-style='italic' font-weight='600'%3ESteve%3C/text%3E%3Cpath d='M132 340 Q256 322 380 330' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
