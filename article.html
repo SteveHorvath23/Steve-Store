@@ -74,9 +74,7 @@
         body.device-pc .article-wrap { max-width: 880px; }
         body.ssc-fullbleed .article-wrap,
         body.device-pc.ssc-fullbleed .article-wrap {
-            max-width: 100%;
-            width: 100%;
-            margin: 0;
+            max-width: 100%; width: 100%; margin: 0;
         }
 
         .article-card {
@@ -93,7 +91,6 @@
         .article-card a:not(.episode-card) { pointer-events: none; color: inherit; text-decoration: none; }
 
         .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
-        .article-date { font-size: 13.5px; color: var(--text-secondary); margin-top: -8px; }
         .article-title { font-size: 30px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
@@ -133,37 +130,10 @@
         .card-title { font-size: 17px; font-weight: 700; line-height: 1.28; }
         .card-sub { font-size: 14px; color: var(--text-secondary); }
 
-        .apple-music-embed-box {
-            width: 100%; margin: 6px 0; padding: 0; border-radius: 18px;
-            background: transparent; border: 0; box-shadow: none; display: flex; flex-direction: column; gap: 0; overflow: hidden;
-        }
-        .apple-music-embed-frame { width: 100%; height: 415px; border: 0; border-radius: 18px; display: block; background: var(--surface); }
-        body.device-webapp .apple-music-embed-frame { height: 425px; }
-        body.device-pc .apple-music-embed-frame { height: 450px; }
-
         .inline-media-block { display: flex; flex-direction: column; gap: 10px; margin: 6px 0; }
         .inline-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; border-radius: 16px; scroll-behavior: smooth; }
         .inline-slide { flex: 0 0 100%; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #000; }
         .inline-slide img, .inline-slide video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-
-        .caption-box {
-            display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-            padding: 12px 14px; border-radius: 12px; background: var(--caption-bg); font-size: 12.5px; line-height: 1.45; color: var(--text-secondary);
-        }
-        .caption-arrow-wrap { display: flex; justify-content: flex-end; }
-        .caption-arrow-btn {
-            flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px;
-            border: 1px solid var(--line-color); background: var(--caption-bg); color: var(--text);
-            display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer;
-        }
-
-        .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
-        .carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-color); border: none; cursor: pointer; }
-        .carousel-dot.active { background: var(--text); transform: scale(1.15); }
-
-        .article-body { display: flex; flex-direction: column; gap: 16px; font-size: 16.5px; line-height: 1.62; margin-top: 4px; }
-        .article-body h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
-        .article-body ul, .article-body ol { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
     </style>
 </head>
 <body class="device-pc">
@@ -181,8 +151,6 @@
 
     <script src="steve.footer.js?v=1"></script>
     <script>
-        const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
-        const EPISODE_COLLECTION_ID = "swift-student-challenge-2027";
         const SSC_SHOWCASE_ID = "apple-music-replay-2026-embed";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -241,24 +209,16 @@
         function escapeHtml(v) {
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
-        function stripLinks(html) { return String(html ?? '').replace(/<\/?a\b[^>]*>/gi, ''); }
 
-        function isVideoSource(src, entry) {
+        function isVideoSource(src) {
             const raw = String(src || '').trim();
             if (!raw) return false;
-            const hint = String((entry && (entry.kind || entry.mediaType || entry.type)) || '').toLowerCase();
-            if (hint === 'video' || hint === 'mp4') return true;
-            if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
-            if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw)) return true;
-            return false;
+            return /^data:video\/|^blob:.*video/i.test(raw) || /\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw);
         }
 
-        function renderMediaTag(src, alt, entryOrForcedVideo = false) {
+        function renderMediaTag(src, alt, forcedVideo = false) {
             const clean = String(src || '').trim();
             if (!clean) return '';
-            const forcedVideo =
-                entryOrForcedVideo === true ||
-                (typeof entryOrForcedVideo === 'object' && isVideoSource(clean, entryOrForcedVideo));
             if (forcedVideo || isVideoSource(clean)) {
                 return `<video class="loop-bg" src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
             }
@@ -278,70 +238,11 @@
             });
         }
 
-        function renderCaptionBlock(text, showArrow = true) {
-            const arrowHtml = showArrow
-                ? `<div class="caption-arrow-wrap"><button type="button" class="caption-arrow-btn" aria-label="Görgetés a következő részhez">↓</button></div>`
-                : '';
-            if (!text) return arrowHtml;
-            return `
-                <div class="caption-box">
-                    <span class="caption-text">${escapeHtml(text)}</span>
-                </div>
-                ${arrowHtml}
-            `;
-        }
-
-        function renderBlocks(item) {
-            const blocks = Array.isArray(item.blocks) ? item.blocks : [];
-            return blocks.map(b => {
-                if (b.type === 'heading') return `<h2>${escapeHtml(b.text || '')}</h2>`;
-                if (b.type === 'ul' && Array.isArray(b.items)) return `<ul>${b.items.map(li => `<li>${stripLinks(li)}</li>`).join('')}</ul>`;
-                if (b.type === 'ol' && Array.isArray(b.items)) return `<ol>${b.items.map(li => `<li>${stripLinks(li)}</li>`).join('')}</ol>`;
-                if (b.type === 'music') {
-                    const src = String(b.embedUrl || b.src || DEFAULT_APPLE_MUSIC_EMBED).trim();
-                    return `
-                        <div class="apple-music-embed-box">
-                            <iframe
-                                class="apple-music-embed-frame"
-                                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-                                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-                                src="${escapeHtml(src)}"
-                                loading="lazy"
-                                title="${escapeHtml(b.title || 'Apple Music lejátszó')}">
-                            </iframe>
-                        </div>
-                    `;
-                }
-                if (b.type === 'media') {
-                    return `
-                        <div class="inline-media-block">
-                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(b.src, item.title, b)}</div></div>
-                            ${renderCaptionBlock(b.caption || '', true)}
-                        </div>
-                    `;
-                }
-                if (b.type === 'carousel' && Array.isArray(b.items) && b.items.length) {
-                    const slides = b.items.map(g => `<div class="inline-slide">${renderMediaTag(g.src, item.title, g)}</div>`).join('');
-                    const dots = b.items.length > 1
-                        ? `<div class="carousel-dots">${b.items.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
-                        : '';
-                    return `
-                        <div class="inline-media-block" data-carousel="true">
-                            <div class="inline-track">${slides}</div>
-                            ${renderCaptionBlock(b.items[0]?.caption || '', true)}
-                            ${dots}
-                        </div>
-                    `;
-                }
-                return `<p>${escapeHtml(b.text || '')}</p>`;
-            }).join('');
-        }
-
         function renderSwiftStudentShowcase(card, item) {
             const sc = (item && item.showcase) || {};
             const isFullbleed = sc.layout !== 'card';
 
-            document.title = `${sc.title || item?.title || 'Cikk'} — Steve`;
+            document.title = `${sc.title || item?.title || 'Bejegyzés'} — Steve`;
             bodyEl.classList.toggle('ssc-fullbleed', isFullbleed);
             if (isFullbleed && metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
             card.classList.toggle('ssc-showcase-card', isFullbleed);
@@ -428,13 +329,13 @@
             card.classList.remove('ssc-showcase-card');
             if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
 
-            document.title = `${item.title || 'Cikk'} — Steve`;
+            document.title = `${item.title || 'Bejegyzés'} — Steve`;
             const vid = pickMedia(item, 'pcVideo', 'mobileVideo', 'video');
             const img = pickMedia(item, 'pcImage', 'mobileImage', 'image');
             const mediaSrc = vid || img;
             card.innerHTML = `
                 <div class="article-kicker">FRISSÍTÉS</div>
-                <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
+                <h1 class="article-title">${escapeHtml(item.title || 'Bejegyzés')}</h1>
                 ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
                 ${mediaSrc ? `
                     <div class="inline-media-block">
@@ -449,73 +350,20 @@
 
         function renderCurrent() {
             if (!lastLoaded) return;
-            const { id, item1, list, card } = lastLoaded;
-
-            if (item1) {
-                if (id === SSC_SHOWCASE_ID && item1.showcase) {
-                    renderSwiftStudentShowcase(card, item1);
-                } else if (Array.isArray(item1.episodes) && item1.episodes.length) {
-                    renderEpisodeCollection(card, item1);
-                } else {
-                    renderSimpleNews1Item(card, item1);
-                }
-                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                    window.SteveFooter.sync();
-                }
+            const { id, item1, card } = lastLoaded;
+            if (!item1) {
+                card.innerHTML = `<h1 class="article-title">A bejegyzés nem található a news1.json fájlban.</h1>`;
                 return;
             }
 
-            bodyEl.classList.remove('ssc-fullbleed');
-            card.classList.remove('ssc-showcase-card');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
+            if (id === SSC_SHOWCASE_ID && item1.showcase) {
+                renderSwiftStudentShowcase(card, item1);
+            } else if (Array.isArray(item1.episodes) && item1.episodes.length) {
+                renderEpisodeCollection(card, item1);
+            } else {
+                renderSimpleNews1Item(card, item1);
+            }
 
-            const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
-            if (!item) return;
-
-            document.title = `${item.title || 'Cikk'} — Steve`;
-            const heroMedia = (item.video && String(item.video).trim()) || (item.image && String(item.image).trim()) || '';
-            card.innerHTML = `
-                <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                <div class="article-date">${escapeHtml(item.date || '')}</div>
-                <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
-                ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
-                ${heroMedia ? `
-                    <div class="inline-media-block">
-                        <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, item)}</div></div>
-                        ${renderCaptionBlock(item.caption || '', true)}
-                    </div>
-                ` : ''}
-                <div class="article-body">${renderBlocks(item)}</div>
-            `;
-            enforceLoopVideos(card);
-
-            const carouselBlocks = (item.blocks || []).filter(b => b.type === 'carousel');
-            let cIdx = 0;
-            card.querySelectorAll('.inline-media-block').forEach((wrap) => {
-                const arrowBtn = wrap.querySelector('.caption-arrow-btn');
-                if (arrowBtn) {
-                    arrowBtn.addEventListener('click', () => {
-                        const rect = wrap.getBoundingClientRect();
-                        window.scrollBy({ top: rect.height + 24, behavior: 'smooth' });
-                    });
-                }
-                if (wrap.dataset.carousel === 'true') {
-                    const slidesData = carouselBlocks[cIdx]?.items || [];
-                    cIdx++;
-                    const track = wrap.querySelector('.inline-track');
-                    const dots = wrap.querySelectorAll('.carousel-dot');
-                    const capText = wrap.querySelector('.caption-text');
-                    if (!track || !dots.length) return;
-                    dots.forEach(d => d.addEventListener('click', () => {
-                        track.scrollTo({ left: Number(d.dataset.idx) * track.clientWidth, behavior: 'smooth' });
-                    }));
-                    track.addEventListener('scroll', () => {
-                        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-                        dots.forEach((dot, k) => dot.classList.toggle('active', k === i));
-                        if (capText && slidesData[i]?.caption) capText.textContent = slidesData[i].caption;
-                    }, { passive: true });
-                }
-            });
             if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                 window.SteveFooter.sync();
             }
@@ -531,19 +379,11 @@
                 const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
                 if (res1.ok) {
                     const list1 = await res1.json();
-                    item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                    item1 = Array.isArray(list1) ? (list1.find(x => x && x.id === id) || list1[0] || null) : null;
                 }
             } catch (_) {}
 
-            let list = null;
-            if (!item1) {
-                try {
-                    const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
-                    list = await res.json();
-                } catch (_) {}
-            }
-
-            lastLoaded = { id, item1, list, card };
+            lastLoaded = { id, item1, card };
             renderCurrent();
         }
 
