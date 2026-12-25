@@ -442,6 +442,31 @@
             .sc-subtitle { font-size: 17px; }
         }
 
+        /* Csak webapp módban teljes kijelzős igazítás */
+        body.device-webapp,
+        body.device-webapp html {
+            width: 100vw;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
+            overflow: hidden;
+        }
+        body.device-webapp .viewport-shell {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+        }
+        body.device-webapp header {
+            top: calc(8px + env(safe-area-inset-top));
+            width: min(980px, calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+        }
+        body.device-webapp .news-scroll {
+            padding-top: calc(78px + env(safe-area-inset-top));
+            padding-left: calc(12px + env(safe-area-inset-left));
+            padding-right: calc(12px + env(safe-area-inset-right));
+            padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        }
+
         .newsroom-archive-section,
         #steveNewsJsonSection {
             display: none !important;
@@ -553,7 +578,7 @@
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=20261225-2"></script>
     <script src="news-feed2.js?v=20261225-2"></script>
-    <script src="steve.footer.js?v=20261225-footer"></script>
+    <script src="steve.footer.js?v=20261225-6"></script>
 
     <script>
         const FAST_SPLASH_MS = 1000;
@@ -577,7 +602,7 @@
 
         let splashTimer = null;
         let wasLocked = false;
-        let currentDeviceMode = 'pc';
+        let currentDeviceMode = null;
         let archiveLoading = false;
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
@@ -1139,7 +1164,6 @@
                 if (existingCarousel) existingCarousel.dataset.mountedSig = '';
                 carouselState.itemsSignature = '';
                 loadNewsArchive();
-                syncFooter();
             });
         });
 
@@ -1197,10 +1221,29 @@
             } catch (_) { applyLockState({ locked: false }); }
         }
 
+        let newsSyncTimer = null;
         document.addEventListener('steve:news-synced', () => {
-            loadNewsArchive();
-            syncFooter();
+            clearTimeout(newsSyncTimer);
+            newsSyncTimer = setTimeout(() => {
+                loadNewsArchive();
+            }, 120);
         });
+
+        function isStandaloneWebApp() {
+            return (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches ||
+                window.navigator.standalone === true
+            );
+        }
+
+        function syncWebAppFullscreen() {
+            if (!isStandaloneWebApp()) return;
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement && typeof docEl.requestFullscreen === 'function') {
+                docEl.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+            }
+        }
 
         async function initApp() {
             syncFooter();
@@ -1236,18 +1279,18 @@
         }
 
         function detectDeviceMode() {
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true;
+            const isStandalone = isStandaloneWebApp();
             const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
             const isSmallCoarse = window.matchMedia('(max-width: 820px)').matches && window.matchMedia('(pointer: coarse)').matches;
             const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
-            const changed = mode !== currentDeviceMode;
+            const changed = mode !== currentDeviceMode && currentDeviceMode !== null;
             currentDeviceMode = mode;
             bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
             bodyEl.classList.add('device-' + mode);
-            if (changed && window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
-                window.SteveNewsWatcher.sync(true);
-            }
             if (changed) {
+                if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.sync === 'function') {
+                    window.SteveNewsWatcher.sync(true);
+                }
                 const existingCarousel = document.querySelector('.steve-hero-carousel');
                 if (existingCarousel) existingCarousel.dataset.mountedSig = '';
                 carouselState.itemsSignature = '';
@@ -1258,6 +1301,8 @@
 
         detectDeviceMode();
         window.addEventListener('resize', detectDeviceMode);
+        window.addEventListener('load', syncWebAppFullscreen);
+        document.addEventListener('pointerdown', syncWebAppFullscreen, { once: true, passive: true });
         initApp();
     </script>
 </body>
