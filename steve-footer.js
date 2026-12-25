@@ -14,11 +14,11 @@
                 max-width: 980px;
                 background: transparent;
                 color: var(--text-secondary, #6e6e73);
-                border-top: 1px solid var(--line-color, rgba(0, 0, 0, 0.12));
+                border-top: 1px solid var(--line-color, rgba(0, 0, 0, 0.14));
                 opacity: 0;
                 visibility: hidden;
-                transform: translateY(14px);
-                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+                transform: translateY(10px);
+                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
             }
             footer.steve-footer--flow.is-visible {
                 opacity: 1;
@@ -26,32 +26,40 @@
                 transform: translateY(0);
             }
             .steve-footer-inner {
-                padding: 18px 8px calc(10px + env(safe-area-inset-bottom));
-                font-size: 12px;
-                line-height: 1.48;
+                padding: 16px 4px calc(18px + env(safe-area-inset-bottom));
+                font-size: 13px;
+                line-height: 1.5;
+                font-weight: 400;
             }
             .steve-footer-bottom {
                 display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .steve-footer-copy {
+                color: var(--text-secondary, #6e6e73);
             }
             .steve-footer-legal {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 8px;
                 align-items: center;
+                gap: 10px;
             }
             .steve-footer-legal a {
-                color: inherit;
+                color: var(--text-secondary, #6e6e73);
                 text-decoration: none;
             }
             .steve-footer-legal a:hover {
+                color: var(--text, #1d1d1f);
                 text-decoration: underline;
             }
             .steve-legal-sep {
-                opacity: 0.45;
+                color: var(--line-color, rgba(0, 0, 0, 0.22));
+                user-select: none;
+            }
+            body.theme-dark .steve-legal-sep {
+                color: rgba(255, 255, 255, 0.22);
             }
         `;
         document.head.appendChild(style);
@@ -64,21 +72,26 @@
             footer.id = FOOTER_ID;
             footer.className = 'steve-footer--hidden';
             footer.setAttribute('data-steve-footer', '');
-            footer.innerHTML = `
-                <div class="steve-footer-inner">
-                    <div class="steve-footer-bottom">
-                        <span>Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
-                        <div class="steve-footer-legal">
-                            <a href="index.html">Főoldal</a>
-                            <span class="steve-legal-sep">|</span>
-                            <a href="article.html">Cikkek</a>
-                        </div>
-                    </div>
-                </div>
-            `;
             document.body.appendChild(footer);
         }
         return footer;
+    }
+
+    function renderFooterContent(footer) {
+        if (footer.dataset.steveRendered === '1') return;
+        footer.innerHTML = `
+            <div class="steve-footer-inner">
+                <div class="steve-footer-bottom">
+                    <span class="steve-footer-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
+                    <nav class="steve-footer-legal" aria-label="Oldal navigáció">
+                        <a href="index.html">Főoldal</a>
+                        <span class="steve-legal-sep" aria-hidden="true">|</span>
+                        <a href="article.html">Cikkek</a>
+                    </nav>
+                </div>
+            </div>
+        `;
+        footer.dataset.steveRendered = '1';
     }
 
     function getScrollContainer() {
@@ -124,6 +137,8 @@
 
     function syncPlacement() {
         const footer = ensureFooterElement();
+        renderFooterContent(footer);
+
         const lockScreen = document.getElementById('lockScreen');
         const splashScreen = document.getElementById('splashScreen');
 
