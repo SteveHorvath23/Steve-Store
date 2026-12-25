@@ -96,6 +96,29 @@
         return 'pc';
     }
 
+    function isCompactMode() {
+        const mode = getDeviceMode();
+        return mode === 'phone' || mode === 'webapp';
+    }
+
+    function resolveMediaSources(item) {
+        if (!item) return { image: '', video: '' };
+        const compact = isCompactMode();
+
+        const image = compact
+            ? (item.mobileImage || item.mobileSrc || item.image || item.src || item.pcImage || item.pcSrc || '')
+            : (item.pcImage || item.pcSrc || item.image || item.src || item.mobileImage || item.mobileSrc || '');
+
+        const video = compact
+            ? (item.mobileVideo || item.video || item.pcVideo || '')
+            : (item.pcVideo || item.video || item.mobileVideo || '');
+
+        return {
+            image: String(image || '').trim(),
+            video: String(video || '').trim()
+        };
+    }
+
     function resolveViewHref(item) {
         return item && item.id ? `article.html?id=${encodeURIComponent(item.id)}` : 'article.html';
     }
@@ -108,16 +131,16 @@
         ).toLowerCase();
         if (hint === 'video' || hint === 'mp4') return true;
         if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
-        return /\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw);
+        return /\.(mp4|webm|mov|m4v|ogg|ogv|m3u8)(\?|#|$)/i.test(raw);
     }
 
     function renderMedia(item, altText) {
-        const videoSrc = item && item.video ? String(item.video).trim() : '';
-        const imageSrc = item && item.image ? String(item.image).trim() : '';
+        const { image: imageSrc, video: videoSrc } = resolveMediaSources(item);
         const chosen = videoSrc || imageSrc;
         if (!chosen) return '';
         if (videoSrc || isVideoSource(chosen, item)) {
-            return `<video src="${escapeHtml(chosen)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+            const posterAttr = imageSrc ? ` poster="${escapeHtml(imageSrc)}"` : '';
+            return `<video src="${escapeHtml(chosen)}"${posterAttr} autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
         }
         return `<img src="${escapeHtml(chosen)}" alt="${escapeHtml(altText)}" loading="lazy">`;
     }
@@ -174,7 +197,19 @@
                 </section>
             `;
         }
-        return container.querySelector('#steve-feed-body');
+        let scroller = container.querySelector('.news-scroll');
+        if (!scroller) {
+            scroller = document.createElement('div');
+            scroller.className = 'news-scroll';
+            section.appendChild(scroller);
+        }
+        let bodyHost = scroller.querySelector('#steve-feed-body');
+        if (!bodyHost) {
+            bodyHost = document.createElement('div');
+            bodyHost.id = 'steve-feed-body';
+            scroller.appendChild(bodyHost);
+        }
+        return bodyHost;
     }
 
     function renderNews(items, container, preserveTop) {
@@ -261,18 +296,23 @@
                 cache: 'no-store',
                 headers: { 'Cache-Control': 'no-cache' }
             });
-            if (!res.ok) return;
+            if (!res.ok) {
+                console.warn('[SteveNewsWatcher] news.json HTTP hiba:', res.status);
+                return;
+            }
             const rawText = await res.text();
-            if (!force && rawText === lastSignature) {
+            const modeSig = `${getDeviceMode()}::${rawText}`;
+            if (!force && modeSig === lastSignature) {
                 attachScrollListener(container);
                 attachCardClickCapture(container);
                 restoreScrollPosition(container, targetTop);
                 return;
             }
             const parsed = JSON.parse(rawText);
-            lastSignature = rawText;
+            lastSignature = modeSig;
             renderNews(parsed, container, targetTop);
-        } catch (_) {
+        } catch (err) {
+            console.warn('[SteveNewsWatcher] news.json betöltési hiba:', err);
             restoreScrollPosition(container, targetTop);
         } finally {
             isFetching = false;
