@@ -394,31 +394,40 @@
         }
 
         function renderSwiftStudentShowcase(card, item) {
-            document.title = 'Swift Student Challenge — Steve';
-            bodyEl.classList.add('ssc-fullbleed');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
-            card.classList.add('ssc-showcase-card');
-            const heroImg = (item && (item.pcImage || item.mobileImage)) || 'https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png';
-            const groupPhoto = 'https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg';
+            const sc = (item && item.showcase) || {};
+            const isFullbleed = sc.layout !== 'card';
+
+            document.title = `${sc.title || 'Swift Student Challenge'} — Steve`;
+            bodyEl.classList.toggle('ssc-fullbleed', isFullbleed);
+            if (isFullbleed && metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
+            card.classList.toggle('ssc-showcase-card', isFullbleed);
+
+            const heroImg = sc.heroImage || (item && (item.pcImage || item.mobileImage)) || '';
+            const paragraphs = Array.isArray(sc.paragraphs) ? sc.paragraphs : [];
+            const groupPhoto = sc.photo || '';
+
             card.innerHTML = `
                 <section class="ssc-hero">
-                    <img class="ssc-hero-img" src="${escapeHtml(heroImg)}" alt="Swift Student Challenge 2027" loading="eager">
-                    <h1 class="ssc-title">Swift Student Challenge</h1>
-                    <p class="ssc-copy">Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal. A kihívás lehetőséget ad a világ diákjainak, hogy megmutassák kreativitásukat és alkalmazásfejlesztési tudásukat.</p>
-                    <p class="ssc-copy">A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról.</p>
+                    ${heroImg ? `<img class="ssc-hero-img" src="${escapeHtml(heroImg)}" alt="${escapeHtml(sc.title || '')}" loading="eager">` : ''}
+                    <h1 class="ssc-title">${escapeHtml(sc.title || '')}</h1>
+                    ${paragraphs.map(p => `<p class="ssc-copy">${escapeHtml(p)}</p>`).join('')}
                 </section>
-                <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
-                    <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
-                </div>
-                <figure class="ssc-photo-wrap">
-                    <img src="${escapeHtml(groupPhoto)}" alt="A 2026-os kiemelt nyertesek az Apple vezetőivel a WWDC konferencián" loading="lazy">
-                    <figcaption class="ssc-photo-caption">A 2026-os kiemelt nyertesek az Apple vezetőivel a Worldwide Developers Conference eseményén.</figcaption>
-                </figure>
+                ${sc.showPlatforms !== false ? `
+                    <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
+                    </div>
+                ` : ''}
+                ${groupPhoto ? `
+                    <figure class="ssc-photo-wrap">
+                        <img src="${escapeHtml(groupPhoto)}" alt="${escapeHtml(sc.photoAlt || '')}" loading="lazy">
+                        ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${escapeHtml(sc.photoCaption)}</figcaption>` : ''}
+                    </figure>
+                ` : ''}
             `;
         }
 
