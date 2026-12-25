@@ -858,6 +858,10 @@
             let lastTick = performance.now();
             let isPointerDown = false;
             let touchActive = false;
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchAxisLocked = null;
+            let lastTrackScrollLeft = 0;
             let didDrag = false;
             let startX = 0;
             let startScrollLeft = 0;
@@ -876,7 +880,10 @@
                 isProgrammaticScroll = true;
                 clearTimeout(programmaticTimer);
                 track.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-                programmaticTimer = setTimeout(() => { isProgrammaticScroll = false; }, smooth ? 520 : 90);
+                programmaticTimer = setTimeout(() => {
+                    isProgrammaticScroll = false;
+                    lastTrackScrollLeft = track.scrollLeft;
+                }, smooth ? 520 : 90);
             }
 
             function syncToggleUi() {
@@ -913,6 +920,7 @@
                     const delta = getSlideLeft(trackPosIndex) - getSlideLeft(trackPosIndex - count);
                     track.classList.add('no-snap');
                     track.scrollLeft = currentScroll + delta;
+                    lastTrackScrollLeft = track.scrollLeft;
                     requestAnimationFrame(() => {
                         track.classList.remove('no-snap');
                         isWrapping = false;
@@ -923,6 +931,7 @@
                     const delta = getSlideLeft(trackPosIndex + count) - getSlideLeft(trackPosIndex);
                     track.classList.add('no-snap');
                     track.scrollLeft = currentScroll - delta;
+                    lastTrackScrollLeft = track.scrollLeft;
                     requestAnimationFrame(() => {
                         track.classList.remove('no-snap');
                         isWrapping = false;
@@ -976,6 +985,7 @@
             syncToggleUi();
             track.classList.add('no-snap');
             scrollTrackTo(getSlideLeft(trackPosIndex), false);
+            lastTrackScrollLeft = track.scrollLeft;
             requestAnimationFrame(() => track.classList.remove('no-snap'));
             updateDots(carouselState.isPaused ? Math.max(carouselState.elapsed / CAROUSEL_INTERVAL_MS, 0.35) : 0);
 
@@ -990,7 +1000,7 @@
             }));
 
             track.addEventListener('wheel', (e) => {
-                if (Math.abs(e.deltaX || 0) > 0 || (e.shiftKey && Math.abs(e.deltaY || 0) > 0)) {
+                if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0) + 2 || (e.shiftKey && Math.abs(e.deltaY || 0) > 0)) {
                     setPaused(true);
                     updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
                 }
@@ -1023,15 +1033,37 @@
                 }, 220);
             });
 
-            track.addEventListener('touchstart', () => {
+            track.addEventListener('touchstart', (e) => {
+                const t = e.touches && e.touches[0];
+                if (!t) return;
                 touchActive = true;
+                touchStartX = t.clientX;
+                touchStartY = t.clientY;
+                touchAxisLocked = null;
+                lastTrackScrollLeft = track.scrollLeft;
                 clearTimeout(scrollSettleTimer);
-                setPaused(true);
-                updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
+            }, { passive: true });
+
+            track.addEventListener('touchmove', (e) => {
+                if (!touchActive || touchAxisLocked) return;
+                const t = e.touches && e.touches[0];
+                if (!t) return;
+                const dx = Math.abs(t.clientX - touchStartX);
+                const dy = Math.abs(t.clientY - touchStartY);
+                if (dx > 8 || dy > 8) {
+                    if (dx > dy + 4) {
+                        touchAxisLocked = 'x';
+                        setPaused(true);
+                        updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
+                    } else {
+                        touchAxisLocked = 'y';
+                    }
+                }
             }, { passive: true });
 
             track.addEventListener('touchend', () => {
                 touchActive = false;
+                touchAxisLocked = null;
                 clearTimeout(scrollSettleTimer);
                 scrollSettleTimer = setTimeout(() => {
                     syncActiveFromScroll();
@@ -1045,7 +1077,9 @@
 
             track.addEventListener('scroll', () => {
                 if (isWrapping) return;
-                if (!isProgrammaticScroll && (isPointerDown || touchActive) && !carouselState.isPaused) {
+                const deltaX = Math.abs(track.scrollLeft - lastTrackScrollLeft);
+                lastTrackScrollLeft = track.scrollLeft;
+                if (!isProgrammaticScroll && deltaX > 2 && (touchAxisLocked === 'x' || isPointerDown) && !carouselState.isPaused) {
                     setPaused(true);
                 }
                 syncActiveFromScroll();
