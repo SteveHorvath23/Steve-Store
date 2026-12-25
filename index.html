@@ -547,10 +547,10 @@
                     el.textContent = 'Rendszerállapot';
                     if (el.tagName === 'A') {
                         el.setAttribute('href', 'status.html');
-                        el.setAttribute('target', '_blank');
-                        el.setAttribute('rel', 'noopener noreferrer');
+                        el.removeAttribute('target');
+                        el.removeAttribute('rel');
                     } else {
-                        el.onclick = () => window.open('status.html', '_blank', 'noopener,noreferrer');
+                        el.onclick = () => { window.location.href = 'status.html'; };
                     }
                 }
             });
