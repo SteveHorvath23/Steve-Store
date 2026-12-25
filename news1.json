@@ -94,12 +94,12 @@
     "url": "article.html?id=mls-cup-2026-apple-tv",
     "developerCenters": {
       "badgeType": "apple-pin",
-      "title": "Apple Developer Centers",
-      "description": "Learn directly from Apple experts in an incredible environment. Apple Developer Centers are the home for in-person Apple developer sessions, labs, workshops, and appointments across a wide variety of categories.",
-      "pcPhoto": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-      "mobilePhoto": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
+      "title": "Apple fejlesztői központok",
+      "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben. Az Apple Fejlesztői Központok otthont ad személyes Apple fejlesztői üléseknek, laboroknak, workshopoknak és időpontoknak számos kategóriában.",
+      "pcPhoto": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
+      "mobilePhoto": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
       "photoAlt": "Apple Developer Center belső tér",
-      "quote": "Having direct access to Apple improved our abilities and helped us enhance our app's user experience.",
+      "quote": "Az Apple-hez való közvetlen hozzáférés javította képességeinket, és segített javítani alkalmazásunk felhasználói élményét.",
       "quoteAuthor": "Michael Simmons",
       "quoteRole": "Fantastical and Cardhop developer"
     }
