@@ -1,5 +1,6 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
+    const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
 
     function injectStyles() {
         if (document.getElementById('steveSharedFooterStyles')) return;
@@ -77,20 +78,40 @@
         return footer;
     }
 
+    function markBackRestoreFlag() {
+        try {
+            sessionStorage.setItem(SCROLL_RESTORE_KEY, '1');
+        } catch (_) {}
+    }
+
+    function bindFooterNavHandlers(footer) {
+        if (footer.dataset.steveNavBound === '1') return;
+        footer.addEventListener('click', (event) => {
+            const link = event.target && event.target.closest ? event.target.closest('.steve-footer-legal a') : null;
+            if (!link) return;
+            markBackRestoreFlag();
+        });
+        footer.dataset.steveNavBound = '1';
+    }
+
     function renderFooterContent(footer) {
-        if (footer.dataset.steveRendered === '1') return;
+        if (footer.dataset.steveRendered === '1') {
+            bindFooterNavHandlers(footer);
+            return;
+        }
         footer.innerHTML = `
             <div class="steve-footer-inner">
                 <div class="steve-footer-bottom">
                     <span class="steve-footer-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
                     <nav class="steve-footer-legal" aria-label="Oldal navigáció">
-                        <a href="index.html">Főoldal</a>
+                        <a href="index.html" data-footer-nav="home">Főoldal</a>
                         <span class="steve-legal-sep" aria-hidden="true">|</span>
-                        <a href="article.html">Cikkek</a>
+                        <a href="article.html" data-footer-nav="articles">Cikkek</a>
                     </nav>
                 </div>
             </div>
         `;
+        bindFooterNavHandlers(footer);
         footer.dataset.steveRendered = '1';
     }
 
