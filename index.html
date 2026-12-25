@@ -549,6 +549,7 @@
         const LOGO_SPLASH_MS = 3000;
         const NEWS_VISIBLE_LIMIT = 6;
         const CAROUSEL_JSON_URL = 'news1.json';
+        const NEWS_JSON_URL = 'news.json';
         const CAROUSEL_INTERVAL_MS = 5000;
 
         const htmlEl = document.documentElement;
@@ -568,7 +569,6 @@
         let splashTimer = null;
         let wasLocked = false;
         let currentDeviceMode = 'pc';
-        let footerRendered = false;
         let attachedScroller = null;
         let sentinel = null;
         let archiveLoading = false;
@@ -589,7 +589,6 @@
             return /\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(raw) || /[?&]dl=1(&|$)/i.test(raw);
         }
 
-        /* Külön PC-s és telefonos kép/videó feloldás */
         function resolveSlideMedia(item) {
             const compact = isCompactMediaMode();
             const image = compact
@@ -966,7 +965,7 @@
 
                 const [carouselItems, newsList] = await Promise.all([
                     fetchJsonArray(CAROUSEL_JSON_URL),
-                    fetchJsonArray('news.json')
+                    fetchJsonArray(NEWS_JSON_URL)
                 ]);
 
                 const heroSource = carouselItems.length ? carouselItems : newsList;
@@ -981,14 +980,18 @@
                     else scroller.appendChild(section);
                 }
 
-                const overflowFromNews = newsList.length > NEWS_VISIBLE_LIMIT ? newsList.slice(NEWS_VISIBLE_LIMIT) : [];
-                if (!overflowFromNews.length) {
+                // Ha a news.json-ban 6-nál kevesebb elem is van, a főoldalon akkor is jelenjen meg
+                const archiveSource = newsList.length > NEWS_VISIBLE_LIMIT
+                    ? newsList.slice(NEWS_VISIBLE_LIMIT)
+                    : newsList;
+
+                if (!archiveSource.length) {
                     section.innerHTML = '';
                     syncArchiveAvailability();
                     return;
                 }
 
-                const itemsHtml = overflowFromNews.map(item => {
+                const itemsHtml = archiveSource.map(item => {
                     const { image, video } = resolveSlideMedia(item);
                     const href = resolveActionHref(item, image);
                     const mediaHtml = video
@@ -1006,12 +1009,15 @@
                     `;
                 }).join('');
 
-                const firstHref = escapeHtml(resolveActionHref(overflowFromNews[0], resolveSlideMedia(overflowFromNews[0]).image));
+                const firstHref = escapeHtml(resolveActionHref(archiveSource[0], resolveSlideMedia(archiveSource[0]).image));
+                const headingText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum' : 'Hírek';
+                const btnText = newsList.length > NEWS_VISIBLE_LIMIT ? 'Archívum megtekintése' : 'Megnyitás';
+
                 section.innerHTML = `
-                    <h2 class="newsroom-archive-heading">Archívum</h2>
+                    <h2 class="newsroom-archive-heading">${headingText}</h2>
                     <div class="newsroom-archive-list">${itemsHtml}</div>
                     <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" onclick="location.href='${firstHref}'">Archívum megtekintése</button>
+                        <button type="button" class="archive-btn" onclick="location.href='${firstHref}'">${btnText}</button>
                     </div>
                 `;
                 syncArchiveAvailability();
