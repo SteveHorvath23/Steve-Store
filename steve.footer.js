@@ -1,7 +1,11 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '5';
+    const RENDER_VERSION = '6';
+
+    let attachedTarget = null;
+    let sentinel = null;
+    let syncing = false;
 
     function getCopyrightText() {
         const year = new Date().getFullYear();
@@ -15,7 +19,7 @@
         const style = document.createElement('style');
         style.id = 'steveSharedFooterStyles';
         style.textContent = `
-            footer.steve-footer--hidden { display: none; }
+            footer.steve-footer--hidden { display: none !important; }
             footer.steve-footer--flow {
                 position: relative;
                 width: 100%;
@@ -28,6 +32,7 @@
                 visibility: hidden;
                 transform: translateY(10px);
                 transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+                clear: both;
             }
             footer.steve-footer--flow.is-visible {
                 opacity: 1;
@@ -89,7 +94,6 @@
             footer.id = FOOTER_ID;
             footer.className = 'steve-footer--hidden';
             footer.setAttribute('data-steve-footer', 'true');
-            document.body.appendChild(footer);
         }
         removeDuplicateFooters(footer);
         return footer;
@@ -136,7 +140,6 @@
 
     function getScrollContainer() {
         return (
-            document.querySelector('#steve-feed-body') ||
             document.querySelector('.news-scroll') ||
             document.querySelector('.article-scroll') ||
             document.querySelector('.video-scroll') ||
@@ -149,20 +152,11 @@
         return el === document.documentElement || el === document.body || el === document.scrollingElement;
     }
 
-    let attachedTarget = null;
-    let sentinel = null;
-
     function updateVisibility() {
         const footer = document.getElementById(FOOTER_ID);
         if (!footer || !footer.classList.contains('steve-footer--flow')) return;
 
-        const scrollEl =
-            document.querySelector('.news-scroll') ||
-            document.querySelector('.article-scroll') ||
-            document.querySelector('.video-scroll') ||
-            document.scrollingElement ||
-            document.documentElement;
-
+        const scrollEl = getScrollContainer();
         if (!scrollEl || isWindowScroller(scrollEl)) {
             const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
             const fits = docHeight <= window.innerHeight + 8;
@@ -178,50 +172,56 @@
     }
 
     function syncPlacement() {
-        const footer = ensureFooterElement();
-        renderFooterContent(footer);
+        if (syncing) return;
+        syncing = true;
+        try {
+            const footer = ensureFooterElement();
+            renderFooterContent(footer);
 
-        const lockScreen = document.getElementById('lockScreen');
-        const splashScreen = document.getElementById('splashScreen');
+            const lockScreen = document.getElementById('lockScreen');
+            const splashScreen = document.getElementById('splashScreen');
 
-        const isFixedScreen =
-            (lockScreen && lockScreen.classList.contains('active')) ||
-            (splashScreen && !splashScreen.classList.contains('hidden'));
+            const isFixedScreen =
+                (lockScreen && lockScreen.classList.contains('active')) ||
+                (splashScreen && !splashScreen.classList.contains('hidden'));
 
-        if (isFixedScreen) {
-            footer.classList.remove('steve-footer--flow', 'is-visible');
-            footer.classList.add('steve-footer--hidden');
-            return;
-        }
-
-        footer.classList.remove('steve-footer--hidden');
-        footer.classList.add('steve-footer--flow');
-
-        const target = getScrollContainer();
-        const scrollEl =
-            document.querySelector('.news-scroll') ||
-            document.querySelector('.article-scroll') ||
-            document.querySelector('.video-scroll') ||
-            document.scrollingElement ||
-            document.documentElement;
-
-        if (target && !isWindowScroller(target) && footer.parentNode !== target) {
-            if (!sentinel) {
-                sentinel = document.createElement('div');
-                sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;';
+            if (isFixedScreen) {
+                footer.classList.remove('steve-footer--flow', 'is-visible');
+                footer.classList.add('steve-footer--hidden');
+                return;
             }
-            target.appendChild(sentinel);
-            target.appendChild(footer);
-        }
 
-        const eventTarget = isWindowScroller(scrollEl) ? window : scrollEl;
-        if (eventTarget && attachedTarget !== eventTarget) {
-            if (attachedTarget) attachedTarget.removeEventListener('scroll', updateVisibility);
-            eventTarget.addEventListener('scroll', updateVisibility, { passive: true });
-            attachedTarget = eventTarget;
-        }
+            footer.classList.remove('steve-footer--hidden');
+            footer.classList.add('steve-footer--flow');
 
-        updateVisibility();
+            const scrollEl = getScrollContainer();
+            if (scrollEl && !isWindowScroller(scrollEl)) {
+                if (!sentinel) {
+                    sentinel = document.createElement('div');
+                    sentinel.setAttribute('data-steve-footer-sentinel', 'true');
+                    sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;clear:both;';
+                }
+                if (sentinel.parentNode !== scrollEl) {
+                    scrollEl.appendChild(sentinel);
+                }
+                if (footer.parentNode !== scrollEl || footer.previousElementSibling !== sentinel) {
+                    scrollEl.appendChild(footer);
+                }
+            } else if (footer.parentNode !== document.body) {
+                document.body.appendChild(footer);
+            }
+
+            const eventTarget = isWindowScroller(scrollEl) ? window : scrollEl;
+            if (eventTarget && attachedTarget !== eventTarget) {
+                if (attachedTarget) attachedTarget.removeEventListener('scroll', updateVisibility);
+                eventTarget.addEventListener('scroll', updateVisibility, { passive: true });
+                attachedTarget = eventTarget;
+            }
+
+            updateVisibility();
+        } finally {
+            syncing = false;
+        }
     }
 
     function init() {
@@ -236,13 +236,12 @@
         observer.observe(document.body, {
             attributes: true,
             attributeFilter: ['class'],
-            childList: true,
-            subtree: false
+            childList: false
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', init, { once: true });
     } else {
         init();
     }
