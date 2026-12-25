@@ -1,10 +1,12 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '2';
+    const RENDER_VERSION = '3';
 
     function injectStyles() {
-        if (document.getElementById('steveSharedFooterStyles')) return;
+        const existing = document.getElementById('steveSharedFooterStyles');
+        if (existing) existing.remove();
+
         const style = document.createElement('style');
         style.id = 'steveSharedFooterStyles';
         style.textContent = `
@@ -35,18 +37,20 @@
             }
             .steve-footer-bottom {
                 display: flex;
-                flex-direction: column-reverse;
+                flex-direction: column;
                 align-items: flex-start;
                 gap: 8px;
-            }
-            .steve-footer-copy {
-                color: var(--text-secondary, #6e6e73);
             }
             .steve-footer-legal {
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
                 gap: 10px;
+                order: 1;
+            }
+            .steve-footer-copy {
+                color: var(--text-secondary, #6e6e73);
+                order: 2;
             }
             .steve-footer-legal a {
                 color: var(--text-secondary, #6e6e73);
@@ -103,12 +107,12 @@
         footer.innerHTML = `
             <div class="steve-footer-inner">
                 <div class="steve-footer-bottom">
-                    <span class="steve-footer-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
                     <nav class="steve-footer-legal" aria-label="Oldal navigáció">
                         <a href="index.html" data-footer-nav="home">Főoldal</a>
                         <span class="steve-legal-sep" aria-hidden="true">|</span>
                         <a href="article.html" data-footer-nav="articles">Cikkek</a>
                     </nav>
+                    <span class="steve-footer-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
                 </div>
             </div>
         `;
