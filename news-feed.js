@@ -101,28 +101,6 @@
         return mode === 'phone' || mode === 'webapp';
     }
 
-    function resolveMediaSources(item) {
-        if (!item) return { image: '', video: '' };
-        const compact = isCompactMode();
-
-        const image = compact
-            ? (item.mobileImage || item.mobileSrc || item.image || item.src || item.pcImage || item.pcSrc || '')
-            : (item.pcImage || item.pcSrc || item.image || item.src || item.mobileImage || item.mobileSrc || '');
-
-        const video = compact
-            ? (item.mobileVideo || item.video || item.pcVideo || '')
-            : (item.pcVideo || item.video || item.mobileVideo || '');
-
-        return {
-            image: String(image || '').trim(),
-            video: String(video || '').trim()
-        };
-    }
-
-    function resolveViewHref(item) {
-        return item && item.id ? `article.html?id=${encodeURIComponent(item.id)}` : 'article.html';
-    }
-
     function isVideoSource(src, itemOrEntry) {
         const raw = String(src || '').trim();
         if (!raw) return false;
@@ -131,15 +109,100 @@
         ).toLowerCase();
         if (hint === 'video' || hint === 'mp4') return true;
         if (/^data:video\/|^blob:.*video/i.test(raw)) return true;
-        return /\.(mp4|webm|mov|m4v|ogg|ogv|m3u8)(\?|#|$)/i.test(raw);
+        if (/\.(mp4|webm|mov|m4v|ogg|ogv|m3u8)(\?|#|$)/i.test(raw)) return true;
+        if (/dropbox\.com/i.test(raw) && /[?&]dl=1(&|$)/i.test(raw) && !/\.(jpe?g|png|gif|webp|avif)(\?|#|$)/i.test(raw)) {
+            return true;
+        }
+        return false;
+    }
+
+    function pickFirstNonEmpty(list) {
+        for (let i = 0; i < list.length; i++) {
+            const v = String(list[i] || '').trim();
+            if (v) return v;
+        }
+        return '';
+    }
+
+    function resolveMediaSources(item) {
+        if (!item) return { image: '', video: '', useVideo: false };
+
+        if (isCompactMode()) {
+            const mobileMedia = pickFirstNonEmpty([
+                item.mobileVideo,
+                item.mobileImage,
+                item.mobileSrc,
+                item.video,
+                item.image,
+                item.src,
+                item.pcVideo,
+                item.pcImage,
+                item.pcSrc
+            ]);
+            const poster = pickFirstNonEmpty([
+                item.mobileImage,
+                item.mobileSrc,
+                item.image,
+                item.pcImage
+            ]);
+            const isVid = Boolean(String(item.mobileVideo || '').trim()) || isVideoSource(mobileMedia, item);
+            return {
+                image: isVid ? poster : mobileMedia,
+                video: isVid ? mobileMedia : '',
+                useVideo: isVid
+            };
+        }
+
+        const explicitPcVideo = String(item.pcVideo || '').trim();
+        const explicitPcImage = String(item.pcImage || item.pcSrc || '').trim();
+        const fallbackVideo = String(item.video || '').trim();
+        const fallbackImage = String(item.image || item.src || '').trim();
+        const urlIsVideo = isVideoSource(item.url, item) ? String(item.url || '').trim() : '';
+
+        const chosenVideo = explicitPcVideo || fallbackVideo || (isVideoSource(explicitPcImage, item) ? explicitPcImage : '') || urlIsVideo;
+        const chosenImage = explicitPcImage || fallbackImage || pickFirstNonEmpty([item.mobileImage, item.mobileSrc]);
+
+        if (chosenVideo && (!explicitPcImage || isVideoSource(explicitPcImage, item))) {
+            return {
+                image: fallbackImage || '',
+                video: chosenVideo,
+                useVideo: true
+            };
+        }
+
+        if (explicitPcImage && !explicitPcVideo && !fallbackVideo) {
+            return {
+                image: explicitPcImage,
+                video: '',
+                useVideo: false
+            };
+        }
+
+        if (chosenVideo && !chosenImage) {
+            return { image: '', video: chosenVideo, useVideo: true };
+        }
+
+        return {
+            image: chosenImage,
+            video: chosenVideo && isVideoSource(chosenVideo, item) && !chosenImage ? chosenVideo : '',
+            useVideo: Boolean(!chosenImage && chosenVideo)
+        };
+    }
+
+    function resolveViewHref(item) {
+        return item && item.id ? `article.html?id=${encodeURIComponent(item.id)}` : 'article.html';
     }
 
     function renderMedia(item, altText) {
-        const { image: imageSrc, video: videoSrc } = resolveMediaSources(item);
-        const chosen = videoSrc || imageSrc;
-        if (!chosen) return '';
-        if (videoSrc || isVideoSource(chosen, item)) {
+        const { image: imageSrc, video: videoSrc, useVideo } = resolveMediaSources(item);
+        if (useVideo && videoSrc) {
             const posterAttr = imageSrc ? ` poster="${escapeHtml(imageSrc)}"` : '';
+            return `<video src="${escapeHtml(videoSrc)}"${posterAttr} autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+        }
+        const chosen = imageSrc || videoSrc;
+        if (!chosen) return '';
+        if (isVideoSource(chosen, item)) {
+            const posterAttr = imageSrc && imageSrc !== chosen ? ` poster="${escapeHtml(imageSrc)}"` : '';
             return `<video src="${escapeHtml(chosen)}"${posterAttr} autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
         }
         return `<img src="${escapeHtml(chosen)}" alt="${escapeHtml(altText)}" loading="lazy">`;
