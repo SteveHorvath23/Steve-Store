@@ -47,8 +47,6 @@
             --lock-body-size: 14px;
             --splash-duration: 1s;
             --splash-fade: 0.16s;
-            --status-ok: #30d158;
-            --status-warn: #ff9f0a;
         }
 
         body.theme-dark {
@@ -452,171 +450,6 @@
         .news-empty { max-width: 620px; margin: 24px auto; padding: 20px; border-radius: 20px; border: 1px solid var(--line-color); text-align: center; }
         .news-empty-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
         .news-empty-sub { font-size: 13.5px; color: var(--text-secondary); }
-
-        .steve-footer-bar {
-            max-width: 980px;
-            margin: 32px auto 12px;
-            padding: 18px 16px;
-            border-top: 1px solid var(--line-color);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 13.5px;
-            color: var(--text-secondary);
-        }
-        .steve-footer-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .steve-status-view {
-            display: none;
-            max-width: 780px;
-            margin: 18px auto 32px;
-            padding: 8px 4px 28px;
-        }
-        body.status-view-open .steve-hero-carousel,
-        body.status-view-open #steve-feed-body,
-        body.status-view-open #steve-footer-bar {
-            display: none;
-        }
-        body.status-view-open .steve-status-view {
-            display: block;
-        }
-        .status-top-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-        .status-back-btn {
-            border: 1px solid var(--line-color);
-            background: var(--liquid-bg);
-            color: var(--accent);
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .status-lock-clock {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            padding: 7px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--line-color);
-            background: var(--track-bg);
-        }
-        .status-title {
-            text-align: center;
-            font-size: clamp(32px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin: 10px 0 26px;
-        }
-        .status-summary {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 18px 4px;
-            border-top: 1px solid var(--line-color);
-            border-bottom: 1px solid var(--line-color);
-        }
-        .status-summary-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-        .status-dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 999px;
-            background: var(--status-ok);
-            flex-shrink: 0;
-        }
-        .status-dot.is-warn {
-            background: var(--status-warn);
-        }
-        .status-summary-text {
-            font-size: clamp(17px, 2.4vw, 22px);
-            font-weight: 600;
-            line-height: 1.25;
-        }
-        .status-toggle-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            border: none;
-            background: var(--accent);
-            color: #ffffff;
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .status-panel {
-            display: none;
-            border-bottom: 1px solid var(--line-color);
-        }
-        .status-panel.is-open {
-            display: block;
-        }
-        .status-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 14px 4px;
-            border-bottom: 1px solid var(--line-color);
-            font-size: 15px;
-        }
-        .status-row:last-child {
-            border-bottom: none;
-        }
-        .status-row-name {
-            color: var(--accent);
-            font-weight: 500;
-        }
-        .status-row-name.is-muted {
-            color: var(--text-secondary);
-        }
-        .status-row-state {
-            font-weight: 500;
-            white-space: nowrap;
-        }
-        .status-row-state.is-ok {
-            color: var(--status-ok);
-        }
-        .status-row-state.is-warn {
-            color: var(--status-warn);
-        }
-        .status-note {
-            margin-top: 22px;
-            font-size: 14.5px;
-            line-height: 1.5;
-            color: var(--text-secondary);
-        }
-        .status-note a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .status-updated {
-            margin-top: 18px;
-            font-size: 14.5px;
-            color: var(--text-secondary);
-        }
     </style>
 </head>
 <body class="device-pc is-loading">
@@ -662,36 +495,6 @@
                     <div class="news-scroll" id="newsScroll">
                         <div id="steve-carousel-slot"></div>
                         <div id="steve-feed-body"></div>
-
-                        <section class="steve-status-view" id="steveStatusView" aria-label="Rendszerállapot">
-                            <div class="status-top-actions">
-                                <button type="button" class="status-back-btn" id="statusBackBtn">← Vissza</button>
-                                <span class="status-lock-clock" id="statusLockClock"></span>
-                            </div>
-
-                            <h1 class="status-title">Rendszerállapot</h1>
-
-                            <div class="status-summary" aria-live="polite">
-                                <div class="status-summary-left">
-                                    <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-                                    <p class="status-summary-text" id="statusSummaryText">Minden szolgáltatás normálisan működik.</p>
-                                </div>
-                                <button type="button" class="status-toggle-btn" id="statusToggleBtn" aria-expanded="false" aria-label="Lista lenyitása">+</button>
-                            </div>
-
-                            <div class="status-panel" id="statusPanel"></div>
-
-                            <p class="status-note">
-                                Más szolgáltatások és állapotaik megtekinthetők a <a href="#fooldal" id="statusHomeLink">főoldalon</a>.
-                            </p>
-
-                            <p class="status-updated" id="statusUpdatedText"></p>
-                        </section>
-
-                        <footer class="steve-footer-bar" id="steve-footer-bar">
-                            <span data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
-                            <a href="#rendszerallapot" class="steve-footer-link" id="footerStatusLink">Rendszerállapot</a>
-                        </footer>
                     </div>
                 </div>
             </div>
@@ -727,16 +530,6 @@
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const hirekHost = document.getElementById('hirek-tartalom');
-        const newsScrollEl = document.getElementById('newsScroll');
-        const footerStatusLink = document.getElementById('footerStatusLink');
-        const statusBackBtn = document.getElementById('statusBackBtn');
-        const statusHomeLink = document.getElementById('statusHomeLink');
-        const statusToggleBtn = document.getElementById('statusToggleBtn');
-        const statusPanel = document.getElementById('statusPanel');
-        const statusDot = document.getElementById('statusDot');
-        const statusSummaryText = document.getElementById('statusSummaryText');
-        const statusUpdatedText = document.getElementById('statusUpdatedText');
-        const statusLockClock = document.getElementById('statusLockClock');
 
         let splashTimer = null;
         let wasLocked = false;
@@ -744,168 +537,24 @@
         let archiveLoading = false;
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
-        let savedFeedScrollTop = 0;
-        let statusListOpen = false;
 
-        const STATUS_SERVICES = [
-            { name: 'Fiók', state: 'Elérhető', ok: true, muted: false },
-            { name: 'APNS', state: 'Elérhető', ok: true, muted: false },
-            { name: 'APNS Sandbox', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Attest', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store – Advanced Commerce API', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store – Alkalmazáson belüli vásárlások', state: 'Elérhető', ok: true, muted: true },
-            { name: 'App Store – Nyugtaellenőrzés', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store – Sandbox', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store – Szerver-API-k', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store – Szerverértesítések', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store automatikus frissítések', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store Connect', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store Connect – Analitika', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store Connect – Feldolgozás', state: 'Elérhető', ok: true, muted: true },
-            { name: 'App Store Connect – Feltöltés', state: 'Elérhető', ok: true, muted: true },
-            { name: 'App Store Connect – Értékesítés és trendek', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store Connect – TestFlight', state: 'Elérhető', ok: true, muted: false },
-            { name: 'App Store Connect API', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Fejlesztői fórumok', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Térképek API', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Zene API', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Zene Connect', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Zene előadóknak', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Hírek API', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Fizetés – Demó', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Fizetés – Éles környezet', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Fizetés – Sandbox', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Podcastok Connect', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Tanúsítványok és profilok', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Felhőkonzol', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Felhőadatbázis', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Támogatás', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Kapcsolat', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Dokumentáció', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Azonosító-hitelesítés', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Eszközellenőrzés', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Eszközregisztráció', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Visszajelzés', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Térkép JS vezérlőpult', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Partnerportál', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Hírkiadó', state: 'Elérhető', ok: true, muted: false },
-            { name: 'NFC és biztonsági elem', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Tagság és megújítás', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Profilkezelés', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Hirdetésmérés', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Szoftverletöltések', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Érintéses fizetés', state: 'Elérhető', ok: true, muted: true },
-            { name: 'Videók', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Időjárás-szolgáltatás', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Automatikus beállítás', state: 'Elérhető', ok: true, muted: false },
-            { name: 'Felhőbuild', state: 'Elérhető', ok: true, muted: false }
-        ];
-
-        function formatStatusLockClock(now) {
-            const dateStr = new Intl.DateTimeFormat('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }).format(now);
-            const timeStr = new Intl.DateTimeFormat('hu-HU', { hour: '2-digit', minute: '2-digit' }).format(now);
-            return `${dateStr} · ${timeStr}`;
-        }
-
-        function formatStatusUpdated(now) {
-            const timeStr = new Intl.DateTimeFormat('hu-HU', { hour: 'numeric', minute: '2-digit', hour12: true }).format(now);
-            const tz = new Intl.DateTimeFormat('hu-HU', { timeZoneName: 'long' })
-                .formatToParts(now)
-                .find(p => p.type === 'timeZoneName')?.value || '';
-            return `Utoljára frissítve ma, ${timeStr}${tz ? ` ${tz}` : ''}.`;
-        }
-
-        function renderStatusCheck() {
-            const now = new Date();
-            const offline = !navigator.onLine;
-            const items = STATUS_SERVICES.map(s => offline ? { ...s, ok: false, state: 'Probléma' } : s);
-            const hasIssue = items.some(s => !s.ok);
-
-            statusDot.classList.toggle('is-warn', hasIssue);
-            statusSummaryText.textContent = hasIssue
-                ? 'Egyes szolgáltatásoknál probléma tapasztalható.'
-                : 'Minden szolgáltatás normálisan működik.';
-
-            statusPanel.innerHTML = '';
-            items.forEach(item => {
-                const row = document.createElement('div');
-                row.className = 'status-row';
-                const name = document.createElement('span');
-                name.className = 'status-row-name' + (item.muted ? ' is-muted' : '');
-                name.textContent = item.name;
-                const state = document.createElement('span');
-                state.className = 'status-row-state ' + (item.ok ? 'is-ok' : 'is-warn');
-                state.textContent = item.state;
-                row.appendChild(name);
-                row.appendChild(state);
-                statusPanel.appendChild(row);
+        function applyFooterStatusLink() {
+            const items = document.querySelectorAll('a, button');
+            items.forEach(el => {
+                if (el.closest('header, .lock-screen, .splash-screen')) return;
+                const label = String(el.textContent || '').trim().toLowerCase().replace(/\s+/g, ' ');
+                if (label === 'főoldal' || label === 'fooldal' || label === 'home') {
+                    el.textContent = 'Rendszerállapot';
+                    if (el.tagName === 'A') {
+                        el.setAttribute('href', 'status.html');
+                        el.setAttribute('target', '_blank');
+                        el.setAttribute('rel', 'noopener noreferrer');
+                    } else {
+                        el.onclick = () => window.open('status.html', '_blank', 'noopener,noreferrer');
+                    }
+                }
             });
-
-            statusUpdatedText.textContent = formatStatusUpdated(now);
-            statusLockClock.textContent = formatStatusLockClock(now);
         }
-
-        function setStatusListOpen(open) {
-            statusListOpen = Boolean(open);
-            statusPanel.classList.toggle('is-open', statusListOpen);
-            statusToggleBtn.setAttribute('aria-expanded', String(statusListOpen));
-            statusToggleBtn.textContent = statusListOpen ? '×' : '+';
-        }
-
-        function openStatusView(pushHistory = true) {
-            if (!bodyEl.classList.contains('status-view-open')) {
-                savedFeedScrollTop = newsScrollEl ? newsScrollEl.scrollTop : 0;
-            }
-            setStatusListOpen(false);
-            bodyEl.classList.add('status-view-open');
-            renderStatusCheck();
-            if (newsScrollEl) newsScrollEl.scrollTop = 0;
-            if (pushHistory && window.history && typeof window.history.pushState === 'function') {
-                window.history.pushState({ steveView: 'status' }, '', '#rendszerallapot');
-            }
-        }
-
-        function closeStatusViewWithoutReload() {
-            bodyEl.classList.remove('status-view-open');
-            if (newsScrollEl) newsScrollEl.scrollTop = savedFeedScrollTop;
-        }
-
-        function handleBackFromStatus(e) {
-            if (e) e.preventDefault();
-            if (window.history && window.history.state && window.history.state.steveView === 'status') {
-                window.history.back();
-            } else {
-                closeStatusViewWithoutReload();
-            }
-        }
-
-        footerStatusLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            openStatusView(true);
-        });
-        statusToggleBtn.addEventListener('click', () => setStatusListOpen(!statusListOpen));
-        statusBackBtn.addEventListener('click', handleBackFromStatus);
-        statusHomeLink.addEventListener('click', handleBackFromStatus);
-
-        window.addEventListener('popstate', (e) => {
-            if (e.state && e.state.steveView === 'status') {
-                openStatusView(false);
-            } else if (bodyEl.classList.contains('status-view-open')) {
-                closeStatusViewWithoutReload();
-            }
-        });
-
-        setInterval(() => {
-            if (bodyEl.classList.contains('status-view-open')) {
-                statusLockClock.textContent = formatStatusLockClock(new Date());
-            }
-        }, 1000);
-
-        setInterval(() => {
-            if (bodyEl.classList.contains('status-view-open')) {
-                renderStatusCheck();
-            }
-        }, 60000);
 
         function syncDynamicCopyright() {
             const text = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
@@ -919,6 +568,7 @@
             if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                 window.SteveFooter.sync();
             }
+            applyFooterStatusLink();
         }
 
         function escapeHtml(v) {
@@ -1359,7 +1009,7 @@
             function tick(now) {
                 const dt = now - lastTick;
                 lastTick = now;
-                if (!carouselState.isPaused && !isPointerDown && !touchActive && !lockScreen.classList.contains('active') && !bodyEl.classList.contains('status-view-open')) {
+                if (!carouselState.isPaused && !isPointerDown && !touchActive && !lockScreen.classList.contains('active')) {
                     carouselState.elapsed += dt;
                     if (carouselState.elapsed >= CAROUSEL_INTERVAL_MS) stepForwardCircular();
                     updateDots(carouselState.elapsed / CAROUSEL_INTERVAL_MS);
@@ -1450,7 +1100,6 @@
 
         headerLogo.addEventListener('click', (e) => {
             e.preventDefault();
-            closeStatusViewWithoutReload();
             startSplash(LOGO_SPLASH_MS, () => {
                 const scroller = document.querySelector('.news-scroll');
                 if (scroller) scroller.scrollTop = 0;
@@ -1524,6 +1173,8 @@
             syncFooter();
         });
 
+        new MutationObserver(applyFooterStatusLink).observe(document.documentElement, { childList: true, subtree: true });
+
         async function initApp() {
             syncFooter();
             try {
@@ -1546,10 +1197,6 @@
 
             await loadNewsArchive();
 
-            if (window.location.hash === '#rendszerallapot') {
-                openStatusView(false);
-            }
-
             setInterval(async () => {
                 try {
                     if (window.SteveLockEngine && typeof window.SteveLockEngine.refreshRules === 'function') {
@@ -1558,6 +1205,7 @@
                 } catch (_) {}
                 tickSecondLockCheck();
                 syncDynamicCopyright();
+                applyFooterStatusLink();
             }, 1000);
         }
 
