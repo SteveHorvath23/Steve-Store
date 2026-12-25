@@ -3,319 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve — Cikk</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="manifest" href="manifest.json">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#f5f5f7">
-
+    <title>Steve — Bejegyzés</title>
+    <meta name="theme-color" content="#000000">
     <style>
         :root {
-            --bg: #f5f5f7;
-            --surface: #ffffff;
-            --text: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --accent: #0071e3;
-            --line-color: rgba(0, 0, 0, 0.12);
-            --liquid-bg: rgba(255, 255, 255, 0.84);
-            --liquid-border: rgba(255, 255, 255, 0.94);
-            --liquid-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
-        }
-        body.theme-dark {
-            --bg: #0b0b0d;
-            --surface: #151519;
+            --bg: #000000;
             --text: #f5f5f7;
-            --text-secondary: #a1a1a6;
+            --muted: #a1a1a6;
+            --line: rgba(255, 255, 255, 0.16);
             --accent: #2997ff;
-            --line-color: rgba(255, 255, 255, 0.14);
-            --liquid-bg: rgba(28, 28, 32, 0.86);
-            --liquid-border: rgba(255, 255, 255, 0.18);
-            --liquid-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+            --header-bg: rgba(22, 22, 26, 0.84);
         }
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
-            scrollbar-width: none; -ms-overflow-style: none;
+            -webkit-font-smoothing: antialiased;
         }
-        *::-webkit-scrollbar { display: none; }
-        body {
-            background: var(--bg); color: var(--text); min-height: 100dvh;
-            padding: calc(82px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+        html, body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
         }
-        header {
-            position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
-            width: min(980px, calc(100% - 24px)); height: 54px; padding: 0 12px; border-radius: 999px;
-            background: var(--liquid-bg); backdrop-filter: blur(26px) saturate(200%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
-            border: 1px solid var(--liquid-border); box-shadow: var(--liquid-shadow);
-            display: flex; align-items: center; justify-content: space-between; z-index: 1000;
+        .article-scroll {
+            height: 100dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: calc(84px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+        }
+        header.article-header {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(760px, calc(100% - 24px));
+            height: 54px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: var(--header-bg);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
         }
         .back-btn {
-            border: 1px solid var(--liquid-border); background: var(--surface); color: var(--text);
-            font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
         }
-        .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
-        .theme-seg-btn { border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
-        .theme-seg-btn.active { background: var(--accent); color: #fff; }
-
-        .article-wrap { margin: 0 auto; max-width: 620px; }
-        body.device-pc .article-wrap { max-width: 880px; }
-
-        .article-card {
-            background: var(--surface); border-radius: 24px; padding: 24px 20px 32px;
-            border: 1px solid var(--line-color); box-shadow: var(--liquid-shadow);
-            display: flex; flex-direction: column; gap: 14px;
+        .header-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 68%;
         }
-        body.device-pc .article-card { padding: 36px 42px; }
-        .article-card a:not(.episode-card) { pointer-events: none; color: inherit; text-decoration: none; }
-
-        .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
-        .article-title { font-size: 30px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
-        body.device-pc .article-title { font-size: 38px; }
-        .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
-
-        .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
-        .episode-card {
-            display: flex; flex-direction: column; text-decoration: none; color: var(--text);
-            background: var(--surface); border: 1px solid var(--line-color); border-radius: 22px;
-            overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); transition: transform 0.18s ease;
+        .dev-centers {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
         }
-        .episode-card:active { transform: scale(0.985); }
-        .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
-        .thumb-wrap img, .thumb-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .duration-badge {
-            position: absolute; right: 10px; bottom: 10px; background: rgba(0, 0, 0, 0.78); color: #fff;
-            font-size: 12px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+        .dc-pin-wrap {
+            width: 88px;
+            height: 104px;
+            margin: 8px auto 22px;
+            background: #ffffff;
+            color: #000000;
+            border-radius: 44px 44px 44px 10px;
+            transform: rotate(-45deg);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
         }
-        .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
-        .card-title { font-size: 17px; font-weight: 700; line-height: 1.28; }
-        .card-sub { font-size: 14px; color: var(--text-secondary); }
-
-        .inline-media-block { display: flex; flex-direction: column; gap: 10px; margin: 6px 0; }
-        .inline-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; border-radius: 16px; scroll-behavior: smooth; }
-        .inline-slide { flex: 0 0 100%; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: #000; }
-        .inline-slide img, .inline-slide video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+        .dc-pin-icon {
+            transform: rotate(45deg);
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+        }
+        .dc-title {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+            margin-bottom: 18px;
+        }
+        .dc-desc {
+            max-width: 620px;
+            margin: 0 auto 30px;
+            font-size: clamp(16px, 2.4vw, 20px);
+            line-height: 1.55;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .dc-photo-frame {
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #111114;
+            margin-bottom: 34px;
+        }
+        .dc-photo-frame img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+        }
+        .dc-quote-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-top: 26px;
+            border-top: 1px solid var(--line);
+        }
+        .dc-quote {
+            font-size: clamp(19px, 3vw, 26px);
+            font-weight: 600;
+            line-height: 1.38;
+            letter-spacing: -0.015em;
+            margin-bottom: 22px;
+        }
+        .dc-author {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .dc-role {
+            margin-top: 4px;
+            font-size: 15px;
+            font-style: italic;
+            color: var(--muted);
+        }
+        .fallback-card {
+            max-width: 680px;
+            margin: 24px auto;
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid var(--line);
+            text-align: left;
+        }
+        .fallback-card img {
+            width: 100%;
+            border-radius: 16px;
+            margin: 16px 0;
+            display: block;
+        }
     </style>
 </head>
-<body class="device-pc">
-    <header>
+<body>
+    <header class="article-header">
         <button type="button" class="back-btn" id="backBtn">← Vissza</button>
-        <div class="theme-segmented" role="group" aria-label="Téma választása">
-            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-        </div>
+        <span class="header-title" id="headerTitle">Bejegyzés</span>
     </header>
-    <main class="article-wrap">
-        <article class="article-card" id="articleCard"><p class="article-title">Betöltés...</p></article>
-    </main>
 
-    <script src="steve.footer.js?v=1"></script>
+    <div class="article-scroll" id="articleScroll">
+        <main id="articleContent"></main>
+    </div>
+
+    <script src="steve.footer.js?v=20261225-6"></script>
     <script>
-        const bodyEl = document.body;
-        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const themeButtons = document.querySelectorAll('.theme-seg-btn');
-        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-
-        function detectDeviceMode() {
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true;
-            const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-            const isSmallCoarse = window.matchMedia('(max-width: 820px)').matches && window.matchMedia('(pointer: coarse)').matches;
-            const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
-            bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
-            bodyEl.classList.add('device-' + mode);
-        }
-
-        function isPcMode() {
-            return bodyEl.classList.contains('device-pc');
-        }
-
-        function pickMedia(obj, pcKey, mobileKey, fallbackKey) {
-            if (!obj) return '';
-            const order = isPcMode() ? [pcKey, mobileKey, fallbackKey] : [mobileKey, pcKey, fallbackKey];
-            for (const key of order) {
-                if (!key) continue;
-                const val = String(obj[key] || '').trim();
-                if (val) return val;
-            }
-            return '';
-        }
-
-        function applyTheme(mode) {
-            const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
-            const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
-            bodyEl.classList.toggle('theme-dark', isDark);
-            if (metaThemeColor) {
-                metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
-            }
-            themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
-            try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
-        }
-
-        let savedTheme = 'auto';
-        try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-        applyTheme(savedTheme);
-        themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
-
-        document.getElementById('backBtn').addEventListener('click', () => {
-            try { sessionStorage.setItem('steve_feed_restore_scroll_v1', '1'); } catch (_) {}
-            if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
-                window.history.back();
-            } else {
-                window.location.replace('index.html');
-            }
-        });
-
-        function escapeHtml(v) {
-            return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function isVideoSource(src) {
-            const raw = String(src || '').trim();
-            if (!raw) return false;
-            return /^data:video\/|^blob:.*video/i.test(raw) || /\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(raw);
-        }
-
-        function renderMediaTag(src, alt, forcedVideo = false) {
-            const clean = String(src || '').trim();
-            if (!clean) return '';
-            if (forcedVideo || isVideoSource(clean)) {
-                return `<video class="loop-bg" src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
-            }
-            return `<img src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
-        }
-
-        function enforceLoopVideos(root) {
-            root.querySelectorAll('video').forEach(video => {
-                video.controls = false; video.muted = true; video.defaultMuted = true;
-                video.loop = true; video.playsInline = true; video.disablePictureInPicture = true;
-                video.setAttribute('controlslist', 'nodownload noplaybackrate nofullscreen noremoteplayback');
-                video.style.pointerEvents = 'none';
-                const playSafe = () => { if (video.paused) video.play().catch(() => {}); };
-                video.addEventListener('pause', playSafe);
-                video.addEventListener('ended', () => { video.currentTime = 0; playSafe(); });
-                playSafe();
-            });
-        }
-
-        function buildVideoHref(ep, fallbackItem) {
-            const epVideo = pickMedia(ep, 'pcVideo', 'mobileVideo', 'video');
-            const epImage = pickMedia(ep, 'pcImage', 'mobileImage', 'image');
-            const q = new URLSearchParams({
-                src: epVideo || ep.url || fallbackItem.url || '',
-                title: ep.title || fallbackItem.title || 'Videólejátszó',
-                subtitle: ep.subtitle || fallbackItem.subtitle || '',
-                poster: epImage || pickMedia(fallbackItem, 'pcImage', 'mobileImage', 'image')
-            });
-            return `video.html?${q.toString()}`;
-        }
-
-        function renderEpisodeCollection(card, item) {
-            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
-
-            const episodes = Array.isArray(item.episodes) ? item.episodes.slice(0, 5) : [];
-            document.title = `${item.title || 'Epizódok'} — Steve`;
-            card.innerHTML = `
-                <div class="article-kicker">TECH TALKS</div>
-                <h1 class="article-title">${escapeHtml(item.title || 'Epizódok')}</h1>
-                ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
-                <div class="episode-list">
-                    ${episodes.map(ep => {
-                        const thumb = pickMedia(ep, 'pcImage', 'mobileImage', 'image');
-                        const vid = pickMedia(ep, 'pcVideo', 'mobileVideo', 'video');
-                        const mediaHtml = thumb
-                            ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
-                            : (vid ? `<video class="loop-bg" src="${escapeHtml(vid)}" muted playsinline preload="metadata"></video>` : '');
-                        return `
-                            <a class="episode-card" href="${escapeHtml(buildVideoHref(ep, item))}">
-                                <div class="thumb-wrap">
-                                    ${mediaHtml}
-                                    ${ep.duration ? `<span class="duration-badge">${escapeHtml(ep.duration)}</span>` : ''}
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-title">${escapeHtml(ep.title || '')}</div>
-                                    <div class="card-sub">${escapeHtml(ep.subtitle || 'Tech Talks')}</div>
-                                </div>
-                            </a>
-                        `;
-                    }).join('')}
-                </div>
-            `;
-            enforceLoopVideos(card);
-        }
-
-        function renderSimpleNews1Item(card, item) {
-            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
-
-            document.title = `${item.title || 'Bejegyzés'} — Steve`;
-            const vid = pickMedia(item, 'pcVideo', 'mobileVideo', 'video');
-            const img = pickMedia(item, 'pcImage', 'mobileImage', 'image');
-            const mediaSrc = vid || img;
-            card.innerHTML = `
-                <div class="article-kicker">FRISSÍTÉS</div>
-                <h1 class="article-title">${escapeHtml(item.title || 'Bejegyzés')}</h1>
-                ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
-                ${mediaSrc ? `
-                    <div class="inline-media-block">
-                        <div class="inline-track"><div class="inline-slide">${renderMediaTag(mediaSrc, item.title, Boolean(vid))}</div></div>
-                    </div>
-                ` : ''}
-            `;
-            enforceLoopVideos(card);
-        }
-
-        let lastLoaded = null;
-
-        function renderCurrent() {
-            if (!lastLoaded) return;
-            const { item1, card } = lastLoaded;
-            if (!item1) {
-                card.innerHTML = `<h1 class="article-title">A bejegyzés nem található a news1.json fájlban.</h1>`;
-                return;
-            }
-
-            if (Array.isArray(item1.episodes) && item1.episodes.length) {
-                renderEpisodeCollection(card, item1);
-            } else {
-                renderSimpleNews1Item(card, item1);
-            }
-
-            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                window.SteveFooter.sync();
-            }
-        }
-
-        async function loadArticle() {
+        (function () {
             const params = new URLSearchParams(window.location.search);
-            const id = params.get('id');
-            const card = document.getElementById('articleCard');
+            const id = params.get('id') || 'mls-cup-2026-apple-tv';
+            const contentEl = document.getElementById('articleContent');
+            const headerTitleEl = document.getElementById('headerTitle');
 
-            let item1 = null;
-            try {
-                const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (res1.ok) {
-                    const list1 = await res1.json();
-                    item1 = Array.isArray(list1) ? (list1.find(x => x && x.id === id) || list1[0] || null) : null;
+            document.getElementById('backBtn').addEventListener('click', () => {
+                if (window.history.length > 1) window.history.back();
+                else window.location.href = 'index.html';
+            });
+
+            function isMobileViewport() {
+                return window.matchMedia('(max-width: 820px)').matches;
+            }
+
+            function escapeHtml(v) {
+                return String(v ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function renderDeveloperCenters(item) {
+                const dc = item.developerCenters || {};
+                const photoUrl = isMobileViewport()
+                    ? (dc.mobilePhoto || dc.pcPhoto || item.mobileImage || item.pcImage || '')
+                    : (dc.pcPhoto || dc.mobilePhoto || item.pcImage || item.mobileImage || '');
+                const title = dc.title || item.title || 'Apple Developer Centers';
+                const desc = dc.description || item.subtitle || '';
+                const quote = dc.quote || '';
+                const author = dc.quoteAuthor || '';
+                const role = dc.quoteRole || '';
+                const alt = dc.photoAlt || title;
+
+                document.title = `${title} — Steve`;
+                headerTitleEl.textContent = title;
+
+                contentEl.innerHTML = `
+                    <article class="dev-centers">
+                        <div class="dc-pin-wrap" aria-hidden="true">
+                            <span class="dc-pin-icon">
+                                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <h1 class="dc-title">${escapeHtml(title)}</h1>
+                        ${desc ? `<p class="dc-desc">${escapeHtml(desc)}</p>` : ''}
+                        ${photoUrl ? `
+                            <div class="dc-photo-frame">
+                                <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(alt)}" loading="eager">
+                            </div>
+                        ` : ''}
+                        ${(quote || author || role) ? `
+                            <section class="dc-quote-wrap" aria-label="Vélemény">
+                                ${quote ? `<blockquote class="dc-quote">“${escapeHtml(quote)}”</blockquote>` : ''}
+                                ${author ? `<p class="dc-author">${escapeHtml(author)}</p>` : ''}
+                                ${role ? `<p class="dc-role">${escapeHtml(role)}</p>` : ''}
+                            </section>
+                        ` : ''}
+                    </article>
+                `;
+            }
+
+            async function init() {
+                try {
+                    const res = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                    const list = await res.json();
+                    const item = Array.isArray(list)
+                        ? (list.find(x => x.id === id) || list[2] || list[0])
+                        : null;
+
+                    if (!item) {
+                        contentEl.innerHTML = `<div class="fallback-card"><h1>Bejegyzés nem található</h1></div>`;
+                        return;
+                    }
+
+                    if (item.developerCenters || item.id === 'mls-cup-2026-apple-tv') {
+                        renderDeveloperCenters(item);
+                    } else {
+                        const img = isMobileViewport() ? (item.mobileImage || item.pcImage) : (item.pcImage || item.mobileImage);
+                        document.title = `${item.title || 'Bejegyzés'} — Steve`;
+                        headerTitleEl.textContent = item.title || 'Bejegyzés';
+                        contentEl.innerHTML = `
+                            <div class="fallback-card">
+                                <h1>${escapeHtml(item.title || '')}</h1>
+                                <p class="dc-desc">${escapeHtml(item.subtitle || '')}</p>
+                                ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(item.title || '')}">` : ''}
+                            </div>
+                        `;
+                    }
+                } catch (_) {
+                    contentEl.innerHTML = `<div class="fallback-card"><h1>Hiba a betöltéskor</h1></div>`;
                 }
-            } catch (_) {}
+                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                    window.SteveFooter.sync();
+                }
+            }
 
-            lastLoaded = { id, item1, card };
-            renderCurrent();
-        }
-
-        detectDeviceMode();
-        window.addEventListener('resize', () => {
-            const prevPc = isPcMode();
-            detectDeviceMode();
-            if (prevPc !== isPcMode()) renderCurrent();
-        }, { passive: true });
-        loadArticle();
+            init();
+            window.addEventListener('resize', init, { passive: true });
+        })();
     </script>
 </body>
 </html>
