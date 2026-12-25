@@ -1096,7 +1096,11 @@
             }, durationMs);
         }
 
-        window.addEventListener('pageshow', (e) => { if (e.persisted) { hideSplashFast(); tickSecondLockCheck(); } });
+        window.addEventListener('pageshow', () => {
+            hideSplashFast();
+            tickSecondLockCheck();
+            syncFooter();
+        });
 
         headerLogo.addEventListener('click', (e) => {
             e.preventDefault();
