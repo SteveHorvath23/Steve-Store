@@ -4,6 +4,7 @@
 
     let cachedNews2 = [];
     let isSyncingDom = false;
+    let observerTimer = null;
 
     function detectDeviceMode() {
         const isStandalone =
@@ -122,10 +123,17 @@
         svg.setAttribute('viewBox', '0 0 120 64');
         svg.setAttribute('fill', 'none');
         svg.setAttribute('stroke', '#ffffff');
-        svg.setAttribute('stroke-width', '4.6');
+        svg.setAttribute('stroke-width', '4.4');
         svg.setAttribute('stroke-linecap', 'round');
         svg.setAttribute('stroke-linejoin', 'round');
-        svg.style.cssText = 'width:104px;height:56px;display:block;margin:0 auto 18px;flex-shrink:0;';
+        svg.style.cssText = [
+            'width:clamp(84px,11vw,112px)',
+            'height:auto',
+            'aspect-ratio:120/64',
+            'display:block',
+            'margin:0 auto 20px',
+            'flex-shrink:0'
+        ].join(';');
 
         const specs = [
             { cx: 60, cy: 17, r: 9.5, d: 'M36 53c0-11 10.5-19.5 24-19.5S84 42 84 53' },
@@ -174,26 +182,30 @@
         }
 
         if (isFullbleed) {
+            const gradient = String(
+                sc.gradient || 'linear-gradient(180deg,#b858c8 0%,#6d47c8 52%,#4732a8 100%)'
+            );
+
             host.style.cssText = [
                 'width:100%',
                 'max-width:100%',
-                'min-height:clamp(360px,54vw,540px)',
+                'min-height:clamp(340px,46vw,520px)',
                 'border-radius:0',
                 'border:0',
                 'margin:0',
-                'overflow:hidden',
+                'padding:clamp(52px,7vw,92px) clamp(22px,5vw,64px)',
                 'display:flex',
                 'flex-direction:column',
                 'align-items:center',
                 'justify-content:center',
                 'text-align:center',
                 'color:#ffffff',
-                'background:' + String(sc.gradient || 'linear-gradient(180deg,#b858c8 0%,#6d47c8 50%,#4732a8 100%)'),
-                'padding:clamp(56px,8vw,96px) clamp(20px,5vw,56px)',
+                'background:' + gradient,
                 'box-shadow:none',
                 'box-sizing:border-box',
                 'cursor:default',
-                'user-select:none'
+                'user-select:none',
+                '-webkit-user-select:none'
             ].join(';');
 
             if (sc.icon === 'users') {
@@ -205,9 +217,9 @@
                 const title = document.createElement('h2');
                 title.textContent = titleText;
                 title.style.cssText = [
-                    'margin:0 0 16px',
-                    'max-width:min(820px,100%)',
-                    'font-size:clamp(30px,4.4vw,50px)',
+                    'margin:0 0 14px',
+                    'max-width:min(780px,100%)',
+                    'font-size:clamp(28px,4vw,46px)',
                     'font-weight:700',
                     'line-height:1.12',
                     'letter-spacing:-0.025em',
@@ -222,10 +234,10 @@
                 p.textContent = bodyText;
                 p.style.cssText = [
                     'margin:0 auto',
-                    'max-width:min(740px,100%)',
-                    'font-size:clamp(16px,2.05vw,23px)',
+                    'max-width:min(720px,100%)',
+                    'font-size:clamp(15px,1.85vw,21px)',
                     'font-weight:500',
-                    'line-height:1.48',
+                    'line-height:1.52',
                     'letter-spacing:-0.01em',
                     'color:rgba(255,255,255,0.95)'
                 ].join(';');
@@ -306,17 +318,21 @@
         const footer = findFooterElement();
 
         if (anchor && anchor.parentNode) {
-            const next = anchor.nextElementSibling;
-            if (next !== section) {
+            if (footer && footer.parentNode === anchor.parentNode) {
+                const afterAnchor = anchor.nextElementSibling;
+                if (afterAnchor !== section && afterAnchor !== footer) {
+                    anchor.insertAdjacentElement('afterend', section);
+                } else if (afterAnchor === footer) {
+                    anchor.parentNode.insertBefore(section, footer);
+                }
+            } else if (anchor.nextElementSibling !== section) {
                 anchor.insertAdjacentElement('afterend', section);
             }
             return;
         }
 
-        if (footer && footer.parentNode) {
-            if (footer.previousElementSibling !== section) {
-                footer.parentNode.insertBefore(section, footer);
-            }
+        if (footer && footer.parentNode && footer.previousElementSibling !== section) {
+            footer.parentNode.insertBefore(section, footer);
             return;
         }
 
@@ -343,15 +359,13 @@
             }
 
             section.style.cssText = [
-                'display:flex',
-                'flex-direction:column',
+                'display:block',
                 'width:100%',
                 'max-width:100%',
-                'margin:24px 0 0',
+                'margin:32px 0 0',
                 'padding:0',
                 'clear:both',
-                'position:relative',
-                'z-index:1'
+                'overflow:hidden'
             ].join(';');
 
             section.innerHTML = '';
@@ -360,25 +374,27 @@
         } finally {
             setTimeout(() => {
                 isSyncingDom = false;
-            }, 60);
+            }, 120);
         }
     }
 
     function observeFeedLayout() {
         const observer = new MutationObserver(() => {
-            if (isSyncingDom) return;
-            isSyncingDom = true;
-            try {
-                removeLegacyNewsErrorCards();
-                if (!cachedNews2.length) return;
-                const section = document.getElementById('news2Section');
-                if (!section) return;
-                placeSectionBelowNews1(section);
-            } finally {
-                setTimeout(() => {
-                    isSyncingDom = false;
-                }, 60);
-            }
+            if (isSyncingDom || observerTimer) return;
+            observerTimer = setTimeout(() => {
+                observerTimer = null;
+                isSyncingDom = true;
+                try {
+                    removeLegacyNewsErrorCards();
+                    if (!cachedNews2.length) return;
+                    const section = document.getElementById('news2Section');
+                    if (section) placeSectionBelowNews1(section);
+                } finally {
+                    setTimeout(() => {
+                        isSyncingDom = false;
+                    }, 120);
+                }
+            }, 150);
         });
 
         observer.observe(document.body, { childList: true, subtree: true });
@@ -399,16 +415,6 @@
         if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
             window.SteveFooter.sync();
         }
-
-        setTimeout(() => {
-            removeLegacyNewsErrorCards();
-            if (cachedNews2.length) {
-                renderNews2(cachedNews2);
-                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                    window.SteveFooter.sync();
-                }
-            }
-        }, 400);
     }
 
     document.addEventListener('visibilitychange', () => {
