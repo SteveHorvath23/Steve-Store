@@ -54,12 +54,11 @@
 
     function getNews1Container() {
         let host =
+            document.getElementById('steve-feed-body') ||
             document.getElementById('news1Feed') ||
             document.getElementById('news1List') ||
             document.querySelector('[data-feed="news1"]') ||
-            document.querySelector('.news1-feed') ||
-            document.querySelector('#newsFeed') ||
-            document.querySelector('.news-feed');
+            document.querySelector('.news1-feed');
 
         if (host) return host;
 
@@ -93,7 +92,7 @@
         const host = getNews1Container();
         if (!host) return;
 
-        const existingCards = host.querySelectorAll('.news-card, .news1-card, article, .card, .slide').length;
+        const existingCards = host.querySelectorAll('.news-card, .news1-card, .pc-card, .mob-card, article, .card, .slide').length;
         if (existingCards > 0) return;
 
         const wrap = document.createElement('div');
