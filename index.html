@@ -607,7 +607,8 @@
     </div>
 
     <script src="lock-schedule.js"></script>
-    <script src="news-feed.js?v=3"></script>
+    <script src="news-feed.js?v=20261225"></script>
+    <script src="news-feed2.js?v=20261225"></script>
     <script src="steve.footer.js?v=4"></script>
 
     <script>
@@ -620,7 +621,7 @@
         const LOGO_SPLASH_MS = 3000;
         const NEWS_VISIBLE_LIMIT = 6;
         const CAROUSEL_JSON_URL = 'news1.json';
-        const NEWS_JSON_URL = 'news.json';
+        const NEWS1_JSON_URL = 'news1.json';
         const CAROUSEL_INTERVAL_MS = 5000;
 
         const htmlEl = document.documentElement;
@@ -1112,8 +1113,8 @@
             if (!newsList.length) {
                 bodyHost.innerHTML = `
                     <section class="news-empty" aria-live="polite">
-                        <p class="news-empty-title">A news.json nem tölthető be</p>
-                        <p class="news-empty-sub">${escapeHtml(errorMsg || 'Ellenőrizd a news.json fájlt a gyökérkönyvtárban.')}</p>
+                        <p class="news-empty-title">A news1.json nem tölthető be</p>
+                        <p class="news-empty-sub">${escapeHtml(errorMsg || 'Ellenőrizd a news1.json fájlt a gyökérkönyvtárban.')}</p>
                     </section>
                 `;
                 return;
@@ -1199,24 +1200,34 @@
 
             archiveLoading = true;
             try {
-                const [carouselRes, newsRes] = await Promise.all([
+                const [carouselRes, news1Res] = await Promise.all([
                     fetchJsonArray(CAROUSEL_JSON_URL),
-                    fetchJsonArray(NEWS_JSON_URL)
+                    fetchJsonArray(NEWS1_JSON_URL)
                 ]);
 
                 const carouselItems = carouselRes.items;
-                const newsList = newsRes.items;
+                const newsList = news1Res.items;
 
                 const heroSource = carouselItems.length ? carouselItems : newsList;
                 if (heroSource.length) mountHeroCarousel(scroller, heroSource);
 
                 const bodyHost = scroller.querySelector('#steve-feed-body');
                 if (!bodyHost || !bodyHost.innerHTML.trim()) {
-                    renderFallbackFeed(scroller, newsList, newsRes.error);
+                    renderFallbackFeed(scroller, newsList, news1Res.error);
                 }
 
                 const legacySection = scroller.querySelector('#steveNewsJsonSection');
                 if (legacySection) legacySection.remove();
+
+                if (window.renderNews2Feed && typeof window.renderNews2Feed === 'function') {
+                    try {
+                        const res2 = await fetch(`news2.json?t=${Date.now()}`, { cache: 'no-store' });
+                        if (res2.ok) {
+                            const data2 = await res2.json();
+                            if (Array.isArray(data2)) window.renderNews2Feed(data2);
+                        }
+                    } catch (_) {}
+                }
 
                 syncFooter();
             } finally {
