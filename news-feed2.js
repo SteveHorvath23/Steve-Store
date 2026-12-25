@@ -62,19 +62,6 @@
         }
     }
 
-    function removeLegacyNewsErrorCards() {
-        document.querySelectorAll('section, article, div, .news-card, .error-card').forEach(el => {
-            if (el.id === 'news2Section' || el.closest('#news2Section')) return;
-            const text = (el.textContent || '').trim();
-            if (
-                /news\.json\s+nem\s+tölthető\s+be/i.test(text) ||
-                (/news\.json/i.test(text) && /404/i.test(text) && text.length < 180)
-            ) {
-                el.remove();
-            }
-        });
-    }
-
     function removeNews2Section() {
         const el = document.getElementById('news2Section');
         if (el) el.remove();
@@ -90,31 +77,13 @@
     }
 
     function findNews1Anchor() {
-        const selectors = [
-            '#news1Feed',
-            '#news1List',
-            '[data-feed="news1"]',
-            '.news1-feed',
-            '.steve-news1-feed',
-            '#newsFeed',
-            '.news-feed',
-            'main'
-        ];
-        let best = null;
-        let bestCount = -1;
-
-        for (const sel of selectors) {
-            const els = document.querySelectorAll(sel);
-            for (const el of els) {
-                if (el.id === 'news2Section' || el.closest('#news2Section')) continue;
-                const count = el.querySelectorAll('.news-card, .news1-card, article, .card, .slide, li').length;
-                if (count > bestCount) {
-                    best = el;
-                    bestCount = count;
-                }
-            }
-        }
-        return best;
+        return (
+            document.getElementById('steve-feed-body') ||
+            document.getElementById('newsScroll') ||
+            document.getElementById('news1Feed') ||
+            document.querySelector('main') ||
+            null
+        );
     }
 
     function renderUsersIcon() {
@@ -288,9 +257,18 @@
     }
 
     function placeSectionBelowNews1(section) {
-        const anchor = findNews1Anchor();
+        const scroller = document.getElementById('newsScroll');
+        const feedBody = document.getElementById('steve-feed-body');
         const footer = findFooterElement();
 
+        if (scroller && feedBody && feedBody.parentNode === scroller) {
+            if (feedBody.nextElementSibling !== section) {
+                feedBody.insertAdjacentElement('afterend', section);
+            }
+            return;
+        }
+
+        const anchor = findNews1Anchor();
         if (anchor && anchor.parentNode) {
             if (footer && footer.parentNode === anchor.parentNode) {
                 anchor.parentNode.insertBefore(section, footer);
@@ -311,7 +289,6 @@
     }
 
     function renderNews2(items) {
-        removeLegacyNewsErrorCards();
         cachedNews2 = Array.isArray(items) ? items.filter(hasValidItem) : [];
         if (!cachedNews2.length) {
             removeNews2Section();
@@ -327,7 +304,7 @@
                 section.className = 'steve-news2-section';
             }
 
-            section.style.cssText = 'display:block;width:100%;max-width:100%;margin:24px 0 0;padding:0;clear:both;overflow:hidden;scroll-margin-top:96px;';
+            section.style.cssText = 'display:block;width:calc(100% + 32px);max-width:none;margin:28px -16px 0;padding:0;clear:both;overflow:hidden;';
             section.innerHTML = '';
             cachedNews2.forEach(item => section.appendChild(createNews2Card(item)));
             placeSectionBelowNews1(section);
@@ -343,7 +320,6 @@
                 observerTimer = null;
                 isSyncingDom = true;
                 try {
-                    removeLegacyNewsErrorCards();
                     if (!cachedNews2.length) return;
                     const section = document.getElementById('news2Section');
                     if (section) placeSectionBelowNews1(section);
@@ -356,7 +332,6 @@
     }
 
     async function init() {
-        removeLegacyNewsErrorCards();
         const news2 = await fetchNews2();
         renderNews2(news2);
         observeFeedLayout();
