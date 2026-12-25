@@ -3,43 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Steve — Rendszerállapot</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="manifest" href="manifest.json">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#07070a">
-
+    <title>Rendszerállapot</title>
+    <meta name="theme-color" content="#000000">
     <style>
         :root {
-            --bg: #f5f5f7;
-            --surface: #ffffff;
-            --text: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --accent: #0071e3;
-            --line: rgba(0, 0, 0, 0.14);
+            --bg: #000000;
+            --text: #ffffff;
+            --muted: #8e8e93;
+            --line: #2c2c2e;
             --ok: #30d158;
             --warn: #ff9f0a;
-            --glass-bg: rgba(255, 255, 255, 0.84);
-            --glass-border: rgba(255, 255, 255, 0.94);
-        }
-
-        body.theme-dark {
-            --bg: #050507;
-            --surface: #0b0b0e;
-            --text: #f5f5f7;
-            --text-secondary: #98989f;
-            --accent: #2997ff;
-            --line: rgba(255, 255, 255, 0.18);
-            --ok: #30d158;
-            --warn: #ff9f0a;
-            --glass-bg: rgba(24, 24, 28, 0.86);
-            --glass-border: rgba(255, 255, 255, 0.18);
+            --link: #0a84ff;
         }
 
         * {
@@ -54,98 +28,51 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100dvh;
-            padding: calc(78px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+            padding: calc(20px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));
         }
 
-        header {
-            position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(980px, calc(100% - 24px));
-            height: 54px;
-            padding: 0 12px;
-            border-radius: 999px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid var(--glass-border);
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            z-index: 1000;
+            margin-bottom: 14px;
         }
 
         .back-btn {
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--text);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        .theme-segmented {
-            display: inline-flex;
-            padding: 2px;
-            border-radius: 999px;
-            border: 1.5px solid var(--accent);
-            background: var(--glass-bg);
-        }
-        .theme-seg-btn {
-            border: none;
             background: transparent;
-            color: var(--accent);
-            font-size: 12px;
+            border: 1px solid var(--line);
+            color: var(--link);
+            font-size: 14px;
             font-weight: 600;
-            padding: 5px 10px;
+            padding: 7px 14px;
             border-radius: 999px;
             cursor: pointer;
         }
-        .theme-seg-btn.active {
-            background: var(--accent);
-            color: #fff;
+
+        .clock-pill {
+            font-size: 13px;
+            color: var(--muted);
         }
 
-        .status-wrap {
-            max-width: 780px;
-            margin: 22px auto 0;
-        }
-
-        .status-heading {
+        h1 {
             text-align: center;
             font-size: clamp(32px, 5vw, 44px);
             font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 26px;
+            letter-spacing: -0.02em;
+            margin: 12px 0 28px;
         }
 
-        .status-lock-clock {
-            display: flex;
-            justify-content: center;
-            margin: -12px auto 22px;
-        }
-
-        .status-lock-pill {
-            font-size: 13px;
-            font-weight: 500;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: rgba(128, 128, 136, 0.16);
-            border: 1px solid var(--line);
-            color: var(--text);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        .summary-bar {
+        .summary-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            padding: 18px 4px;
+            padding: 18px 2px;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
         }
@@ -161,187 +88,193 @@
             width: 18px;
             height: 18px;
             border-radius: 999px;
-            flex-shrink: 0;
             background: var(--ok);
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
         }
+
         .dot.is-warn {
             background: var(--warn);
         }
 
         .summary-text {
-            font-size: clamp(18px, 2.5vw, 24px);
+            font-size: clamp(17px, 2.4vw, 22px);
             font-weight: 600;
-            letter-spacing: -0.015em;
             line-height: 1.25;
         }
 
         .toggle-btn {
-            width: 34px;
-            height: 34px;
+            width: 30px;
+            height: 30px;
             border-radius: 999px;
             border: none;
-            background: var(--accent);
+            background: var(--link);
             color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1;
             display: grid;
             place-items: center;
             cursor: pointer;
             flex-shrink: 0;
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1;
         }
 
-        .services-panel {
+        .list-panel {
             display: none;
             border-bottom: 1px solid var(--line);
         }
-        .services-panel.is-open {
+
+        .list-panel.is-open {
             display: block;
         }
 
-        .service-row {
+        .item-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            padding: 15px 6px;
+            gap: 14px;
+            padding: 14px 2px;
             border-bottom: 1px solid var(--line);
+            font-size: 15px;
         }
-        .service-row:last-child {
+
+        .item-row:last-child {
             border-bottom: none;
         }
 
-        .service-name {
-            font-size: 16px;
+        .item-name {
+            color: var(--link);
             font-weight: 500;
-            color: var(--accent);
-        }
-        .service-name.is-muted {
-            color: var(--text-secondary);
         }
 
-        .service-state {
-            font-size: 15px;
+        .item-name.is-muted {
+            color: var(--muted);
+        }
+
+        .item-status {
             font-weight: 500;
             white-space: nowrap;
         }
-        .service-state.is-ok {
+
+        .item-status.is-ok {
             color: var(--ok);
         }
-        .service-state.is-warn {
+
+        .item-status.is-warn {
             color: var(--warn);
         }
 
-        .status-note {
+        .note {
             margin-top: 24px;
             font-size: 15px;
-            line-height: 1.48;
-            color: var(--text-secondary);
-        }
-        .status-note a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 500;
+            line-height: 1.5;
+            color: var(--muted);
         }
 
-        .status-updated {
+        .note a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .updated {
             margin-top: 22px;
             font-size: 15px;
-            color: var(--text-secondary);
+            color: var(--muted);
         }
     </style>
 </head>
-<body class="theme-dark">
-    <header>
-        <button type="button" class="back-btn" id="backBtn">← Vissza</button>
-        <div class="theme-segmented" role="group" aria-label="Téma választása">
-            <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-            <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-            <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-        </div>
-    </header>
-
-    <main class="status-wrap">
-        <h1 class="status-heading">Rendszerállapot</h1>
-
-        <div class="status-lock-clock">
-            <span class="status-lock-pill" id="lockStyleClock">Betöltés...</span>
+<body>
+    <div class="wrap">
+        <div class="top-bar">
+            <button type="button" class="back-btn" id="backBtn">← Vissza</button>
+            <span class="clock-pill" id="lockClock"></span>
         </div>
 
-        <section class="summary-bar" aria-live="polite">
+        <h1>Rendszerállapot</h1>
+
+        <div class="summary-row">
             <div class="summary-left">
                 <span class="dot" id="summaryDot" aria-hidden="true"></span>
-                <p class="summary-text" id="summaryText">Szolgáltatások ellenőrzése...</p>
+                <p class="summary-text" id="summaryText">Minden szolgáltatás normálisan működik.</p>
             </div>
-            <button type="button" class="toggle-btn" id="toggleServicesBtn" aria-expanded="false" aria-controls="servicesPanel" aria-label="Szolgáltatások listájának lenyitása">+</button>
-        </section>
+            <button type="button" class="toggle-btn" id="toggleBtn" aria-expanded="false" aria-label="Lista lenyitása">+</button>
+        </div>
 
-        <section class="services-panel" id="servicesPanel" aria-label="Szolgáltatások állapota"></section>
+        <div class="list-panel" id="listPanel"></div>
 
-        <p class="status-note">
-            A stevestore.hu további oldalai és beállításai a <a href="index.html" id="homeLinkNoReload">főoldalon</a> érhetők el.
+        <p class="note">
+            Más szolgáltatások és állapotaik megtekinthetők a <a href="index.html" id="homeLink">főoldalon</a>.
         </p>
 
-        <p class="status-updated" id="lastUpdatedText">Utoljára frissítve: folyamatban...</p>
-    </main>
+        <p class="updated" id="updatedText"></p>
+    </div>
 
-    <script src="lock-schedule.js"></script>
-    <script src="steve.footer.js?v=5"></script>
     <script>
         (function () {
-            const CHECK_INTERVAL_MS = 60 * 1000;
-            const REQUEST_TIMEOUT_MS = 6000;
-
             const SERVICES = [
-                { id: 'home', name: 'Főoldal (index.html)', url: 'index.html', expectJson: false, muted: false },
-                { id: 'news1', name: 'Hírek feed (news1.json)', url: 'news1.json', expectJson: true, muted: false },
-                { id: 'news2', name: 'Program sáv (news2.json)', url: 'news2.json', expectJson: true, muted: false },
-                { id: 'article', name: 'Cikkoldal (article.html)', url: 'article.html', expectJson: false, muted: true },
-                { id: 'article2', name: 'Program oldal (article2.html)', url: 'article2.html', expectJson: false, muted: true },
-                { id: 'video', name: 'Videólejátszó (video.html)', url: 'video.html', expectJson: false, muted: true },
-                { id: 'lock', name: 'Időzített zárolás (lock-schedule.js)', url: 'lock-schedule.js', expectJson: false, muted: false },
-                { id: 'footer', name: 'Lábléc (steve.footer.js)', url: 'steve.footer.js', expectJson: false, muted: false },
-                { id: 'manifest', name: 'Webalkalmazás manifest (manifest.json)', url: 'manifest.json', expectJson: true, muted: true }
+                { name: 'Fiók', state: 'Elérhető', ok: true, muted: false },
+                { name: 'APNS', state: 'Elérhető', ok: true, muted: false },
+                { name: 'APNS Sandbox', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Attest', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store – Advanced Commerce API', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store – Alkalmazáson belüli vásárlások', state: 'Elérhető', ok: true, muted: true },
+                { name: 'App Store – Nyugtaellenőrzés', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store – Sandbox', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store – Szerver-API-k', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store – Szerverértesítések', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store automatikus frissítések', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store Connect', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store Connect – Analitika', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store Connect – Feldolgozás', state: 'Elérhető', ok: true, muted: true },
+                { name: 'App Store Connect – Feltöltés', state: 'Elérhető', ok: true, muted: true },
+                { name: 'App Store Connect – Értékesítés és trendek', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store Connect – TestFlight', state: 'Elérhető', ok: true, muted: false },
+                { name: 'App Store Connect API', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Fejlesztői fórumok', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Térképek API', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Zene API', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Zene Connect', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Zene előadóknak', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Hírek API', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Fizetés – Demó', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Fizetés – Éles környezet', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Fizetés – Sandbox', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Podcastok Connect', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Tanúsítványok és profilok', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Felhőkonzol', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Felhőadatbázis', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Támogatás', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Kapcsolat', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Dokumentáció', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Azonosító-hitelesítés', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Eszközellenőrzés', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Eszközregisztráció', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Visszajelzés', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Térkép JS vezérlőpult', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Partnerportál', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Hírkiadó', state: 'Elérhető', ok: true, muted: false },
+                { name: 'NFC és biztonsági elem', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Tagság és megújítás', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Profilkezelés', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Hirdetésmérés', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Szoftverletöltések', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Érintéses fizetés', state: 'Elérhető', ok: true, muted: true },
+                { name: 'Videók', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Időjárás-szolgáltatás', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Automatikus beállítás', state: 'Elérhető', ok: true, muted: false },
+                { name: 'Felhőbuild', state: 'Elérhető', ok: true, muted: false }
             ];
 
-            const bodyEl = document.body;
-            const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            const themeButtons = document.querySelectorAll('.theme-seg-btn');
-            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-            const summaryDot = document.getElementById('summaryDot');
-            const summaryText = document.getElementById('summaryText');
-            const toggleBtn = document.getElementById('toggleServicesBtn');
-            const panelEl = document.getElementById('servicesPanel');
-            const updatedEl = document.getElementById('lastUpdatedText');
-            const lockClockEl = document.getElementById('lockStyleClock');
+            const dotEl = document.getElementById('summaryDot');
+            const summaryEl = document.getElementById('summaryText');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const panelEl = document.getElementById('listPanel');
+            const updatedEl = document.getElementById('updatedText');
+            const clockEl = document.getElementById('lockClock');
 
-            let isExpanded = false;
+            let open = false;
 
-            function applyTheme(mode) {
-                const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
-                const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
-                bodyEl.classList.toggle('theme-dark', isDark);
-                if (metaThemeColor) {
-                    metaThemeColor.setAttribute('content', isDark ? '#050507' : '#f5f5f7');
-                }
-                themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
-                try { localStorage.setItem('steve_theme_mode', valid); } catch (_) {}
-            }
-
-            let savedTheme = 'auto';
-            try { savedTheme = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-            applyTheme(savedTheme);
-            themeButtons.forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
-            systemDarkQuery.addEventListener('change', () => {
-                let current = 'auto';
-                try { current = localStorage.getItem('steve_theme_mode') || 'auto'; } catch (_) {}
-                if (current === 'auto') applyTheme('auto');
-            });
-
-            function goBackWithoutReload(e) {
+            function goBack(e) {
                 if (e) e.preventDefault();
-                try { sessionStorage.setItem('steve_feed_restore_scroll_v1', '1'); } catch (_) {}
                 if (window.history.length > 1) {
                     window.history.back();
                 } else {
@@ -349,145 +282,103 @@
                 }
             }
 
-            document.getElementById('backBtn').addEventListener('click', goBackWithoutReload);
-            document.getElementById('homeLinkNoReload').addEventListener('click', goBackWithoutReload);
+            document.getElementById('backBtn').addEventListener('click', goBack);
+            document.getElementById('homeLink').addEventListener('click', goBack);
 
-            function setExpanded(open) {
-                isExpanded = Boolean(open);
-                panelEl.classList.toggle('is-open', isExpanded);
-                toggleBtn.setAttribute('aria-expanded', String(isExpanded));
-                toggleBtn.setAttribute('aria-label', isExpanded ? 'Szolgáltatások listájának összecsukása' : 'Szolgáltatások listájának lenyitása');
-                toggleBtn.textContent = isExpanded ? '×' : '+';
-            }
+            toggleBtn.addEventListener('click', () => {
+                open = !open;
+                panelEl.classList.toggle('is-open', open);
+                toggleBtn.setAttribute('aria-expanded', String(open));
+                toggleBtn.textContent = open ? '×' : '+';
+            });
 
-            toggleBtn.addEventListener('click', () => setExpanded(!isExpanded));
-
-            function formatLockStyleClock(now) {
-                const datePart = new Intl.DateTimeFormat('hu-HU', {
-                    year: 'numeric',
+            function formatClock(now) {
+                const dateStr = new Intl.DateTimeFormat('hu-HU', {
+                    weekday: 'long',
                     month: 'long',
-                    day: 'numeric',
-                    weekday: 'long'
+                    day: 'numeric'
                 }).format(now);
-                const timePart = new Intl.DateTimeFormat('hu-HU', {
+                const timeStr = new Intl.DateTimeFormat('hu-HU', {
                     hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
+                    minute: '2-digit'
                 }).format(now);
-                const tzPart = new Intl.DateTimeFormat('hu-HU', {
-                    timeZoneName: 'long'
-                }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value || '';
-                return `${datePart} • ${timePart}${tzPart ? ` (${tzPart})` : ''}`;
+                return `${dateStr} · ${timeStr}`;
             }
 
-            function formatLastUpdated(now) {
-                const timePart = new Intl.DateTimeFormat('hu-HU', {
+            function formatUpdated(now) {
+                const timeStr = new Intl.DateTimeFormat('hu-HU', {
                     hour: 'numeric',
                     minute: '2-digit',
                     hour12: true
                 }).format(now);
-                const tzPart = new Intl.DateTimeFormat('hu-HU', {
-                    timeZoneName: 'long'
-                }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value || '';
-                return `Utoljára frissítve ma, ${timePart}${tzPart ? ` ${tzPart}` : ''}.`;
+                const tz = new Intl.DateTimeFormat('hu-HU', { timeZoneName: 'long' })
+                    .formatToParts(now)
+                    .find(p => p.type === 'timeZoneName')?.value || '';
+                return `Utoljára frissítve ma, ${timeStr}${tz ? ` ${tz}` : ''}.`;
             }
 
-            function syncLockClock() {
-                const now = new Date();
-                let engineText = '';
-                try {
-                    if (window.SteveLockEngine && typeof window.SteveLockEngine.check === 'function') {
-                        const res = window.SteveLockEngine.check(now);
-                        if (res && res.clockText) engineText = String(res.clockText);
-                    }
-                } catch (_) {}
-                lockClockEl.textContent = engineText || formatLockStyleClock(now);
-            }
-
-            async function checkService(svc) {
-                if (!navigator.onLine) {
-                    return { ...svc, ok: false, label: 'Hiba' };
-                }
-
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
-
-                try {
-                    const sep = svc.url.includes('?') ? '&' : '?';
-                    const res = await fetch(`${svc.url}${sep}statusCheck=${Date.now()}`, {
-                        cache: 'no-store',
-                        signal: controller ? controller.signal : undefined
-                    });
-                    if (!res.ok) {
-                        return { ...svc, ok: false, label: 'Hiba' };
-                    }
-                    if (svc.expectJson) {
-                        const data = await res.json();
-                        if (Array.isArray(data) && data.length === 0 && svc.id === 'news1') {
-                            return { ...svc, ok: false, label: 'Hiba' };
-                        }
-                    }
-                    return { ...svc, ok: true, label: 'Elérhető' };
-                } catch (_) {
-                    return { ...svc, ok: false, label: 'Hiba' };
-                } finally {
-                    if (timer) clearTimeout(timer);
-                }
-            }
-
-            function renderRows(results) {
+            function renderList() {
                 panelEl.innerHTML = '';
-                results.forEach(item => {
+                SERVICES.forEach(item => {
                     const row = document.createElement('div');
-                    row.className = 'service-row';
+                    row.className = 'item-row';
 
-                    const nameEl = document.createElement('span');
-                    nameEl.className = 'service-name' + (item.muted ? ' is-muted' : '');
-                    nameEl.textContent = item.name;
+                    const name = document.createElement('span');
+                    name.className = 'item-name' + (item.muted ? ' is-muted' : '');
+                    name.textContent = item.name;
 
-                    const stateEl = document.createElement('span');
-                    stateEl.className = 'service-state ' + (item.ok ? 'is-ok' : 'is-warn');
-                    stateEl.textContent = item.label;
+                    const state = document.createElement('span');
+                    state.className = 'item-status ' + (item.ok ? 'is-ok' : 'is-warn');
+                    state.textContent = item.state;
 
-                    row.appendChild(nameEl);
-                    row.appendChild(stateEl);
+                    row.appendChild(name);
+                    row.appendChild(state);
                     panelEl.appendChild(row);
                 });
             }
 
-            async function runHealthCheck() {
-                syncLockClock();
-                const results = await Promise.all(SERVICES.map(checkService));
-                const allOk = results.every(r => r.ok);
-                const failedCount = results.filter(r => !r.ok).length;
+            function refreshStatus() {
+                const now = new Date();
+                const offline = !navigator.onLine;
+                const items = SERVICES.map(s => offline ? { ...s, ok: false, state: 'Probléma' } : s);
+                const hasIssue = items.some(s => !s.ok);
 
-                summaryDot.classList.toggle('is-warn', !allOk);
-                if (allOk) {
-                    summaryText.textContent = 'Minden szolgáltatás normálisan működik.';
-                } else {
-                    summaryText.textContent = `${failedCount} szolgáltatásnál probléma észlelhető.`;
-                }
+                dotEl.classList.toggle('is-warn', hasIssue);
+                summaryEl.textContent = hasIssue
+                    ? 'Egyes szolgáltatásoknál probléma tapasztalható.'
+                    : 'Minden szolgáltatás normálisan működik.';
 
-                renderRows(results);
-                updatedEl.textContent = formatLastUpdated(new Date());
+                panelEl.innerHTML = '';
+                items.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'item-row';
 
-                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                    window.SteveFooter.sync();
-                }
+                    const name = document.createElement('span');
+                    name.className = 'item-name' + (item.muted ? ' is-muted' : '');
+                    name.textContent = item.name;
+
+                    const state = document.createElement('span');
+                    state.className = 'item-status ' + (item.ok ? 'is-ok' : 'is-warn');
+                    state.textContent = item.state;
+
+                    row.appendChild(name);
+                    row.appendChild(state);
+                    panelEl.appendChild(row);
+                });
+
+                updatedEl.textContent = formatUpdated(now);
             }
 
-            setExpanded(false);
-            syncLockClock();
-            runHealthCheck();
+            function tickClock() {
+                clockEl.textContent = formatClock(new Date());
+            }
 
-            setInterval(syncLockClock, 1000);
-            setInterval(runHealthCheck, CHECK_INTERVAL_MS);
+            renderList();
+            tickClock();
+            refreshStatus();
 
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
-                    runHealthCheck();
-                }
-            });
+            setInterval(tickClock, 1000);
+            setInterval(refreshStatus, 60000);
         })();
     </script>
 </body>
