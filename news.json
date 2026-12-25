@@ -94,6 +94,10 @@
       {
         "type": "media",
         "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "pcVideo": "",
+        "mobileVideo": "",
         "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
       },
       {
@@ -130,10 +134,18 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A tvOS-ben az Apple Music Sing lehetővé teszi, hogy a felhasználók új zenéket vegyenek fel a sorba közvetlenül az iPhone-ról, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés (Sing) lap pedig az élményt a TV előterébe helyezi."
           },
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
           }
         ]
@@ -189,6 +201,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Apple Health Study mintájában mintegy 50 000 résztvevő által szolgáltatott adatok új elemzése megállapította, hogy az Apple Watch felhasználók következetesen túlteljesítik az American Heart Association heti 150 perces ajánlott testmozgási irányelveit."
           }
         ]
@@ -226,6 +242,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Sneaky Sasquatch téli ünnepi átalakulást kap éppen az ajándékozási szezon kezdetére."
           }
         ]
@@ -297,6 +317,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A (Not Boring) Camera színes, játékos kameramódokkal és testreszabható felülettel várja a felhasználókat iPhone-on."
           }
         ]
@@ -314,6 +338,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Mockup intuitív vásznon teszi lehetővé az alkalmazás- és weboldaltervek bemutatását iPaden."
           }
         ]
@@ -331,6 +359,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Things 3 letisztult nézetekkel és gyorsbillentyűkkel segíti a napi feladatok rendszerezését Macen."
           }
         ]
@@ -348,6 +380,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Museas térbeli kiállítóterekben kelti életre a világ ikonikus műalkotásait."
           }
         ]
@@ -365,6 +401,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Bevel átlátható mutatókkal alakítja cselekvési tervvé az egészségügyi és terhelési adatokat."
           }
         ]
@@ -382,6 +422,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "pcVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "mobileVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
             "caption": "A Letterboxd nagy képernyőn hozza el a filmes közösség listáit és ajánlásait."
           }
         ]
@@ -403,6 +447,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A BALL x PIT pörgős kombókkal és retró hangulattal frissíti fel a blokktörő műfajt."
           }
         ]
@@ -420,6 +468,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Arknights: Endfield látványos akció-RPG harcrendszert és bázisépítést ötvöz iPaden."
           }
         ]
@@ -437,6 +489,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Big Walk közös felfedezésre és humoros kihívásokra hívja a játékosokat Macen."
           }
         ]
@@ -454,6 +510,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "pcVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "mobileVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
             "caption": "A Cueva de las Manos fény- és árnyékjátékra épülő régészeti fejtörőket kínál."
           }
         ]
@@ -471,6 +531,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A PowerWash Simulator pihentető, mégis részletgazdag takarítási küldetésekkel bővül."
           }
         ]
@@ -496,6 +560,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Hearing Buddy azonnali, helyben feldolgozott feliratokkal támogatja a párbeszédeket."
           }
         ]
@@ -513,6 +581,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Unedo interaktív történetekkel és anyanyelvi példákkal mélyíti el a nyelvi megértést."
           }
         ]
@@ -530,6 +602,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A setiog - friends camera meghitt, zajmentes megosztási teret teremt a barátoknak."
           }
         ]
@@ -547,6 +623,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az and Roger érzékeny párbeszédekkel és vizuális motívumokkal meséli el történetét."
           }
         ]
@@ -564,6 +644,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Consume Me játékos szatírával dolgozza fel a felnőtté válás kihívásait."
           }
         ]
@@ -581,6 +665,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Tiny Bookshop hangulatos könyvesbolti élményen keresztül hozza közelebb az olvasást."
           }
         ]
