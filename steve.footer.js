@@ -1,7 +1,7 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '4';
+    const RENDER_VERSION = '5';
 
     function getCopyrightText() {
         const year = new Date().getFullYear();
@@ -76,15 +76,22 @@
         document.head.appendChild(style);
     }
 
+    function removeDuplicateFooters(keepFooter) {
+        document.querySelectorAll('footer, .site-footer, #siteFooter, [data-steve-footer]').forEach((el) => {
+            if (el !== keepFooter) el.remove();
+        });
+    }
+
     function ensureFooterElement() {
         let footer = document.getElementById(FOOTER_ID);
         if (!footer) {
             footer = document.createElement('footer');
             footer.id = FOOTER_ID;
             footer.className = 'steve-footer--hidden';
-            footer.setAttribute('data-steve-footer', '');
+            footer.setAttribute('data-steve-footer', 'true');
             document.body.appendChild(footer);
         }
+        removeDuplicateFooters(footer);
         return footer;
     }
 
@@ -115,7 +122,7 @@
             <div class="steve-footer-inner">
                 <div class="steve-footer-bottom">
                     <nav class="steve-footer-legal" aria-label="Oldal navigáció">
-                        <a href="index.html" data-footer-nav="home">Főoldal</a>
+                        <a href="status.html" data-footer-nav="status">Rendszerállapot</a>
                         <span class="steve-legal-sep" aria-hidden="true">|</span>
                         <a href="article.html" data-footer-nav="articles">Cikkek</a>
                     </nav>
@@ -129,6 +136,7 @@
 
     function getScrollContainer() {
         return (
+            document.querySelector('#steve-feed-body') ||
             document.querySelector('.news-scroll') ||
             document.querySelector('.article-scroll') ||
             document.querySelector('.video-scroll') ||
@@ -148,13 +156,14 @@
         const footer = document.getElementById(FOOTER_ID);
         if (!footer || !footer.classList.contains('steve-footer--flow')) return;
 
-        const target = getScrollContainer();
-        if (!target) {
-            footer.classList.add('is-visible');
-            return;
-        }
+        const scrollEl =
+            document.querySelector('.news-scroll') ||
+            document.querySelector('.article-scroll') ||
+            document.querySelector('.video-scroll') ||
+            document.scrollingElement ||
+            document.documentElement;
 
-        if (isWindowScroller(target)) {
+        if (!scrollEl || isWindowScroller(scrollEl)) {
             const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
             const fits = docHeight <= window.innerHeight + 8;
             const nearBottom = (window.scrollY + window.innerHeight) >= (docHeight - 160);
@@ -162,8 +171,8 @@
             return;
         }
 
-        const fitsWithoutScroll = target.scrollHeight <= target.clientHeight + 8;
-        const nearBottom = (target.scrollTop + target.clientHeight) >= (target.scrollHeight - 160);
+        const fitsWithoutScroll = scrollEl.scrollHeight <= scrollEl.clientHeight + 8;
+        const nearBottom = (scrollEl.scrollTop + scrollEl.clientHeight) >= (scrollEl.scrollHeight - 160);
         const sentinelNear = sentinel ? (sentinel.getBoundingClientRect().top <= window.innerHeight + 80) : false;
         footer.classList.toggle('is-visible', fitsWithoutScroll || nearBottom || sentinelNear);
     }
@@ -189,6 +198,13 @@
         footer.classList.add('steve-footer--flow');
 
         const target = getScrollContainer();
+        const scrollEl =
+            document.querySelector('.news-scroll') ||
+            document.querySelector('.article-scroll') ||
+            document.querySelector('.video-scroll') ||
+            document.scrollingElement ||
+            document.documentElement;
+
         if (target && !isWindowScroller(target) && footer.parentNode !== target) {
             if (!sentinel) {
                 sentinel = document.createElement('div');
@@ -198,7 +214,7 @@
             target.appendChild(footer);
         }
 
-        const eventTarget = isWindowScroller(target) ? window : target;
+        const eventTarget = isWindowScroller(scrollEl) ? window : scrollEl;
         if (eventTarget && attachedTarget !== eventTarget) {
             if (attachedTarget) attachedTarget.removeEventListener('scroll', updateVisibility);
             eventTarget.addEventListener('scroll', updateVisibility, { passive: true });
@@ -212,6 +228,7 @@
         injectStyles();
         syncPlacement();
         window.addEventListener('resize', syncPlacement, { passive: true });
+        window.addEventListener('pageshow', syncPlacement, { passive: true });
         document.addEventListener('steve:news-synced', syncPlacement);
         setInterval(syncPlacement, 60000);
 
@@ -219,7 +236,8 @@
         observer.observe(document.body, {
             attributes: true,
             attributeFilter: ['class'],
-            childList: false
+            childList: true,
+            subtree: false
         });
     }
 
