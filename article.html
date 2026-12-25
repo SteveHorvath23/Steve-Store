@@ -48,10 +48,6 @@
             background: var(--bg); color: var(--text); min-height: 100dvh;
             padding: calc(82px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
         }
-        body.ssc-fullbleed {
-            padding: 0 0 env(safe-area-inset-bottom);
-            background: #14083a;
-        }
         header {
             position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
             width: min(980px, calc(100% - 24px)); height: 54px; padding: 0 12px; border-radius: 999px;
@@ -70,8 +66,6 @@
 
         .article-wrap { margin: 0 auto; max-width: 620px; }
         body.device-pc .article-wrap { max-width: 880px; }
-        body.ssc-fullbleed .article-wrap,
-        body.device-pc.ssc-fullbleed .article-wrap { max-width: 100%; width: 100%; margin: 0; }
 
         .article-card {
             background: var(--surface); border-radius: 24px; padding: 24px 20px 32px;
@@ -79,35 +73,12 @@
             display: flex; flex-direction: column; gap: 14px;
         }
         body.device-pc .article-card { padding: 36px 42px; }
-        .article-card.ssc-showcase-card {
-            padding: 0; border-radius: 0; overflow: hidden; gap: 0;
-            background: #14083a; border: none; box-shadow: none; width: 100%; min-height: 100dvh;
-        }
-        body.device-pc .article-card.ssc-showcase-card { padding: 0; }
         .article-card a:not(.episode-card) { pointer-events: none; color: inherit; text-decoration: none; }
 
         .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
         .article-title { font-size: 30px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
-
-        .ssc-hero {
-            position: relative; width: 100%;
-            background: radial-gradient(circle at 50% 10%, #27c2ff 0%, #3b49df 45%, #16073a 88%);
-            padding: calc(84px + env(safe-area-inset-top)) 0 36px;
-            color: #ffffff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
-        }
-        .ssc-hero-img { width: 100%; max-height: 440px; object-fit: cover; display: block; }
-        .ssc-title { font-size: 38px; font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; max-width: 16ch; padding: 0 20px; }
-        .ssc-copy { font-size: 17px; line-height: 1.52; color: rgba(255, 255, 255, 0.94); max-width: 44ch; padding: 0 20px; font-weight: 500; }
-        .ssc-platforms {
-            width: 100%; background: #09031c; padding: 22px 16px;
-            display: flex; align-items: center; justify-content: space-evenly; gap: 10px;
-        }
-        .ssc-platforms svg { width: 38px; height: 38px; flex-shrink: 0; }
-        .ssc-photo-wrap { width: 100%; background: var(--surface); display: flex; flex-direction: column; }
-        .ssc-photo-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-        .ssc-photo-caption { padding: 16px 20px 26px; font-size: 13.5px; line-height: 1.48; color: var(--text-secondary); text-align: center; }
 
         .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
         .episode-card {
@@ -147,7 +118,6 @@
 
     <script src="steve.footer.js?v=1"></script>
     <script>
-        const SSC_SHOWCASE_ID = "apple-music-replay-2026-embed";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -181,7 +151,7 @@
             const valid = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
             const isDark = valid === 'dark' || (valid === 'auto' && systemDarkQuery.matches);
             bodyEl.classList.toggle('theme-dark', isDark);
-            if (metaThemeColor && !bodyEl.classList.contains('ssc-fullbleed')) {
+            if (metaThemeColor) {
                 metaThemeColor.setAttribute('content', isDark ? '#0b0b0d' : '#f5f5f7');
             }
             themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === valid));
@@ -234,44 +204,6 @@
             });
         }
 
-        function renderSwiftStudentShowcase(card, item) {
-            const sc = (item && item.showcase) || {};
-            const isFullbleed = sc.layout !== 'card';
-
-            document.title = `${sc.title || item?.title || 'Bejegyzés'} — Steve`;
-            bodyEl.classList.toggle('ssc-fullbleed', isFullbleed);
-            if (isFullbleed && metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
-            card.classList.toggle('ssc-showcase-card', isFullbleed);
-
-            const heroImg = pickMedia(item, 'pcImage', 'mobileImage', 'image');
-            const paragraphs = Array.isArray(sc.paragraphs) ? sc.paragraphs : [];
-            const groupPhoto = pickMedia(sc, 'pcPhoto', 'mobilePhoto', 'photo');
-
-            card.innerHTML = `
-                <section class="ssc-hero">
-                    ${heroImg ? `<img class="ssc-hero-img" src="${escapeHtml(heroImg)}" alt="${escapeHtml(sc.title || '')}" loading="eager">` : ''}
-                    <h1 class="ssc-title">${escapeHtml(sc.title || '')}</h1>
-                    ${paragraphs.map(p => `<p class="ssc-copy">${escapeHtml(p)}</p>`).join('')}
-                </section>
-                ${sc.showPlatforms !== false ? `
-                    <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
-                    </div>
-                ` : ''}
-                ${groupPhoto ? `
-                    <figure class="ssc-photo-wrap">
-                        <img src="${escapeHtml(groupPhoto)}" alt="${escapeHtml(sc.photoAlt || '')}" loading="lazy">
-                        ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${escapeHtml(sc.photoCaption)}</figcaption>` : ''}
-                    </figure>
-                ` : ''}
-            `;
-        }
-
         function buildVideoHref(ep, fallbackItem) {
             const epVideo = pickMedia(ep, 'pcVideo', 'mobileVideo', 'video');
             const epImage = pickMedia(ep, 'pcImage', 'mobileImage', 'image');
@@ -285,8 +217,6 @@
         }
 
         function renderEpisodeCollection(card, item) {
-            bodyEl.classList.remove('ssc-fullbleed');
-            card.classList.remove('ssc-showcase-card');
             if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
 
             const episodes = Array.isArray(item.episodes) ? item.episodes.slice(0, 5) : [];
@@ -321,8 +251,6 @@
         }
 
         function renderSimpleNews1Item(card, item) {
-            bodyEl.classList.remove('ssc-fullbleed');
-            card.classList.remove('ssc-showcase-card');
             if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
 
             document.title = `${item.title || 'Bejegyzés'} — Steve`;
@@ -346,15 +274,13 @@
 
         function renderCurrent() {
             if (!lastLoaded) return;
-            const { id, item1, card } = lastLoaded;
+            const { item1, card } = lastLoaded;
             if (!item1) {
                 card.innerHTML = `<h1 class="article-title">A bejegyzés nem található a news1.json fájlban.</h1>`;
                 return;
             }
 
-            if (id === SSC_SHOWCASE_ID && item1.showcase) {
-                renderSwiftStudentShowcase(card, item1);
-            } else if (Array.isArray(item1.episodes) && item1.episodes.length) {
+            if (Array.isArray(item1.episodes) && item1.episodes.length) {
                 renderEpisodeCollection(card, item1);
             } else {
                 renderSimpleNews1Item(card, item1);
