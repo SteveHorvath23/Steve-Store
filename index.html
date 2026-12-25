@@ -144,10 +144,7 @@
             isolation: isolate;
             overflow: hidden;
         }
-        body:not(.theme-dark) .lock-screen {
-            background: #eef2f8;
-            color: #1d1d1f;
-        }
+        body:not(.theme-dark) .lock-screen { background: #eef2f8; color: #1d1d1f; }
         .lock-screen.active { display: flex; }
 
         .lock-event-bg { position: absolute; inset: -16%; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -233,7 +230,7 @@
             background: transparent;
         }
 
-        /* ================= NEWS1.JSON BEJEGYZÉS — MINIMÁLIS LIQUID GLASS KERET, ÜVEGES VEZÉRLŐK ================= */
+        /* ================= CAROUSEL — MINIMÁLIS LIQUID GLASS KERET, ÜVEGES VEZÉRLŐK ================= */
         .steve-hero-carousel {
             width: calc(100% + 32px);
             max-width: none;
@@ -400,42 +397,6 @@
             .sc-subtitle { font-size: 16px; }
         }
 
-        body.device-pc .pc-board { max-width: 920px; margin: 0 auto; background: transparent; }
-        body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; background: transparent; }
-        body.device-pc .pc-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
-        .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
-        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .pc-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-        .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-        body.device-phone .mob-featured-list, body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; background: transparent; }
-        body.device-phone .mob-card, body.device-webapp .mob-card { background: transparent; border: none; border-radius: 0; overflow: visible; box-shadow: none; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
-        body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px; background: transparent; }
-        body.device-phone .mob-media img, body.device-phone .mob-media video, body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        body.device-phone .mob-body, body.device-webapp .mob-body { padding: 12px 2px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        body.device-phone .mob-tag, body.device-webapp .mob-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
-        body.device-phone .mob-title, body.device-webapp .mob-title { font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; }
-        body.device-phone .mob-date, body.device-webapp .mob-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-        body.device-webapp .news-scroll { padding-top: calc(90px + env(safe-area-inset-top)); padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
-
-        .mob-older-list { display: flex; flex-direction: column; }
-        .mob-older-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-color); text-decoration: none; color: var(--text); background: transparent; }
-        .mob-older-item:last-child { border-bottom: none; }
-        .mob-older-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: transparent; }
-        .mob-older-thumb img, .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .mob-older-meta { display: flex; flex-direction: column; gap: 4px; }
-        .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
-        .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
-        .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
-
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
-        .archive-btn { border: 1px solid var(--line-color); background: var(--archive-btn-bg); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
-        .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 4px; border: none; background: transparent; display: none; }
-        body.device-pc .archive-panel { max-width: 920px; }
-        .archive-panel.open { display: block; }
-
         .newsroom-archive-section { max-width: 620px; margin: 34px auto 0; padding-top: 8px; background: transparent; }
         body.device-pc .newsroom-archive-section { max-width: 920px; }
         .newsroom-archive-heading { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px; }
@@ -531,7 +492,7 @@
     </header>
 
     <div class="viewport-shell">
-        <main id="tartalom"><div id="hirek-tartalom"></div></main>
+        <main id="tartalom"><div id="hirek-tartalom"><div class="news-section"><div class="news-scroll" id="newsScroll"><div id="steve-carousel-slot"></div></div></div></div></main>
     </div>
 
     <footer id="steveFooter" class="steve-footer--hidden" data-steve-footer></footer>
@@ -562,6 +523,108 @@
                 { label: "Honlaptérkép", href: "#sitemap" }
             ]
         };
+
+        /* Külön PC-s és telefonos kép/videó támogatással ellátott alaplista */
+        window.STEVE_FALLBACK_NEWS = [
+            {
+                "id": "apple-music-replay-2026-embed",
+                "tag": "FRISSÍTÉS",
+                "title": "Apple Music — Top Songs of 2026: Global lejátszó",
+                "date": "23 december 2026",
+                "lead": "Hallgasd meg a 2026-os év legnépszerűbb dalait közvetlenül a cikkben az Apple Music beágyazott lejátszójával",
+                "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+                "pcImage": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+                "mobileImage": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+                "video": "",
+                "pcVideo": "",
+                "mobileVideo": "",
+                "caption": "Apple Music — Top Songs of 2026: Global"
+            },
+            {
+                "id": "mls-cup-2026-apple-tv",
+                "tag": "FRISSÍTÉS",
+                "title": "Nézd élőben a 2026-os MLS Cup döntőt az Apple TV-n",
+                "date": "17 december 2026",
+                "lead": "Ezen a pénteken több mint 100 ország és régió Apple TV-előfizetője nézheti élőben a döntőt",
+                "image": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+                "pcImage": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+                "mobileImage": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+                "video": "",
+                "pcVideo": "",
+                "mobileVideo": "",
+                "caption": "MLS CUP DÖNTŐ — Apple TV"
+            },
+            {
+                "id": "apple-music-selfie-sing",
+                "tag": "FRISSÍTÉS",
+                "title": "Megérkezett az Apple Music Selfie Sing funkciója",
+                "date": "15 december 2026",
+                "lead": "Mostantól a felhasználók felvehetik magukat éneklés közben a kiválasztott dalokra",
+                "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+                "pcImage": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+                "mobileImage": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+                "video": "",
+                "pcVideo": "",
+                "mobileVideo": "",
+                "caption": "Apple Music Selfie Sing"
+            },
+            {
+                "id": "apple-watch-activity-2026",
+                "tag": "FRISSÍTÉS",
+                "title": "Az Apple Watch felhasználók egész évben aktívak és következetesek maradnak",
+                "date": "14 december 2026",
+                "lead": "Az Apple Watch a legjobb eszköz az egészségügyi és fitneszcélok eléréséhez",
+                "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+                "pcImage": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+                "mobileImage": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+                "video": "",
+                "pcVideo": "",
+                "mobileVideo": "",
+                "caption": "Apple Watch aktivitás"
+            },
+            {
+                "id": "apple-arcade-sneaky-sasquatch-2026",
+                "tag": "FRISSÍTÉS",
+                "title": "Ünnepi meglepetéssel bővül a Sneaky Sasquatch az Apple Arcade-en",
+                "date": "08 december 2026",
+                "lead": "",
+                "image": "",
+                "pcImage": "",
+                "mobileImage": "",
+                "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+                "pcVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+                "mobileVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+                "caption": "Sneaky Sasquatch — Apple Arcade"
+            },
+            {
+                "id": "app-store-awards-2026",
+                "tag": "SAJTÓKÖZLEMÉNY",
+                "title": "Az Apple kihirdette a 2026-os App Store Awards nyerteseit",
+                "date": "03 december 2026",
+                "lead": "Az Apple Store szerkesztői világszerte elismerik a legjobb alkalmazásokat és játékokat",
+                "image": "",
+                "pcImage": "",
+                "mobileImage": "",
+                "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+                "pcVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+                "mobileVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+                "caption": "App Store Awards 2026"
+            },
+            {
+                "id": "apple-podcasts-2026-replay",
+                "tag": "FRISSÍTÉS",
+                "title": "Az Apple Podcasts bemutatta 2026 legnépszerűbb műsorait és a Replay funkciót",
+                "date": "30 november 2026",
+                "lead": "",
+                "image": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
+                "pcImage": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
+                "mobileImage": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
+                "video": "",
+                "pcVideo": "",
+                "mobileVideo": "",
+                "caption": "Apple Podcasts Replay 2026"
+            }
+        ];
     </script>
 
     <script src="lock-schedule.js"></script>
@@ -617,11 +680,12 @@
             return /\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(raw) || /[?&]dl=1(&|$)/i.test(raw);
         }
 
+        /* Külön PC-s és telefonos kép/videó feloldás */
         function resolveSlideMedia(item) {
             const compact = isCompactMediaMode();
             const image = compact
-                ? (item.mobileImage || item.image || item.pcImage || '')
-                : (item.pcImage || item.image || item.mobileImage || '');
+                ? (item.mobileImage || item.mobileSrc || item.image || item.src || item.pcImage || item.pcSrc || '')
+                : (item.pcImage || item.pcSrc || item.image || item.src || item.mobileImage || item.mobileSrc || '');
             const video = compact
                 ? (item.mobileVideo || item.video || item.pcVideo || '')
                 : (item.pcVideo || item.video || item.mobileVideo || '');
@@ -676,12 +740,16 @@
             const slideItems = items.slice(0, 7);
             const count = slideItems.length;
             const cloneCount = Math.min(2, count);
-            const sig = JSON.stringify(slideItems.map(x => [
-                x.id, x.title, x.subtitle, x.cta,
-                x.image, x.video,
-                x.pcImage, x.mobileImage, x.pcVideo, x.mobileVideo,
-                x.url
-            ]));
+            const modeTag = isCompactMediaMode() ? 'mobile' : 'pc';
+            const sig = JSON.stringify({
+                mode: modeTag,
+                items: slideItems.map(x => [
+                    x.id, x.title, x.subtitle, x.cta,
+                    x.image, x.video,
+                    x.pcImage, x.mobileImage, x.pcVideo, x.mobileVideo,
+                    x.url
+                ])
+            });
 
             const slot = scroller.querySelector('#steve-carousel-slot') || scroller;
             let section = slot.querySelector('.steve-hero-carousel');
@@ -992,7 +1060,8 @@
                     fetchJsonArray('news.json')
                 ]);
 
-                const heroSource = carouselItems.length ? carouselItems : newsList;
+                const fallback = Array.isArray(window.STEVE_FALLBACK_NEWS) ? window.STEVE_FALLBACK_NEWS : [];
+                const heroSource = carouselItems.length ? carouselItems : (newsList.length ? newsList : fallback);
                 if (heroSource.length) mountHeroCarousel(scroller, heroSource);
 
                 let section = scroller.querySelector('.newsroom-archive-section');
