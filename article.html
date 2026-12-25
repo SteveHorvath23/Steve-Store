@@ -117,8 +117,7 @@
             align-items: center;
             gap: 18px;
         }
-        .ssc-hero-img,
-        .ssc-hero video {
+        .ssc-hero-img {
             width: 100%;
             max-height: 440px;
             object-fit: cover;
@@ -160,8 +159,7 @@
             display: flex;
             flex-direction: column;
         }
-        .ssc-photo-wrap img,
-        .ssc-photo-wrap video {
+        .ssc-photo-wrap img {
             width: 100%;
             aspect-ratio: 16 / 10;
             object-fit: cover;
@@ -254,6 +252,7 @@
     <script>
         const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
         const EPISODE_COLLECTION_ID = "swift-student-challenge-2027";
+        const SSC_SHOWCASE_ID = "apple-music-replay-2026-embed";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -266,23 +265,6 @@
             const mode = isStandalone ? 'webapp' : (isMobileUA || isSmallCoarse) ? 'phone' : 'pc';
             bodyEl.classList.remove('device-pc', 'device-phone', 'device-webapp');
             bodyEl.classList.add('device-' + mode);
-        }
-
-        function isPcMode() {
-            return bodyEl.classList.contains('device-pc');
-        }
-
-        function pickDeviceMedia(obj, keys) {
-            if (!obj) return '';
-            const order = isPcMode()
-                ? [keys.pc, keys.mobile, keys.base]
-                : [keys.mobile, keys.pc, keys.base];
-            for (const k of order) {
-                if (!k) continue;
-                const val = String(obj[k] || '').trim();
-                if (val) return val;
-            }
-            return '';
         }
 
         function applyTheme(mode) {
@@ -325,16 +307,16 @@
             return false;
         }
 
-        function renderMediaTag(src, alt, entryOrForcedVideo = false, extraClass = '') {
+        function renderMediaTag(src, alt, entryOrForcedVideo = false) {
             const clean = String(src || '').trim();
             if (!clean) return '';
             const forcedVideo =
                 entryOrForcedVideo === true ||
                 (typeof entryOrForcedVideo === 'object' && isVideoSource(clean, entryOrForcedVideo));
             if (forcedVideo || isVideoSource(clean)) {
-                return `<video class="loop-bg ${extraClass}" src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+                return `<video class="loop-bg" src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
             }
-            return `<img class="${extraClass}" src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
+            return `<img src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
         }
 
         function enforceLoopVideos(root) {
@@ -385,23 +367,15 @@
                     `;
                 }
                 if (b.type === 'media') {
-                    const mediaVideo = pickDeviceMedia(b, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-                    const mediaImg = pickDeviceMedia(b, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-                    const mediaSrc = mediaVideo || mediaImg || pickDeviceMedia(b, { pc: 'pcSrc', mobile: 'mobileSrc', base: 'src' });
                     return `
                         <div class="inline-media-block">
-                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(mediaSrc, item.title, mediaVideo ? true : b)}</div></div>
+                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(b.src, item.title, b)}</div></div>
                             ${renderCaptionBlock(b.caption || '', true)}
                         </div>
                     `;
                 }
                 if (b.type === 'carousel' && Array.isArray(b.items) && b.items.length) {
-                    const slides = b.items.map(g => {
-                        const gVideo = pickDeviceMedia(g, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-                        const gImg = pickDeviceMedia(g, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-                        const gSrc = gVideo || gImg || pickDeviceMedia(g, { pc: 'pcSrc', mobile: 'mobileSrc', base: 'src' });
-                        return `<div class="inline-slide">${renderMediaTag(gSrc, item.title, gVideo ? true : g)}</div>`;
-                    }).join('');
+                    const slides = b.items.map(g => `<div class="inline-slide">${renderMediaTag(g.src, item.title, g)}</div>`).join('');
                     const dots = b.items.length > 1
                         ? `<div class="carousel-dots">${b.items.map((_, i) => `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></button>`).join('')}</div>`
                         : '';
@@ -417,24 +391,55 @@
             }).join('');
         }
 
+        function renderSwiftStudentShowcase(card, item) {
+            const sc = (item && item.showcase) || {};
+            const isFullbleed = sc.layout !== 'card';
+
+            document.title = `${sc.title || 'Swift Student Challenge'} — Steve`;
+            bodyEl.classList.toggle('ssc-fullbleed', isFullbleed);
+            if (isFullbleed && metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
+            card.classList.toggle('ssc-showcase-card', isFullbleed);
+
+            const heroImg = sc.heroImage || (item && (item.pcImage || item.mobileImage)) || '';
+            const paragraphs = Array.isArray(sc.paragraphs) ? sc.paragraphs : [];
+            const groupPhoto = sc.photo || '';
+
+            card.innerHTML = `
+                <section class="ssc-hero">
+                    ${heroImg ? `<img class="ssc-hero-img" src="${escapeHtml(heroImg)}" alt="${escapeHtml(sc.title || '')}" loading="eager">` : ''}
+                    <h1 class="ssc-title">${escapeHtml(sc.title || '')}</h1>
+                    ${paragraphs.map(p => `<p class="ssc-copy">${escapeHtml(p)}</p>`).join('')}
+                </section>
+                ${sc.showPlatforms !== false ? `
+                    <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
+                        <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
+                    </div>
+                ` : ''}
+                ${groupPhoto ? `
+                    <figure class="ssc-photo-wrap">
+                        <img src="${escapeHtml(groupPhoto)}" alt="${escapeHtml(sc.photoAlt || '')}" loading="lazy">
+                        ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${escapeHtml(sc.photoCaption)}</figcaption>` : ''}
+                    </figure>
+                ` : ''}
+            `;
+        }
+
         function buildVideoHref(ep, fallbackItem) {
-            const epVideo = pickDeviceMedia(ep, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-            const epImage = pickDeviceMedia(ep, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-            const fallbackPoster = pickDeviceMedia(fallbackItem, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
             const q = new URLSearchParams({
-                src: epVideo || ep.url || fallbackItem.url || '',
+                src: ep.video || ep.url || fallbackItem.url || '',
                 title: ep.title || fallbackItem.title || 'Videólejátszó',
                 subtitle: ep.subtitle || fallbackItem.subtitle || '',
-                poster: epImage || fallbackPoster
+                poster: ep.image || fallbackItem.pcImage || fallbackItem.mobileImage || ''
             });
             return `video.html?${q.toString()}`;
         }
 
         function renderEpisodeCollection(card, item) {
-            bodyEl.classList.remove('ssc-fullbleed');
-            card.classList.remove('ssc-showcase-card');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
-
             const episodes = Array.isArray(item.episodes) && item.episodes.length ? item.episodes.slice(0, 5) : [];
             document.title = `${item.title || 'Epizódok'} — Steve`;
             card.innerHTML = `
@@ -443,11 +448,9 @@
                 ${item.subtitle ? `<p class="article-lead">${escapeHtml(item.subtitle)}</p>` : ''}
                 <div class="episode-list">
                     ${episodes.map(ep => {
-                        const epThumb = pickDeviceMedia(ep, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-                        const epVid = pickDeviceMedia(ep, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-                        const thumb = epThumb
-                            ? `<img src="${escapeHtml(epThumb)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
-                            : `<video class="loop-bg" src="${escapeHtml(epVid)}" muted playsinline preload="metadata"></video>`;
+                        const thumb = ep.image
+                            ? `<img src="${escapeHtml(ep.image)}" alt="${escapeHtml(ep.title || '')}" loading="lazy">`
+                            : `<video class="loop-bg" src="${escapeHtml(ep.video || '')}" muted playsinline preload="metadata"></video>`;
                         return `
                             <a class="episode-card" href="${escapeHtml(buildVideoHref(ep, item))}">
                                 <div class="thumb-wrap">
@@ -466,187 +469,102 @@
             enforceLoopVideos(card);
         }
 
-        function renderNews1Showcase(card, item) {
-            const sc = (item && item.showcase) || {};
-            const isFullbleed = sc.layout !== 'card';
-            const titleText = sc.title || item.title || 'Cikk';
+        async function loadArticle() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const card = document.getElementById('articleCard');
 
-            document.title = `${titleText} — Steve`;
-            bodyEl.classList.toggle('ssc-fullbleed', isFullbleed);
-            if (isFullbleed && metaThemeColor) metaThemeColor.setAttribute('content', '#14083a');
-            card.classList.toggle('ssc-showcase-card', isFullbleed);
-
-            const heroVideo = pickDeviceMedia(sc, {
-                pc: 'pcHeroVideo',
-                mobile: 'mobileHeroVideo',
-                base: 'heroVideo'
-            }) || pickDeviceMedia(item, {
-                pc: 'pcVideo',
-                mobile: 'mobileVideo',
-                base: 'video'
-            });
-
-            const heroImg = pickDeviceMedia(sc, {
-                pc: 'pcHeroImage',
-                mobile: 'mobileHeroImage',
-                base: 'heroImage'
-            }) || pickDeviceMedia(item, {
-                pc: 'pcImage',
-                mobile: 'mobileImage',
-                base: 'image'
-            });
-            const heroMedia = heroVideo || heroImg;
-
-            const bottomVideo = pickDeviceMedia(sc, {
-                pc: 'pcVideo',
-                mobile: 'mobileVideo',
-                base: 'video'
-            });
-            const bottomPhoto = pickDeviceMedia(sc, {
-                pc: 'pcPhoto',
-                mobile: 'mobilePhoto',
-                base: 'photo'
-            });
-            const bottomMedia = bottomVideo || bottomPhoto;
-
-            const paragraphs = Array.isArray(sc.paragraphs) && sc.paragraphs.length
-                ? sc.paragraphs
-                : (item.subtitle ? [item.subtitle] : []);
-
-            card.innerHTML = `
-                <section class="ssc-hero">
-                    ${heroMedia ? renderMediaTag(heroMedia, titleText, Boolean(heroVideo), 'ssc-hero-img') : ''}
-                    <h1 class="ssc-title">${escapeHtml(titleText)}</h1>
-                    ${paragraphs.map(p => `<p class="ssc-copy">${escapeHtml(p)}</p>`).join('')}
-                </section>
-                ${sc.showPlatforms !== false ? `
-                    <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
-                        <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
-                    </div>
-                ` : ''}
-                ${bottomMedia ? `
-                    <figure class="ssc-photo-wrap">
-                        ${renderMediaTag(bottomMedia, sc.photoAlt || '', Boolean(bottomVideo))}
-                        ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${escapeHtml(sc.photoCaption)}</figcaption>` : ''}
-                    </figure>
-                ` : ''}
-            `;
-            enforceLoopVideos(card);
-        }
-
-        let currentLoadedData = null;
-
-        function applyLoadedArticle() {
-            if (!currentLoadedData) return;
-            const { id, item1, list, card } = currentLoadedData;
-
-            if (item1) {
-                if (id === EPISODE_COLLECTION_ID && Array.isArray(item1.episodes) && item1.episodes.length) {
-                    renderEpisodeCollection(card, item1);
-                } else {
-                    renderNews1Showcase(card, item1);
-                }
+            if (id === SSC_SHOWCASE_ID) {
+                let item1 = null;
+                try {
+                    const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (res1.ok) {
+                        const list1 = await res1.json();
+                        item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                    }
+                } catch (_) {}
+                renderSwiftStudentShowcase(card, item1);
                 if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                     window.SteveFooter.sync();
                 }
                 return;
             }
 
-            bodyEl.classList.remove('ssc-fullbleed');
-            card.classList.remove('ssc-showcase-card');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', bodyEl.classList.contains('theme-dark') ? '#0b0b0d' : '#f5f5f7');
-
-            const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
-            if (!item) return;
-
-            document.title = `${item.title || 'Cikk'} — Steve`;
-            const heroVideo = pickDeviceMedia(item, { pc: 'pcVideo', mobile: 'mobileVideo', base: 'video' });
-            const heroImg = pickDeviceMedia(item, { pc: 'pcImage', mobile: 'mobileImage', base: 'image' });
-            const heroMedia = heroVideo || heroImg;
-            card.innerHTML = `
-                <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                <div class="article-date">${escapeHtml(item.date || '')}</div>
-                <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
-                ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
-                ${heroMedia ? `
-                    <div class="inline-media-block">
-                        <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, heroVideo ? true : item)}</div></div>
-                        ${renderCaptionBlock(item.caption || '', true)}
-                    </div>
-                ` : ''}
-                <div class="article-body">${renderBlocks(item)}</div>
-            `;
-            enforceLoopVideos(card);
-
-            const carouselBlocks = (item.blocks || []).filter(b => b.type === 'carousel');
-            let cIdx = 0;
-            card.querySelectorAll('.inline-media-block').forEach((wrap) => {
-                const arrowBtn = wrap.querySelector('.caption-arrow-btn');
-                if (arrowBtn) {
-                    arrowBtn.addEventListener('click', () => {
-                        const rect = wrap.getBoundingClientRect();
-                        window.scrollBy({ top: rect.height + 24, behavior: 'smooth' });
-                    });
-                }
-                if (wrap.dataset.carousel === 'true') {
-                    const slidesData = carouselBlocks[cIdx]?.items || [];
-                    cIdx++;
-                    const track = wrap.querySelector('.inline-track');
-                    const dots = wrap.querySelectorAll('.carousel-dot');
-                    const capText = wrap.querySelector('.caption-text');
-                    if (!track || !dots.length) return;
-                    dots.forEach(d => d.addEventListener('click', () => {
-                        track.scrollTo({ left: Number(d.dataset.idx) * track.clientWidth, behavior: 'smooth' });
-                    }));
-                    track.addEventListener('scroll', () => {
-                        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-                        dots.forEach((dot, k) => dot.classList.toggle('active', k === i));
-                        if (capText && slidesData[i]?.caption) capText.textContent = slidesData[i].caption;
-                    }, { passive: true });
-                }
-            });
-            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
-                window.SteveFooter.sync();
-            }
-        }
-
-        async function loadArticle() {
-            const params = new URLSearchParams(window.location.search);
-            const id = params.get('id');
-            const card = document.getElementById('articleCard');
-
-            let item1 = null;
-            try {
-                const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (res1.ok) {
-                    const list1 = await res1.json();
-                    item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
-                }
-            } catch (_) {}
-
-            let list = null;
-            if (!item1) {
+            if (id === EPISODE_COLLECTION_ID) {
                 try {
-                    const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
-                    list = await res.json();
+                    const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (res1.ok) {
+                        const list1 = await res1.json();
+                        const item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                        if (item1) {
+                            renderEpisodeCollection(card, item1);
+                            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                                window.SteveFooter.sync();
+                            }
+                            return;
+                        }
+                    }
                 } catch (_) {}
             }
 
-            currentLoadedData = { id, item1, list, card };
-            applyLoadedArticle();
+            try {
+                const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
+                const list = await res.json();
+                const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
+                if (!item) return;
+
+                document.title = `${item.title || 'Cikk'} — Steve`;
+                const heroMedia = (item.video && String(item.video).trim()) || (item.image && String(item.image).trim()) || '';
+                card.innerHTML = `
+                    <div class="article-kicker">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
+                    <div class="article-date">${escapeHtml(item.date || '')}</div>
+                    <h1 class="article-title">${escapeHtml(item.title || 'Cikk')}</h1>
+                    ${item.lead ? `<p class="article-lead">${escapeHtml(item.lead)}</p>` : ''}
+                    ${heroMedia ? `
+                        <div class="inline-media-block">
+                            <div class="inline-track"><div class="inline-slide">${renderMediaTag(heroMedia, item.title, item)}</div></div>
+                            ${renderCaptionBlock(item.caption || '', true)}
+                        </div>
+                    ` : ''}
+                    <div class="article-body">${renderBlocks(item)}</div>
+                `;
+                enforceLoopVideos(card);
+
+                const carouselBlocks = (item.blocks || []).filter(b => b.type === 'carousel');
+                let cIdx = 0;
+                card.querySelectorAll('.inline-media-block').forEach((wrap) => {
+                    const arrowBtn = wrap.querySelector('.caption-arrow-btn');
+                    if (arrowBtn) {
+                        arrowBtn.addEventListener('click', () => {
+                            const rect = wrap.getBoundingClientRect();
+                            window.scrollBy({ top: rect.height + 24, behavior: 'smooth' });
+                        });
+                    }
+                    if (wrap.dataset.carousel === 'true') {
+                        const slidesData = carouselBlocks[cIdx]?.items || [];
+                        cIdx++;
+                        const track = wrap.querySelector('.inline-track');
+                        const dots = wrap.querySelectorAll('.carousel-dot');
+                        const capText = wrap.querySelector('.caption-text');
+                        if (!track || !dots.length) return;
+                        dots.forEach(d => d.addEventListener('click', () => {
+                            track.scrollTo({ left: Number(d.dataset.idx) * track.clientWidth, behavior: 'smooth' });
+                        }));
+                        track.addEventListener('scroll', () => {
+                            const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+                            dots.forEach((dot, k) => dot.classList.toggle('active', k === i));
+                            if (capText && slidesData[i]?.caption) capText.textContent = slidesData[i].caption;
+                        }, { passive: true });
+                    }
+                });
+                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                    window.SteveFooter.sync();
+                }
+            } catch (_) {}
         }
 
         detectDeviceMode();
-        window.addEventListener('resize', () => {
-            const prevPc = isPcMode();
-            detectDeviceMode();
-            if (prevPc !== isPcMode()) applyLoadedArticle();
-        }, { passive: true });
+        window.addEventListener('resize', detectDeviceMode, { passive: true });
         loadArticle();
     </script>
 </body>
