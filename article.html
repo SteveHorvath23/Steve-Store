@@ -221,13 +221,13 @@
                 entryOrForcedVideo === true ||
                 (typeof entryOrForcedVideo === 'object' && isVideoSource(clean, entryOrForcedVideo));
             if (forcedVideo || isVideoSource(clean)) {
-                return `<video src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
+                return `<video class="loop-bg" src="${escapeHtml(clean)}" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" style="pointer-events:none;"></video>`;
             }
             return `<img src="${escapeHtml(clean)}" alt="${escapeHtml(alt || '')}" loading="lazy">`;
         }
 
         function enforceLoopVideos(root) {
-            root.querySelectorAll('video.loop-bg').forEach(video => {
+            root.querySelectorAll('video').forEach(video => {
                 video.controls = false; video.muted = true; video.defaultMuted = true;
                 video.loop = true; video.playsInline = true; video.disablePictureInPicture = true;
                 video.setAttribute('controlslist', 'nodownload noplaybackrate nofullscreen noremoteplayback');
