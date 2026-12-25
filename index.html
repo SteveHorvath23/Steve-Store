@@ -429,6 +429,54 @@
         .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
         .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
 
+        /* News.json kártyák üveges, színátmenetes kerete (news1.json / .sc-slide mintájára) */
+        .pc-media,
+        .mob-media,
+        .mob-older-thumb {
+            position: relative;
+            padding: 2px;
+            border: 1px solid var(--entry-glass-border);
+        }
+        .pc-media,
+        .mob-media {
+            border-radius: 24px;
+        }
+        .mob-older-thumb {
+            border-radius: 16px;
+        }
+        .pc-media::before,
+        .mob-media::before,
+        .mob-older-thumb::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0.92),
+                rgba(100, 210, 255, 0.36) 38%,
+                rgba(191, 90, 242, 0.34) 72%,
+                rgba(255, 255, 255, 0.82)
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.72;
+        }
+        .pc-media img,
+        .pc-media video,
+        .mob-media img,
+        .mob-media video {
+            border-radius: 21px;
+        }
+        .mob-older-thumb img,
+        .mob-older-thumb video {
+            border-radius: 13px;
+        }
+
         .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
         .archive-btn { border: 1px solid var(--line-color); background: var(--archive-btn-bg); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
         .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 4px; border: none; background: transparent; display: none; }
