@@ -15,171 +15,31 @@
             --warn: #ff9f0a;
             --link: #0a84ff;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100dvh;
-            padding: calc(20px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));
-        }
-
-        .wrap {
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .back-btn {
-            background: transparent;
-            border: 1px solid var(--line);
-            color: var(--link);
-            font-size: 14px;
-            font-weight: 600;
-            padding: 7px 14px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-
-        .clock-pill {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        h1 {
-            text-align: center;
-            font-size: clamp(32px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin: 12px 0 28px;
-        }
-
-        .summary-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 18px 2px;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .summary-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-
-        .dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 999px;
-            background: var(--ok);
-            flex-shrink: 0;
-        }
-
-        .dot.is-warn {
-            background: var(--warn);
-        }
-
-        .summary-text {
-            font-size: clamp(17px, 2.4vw, 22px);
-            font-weight: 600;
-            line-height: 1.25;
-        }
-
-        .toggle-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 999px;
-            border: none;
-            background: var(--link);
-            color: #ffffff;
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .list-panel {
-            display: none;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .list-panel.is-open {
-            display: block;
-        }
-
-        .item-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 14px 2px;
-            border-bottom: 1px solid var(--line);
-            font-size: 15px;
-        }
-
-        .item-row:last-child {
-            border-bottom: none;
-        }
-
-        .item-name {
-            color: var(--link);
-            font-weight: 500;
-        }
-
-        .item-name.is-muted {
-            color: var(--muted);
-        }
-
-        .item-status {
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .item-status.is-ok {
-            color: var(--ok);
-        }
-
-        .item-status.is-warn {
-            color: var(--warn);
-        }
-
-        .note {
-            margin-top: 24px;
-            font-size: 15px;
-            line-height: 1.5;
-            color: var(--muted);
-        }
-
-        .note a {
-            color: var(--link);
-            text-decoration: none;
-        }
-
-        .updated {
-            margin-top: 22px;
-            font-size: 15px;
-            color: var(--muted);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        body { background: var(--bg); color: var(--text); min-height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom)); }
+        .wrap { max-width: 780px; margin: 0 auto; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .back-btn { background: transparent; border: 1px solid var(--line); color: var(--link); font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+        .clock-pill { font-size: 13px; color: var(--muted); }
+        h1 { text-align: center; font-size: clamp(32px, 5vw, 44px); font-weight: 700; letter-spacing: -0.02em; margin: 12px 0 28px; }
+        .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 2px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .summary-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .dot { width: 18px; height: 18px; border-radius: 999px; background: var(--ok); flex-shrink: 0; }
+        .dot.is-warn { background: var(--warn); }
+        .summary-text { font-size: clamp(17px, 2.4vw, 22px); font-weight: 600; line-height: 1.25; }
+        .toggle-btn { width: 30px; height: 30px; border-radius: 999px; border: none; background: var(--link); color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+        .list-panel { display: none; border-bottom: 1px solid var(--line); }
+        .list-panel.is-open { display: block; }
+        .item-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
+        .item-row:last-child { border-bottom: none; }
+        .item-name { color: var(--link); font-weight: 500; }
+        .item-name.is-muted { color: var(--muted); }
+        .item-status { font-weight: 500; white-space: nowrap; }
+        .item-status.is-ok { color: var(--ok); }
+        .item-status.is-warn { color: var(--warn); }
+        .note { margin-top: 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+        .note a { color: var(--link); text-decoration: none; }
+        .updated { margin-top: 22px; font-size: 15px; color: var(--muted); }
     </style>
 </head>
 <body>
@@ -270,16 +130,12 @@
             const panelEl = document.getElementById('listPanel');
             const updatedEl = document.getElementById('updatedText');
             const clockEl = document.getElementById('lockClock');
-
             let open = false;
 
             function goBack(e) {
                 if (e) e.preventDefault();
-                if (window.history.length > 1) {
-                    window.history.back();
-                } else {
-                    window.location.replace('index.html');
-                }
+                if (window.history.length > 1) window.history.back();
+                else window.location.replace('index.html');
             }
 
             document.getElementById('backBtn').addEventListener('click', goBack);
@@ -293,48 +149,15 @@
             });
 
             function formatClock(now) {
-                const dateStr = new Intl.DateTimeFormat('hu-HU', {
-                    weekday: 'long',
-                    month: 'long',
-                    day: 'numeric'
-                }).format(now);
-                const timeStr = new Intl.DateTimeFormat('hu-HU', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                }).format(now);
+                const dateStr = new Intl.DateTimeFormat('hu-HU', { weekday: 'long', month: 'long', day: 'numeric' }).format(now);
+                const timeStr = new Intl.DateTimeFormat('hu-HU', { hour: '2-digit', minute: '2-digit' }).format(now);
                 return `${dateStr} · ${timeStr}`;
             }
 
             function formatUpdated(now) {
-                const timeStr = new Intl.DateTimeFormat('hu-HU', {
-                    hour: 'numeric',
-                    minute: '2-digit',
-                    hour12: true
-                }).format(now);
-                const tz = new Intl.DateTimeFormat('hu-HU', { timeZoneName: 'long' })
-                    .formatToParts(now)
-                    .find(p => p.type === 'timeZoneName')?.value || '';
+                const timeStr = new Intl.DateTimeFormat('hu-HU', { hour: 'numeric', minute: '2-digit', hour12: true }).format(now);
+                const tz = new Intl.DateTimeFormat('hu-HU', { timeZoneName: 'long' }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value || '';
                 return `Utoljára frissítve ma, ${timeStr}${tz ? ` ${tz}` : ''}.`;
-            }
-
-            function renderList() {
-                panelEl.innerHTML = '';
-                SERVICES.forEach(item => {
-                    const row = document.createElement('div');
-                    row.className = 'item-row';
-
-                    const name = document.createElement('span');
-                    name.className = 'item-name' + (item.muted ? ' is-muted' : '');
-                    name.textContent = item.name;
-
-                    const state = document.createElement('span');
-                    state.className = 'item-status ' + (item.ok ? 'is-ok' : 'is-warn');
-                    state.textContent = item.state;
-
-                    row.appendChild(name);
-                    row.appendChild(state);
-                    panelEl.appendChild(row);
-                });
             }
 
             function refreshStatus() {
@@ -344,23 +167,18 @@
                 const hasIssue = items.some(s => !s.ok);
 
                 dotEl.classList.toggle('is-warn', hasIssue);
-                summaryEl.textContent = hasIssue
-                    ? 'Egyes szolgáltatásoknál probléma tapasztalható.'
-                    : 'Minden szolgáltatás normálisan működik.';
+                summaryEl.textContent = hasIssue ? 'Egyes szolgáltatásoknál probléma tapasztalható.' : 'Minden szolgáltatás normálisan működik.';
 
                 panelEl.innerHTML = '';
                 items.forEach(item => {
                     const row = document.createElement('div');
                     row.className = 'item-row';
-
                     const name = document.createElement('span');
                     name.className = 'item-name' + (item.muted ? ' is-muted' : '');
                     name.textContent = item.name;
-
                     const state = document.createElement('span');
                     state.className = 'item-status ' + (item.ok ? 'is-ok' : 'is-warn');
                     state.textContent = item.state;
-
                     row.appendChild(name);
                     row.appendChild(state);
                     panelEl.appendChild(row);
@@ -369,14 +187,9 @@
                 updatedEl.textContent = formatUpdated(now);
             }
 
-            function tickClock() {
-                clockEl.textContent = formatClock(new Date());
-            }
-
-            renderList();
+            function tickClock() { clockEl.textContent = formatClock(new Date()); }
             tickClock();
             refreshStatus();
-
             setInterval(tickClock, 1000);
             setInterval(refreshStatus, 60000);
         })();
