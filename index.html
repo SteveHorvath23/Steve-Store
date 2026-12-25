@@ -579,28 +579,79 @@
         function isVideoUrl(url) {
             const raw = String(url || '').trim();
             if (!raw) return false;
-            return /\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(raw) || /[?&]dl=1(&|$)/i.test(raw);
+            if (/\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(raw)) return true;
+            if (/dropbox\.com/i.test(raw) && /[?&]dl=1(&|$)/i.test(raw) && !/\.(jpe?g|png|gif|webp|avif)(\?|#|$)/i.test(raw)) {
+                return true;
+            }
+            return false;
+        }
+
+        function firstNonEmpty(arr) {
+            for (let i = 0; i < arr.length; i++) {
+                const s = String(arr[i] || '').trim();
+                if (s) return s;
+            }
+            return '';
         }
 
         function resolveSlideMedia(item) {
-            const compact = isCompactMediaMode();
-            const image = compact
-                ? (item.mobileImage || item.mobileSrc || item.image || item.src || item.pcImage || item.pcSrc || '')
-                : (item.pcImage || item.pcSrc || item.image || item.src || item.mobileImage || item.mobileSrc || '');
-            const video = compact
-                ? (item.mobileVideo || item.video || item.pcVideo || '')
-                : (item.pcVideo || item.video || item.mobileVideo || '');
-            return { image, video };
+            if (!item) return { image: '', video: '', useVideo: false };
+
+            if (isCompactMediaMode()) {
+                const mobilePrimary = firstNonEmpty([
+                    item.mobileVideo,
+                    item.mobileImage,
+                    item.mobileSrc,
+                    item.video,
+                    item.image,
+                    item.src,
+                    item.pcVideo,
+                    item.pcImage,
+                    item.pcSrc
+                ]);
+                const poster = firstNonEmpty([item.mobileImage, item.mobileSrc, item.image, item.pcImage]);
+                const isVid = Boolean(String(item.mobileVideo || '').trim()) || isVideoUrl(mobilePrimary);
+                return {
+                    image: isVid ? poster : mobilePrimary,
+                    video: isVid ? mobilePrimary : '',
+                    useVideo: isVid
+                };
+            }
+
+            const explicitPcVideo = String(item.pcVideo || '').trim();
+            const explicitPcImage = String(item.pcImage || item.pcSrc || '').trim();
+            const fallbackVideo = String(item.video || '').trim();
+            const fallbackImage = String(item.image || item.src || '').trim();
+            const urlIsVideo = isVideoUrl(item.url) ? String(item.url || '').trim() : '';
+
+            const chosenVideo = explicitPcVideo || fallbackVideo || (isVideoUrl(explicitPcImage) ? explicitPcImage : '') || urlIsVideo;
+            const chosenImage = explicitPcImage || fallbackImage || firstNonEmpty([item.mobileImage, item.mobileSrc]);
+
+            if (chosenVideo && (!explicitPcImage || isVideoUrl(explicitPcImage))) {
+                return { image: fallbackImage || '', video: chosenVideo, useVideo: true };
+            }
+            if (explicitPcImage && !explicitPcVideo && !fallbackVideo) {
+                return { image: explicitPcImage, video: '', useVideo: false };
+            }
+            if (chosenVideo && !chosenImage) {
+                return { image: '', video: chosenVideo, useVideo: true };
+            }
+            return {
+                image: chosenImage,
+                video: chosenVideo && isVideoUrl(chosenVideo) && !chosenImage ? chosenVideo : '',
+                useVideo: Boolean(!chosenImage && chosenVideo)
+            };
         }
 
-        function resolveActionHref(item, image) {
+        function resolveActionHref(item, media) {
             const rawUrl = String(item.url || '').trim();
-            if (isVideoUrl(rawUrl)) {
+            const videoSrc = (media && media.video) || (isVideoUrl(rawUrl) ? rawUrl : '');
+            if (videoSrc) {
                 const q = new URLSearchParams({
-                    src: rawUrl,
+                    src: videoSrc,
                     title: item.title || 'Videólejátszó',
                     subtitle: item.subtitle || item.lead || item.tag || '',
-                    poster: image || ''
+                    poster: (media && media.image) || ''
                 });
                 return `video.html?${q.toString()}`;
             }
@@ -671,13 +722,13 @@
             const playIcon = section.querySelector('#scIconPlay');
 
             function renderSlideHtml(item, realIndex, eager) {
-                const { image, video } = resolveSlideMedia(item);
-                const href = resolveActionHref(item, image);
+                const mediaInfo = resolveSlideMedia(item);
+                const href = resolveActionHref(item, mediaInfo);
                 const cta = item.cta || 'Learn more';
                 const subtitle = item.subtitle || item.lead || item.tag || item.date || '';
-                const media = video
-                    ? `<video src="${escapeHtml(video)}" ${image ? `poster="${escapeHtml(image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
-                    : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="${eager ? 'eager' : 'lazy'}">`;
+                const media = mediaInfo.useVideo && mediaInfo.video
+                    ? `<video src="${escapeHtml(mediaInfo.video)}" ${mediaInfo.image ? `poster="${escapeHtml(mediaInfo.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
+                    : `<img src="${escapeHtml(mediaInfo.image || mediaInfo.video)}" alt="${escapeHtml(item.title || '')}" loading="${eager ? 'eager' : 'lazy'}">`;
                 return `
                     <a class="sc-slide" href="${escapeHtml(href)}" data-real-index="${realIndex}">
                         ${media}
@@ -946,51 +997,33 @@
             }
 
             const freshItems = newsList.slice(0, NEWS_VISIBLE_LIMIT);
-            if (isCompactMediaMode()) {
-                bodyHost.innerHTML = `
-                    <div class="mob-featured-list">
-                        ${freshItems.map(item => {
-                            const { image, video } = resolveSlideMedia(item);
-                            const media = video
-                                ? `<video src="${escapeHtml(video)}" ${image ? `poster="${escapeHtml(image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
-                                : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
-                            return `
-                                <a class="mob-card" href="${escapeHtml(resolveActionHref(item, image))}">
-                                    <div class="mob-media">${media}</div>
-                                    <div class="mob-body">
-                                        <span class="mob-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                                        <h2 class="mob-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                                        <span class="mob-date">${escapeHtml(item.date || '')}</span>
-                                    </div>
-                                </a>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-            } else {
-                bodyHost.innerHTML = `
-                    <div class="pc-board">
-                        <div class="pc-featured-grid">
-                            ${freshItems.map(item => {
-                                const { image, video } = resolveSlideMedia(item);
-                                const media = video
-                                    ? `<video src="${escapeHtml(video)}" ${image ? `poster="${escapeHtml(image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
-                                    : `<img src="${escapeHtml(image)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
-                                return `
-                                    <a class="pc-card" href="${escapeHtml(resolveActionHref(item, image))}">
-                                        <div class="pc-media">${media}</div>
-                                        <div class="pc-body">
-                                            <div class="pc-tag">${escapeHtml(item.tag || 'FRISSÍTÉS')}</div>
-                                            <h2 class="pc-title">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                                            <div class="pc-date">${escapeHtml(item.date || '')}</div>
-                                        </div>
-                                    </a>
-                                `;
-                            }).join('')}
+            const cardClass = isCompactMediaMode() ? 'mob-card' : 'pc-card';
+            const mediaClass = isCompactMediaMode() ? 'mob-media' : 'pc-media';
+            const bodyClass = isCompactMediaMode() ? 'mob-body' : 'pc-body';
+            const tagClass = isCompactMediaMode() ? 'mob-tag' : 'pc-tag';
+            const titleClass = isCompactMediaMode() ? 'mob-title' : 'pc-title';
+            const dateClass = isCompactMediaMode() ? 'mob-date' : 'pc-date';
+
+            const cardsHtml = freshItems.map(item => {
+                const mediaInfo = resolveSlideMedia(item);
+                const media = mediaInfo.useVideo && mediaInfo.video
+                    ? `<video src="${escapeHtml(mediaInfo.video)}" ${mediaInfo.image ? `poster="${escapeHtml(mediaInfo.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
+                    : `<img src="${escapeHtml(mediaInfo.image || mediaInfo.video)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
+                return `
+                    <a class="${cardClass}" href="${escapeHtml(resolveActionHref(item, mediaInfo))}">
+                        <div class="${mediaClass}">${media}</div>
+                        <div class="${bodyClass}">
+                            <span class="${tagClass}">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
+                            <h2 class="${titleClass}">${escapeHtml(item.title || 'Új tartalom')}</h2>
+                            <span class="${dateClass}">${escapeHtml(item.date || '')}</span>
                         </div>
-                    </div>
+                    </a>
                 `;
-            }
+            }).join('');
+
+            bodyHost.innerHTML = isCompactMediaMode()
+                ? `<div class="mob-featured-list">${cardsHtml}</div>`
+                : `<div class="pc-board"><div class="pc-featured-grid">${cardsHtml}</div></div>`;
         }
 
         async function loadNewsArchive() {
