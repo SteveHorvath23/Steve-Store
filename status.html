@@ -15,8 +15,30 @@
             --warn: #ff9f0a;
             --link: #0a84ff;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-        body { background: var(--bg); color: var(--text); min-height: 100dvh; padding: calc(20px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom)); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100dvh;
+            padding: calc(20px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));
+            transition: opacity 0.12s ease, filter 0.12s ease;
+        }
+        body.capture-shield {
+            opacity: 0 !important;
+            filter: blur(24px) !important;
+        }
         .wrap { max-width: 780px; margin: 0 auto; }
         .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
         .back-btn { background: transparent; border: 1px solid var(--line); color: var(--link); font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
@@ -32,14 +54,16 @@
         .list-panel.is-open { display: block; }
         .item-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
         .item-row:last-child { border-bottom: none; }
-        .item-name { color: var(--link); font-weight: 500; }
-        .item-name.is-muted { color: var(--muted); }
+        .item-name { color: var(--muted); font-weight: 500; }
         .item-status { font-weight: 500; white-space: nowrap; }
         .item-status.is-ok { color: var(--ok); }
         .item-status.is-warn { color: var(--warn); }
         .note { margin-top: 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-        .note a { color: var(--link); text-decoration: none; }
+        .note-plain { color: var(--muted); font-weight: 400; text-decoration: none; pointer-events: none; }
         .updated { margin-top: 22px; font-size: 15px; color: var(--muted); }
+        @media print {
+            body { display: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -67,6 +91,54 @@
 
     <script>
         (function () {
+            const blockEvent = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            };
+            ['contextmenu', 'selectstart', 'dragstart', 'copy', 'cut', 'paste'].forEach((ev) => {
+                document.addEventListener(ev, blockEvent, { capture: true, passive: false });
+            });
+
+            const triggerCaptureShield = () => {
+                document.body.classList.add('capture-shield');
+                window.setTimeout(() => {
+                    document.body.classList.remove('capture-shield');
+                }, 1600);
+            };
+
+            document.addEventListener('keydown', (e) => {
+                const key = (e.key || '').toLowerCase();
+                const isPrintScreen = e.key === 'PrintScreen' || e.keyCode === 44;
+                const isCombo = (e.ctrlKey || e.metaKey) && (
+                    key === 'c' || key === 'x' || key === 'a' || key === 's' || key === 'u' || key === 'p' ||
+                    (e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || key === 's'))
+                );
+                const isDevTools = e.key === 'F12';
+                if (isPrintScreen || isCombo || isDevTools) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (isPrintScreen || ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 's')) {
+                        triggerCaptureShield();
+                    }
+                    return false;
+                }
+            }, { capture: true });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'PrintScreen' || e.keyCode === 44) {
+                    triggerCaptureShield();
+                }
+            }, { capture: true });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    document.body.classList.add('capture-shield');
+                } else {
+                    window.setTimeout(() => document.body.classList.remove('capture-shield'), 250);
+                }
+            });
+
             const dotEl = document.getElementById('summaryDot');
             const summaryEl = document.getElementById('summaryText');
             const titleEl = document.getElementById('pageTitle');
@@ -129,7 +201,7 @@
                         const row = document.createElement('div');
                         row.className = 'item-row';
                         const name = document.createElement('span');
-                        name.className = 'item-name' + (item.muted ? ' is-muted' : '');
+                        name.className = 'item-name';
                         name.textContent = item.name || '';
                         const state = document.createElement('span');
                         state.className = 'item-status ' + (item.ok ? 'is-ok' : 'is-warn');
@@ -141,10 +213,10 @@
 
                     noteEl.innerHTML = '';
                     noteEl.append(document.createTextNode(data.notePrefix || 'Más szolgáltatások és állapotaik megtekinthetők a '));
-                    const a = document.createElement('a');
-                    a.href = data.noteLinkHref || 'index.html';
-                    a.textContent = data.noteLinkText || 'főoldalon';
-                    noteEl.appendChild(a);
+                    const plain = document.createElement('span');
+                    plain.className = 'note-plain';
+                    plain.textContent = data.noteLinkText || 'főoldalon';
+                    noteEl.appendChild(plain);
                     noteEl.append(document.createTextNode(data.noteSuffix || '.'));
                 } catch (_) {
                     dotEl.classList.add('is-warn');
