@@ -1,7 +1,12 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '3';
+    const RENDER_VERSION = '4';
+
+    function getCopyrightText() {
+        const year = new Date().getFullYear();
+        return `Copyright © ${year} Steve Store. Minden jog fenntartva.`;
+    }
 
     function injectStyles() {
         const existing = document.getElementById('steveSharedFooterStyles');
@@ -100,7 +105,9 @@
     }
 
     function renderFooterContent(footer) {
-        if (footer.dataset.steveRendered === RENDER_VERSION) {
+        const copyText = getCopyrightText();
+        const renderKey = `${RENDER_VERSION}:${copyText}`;
+        if (footer.dataset.steveRendered === renderKey) {
             bindFooterNavHandlers(footer);
             return;
         }
@@ -112,12 +119,12 @@
                         <span class="steve-legal-sep" aria-hidden="true">|</span>
                         <a href="article.html" data-footer-nav="articles">Cikkek</a>
                     </nav>
-                    <span class="steve-footer-copy">Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
+                    <span class="steve-footer-copy">${copyText}</span>
                 </div>
             </div>
         `;
         bindFooterNavHandlers(footer);
-        footer.dataset.steveRendered = RENDER_VERSION;
+        footer.dataset.steveRendered = renderKey;
     }
 
     function getScrollContainer() {
@@ -206,6 +213,7 @@
         syncPlacement();
         window.addEventListener('resize', syncPlacement, { passive: true });
         document.addEventListener('steve:news-synced', syncPlacement);
+        setInterval(syncPlacement, 60000);
 
         const observer = new MutationObserver(() => syncPlacement());
         observer.observe(document.body, {
