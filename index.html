@@ -443,28 +443,6 @@
         .news-empty { max-width: 620px; margin: 24px auto; padding: 20px; border-radius: 20px; border: 1px solid var(--line-color); text-align: center; }
         .news-empty-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
         .news-empty-sub { font-size: 13.5px; color: var(--text-secondary); }
-
-        footer.steve-footer--hidden { display: none; }
-        footer.steve-footer--flow {
-            position: relative;
-            width: 100%;
-            margin: 28px auto 0;
-            max-width: 980px;
-            background: transparent;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--line-color);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(14px);
-            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-        }
-        footer.steve-footer--flow.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
-        .steve-footer-inner { padding: 18px 8px calc(10px + env(safe-area-inset-bottom)); font-size: 12px; line-height: 1.48; }
-        .steve-footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-        .steve-footer-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .steve-footer-legal a { color: inherit; text-decoration: none; }
-        .steve-footer-legal a:hover { text-decoration: underline; }
-        .steve-legal-sep { opacity: 0.45; }
     </style>
 </head>
 <body class="device-pc is-loading">
@@ -516,21 +494,9 @@
         </main>
     </div>
 
-    <footer id="steveFooter" class="steve-footer--hidden" data-steve-footer>
-        <div class="steve-footer-inner">
-            <div class="steve-footer-bottom">
-                <span>Copyright © 2026 Steve Store. Minden jog fenntartva.</span>
-                <div class="steve-footer-legal">
-                    <a href="index.html">Főoldal</a>
-                    <span class="steve-legal-sep">|</span>
-                    <a href="article.html">Cikkek</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=3"></script>
+    <script src="steve.footer.js?v=1"></script>
 
     <script>
         document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
@@ -556,17 +522,20 @@
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const footer = document.getElementById('steveFooter');
         const hirekHost = document.getElementById('hirek-tartalom');
 
         let splashTimer = null;
         let wasLocked = false;
         let currentDeviceMode = 'pc';
-        let attachedScroller = null;
-        let sentinel = null;
         let archiveLoading = false;
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
+
+        function syncFooter() {
+            if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                window.SteveFooter.sync();
+            }
+        }
 
         function escapeHtml(v) {
             return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1052,44 +1021,10 @@
                 const legacySection = scroller.querySelector('#steveNewsJsonSection');
                 if (legacySection) legacySection.remove();
 
-                syncFooterPlacement();
+                syncFooter();
             } finally {
                 archiveLoading = false;
             }
-        }
-
-        function updateFooterVisibility() {
-            if (!footer || !footer.classList.contains('steve-footer--flow')) return;
-            const scroller = document.querySelector('.news-scroll');
-            if (!scroller) { footer.classList.add('is-visible'); return; }
-            const fitsWithoutScroll = scroller.scrollHeight <= scroller.clientHeight + 8;
-            const nearBottom = (scroller.scrollTop + scroller.clientHeight) >= (scroller.scrollHeight - 160);
-            const sentinelNear = sentinel ? (sentinel.getBoundingClientRect().top <= window.innerHeight + 80) : false;
-            footer.classList.toggle('is-visible', fitsWithoutScroll || nearBottom || sentinelNear);
-        }
-
-        function syncFooterPlacement() {
-            if (!footer) return;
-            const isFixedScreen = lockScreen.classList.contains('active') || !splash.classList.contains('hidden');
-            if (isFixedScreen) {
-                footer.classList.remove('steve-footer--flow', 'is-visible');
-                footer.classList.add('steve-footer--hidden');
-                return;
-            }
-            footer.classList.remove('steve-footer--hidden');
-            footer.classList.add('steve-footer--flow');
-            const scroller = document.querySelector('.news-scroll');
-            if (scroller && footer.parentNode !== scroller) {
-                if (!sentinel) { sentinel = document.createElement('div'); sentinel.style.cssText = 'width:100%;height:1px;pointer-events:none;'; }
-                scroller.appendChild(sentinel);
-                scroller.appendChild(footer);
-            }
-            if (scroller && attachedScroller !== scroller) {
-                if (attachedScroller) attachedScroller.removeEventListener('scroll', updateFooterVisibility);
-                scroller.addEventListener('scroll', updateFooterVisibility, { passive: true });
-                attachedScroller = scroller;
-            }
-            updateFooterVisibility();
         }
 
         function hideSplashFast() {
@@ -1098,7 +1033,7 @@
             splash.classList.add('hidden');
             htmlEl.classList.remove('is-loading');
             bodyEl.classList.remove('is-loading');
-            syncFooterPlacement();
+            syncFooter();
         }
 
         function startSplash(durationMs = FAST_SPLASH_MS, onDone = null) {
@@ -1109,7 +1044,7 @@
             splash.classList.remove('animate', 'hidden');
             void splash.offsetWidth;
             splash.classList.add('animate');
-            syncFooterPlacement();
+            syncFooter();
             splashTimer = setTimeout(() => {
                 hideSplashFast();
                 tickSecondLockCheck();
@@ -1131,7 +1066,7 @@
                 if (existingCarousel) existingCarousel.dataset.mountedSig = '';
                 carouselState.itemsSignature = '';
                 loadNewsArchive();
-                syncFooterPlacement();
+                syncFooter();
             });
         });
 
@@ -1171,12 +1106,12 @@
                 lockScreen.classList.add('active');
                 lockScreen.setAttribute('aria-hidden', 'false');
                 wasLocked = true;
-                syncFooterPlacement();
+                syncFooter();
             } else {
                 lockScreen.classList.remove('active');
                 lockScreen.setAttribute('aria-hidden', 'true');
                 if (wasLocked) { wasLocked = false; startSplash(FAST_SPLASH_MS); }
-                else syncFooterPlacement();
+                else syncFooter();
             }
         }
 
@@ -1190,11 +1125,11 @@
 
         document.addEventListener('steve:news-synced', () => {
             loadNewsArchive();
-            syncFooterPlacement();
+            syncFooter();
         });
 
         async function initApp() {
-            syncFooterPlacement();
+            syncFooter();
             try {
                 if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
                     window.SteveNewsWatcher.start();
@@ -1243,7 +1178,7 @@
                 carouselState.itemsSignature = '';
                 loadNewsArchive();
             }
-            syncFooterPlacement();
+            syncFooter();
         }
 
         detectDeviceMode();
