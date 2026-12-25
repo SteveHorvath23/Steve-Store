@@ -75,6 +75,7 @@
             display: flex; flex-direction: column; gap: 14px;
         }
         body.device-pc .article-card { padding: 36px 42px; }
+        .article-card.ssc-showcase-card { padding: 0; overflow: hidden; gap: 0; background: #14083a; border: none; }
         .article-card a:not(.episode-card) { pointer-events: none; color: inherit; text-decoration: none; }
 
         .article-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
@@ -83,6 +84,72 @@
         body.device-pc .article-title { font-size: 38px; }
         .article-lead { font-size: 19px; line-height: 1.34; color: var(--text); font-weight: 500; }
 
+        /* Swift Student Challenge 2027 egyedi nézet */
+        .ssc-hero {
+            background: radial-gradient(circle at 50% 10%, #27c2ff 0%, #3b49df 45%, #16073a 88%);
+            padding: 36px 24px 32px;
+            color: #ffffff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .ssc-hero-img {
+            width: min(360px, 100%);
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.35));
+        }
+        .ssc-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            max-width: 14ch;
+        }
+        .ssc-copy {
+            font-size: 16.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 38ch;
+            font-weight: 500;
+        }
+        .ssc-platforms {
+            width: 100%;
+            background: #09031c;
+            padding: 20px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            gap: 10px;
+        }
+        .ssc-platforms svg {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+        }
+        .ssc-photo-wrap {
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+        }
+        .ssc-photo-wrap img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+        }
+        .ssc-photo-caption {
+            padding: 14px 18px 18px;
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Epizódlista (swift-student-challenge-2027) */
         .episode-list { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
         .episode-card {
             display: flex; flex-direction: column; text-decoration: none; color: var(--text);
@@ -162,6 +229,7 @@
     <script>
         const DEFAULT_APPLE_MUSIC_EMBED = "https://embed.music.apple.com/us/playlist/pl.2bc4b701dd12477594d97b6a429f4bb0?at=1000IK82";
         const EPISODE_COLLECTION_ID = "swift-student-challenge-2027";
+        const SSC_SHOWCASE_ID = "apple-music-replay-2026-embed";
         const bodyEl = document.body;
         const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const themeButtons = document.querySelectorAll('.theme-seg-btn');
@@ -298,6 +366,33 @@
             }).join('');
         }
 
+        function renderSwiftStudentShowcase(card, item) {
+            document.title = 'Swift Student Challenge — Steve';
+            card.classList.add('ssc-showcase-card');
+            const heroImg = (item && (item.pcImage || item.mobileImage)) || 'https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png';
+            const groupPhoto = 'https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg';
+            card.innerHTML = `
+                <section class="ssc-hero">
+                    <img class="ssc-hero-img" src="${escapeHtml(heroImg)}" alt="Swift Student Challenge 2027" loading="eager">
+                    <h1 class="ssc-title">Swift Student Challenge</h1>
+                    <p class="ssc-copy">Apple is proud to support the next generation of developers, creators, and entrepreneurs with the Swift Student Challenge. The Challenge gives students from around the world the opportunity to showcase their creativity and app development skills.</p>
+                    <p class="ssc-copy">Submissions are open February 8–28, 2027. And new this year, students can submit an app for any Apple platform. Sign up now to get notifications about student activities.</p>
+                </section>
+                <div class="ssc-platforms" aria-label="Támogatott Apple platformok">
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="10" y="4" width="16" height="28" rx="4"/><line x1="16" y1="28.5" x2="20" y2="28.5"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="5" y="6" width="26" height="24" rx="3.5"/><circle cx="18" cy="27.2" r="1"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#ff375f" stroke-width="2.4"><rect x="7" y="7" width="22" height="16" rx="2.2"/><path d="M3 26.5h30l-2 2.5H5l-2-2.5z"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="4" y="6" width="28" height="19" rx="2.5"/><path d="M13 30h10M18 25v5"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#64d2ff" stroke-width="2.4"><rect x="4" y="10" width="28" height="16" rx="8"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="10" y="8" width="16" height="20" rx="5"/><path d="M13 8V4h10v4M13 28v4h10v-4"/></svg>
+                </div>
+                <figure class="ssc-photo-wrap">
+                    <img src="${escapeHtml(groupPhoto)}" alt="2026 Distinguished Winners with Apple leadership at WWDC" loading="lazy">
+                    <figcaption class="ssc-photo-caption">2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference.</figcaption>
+                </figure>
+            `;
+        }
+
         function buildVideoHref(ep, fallbackItem) {
             const q = new URLSearchParams({
                 src: ep.video || ep.url || fallbackItem.url || '',
@@ -309,46 +404,7 @@
         }
 
         function renderEpisodeCollection(card, item) {
-            const episodes = Array.isArray(item.episodes) && item.episodes.length
-                ? item.episodes.slice(0, 5)
-                : [
-                    {
-                        title: 'Beyond the task | Agentic coding practice (Episode 5)',
-                        subtitle: 'Tech Talks',
-                        duration: '25:01',
-                        image: item.pcImage || item.mobileImage || '',
-                        video: item.url || ''
-                    },
-                    {
-                        title: 'Performance is the feature | Agentic coding practice (Episode 4)',
-                        subtitle: 'Tech Talks',
-                        duration: '19:54',
-                        image: 'https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg',
-                        video: item.url || ''
-                    },
-                    {
-                        title: 'Plans and Validations | Agentic coding practice (Episode 3)',
-                        subtitle: 'Tech Talks',
-                        duration: '37:39',
-                        image: 'https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg',
-                        video: item.url || ''
-                    },
-                    {
-                        title: 'Prototype with intention | Agentic coding practice (Episode 2)',
-                        subtitle: 'Tech Talks',
-                        duration: '17:59',
-                        image: 'https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png',
-                        video: item.url || ''
-                    },
-                    {
-                        title: 'What has changed? | Agentic coding practice (Episode 1)',
-                        subtitle: 'Tech Talks',
-                        duration: '22:27',
-                        image: 'https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png',
-                        video: item.url || ''
-                    }
-                ];
-
+            const episodes = Array.isArray(item.episodes) && item.episodes.length ? item.episodes.slice(0, 5) : [];
             document.title = `${item.title || 'Epizódok'} — Steve`;
             card.innerHTML = `
                 <div class="article-kicker">TECH TALKS</div>
@@ -381,6 +437,22 @@
             const params = new URLSearchParams(window.location.search);
             const id = params.get('id');
             const card = document.getElementById('articleCard');
+
+            if (id === SSC_SHOWCASE_ID) {
+                let item1 = null;
+                try {
+                    const res1 = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (res1.ok) {
+                        const list1 = await res1.json();
+                        item1 = Array.isArray(list1) ? list1.find(x => x && x.id === id) : null;
+                    }
+                } catch (_) {}
+                renderSwiftStudentShowcase(card, item1);
+                if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
+                    window.SteveFooter.sync();
+                }
+                return;
+            }
 
             if (id === EPISODE_COLLECTION_ID) {
                 try {
