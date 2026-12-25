@@ -67,17 +67,20 @@
     "pcVideo": "",
     "mobileVideo": "",
     "url": "article.html?id=apple-music-replay-2026-embed",
-    "episodes": [
-      {
-        "title": "Swift Student Challenge — Áttekintés",
-        "subtitle": "Apple Developer",
-        "duration": "",
-        "pcImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-        "mobileImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-        "pcVideo": "",
-        "mobileVideo": ""
-      }
-    ]
+    "showcase": {
+      "layout": "fullbleed",
+      "showNotifyButton": false,
+      "title": "Swift Student Challenge",
+      "paragraphs": [
+        "Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal. A kihívás lehetőséget ad a világ diákjainak, hogy megmutassák kreativitásukat és alkalmazásfejlesztési tudásukat.",
+        "A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról."
+      ],
+      "showPlatforms": true,
+      "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "photoAlt": "A 2026-os kiemelt nyertesek az Apple vezetőivel a WWDC konferencián",
+      "photoCaption": "A 2026-os kiemelt nyertesek az Apple vezetőivel a Worldwide Developers Conference eseményén."
+    }
   },
   {
     "id": "mls-cup-2026-apple-tv",
@@ -88,8 +91,7 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=mls-cup-2026-apple-tv",
-    "episodes": []
+    "url": "article.html?id=mls-cup-2026-apple-tv"
   },
   {
     "id": "apple-music-selfie-sing",
@@ -100,8 +102,7 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-music-selfie-sing",
-    "episodes": []
+    "url": "article.html?id=apple-music-selfie-sing"
   },
   {
     "id": "apple-watch-activity-2026",
@@ -112,8 +113,7 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-watch-activity-2026",
-    "episodes": []
+    "url": "article.html?id=apple-watch-activity-2026"
   },
   {
     "id": "apple-arcade-sneaky-sasquatch-2026",
@@ -124,8 +124,7 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026",
-    "episodes": []
+    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026"
   },
   {
     "id": "app-store-awards-2026",
@@ -136,7 +135,6 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
     "pcVideo": "",
     "mobileVideo": "",
-    "url": "article.html?id=app-store-awards-2026",
-    "episodes": []
+    "url": "article.html?id=app-store-awards-2026"
   }
 ]
