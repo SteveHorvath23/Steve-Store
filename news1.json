@@ -9,27 +9,6 @@
     "pcVideo": "",
     "mobileVideo": "",
     "url": "article.html?id=swift-student-challenge-2027",
-    "showcase": {
-      "layout": "fullbleed",
-      "showNotifyButton": false,
-      "title": "Merülj el az ágensalapú programozásban",
-      "paragraphs": [
-        "Fedezd fel, mi szükséges ahhoz, hogy hatékonyan dolgozhass együtt ügynökökkel."
-      ],
-      "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
-      "pcHeroImage": "",
-      "mobileHeroImage": "",
-      "pcHeroVideo": "",
-      "mobileHeroVideo": "",
-      "pcPhoto": "",
-      "mobilePhoto": "",
-      "pcVideo": "",
-      "mobileVideo": "",
-      "photoAlt": "",
-      "photoCaption": ""
-    },
     "episodes": [
       {
         "title": "Beyond the task | Agentic coding practice (Episode 5)",
@@ -97,8 +76,6 @@
         "A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
@@ -129,8 +106,6 @@
         "Nézd élőben az Apple TV-n."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
@@ -161,8 +136,6 @@
         "Énekelj és oszd meg a videót."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
@@ -193,8 +166,6 @@
         "Aktív év a gyűrűkkel."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
@@ -225,8 +196,6 @@
         "Ünnepi meglepetés az Arcade-en."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
@@ -257,8 +226,6 @@
         "2026 legjobb appjai és játékai."
       ],
       "showPlatforms": true,
-      "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
-      "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
       "pcHeroImage": "",
       "mobileHeroImage": "",
       "pcHeroVideo": "",
