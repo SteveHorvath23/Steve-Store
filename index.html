@@ -442,111 +442,6 @@
             .sc-subtitle { font-size: 17px; }
         }
 
-        body.device-pc .pc-board { max-width: 920px; margin: 0 auto; background: transparent; }
-        body.device-pc .pc-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; background: transparent; }
-        body.device-pc .pc-card {
-            position: relative;
-            padding: 12px;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 0 0 0.5px var(--entry-glass-rim);
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: var(--text);
-            background: var(--card-glass-bg);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid var(--entry-glass-border);
-        }
-        .pc-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px; background: transparent; }
-        .pc-media img, .pc-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; border-radius: 20px; }
-        .pc-body { padding: 12px 6px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        .pc-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
-        .pc-title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-        .pc-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-
-        body.device-phone .mob-featured-list, body.device-webapp .mob-featured-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; background: transparent; }
-        body.device-phone .mob-card, body.device-webapp .mob-card {
-            position: relative;
-            padding: 12px;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 0 0 0.5px var(--entry-glass-rim);
-            text-decoration: none;
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            background: var(--card-glass-bg);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-            border: 1px solid var(--entry-glass-border);
-        }
-        body.device-phone .mob-media, body.device-webapp .mob-media { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px; background: transparent; }
-        body.device-phone .mob-media img, body.device-phone .mob-media video, body.device-webapp .mob-media img, body.device-webapp .mob-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; border-radius: 20px; }
-        body.device-phone .mob-body, body.device-webapp .mob-body { padding: 12px 6px 4px; display: flex; flex-direction: column; gap: 4px; background: transparent; }
-        body.device-phone .mob-tag, body.device-webapp .mob-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
-        body.device-phone .mob-title, body.device-webapp .mob-title { font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; }
-        body.device-phone .mob-date, body.device-webapp .mob-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-        body.device-webapp .news-scroll { padding-top: calc(90px + env(safe-area-inset-top)); padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
-
-        body.device-pc .pc-card::before,
-        body.device-phone .mob-card::before,
-        body.device-webapp .mob-card::before,
-        .mob-older-item::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1px;
-            background: var(--entry-glass-gradient);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: 3;
-            opacity: var(--entry-glass-opacity);
-        }
-
-        .mob-older-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-        @media (max-width: 640px) {
-            .mob-older-list {
-                grid-template-columns: 1fr;
-            }
-        }
-        .mob-older-item {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px;
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1px solid var(--entry-glass-border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 0 0 0.5px var(--entry-glass-rim);
-            text-decoration: none;
-            color: var(--text);
-            background: var(--card-glass-bg);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
-        }
-        .mob-older-thumb { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: transparent; }
-        .mob-older-thumb img, .mob-older-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; background: transparent; }
-        .mob-older-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .mob-older-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
-        .mob-older-title { font-size: 15.5px; font-weight: 700; line-height: 1.24; }
-        .mob-older-date { font-size: 12.5px; color: var(--text-secondary); }
-
-        .archive-action-wrap { display: flex; justify-content: center; margin-top: 24px; margin-bottom: 16px; }
-        .archive-btn { border: 1px solid var(--line-color); background: var(--archive-btn-bg); color: var(--text); font-size: 13.5px; font-weight: 600; padding: 12px 24px; border-radius: 999px; cursor: pointer; }
-        .archive-panel { max-width: 620px; margin: 14px auto 0; padding: 14px 4px; border: none; background: transparent; display: none; }
-        body.device-pc .archive-panel { max-width: 920px; }
-        .archive-panel.open { display: block; }
-
         .newsroom-archive-section,
         #steveNewsJsonSection {
             display: none !important;
@@ -607,8 +502,8 @@
     </div>
 
     <script src="lock-schedule.js"></script>
-    <script src="news-feed.js?v=20261225"></script>
-    <script src="news-feed2.js?v=20261225"></script>
+    <script src="news-feed.js?v=20261225-2"></script>
+    <script src="news-feed2.js?v=20261225-2"></script>
     <script src="steve.footer.js?v=4"></script>
 
     <script>
@@ -619,7 +514,6 @@
 
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
-        const NEWS_VISIBLE_LIMIT = 6;
         const CAROUSEL_JSON_URL = 'news1.json';
         const NEWS1_JSON_URL = 'news1.json';
         const CAROUSEL_INTERVAL_MS = 5000;
@@ -1106,93 +1000,6 @@
             carouselRafId = requestAnimationFrame(tick);
         }
 
-        function renderFallbackFeed(scroller, newsList, errorMsg) {
-            const bodyHost = scroller.querySelector('#steve-feed-body');
-            if (!bodyHost) return;
-
-            if (!newsList.length) {
-                bodyHost.innerHTML = `
-                    <section class="news-empty" aria-live="polite">
-                        <p class="news-empty-title">A news1.json nem tölthető be</p>
-                        <p class="news-empty-sub">${escapeHtml(errorMsg || 'Ellenőrizd a news1.json fájlt a gyökérkönyvtárban.')}</p>
-                    </section>
-                `;
-                return;
-            }
-
-            const freshItems = newsList.slice(0, NEWS_VISIBLE_LIMIT);
-            const olderItems = newsList.slice(NEWS_VISIBLE_LIMIT);
-            const cardClass = isCompactMediaMode() ? 'mob-card' : 'pc-card';
-            const mediaClass = isCompactMediaMode() ? 'mob-media' : 'pc-media';
-            const bodyClass = isCompactMediaMode() ? 'mob-body' : 'pc-body';
-            const tagClass = isCompactMediaMode() ? 'mob-tag' : 'pc-tag';
-            const titleClass = isCompactMediaMode() ? 'mob-title' : 'pc-title';
-            const dateClass = isCompactMediaMode() ? 'mob-date' : 'pc-date';
-
-            const cardsHtml = freshItems.map(item => {
-                const mediaInfo = resolveSlideMedia(item);
-                const media = mediaInfo.useVideo && mediaInfo.video
-                    ? `<video src="${escapeHtml(mediaInfo.video)}" ${mediaInfo.image ? `poster="${escapeHtml(mediaInfo.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
-                    : `<img src="${escapeHtml(mediaInfo.image || mediaInfo.video)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
-                return `
-                    <a class="${cardClass}" href="${escapeHtml(resolveActionHref(item, mediaInfo))}">
-                        <div class="${mediaClass}">${media}</div>
-                        <div class="${bodyClass}">
-                            <span class="${tagClass}">${escapeHtml(item.tag || 'FRISSÍTÉS')}</span>
-                            <h2 class="${titleClass}">${escapeHtml(item.title || 'Új tartalom')}</h2>
-                            <span class="${dateClass}">${escapeHtml(item.date || '')}</span>
-                        </div>
-                    </a>
-                `;
-            }).join('');
-
-            const feedHtml = isCompactMediaMode()
-                ? `<div class="mob-featured-list">${cardsHtml}</div>`
-                : `<div class="pc-board"><div class="pc-featured-grid">${cardsHtml}</div></div>`;
-
-            let archiveHtml = '';
-            if (olderItems.length) {
-                const olderCards = olderItems.map(item => {
-                    const mediaInfo = resolveSlideMedia(item);
-                    const thumb = mediaInfo.useVideo && mediaInfo.video
-                        ? `<video src="${escapeHtml(mediaInfo.video)}" ${mediaInfo.image ? `poster="${escapeHtml(mediaInfo.image)}"` : ''} muted loop playsinline preload="metadata"></video>`
-                        : `<img src="${escapeHtml(mediaInfo.image || mediaInfo.video)}" alt="${escapeHtml(item.title || '')}" loading="lazy">`;
-                    return `
-                        <a class="mob-older-item" href="${escapeHtml(resolveActionHref(item, mediaInfo))}">
-                            <div class="mob-older-thumb">${thumb}</div>
-                            <div class="mob-older-meta">
-                                <span class="mob-older-tag">${escapeHtml(item.tag || 'ARCHÍV')}</span>
-                                <span class="mob-older-title">${escapeHtml(item.title || 'Archivált tartalom')}</span>
-                                <span class="mob-older-date">${escapeHtml(item.date || '')}</span>
-                            </div>
-                        </a>
-                    `;
-                }).join('');
-
-                archiveHtml = `
-                    <div class="archive-action-wrap">
-                        <button type="button" class="archive-btn" id="archiveToggleBtn" aria-expanded="false" aria-controls="archivePanel">Archívum megnyitása</button>
-                    </div>
-                    <div class="archive-panel" id="archivePanel">
-                        <div class="mob-older-list">${olderCards}</div>
-                    </div>
-                `;
-            }
-
-            bodyHost.innerHTML = feedHtml + archiveHtml;
-
-            const archiveBtn = bodyHost.querySelector('#archiveToggleBtn');
-            const archivePanel = bodyHost.querySelector('#archivePanel');
-            if (archiveBtn && archivePanel) {
-                archiveBtn.addEventListener('click', () => {
-                    const isOpen = archivePanel.classList.toggle('open');
-                    archiveBtn.setAttribute('aria-expanded', String(isOpen));
-                    archiveBtn.textContent = isOpen ? 'Archívum bezárása' : 'Archívum megnyitása';
-                    syncFooter();
-                });
-            }
-        }
-
         async function loadNewsArchive() {
             if (!hirekHost || archiveLoading) return;
             const scroller = hirekHost.querySelector('.news-scroll');
@@ -1212,8 +1019,17 @@
                 if (heroSource.length) mountHeroCarousel(scroller, heroSource);
 
                 const bodyHost = scroller.querySelector('#steve-feed-body');
-                if (!bodyHost || !bodyHost.innerHTML.trim()) {
-                    renderFallbackFeed(scroller, newsList, news1Res.error);
+                if (bodyHost) {
+                    if (!heroSource.length) {
+                        bodyHost.innerHTML = `
+                            <section class="news-empty" aria-live="polite">
+                                <p class="news-empty-title">A news1.json nem tölthető be</p>
+                                <p class="news-empty-sub">${escapeHtml(news1Res.error || 'Ellenőrizd a news1.json fájlt a gyökérkönyvtárban.')}</p>
+                            </section>
+                        `;
+                    } else {
+                        bodyHost.innerHTML = '';
+                    }
                 }
 
                 const legacySection = scroller.querySelector('#steveNewsJsonSection');
