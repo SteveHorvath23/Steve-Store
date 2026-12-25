@@ -6,7 +6,11 @@
     "date": "23 december 2026",
     "lead": "Hallgasd meg a 2026-os év legnépszerűbb dalait közvetlenül a cikkben az Apple Music beágyazott lejátszójával",
     "image": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+    "pcImage": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
+    "mobileImage": "https://www.apple.com/newsroom/images/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/article/Apple-Music-Replay-26-redesign_big.jpg.medium.jpg",
     "video": "",
+    "pcVideo": "",
+    "mobileVideo": "",
     "caption": "Apple Music — Top Songs of 2026: Global",
     "blocks": [
       {
@@ -28,7 +32,11 @@
     "date": "17 december 2026",
     "lead": "Ezen a pénteken több mint 100 ország és régió Apple TV-előfizetője nézheti élőben, ahogy a Vancouver Whitecaps FC és a New England Revolution megküzd a bajnoki címért a Major League Soccer idényének zárásaként",
     "image": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+    "pcImage": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
+    "mobileImage": "https://www.apple.com/newsroom/images/2026/12/watch-the-2026-mls-cup-live-on-apple-tv/article/Apple-TV-MLS-Cup-Playoffs-hero_big.jpg.medium.jpg",
     "video": "",
+    "pcVideo": "",
+    "mobileVideo": "",
     "caption": "MLS CUP DÖNTŐ — DECEMBER 18., 21:00 (ET) — Apple TV",
     "blocks": [
       {
@@ -68,7 +76,11 @@
     "date": "15 december 2026",
     "lead": "Mostantól a felhasználók felvehetik magukat éneklés közben a kiválasztott dalokra, és megoszthatják a videót barátaikkal",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+    "pcImage": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
+    "mobileImage": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing_big.jpg.medium.jpg",
     "video": "",
+    "pcVideo": "",
+    "mobileVideo": "",
     "caption": "A régóta várt Selfie Sing funkcióval az Apple Music-felhasználók kiválasztott zenéket adhatnak elő, megörökíthetik a pillanatot, és megoszthatják barátaikkal.",
     "blocks": [
       {
@@ -82,6 +94,10 @@
       {
         "type": "media",
         "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-with-Continuity-Camera_big.jpg.large.jpg",
+        "pcVideo": "",
+        "mobileVideo": "",
         "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
       },
       {
@@ -118,10 +134,18 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-tvOS_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A tvOS-ben az Apple Music Sing lehetővé teszi, hogy a felhasználók új zenéket vegyenek fel a sorba közvetlenül az iPhone-ról, vagy emojival reagáljanak a barátaik éneklése közben, az új Éneklés (Sing) lap pedig az élményt a TV előterébe helyezi."
           },
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-music-introduces-selfie-sing/article/Apple-Music-Selfie-Sing-iOS_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Folytonossági kamerás éneklés színpaddá alakítja a nappalit, az iPhone segítségével javítva a látványt és a hangzást, miközben az Apple TV-n a dalszövegre énekelsz."
           }
         ]
@@ -157,7 +181,11 @@
     "date": "14 december 2026",
     "lead": "Az Apple Watch a legjobb eszköz az egészségügyi és fitneszcélok eléréséhez, olyan funkciókkal, amelyek 2027-ben és azon túl is támogatják a felhasználókat",
     "image": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+    "pcImage": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
+    "mobileImage": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-Activity-rings_inline.jpg.medium.jpg",
     "video": "",
+    "pcVideo": "",
+    "mobileVideo": "",
     "caption": "",
     "blocks": [
       {
@@ -173,6 +201,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-watch-users-stay-active-and-consistent-throughout-the-year/article/Apple-study-data-on-Apple-Watch-users_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Apple Health Study mintájában mintegy 50 000 résztvevő által szolgáltatott adatok új elemzése megállapította, hogy az Apple Watch felhasználók következetesen túlteljesítik az American Heart Association heti 150 perces ajánlott testmozgási irányelveit."
           }
         ]
@@ -190,7 +222,11 @@
     "date": "08 december 2026",
     "lead": "",
     "image": "",
+    "pcImage": "",
+    "mobileImage": "",
     "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+    "pcVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
+    "mobileVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-arcade-holiday-sneaky-sasquatch-trailer/regular/medium.mp4",
     "caption": "Képzeletbeli barátok érkeztek Sasquatch-völgybe a Sneaky Sasquatch játékban, amelyet az Apple fejlesztett.",
     "blocks": [
       {
@@ -206,6 +242,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/hls/12/apple-arcade-holiday-sneaky-sasquatch-trailer/US/US/posters/Apple-Arcade-holiday-Sneaky-Sasquatch-trailer_571x321.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Sneaky Sasquatch téli ünnepi átalakulást kap éppen az ajándékozási szezon kezdetére."
           }
         ]
@@ -237,7 +277,11 @@
     "date": "03 december 2026",
     "lead": "Az Apple Store szerkesztői világszerte elismerik a legjobb alkalmazásokat és játékokat az évben, valamint a mögöttük álló fejlesztőket",
     "image": "",
+    "pcImage": "",
+    "mobileImage": "",
     "video": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+    "pcVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
+    "mobileVideo": "https://www.apple.com/newsroom/videos/2026/animated-tiles/12/apple-app-store-awards-2026/regular/medium.mp4",
     "caption": "",
     "blocks": [
       {
@@ -273,6 +317,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Not-Boring-Camera_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A (Not Boring) Camera színes, játékos kameramódokkal és testreszabható felülettel várja a felhasználókat iPhone-on."
           }
         ]
@@ -290,6 +338,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Mockup_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Mockup intuitív vásznon teszi lehetővé az alkalmazás- és weboldaltervek bemutatását iPaden."
           }
         ]
@@ -307,6 +359,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Things-3_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Things 3 letisztult nézetekkel és gyorsbillentyűkkel segíti a napi feladatok rendszerezését Macen."
           }
         ]
@@ -324,6 +380,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Museas_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Museas térbeli kiállítóterekben kelti életre a világ ikonikus műalkotásait."
           }
         ]
@@ -341,6 +401,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Bevel_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Bevel átlátható mutatókkal alakítja cselekvési tervvé az egészségügyi és terhelési adatokat."
           }
         ]
@@ -358,6 +422,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "pcVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
+            "mobileVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-letterboxd/large_2x.mp4",
             "caption": "A Letterboxd nagy képernyőn hozza el a filmes közösség listáit és ajánlásait."
           }
         ]
@@ -379,6 +447,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-BALL-x-PIT_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A BALL x PIT pörgős kombókkal és retró hangulattal frissíti fel a blokktörő műfajt."
           }
         ]
@@ -396,6 +468,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Arknights-Endfield_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Arknights: Endfield látványos akció-RPG harcrendszert és bázisépítést ötvöz iPaden."
           }
         ]
@@ -413,6 +489,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Big-Walk_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Big Walk közös felfedezésre és humoros kihívásokra hívja a játékosokat Macen."
           }
         ]
@@ -430,6 +510,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "pcSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "mobileSrc": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "pcVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
+            "mobileVideo": "https://www.apple.com/newsroom/videos/2026/autoplay/12/apple-app-store-awards-2026-cueva-de-las-manos/large_2x.mp4",
             "caption": "A Cueva de las Manos fény- és árnyékjátékra épülő régészeti fejtörőket kínál."
           }
         ]
@@ -447,6 +531,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-PowerWash-Simulator_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A PowerWash Simulator pihentető, mégis részletgazdag takarítási küldetésekkel bővül."
           }
         ]
@@ -472,6 +560,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Hearing-Buddy_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Hearing Buddy azonnali, helyben feldolgozott feliratokkal támogatja a párbeszédeket."
           }
         ]
@@ -489,6 +581,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Unedo_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az Unedo interaktív történetekkel és anyanyelvi példákkal mélyíti el a nyelvi megértést."
           }
         ]
@@ -506,6 +602,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-setlog-friends-camera_inline.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A setiog - friends camera meghitt, zajmentes megosztási teret teremt a barátoknak."
           }
         ]
@@ -523,6 +623,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-and-Roger_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "Az and Roger érzékeny párbeszédekkel és vizuális motívumokkal meséli el történetét."
           }
         ]
@@ -540,6 +644,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Consume-Me_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Consume Me játékos szatírával dolgozza fel a felnőtté válás kihívásait."
           }
         ]
@@ -557,6 +665,10 @@
         "items": [
           {
             "src": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "pcSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "mobileSrc": "https://www.apple.com/newsroom/images/2026/12/apple-reveals-the-winners-of-the-2026-app-store-awards/article/Apple-App-Store-Awards-2026-Tiny-Bookshop_big.jpg.large.jpg",
+            "pcVideo": "",
+            "mobileVideo": "",
             "caption": "A Tiny Bookshop hangulatos könyvesbolti élményen keresztül hozza közelebb az olvasást."
           }
         ]
@@ -570,60 +682,12 @@
     "date": "30 november 2026",
     "lead": "",
     "image": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
+    "pcImage": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
+    "mobileImage": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Top-Charts-of-2026_big.jpg.medium.jpg",
     "video": "",
+    "pcVideo": "",
+    "mobileVideo": "",
     "caption": "",
-    "blocks": [
-      {
-        "type": "p",
-        "text": "Az Apple Podcasts ma bemutatta 2026 legnépszerűbb műsorait, ünnepelve azokat a műsorokat és alkotókat, akik egész évben lekötötték a közönséget. A világ különböző piacaira lokalizált 2026-os toplisták kiemelik azokat a podcastokat, amelyek mindenhol betaláltak. Az Apple Podcasts most először mutatja be a Replay funkciót is, amellyel a rajongók felfedezhetik és megoszthatják az év személyre szabott podcast-csúcspontjait."
-      },
-      {
-        "type": "p",
-        "text": "„A nézés új módjaitól a nagyszerű műsorok felfedezésének még több lehetőségéig izgalmas év volt ez az Apple Podcasts számára” — mondta Oliver Schusser, az Apple podcastokért, zenéért, sportért és Beatsért felelős alelnöke. „Év végi toplistáink azokat a műsorokat és alkotókat ünneplik, akik világszerte elvarázsolták a közönséget, míg a Replay minden rajongó saját kedvenceit állítja reflektorfénybe. Együtt azoknak a sokféle módnak az ünnepei, ahogyan a podcastok tájékoztattak, szórakoztattak és inspiráltak minket idén.”"
-      },
-      {
-        "type": "heading",
-        "text": "Apple Podcasts Replay"
-      },
-      {
-        "type": "p",
-        "text": "Az Apple Podcasts felhasználói mától vizuális, megosztható összefoglalót kaphatnak az elmúlt év hallgatási és nézési trendjeiről az Apple Podcasts Replay segítségével. A teljes képernyős kártyák sorozatán keresztül a rajongók felfedezhetik legnépszerűbb műsoraikat, kedvenc kategóriáikat és egyéb személyre szabott kiemeléseiket, a végén pedig egy családtagokkal és barátokkal való megosztásra optimalizált összegzésben. A kártyák külön-külön is megoszthatók, így könnyű megünnepelni a kedvenc podcastokat."
-      },
-      {
-        "type": "carousel",
-        "items": [
-          {
-            "src": "https://www.apple.com/newsroom/images/2026/11/apple-podcasts-reveals-the-top-shows-of-2026-and-introduces-replay/article/Apple-Podcasts-Replay-2026_inline.jpg.large.jpg",
-            "caption": "Replay ’26 — személyre szabott éves podcast-összefoglaló az Apple Podcasts felületén."
-          }
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "2026-os toplisták"
-      },
-      {
-        "type": "p",
-        "text": "A 2026-os toplisták teljes gyűjteménye mostantól az év végéig elérhető az Apple Podcasts alkalmazás Új lapján. A 2026-os rangsorok többféle nézetet kínálnak az év legnépszerűbb műsorairól, többek között:"
-      },
-      {
-        "type": "ul",
-        "items": [
-          "<strong>Legnépszerűbb műsorok:</strong> az év legkedveltebb podcastjai a hallgatottság alapján.",
-          "<strong>Legnépszerűbb videós műsorok:</strong> a népszerű videós podcastok legújabb listája.",
-          "<strong>Legnépszerűbb új műsorok:</strong> a 2026-ban debütált legnagyobb sikerek.",
-          "<strong>Legtöbbet megosztott műsorok és epizódok:</strong> azok a tartalmak, amelyeket a hallgatók a leggyakrabban osztottak meg barátokkal és a közösségi médiában.",
-          "<strong>Legnépszerűbb csatornák:</strong> áttekintés a legnépszerűbb csatornákról a hallgatottság alapján."
-        ]
-      },
-      {
-        "type": "heading",
-        "text": "Az Apple Podcastsról"
-      },
-      {
-        "type": "p",
-        "text": "Az Apple Podcasts a világ vezető célpontja a podcastok felfedezéséhez, hallgatásához és nézéséhez. A legjobb élményt nyújtja a közönségnek, hogy műsorok millióit fedezze fel, és közvetlenül támogassa a mögöttük álló alkotókat. A hang- és videotartalmakat egyetlen dedikált podcastalkalmazásban egyesítve a nézők maguk választhatják meg, hogyan fogyasztják kedvenc műsoraikat. Azok számára, akik még szorosabb kapcsolatra vágynak kedvenc podcastjaikkal, az Apple Podcasts prémium előfizetések ezreit kínálja exkluzív tartalmakkal és reklámmentes hallgatással. Az Apple Podcasts ingyenesen elérhető iPhone-on, iPaden, Macen, Apple Watchon, Apple TV-n, HomeView-n és CarPlayen, valamint a weben. Az Apple Podcasts Replay elérése a lejátszások és a hallgatási idő küszöbértékéhez kötött."
-      }
-    ]
+    "blocks": []
   }
 ]
