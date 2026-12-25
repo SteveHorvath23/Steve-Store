@@ -553,14 +553,9 @@
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=20261225-2"></script>
     <script src="news-feed2.js?v=20261225-2"></script>
-    <script src="steve.footer.js?v=5"></script>
+    <script src="steve.footer.js?v=20261225-footer"></script>
 
     <script>
-        document.addEventListener('contextmenu', e => e.preventDefault(), { passive: false });
-        document.addEventListener('selectstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('dragstart', e => e.preventDefault(), { passive: false });
-        document.addEventListener('copy', e => e.preventDefault());
-
         const FAST_SPLASH_MS = 1000;
         const LOGO_SPLASH_MS = 3000;
         const CAROUSEL_JSON_URL = 'news1.json';
@@ -587,24 +582,6 @@
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
 
-        function applyFooterStatusLink() {
-            const items = document.querySelectorAll('a, button');
-            items.forEach(el => {
-                if (el.closest('header, .lock-screen, .splash-screen')) return;
-                const label = String(el.textContent || '').trim().toLowerCase().replace(/\s+/g, ' ');
-                if (label === 'főoldal' || label === 'fooldal' || label === 'home') {
-                    el.textContent = 'Rendszerállapot';
-                    if (el.tagName === 'A') {
-                        el.setAttribute('href', 'status.html');
-                        el.removeAttribute('target');
-                        el.removeAttribute('rel');
-                    } else {
-                        el.onclick = () => { window.location.href = 'status.html'; };
-                    }
-                }
-            });
-        }
-
         function syncDynamicCopyright() {
             const text = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
             document.querySelectorAll('[data-dynamic-copyright]').forEach(el => {
@@ -617,7 +594,6 @@
             if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                 window.SteveFooter.sync();
             }
-            applyFooterStatusLink();
         }
 
         function escapeHtml(v) {
@@ -1226,8 +1202,6 @@
             syncFooter();
         });
 
-        new MutationObserver(applyFooterStatusLink).observe(document.documentElement, { childList: true, subtree: true });
-
         async function initApp() {
             syncFooter();
             try {
@@ -1258,7 +1232,6 @@
                 } catch (_) {}
                 tickSecondLockCheck();
                 syncDynamicCopyright();
-                applyFooterStatusLink();
             }, 1000);
         }
 
