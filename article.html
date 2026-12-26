@@ -109,12 +109,8 @@
             margin-bottom: 24px;
         }
 
-        /* 1. Epizódlista — képen látható Apple Developer kártyastílus */
-        .episode-list {
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
+        /* 1. Epizódlista */
+        .episode-list { display: flex; flex-direction: column; gap: 22px; }
         .episode-card {
             display: block;
             text-decoration: none;
@@ -126,9 +122,7 @@
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
             transition: transform 0.18s ease;
         }
-        .episode-card:active {
-            transform: scale(0.99);
-        }
+        .episode-card:active { transform: scale(0.99); }
         .episode-thumb-wrap {
             position: relative;
             width: 100%;
@@ -136,12 +130,7 @@
             background: #1c1c1e;
             overflow: hidden;
         }
-        .episode-thumb-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .episode-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .episode-dev-badge {
             position: absolute;
             left: 14px;
@@ -153,11 +142,9 @@
             border-radius: 8px;
             background: rgba(0, 0, 0, 0.42);
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             color: #ffffff;
             font-size: 15px;
             font-weight: 600;
-            letter-spacing: -0.02em;
             line-height: 1;
         }
         .episode-dur {
@@ -171,39 +158,161 @@
             font-size: 12px;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
-            line-height: 1.2;
         }
-        .episode-meta {
-            padding: 16px 18px 18px;
+        .episode-meta { padding: 16px 18px 18px; }
+        .episode-title { font-size: clamp(17px, 2.5vw, 20px); font-weight: 700; line-height: 1.28; color: var(--ep-card-text); }
+        .episode-sub { font-size: 15px; color: var(--ep-card-muted); margin-top: 6px; }
+
+        /* 2. Showcase — Swift Student Challenge 2027 */
+        .ssc-page {
+            width: 100%;
+            background: #0b0c2a;
+            color: #ffffff;
+            text-align: center;
         }
-        .episode-title {
-            font-size: clamp(17px, 2.5vw, 20px);
+        .ssc-hero {
+            position: relative;
+            width: 100%;
+            min-height: 460px;
+            padding: 48px 20px 36px;
+            background:
+                radial-gradient(circle at 50% 24%, rgba(77, 210, 255, 0.42), rgba(29, 25, 96, 0.25) 46%, #0b0c2a 82%),
+                linear-gradient(180deg, #1b78b8 0%, #24196b 58%, #0b0c2a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+        .ssc-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.24;
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+        .ssc-hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .ssc-numeral-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .ssc-numeral {
+            font-size: clamp(136px, 34vw, 220px);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.06em;
+            background: linear-gradient(180deg, rgba(164, 232, 255, 0.92) 0%, rgba(92, 118, 235, 0.72) 55%, rgba(44, 34, 130, 0.45) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            user-select: none;
+        }
+        .ssc-swift-orb {
+            position: absolute;
+            width: clamp(92px, 22vw, 136px);
+            height: clamp(92px, 22vw, 136px);
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 25%, #8ce8ff 0%, #5872f5 48%, #9b4dff 100%);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(255, 255, 255, 0.65);
+            display: grid;
+            place-items: center;
+            transform: translateY(8px);
+        }
+        .ssc-title {
+            font-size: clamp(34px, 7vw, 54px);
             font-weight: 700;
-            line-height: 1.28;
-            letter-spacing: -0.015em;
-            color: var(--ep-card-text);
+            letter-spacing: -0.025em;
+            line-height: 1.08;
+            margin-bottom: 24px;
         }
-        .episode-sub {
+        .ssc-copy {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 22px 34px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .ssc-copy p {
+            font-size: clamp(16px, 2.5vw, 19px);
+            line-height: 1.55;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.96);
+        }
+        .ssc-notify-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px auto 34px;
+            padding: 13px 28px;
+            border-radius: 999px;
+            border: none;
+            background: #ffffff;
+            color: #0b0c2a;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.16s ease, opacity 0.16s ease;
+        }
+        .ssc-notify-btn:active { transform: scale(0.97); }
+        .ssc-notify-status {
+            margin: -22px auto 26px;
+            font-size: 14px;
+            color: #7dd3fc;
+            min-height: 20px;
+        }
+        .ssc-devices-bar {
+            width: 100%;
+            padding: 20px 16px;
+            background: #07081c;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 26px;
+        }
+        .ssc-device-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+        }
+        .ssc-photo-block {
+            width: 100%;
+            background: #ffffff;
+            color: #1d1d1f;
+        }
+        .ssc-photo-block img {
+            width: 100vw;
+            max-width: none;
+            height: clamp(240px, 46vw, 540px);
+            object-fit: cover;
+            display: block;
+        }
+        .ssc-photo-caption {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 18px 20px 26px;
             font-size: 15px;
-            color: var(--ep-card-muted);
-            margin-top: 6px;
-            line-height: 1.35;
+            line-height: 1.45;
+            color: #424245;
+            text-align: center;
         }
 
-        /* 2. Showcase */
-        .showcase-box {
-            padding: 24px;
-            border-radius: 24px;
-            border: 1px solid var(--line);
-            background: linear-gradient(180deg, rgba(41, 151, 255, 0.14), rgba(18, 18, 21, 0.92));
-        }
-        .showcase-box p { font-size: 16px; line-height: 1.6; margin-bottom: 14px; }
-        .showcase-photo { width: 100%; border-radius: 18px; margin: 12px 0; display: block; }
-        .showcase-caption { font-size: 13px; color: var(--muted); }
-        .platform-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-        .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
-
-        /* 3. Developer Centers (teljes szélességű fotóval) */
+        /* 3. Developer Centers */
         .dev-centers { width: 100%; text-align: center; }
         .dc-top { max-width: 720px; margin: 0 auto; padding: 0 18px; }
         .dc-pin-wrap { width: 88px; height: 104px; margin: 8px auto 22px; display: grid; place-items: center; }
@@ -282,7 +391,7 @@
 
             function renderEpisodesView(item) {
                 const eps = Array.isArray(item.episodes) ? item.episodes : [];
-                const badgeLabel = (item.episodesBadge || 'Developer');
+                const badgeLabel = item.episodesBadge || 'Developer';
                 const cards = eps.map((ep) => {
                     const img = pickImg(ep, 'pcImage', 'mobileImage');
                     const vid = isMobile() ? (ep.mobileVideo || ep.pcVideo || '') : (ep.pcVideo || ep.mobileVideo || '');
@@ -319,19 +428,90 @@
 
             function renderShowcaseView(item) {
                 const sc = item.showcase || {};
+                const heroBg = pickImg(item, 'pcImage', 'mobileImage');
                 const photo = pickImg(sc, 'pcPhoto', 'mobilePhoto');
                 const paras = (sc.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
+                const showNotify = sc.showNotifyButton !== false;
+                const notifyLabel = sc.notifyButtonText || 'Notify me';
+                const numeral = sc.numeral || '27';
+
                 contentEl.innerHTML = `
-                    <section class="view-wrap">
-                        <div class="showcase-box">
-                            <h1 class="page-title">${esc(sc.title || item.title)}</h1>
+                    <article class="ssc-page">
+                        <section class="ssc-hero">
+                            ${heroBg ? `<img class="ssc-hero-bg" src="${esc(heroBg)}" alt="">` : ''}
+                            <div class="ssc-hero-inner">
+                                <div class="ssc-numeral-wrap" aria-hidden="true">
+                                    <span class="ssc-numeral">${esc(numeral)}</span>
+                                    <span class="ssc-swift-orb">
+                                        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+                                            <path d="M52 44c-6 5-17 7-29 2-8-3-14-9-17-15 6 4 12 6 18 6-7-6-12-14-14-23 5 7 12 13 20 17-3-7-3-14 0-20 4 9 11 17 20 22 3 2 6 4 9 7 2 2 3 5 2 8-1 3-2 5-4 7z" fill="#ff6a1a"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h1 class="ssc-title">${esc(sc.title || item.title)}</h1>
+                            </div>
+                        </section>
+
+                        <section class="ssc-copy">
                             ${paras}
-                            ${sc.showPlatforms ? `<div class="platform-pills"><span class="pill">iOS</span><span class="pill">iPadOS</span><span class="pill">macOS</span><span class="pill">visionOS</span></div>` : ''}
-                            ${photo ? `<img class="showcase-photo" src="${esc(photo)}" alt="${esc(sc.photoAlt || '')}">` : ''}
-                            ${sc.photoCaption ? `<p class="showcase-caption">${esc(sc.photoCaption)}</p>` : ''}
-                        </div>
-                    </section>
+                            ${showNotify ? `<button type="button" class="ssc-notify-btn" id="sscNotifyBtn">${esc(notifyLabel)}</button><p class="ssc-notify-status" id="sscNotifyStatus"></p>` : ''}
+                        </section>
+
+                        ${sc.showPlatforms !== false ? `
+                            <div class="ssc-devices-bar" aria-label="Támogatott Apple-platformok">
+                                <span class="ssc-device-icon" title="iPhone">
+                                    <svg viewBox="0 0 22 36" width="20" height="32" fill="none" stroke="#ff9f0a" stroke-width="2.4">
+                                        <rect x="2" y="2" width="18" height="32" rx="4"/>
+                                    </svg>
+                                </span>
+                                <span class="ssc-device-icon" title="iPad">
+                                    <svg viewBox="0 0 32 36" width="30" height="32" fill="none" stroke="#5e5ce6" stroke-width="2.4">
+                                        <rect x="2" y="3" width="28" height="30" rx="4"/>
+                                    </svg>
+                                </span>
+                                <span class="ssc-device-icon" title="Mac">
+                                    <svg viewBox="0 0 42 28" width="40" height="28" fill="none" stroke="#bf5af2" stroke-width="2.4">
+                                        <rect x="6" y="2" width="30" height="20" rx="2.5"/>
+                                        <path d="M2 25h38" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <span class="ssc-device-icon" title="Studio Display">
+                                    <svg viewBox="0 0 38 30" width="36" height="28" fill="none" stroke="#30d158" stroke-width="2.4">
+                                        <rect x="3" y="2" width="32" height="20" rx="2.5"/>
+                                        <path d="M19 22v5M12 27h14" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <span class="ssc-device-icon" title="Apple Vision Pro">
+                                    <svg viewBox="0 0 44 24" width="42" height="24" fill="none" stroke="#32ade6" stroke-width="2.4">
+                                        <rect x="3" y="4" width="38" height="16" rx="8"/>
+                                        <path d="M12 12h20" opacity="0.65"/>
+                                    </svg>
+                                </span>
+                                <span class="ssc-device-icon" title="Apple Watch">
+                                    <svg viewBox="0 0 26 36" width="24" height="32" fill="none" stroke="#4d7cff" stroke-width="2.4">
+                                        <path d="M8 2h10v6H8zM8 28h10v6H8z"/>
+                                        <rect x="4" y="8" width="18" height="20" rx="5"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        ` : ''}
+
+                        ${photo ? `
+                            <figure class="ssc-photo-block">
+                                <img src="${esc(photo)}" alt="${esc(sc.photoAlt || '')}" loading="eager">
+                                ${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${esc(sc.photoCaption)}</figcaption>` : ''}
+                            </figure>
+                        ` : ''}
+                    </article>
                 `;
+
+                const notifyBtn = document.getElementById('sscNotifyBtn');
+                const notifyStatus = document.getElementById('sscNotifyStatus');
+                if (notifyBtn && notifyStatus) {
+                    notifyBtn.addEventListener('click', () => {
+                        notifyStatus.textContent = 'Értesítés beállítva a Swift Student Challenge 2027 eseményhez.';
+                    });
+                }
             }
 
             function renderDeveloperCenters(item) {
