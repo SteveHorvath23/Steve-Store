@@ -1,0 +1,46 @@
+[
+  {
+    "id": "iphone-newest-generation-2026",
+    "theme": "light",
+    "badge": "",
+    "title": "iPhone",
+    "subtitle": "Bemutatkozik az iPhone-ok legújabb generációja.",
+    "primaryCta": "Bővebben",
+    "secondaryCta": "Vásárlás",
+    "secondaryUrl": "article3.html?id=iphone-newest-generation-2026#buy",
+    "url": "article3.html?id=iphone-newest-generation-2026",
+    "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+    "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
+    "pcVideo": "",
+    "mobileVideo": "",
+    "posterPc": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+    "posterMobile": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
+    "details": [
+      "Új, kétoldalas hajlítható kijelzős kialakítás és megerősített keret.",
+      "Azonnali váltás a kompakt külső nézet és a kibővített belső munkafelület között.",
+      "Külön PC- és mobil-optimalizált médiaforrások támogatása."
+    ]
+  },
+  {
+    "id": "apple-watch-series-12-2026",
+    "theme": "dark",
+    "badge": "WATCH SERIES 12",
+    "title": "WATCH SERIES 12",
+    "subtitle": "Új év, új motiváció.",
+    "primaryCta": "Bővebben",
+    "secondaryCta": "Vásárlás",
+    "secondaryUrl": "article3.html?id=apple-watch-series-12-2026#buy",
+    "url": "article3.html?id=apple-watch-series-12-2026",
+    "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+    "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+    "pcVideo": "",
+    "mobileVideo": "",
+    "posterPc": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+    "posterMobile": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+    "details": [
+      "Részletes pulzus- és alváselemzés valós idejű számlapokkal.",
+      "Gyűrűalapú napi aktivitáskövetés és személyre szabott edzéscélok.",
+      "Külön PC- és telefon-videólinkekkel is működő hero kártya."
+    ]
+  }
+]
