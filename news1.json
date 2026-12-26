@@ -76,8 +76,8 @@
       "showNotifyButton": true,
       "notifyButtonText": "Notify me",
       "showPlatforms": true,
-      "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-      "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+      "pcPhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-large_2x.jpg",
+      "mobilePhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-small_2x.jpg",
       "photoAlt": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference.",
       "photoCaption": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference."
     }
