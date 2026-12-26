@@ -15,14 +15,18 @@
             ? (item.mobileVideo || item.pcVideo || '')
             : (item.pcVideo || item.mobileVideo || '');
         const image = mobile
-            ? (item.mobileImage || item.pcImage || item.posterMobile || item.posterPc || '')
-            : (item.pcImage || item.mobileImage || item.posterPc || item.posterMobile || '');
+            ? (item.mobileImage || item.pcImage || item.posterMobile || item.posterPc || item.image || '')
+            : (item.pcImage || item.mobileImage || item.posterPc || item.posterMobile || item.image || '');
+        const fallbackImage = mobile
+            ? (item.pcImage || item.posterPc || item.posterMobile || item.mobileImage || item.image || '')
+            : (item.mobileImage || item.posterMobile || item.posterPc || item.pcImage || item.image || '');
         const poster = mobile
             ? (item.posterMobile || item.mobileImage || item.posterPc || item.pcImage || '')
             : (item.posterPc || item.pcImage || item.posterMobile || item.mobileImage || '');
         return {
             video: String(video || '').trim(),
             image: String(image || '').trim(),
+            fallbackImage: String(fallbackImage || '').trim(),
             poster: String(poster || '').trim()
         };
     };
@@ -198,9 +202,12 @@
         const section = document.createElement('section');
         section.className = `nf3-section ${themeClass}`;
 
+        const fallbackSrc = media.poster || media.image || media.fallbackImage || '';
         const mediaHtml = media.video
-            ? `<video class="nf3-media is-video" src="${esc(media.video)}" poster="${esc(media.poster)}" autoplay muted loop playsinline></video>`
-            : (media.image ? `<img class="nf3-media" src="${esc(media.image)}" alt="${esc(item.title || '')}" loading="lazy">` : '');
+            ? `<video class="nf3-media is-video" src="${esc(media.video)}" poster="${esc(fallbackSrc)}" autoplay muted loop playsinline></video>`
+            : (media.image
+                ? `<img class="nf3-media" src="${esc(media.image)}" data-fallback="${esc(media.fallbackImage)}" alt="${esc(item.title || '')}" loading="eager">`
+                : '');
 
         section.innerHTML = `
             <div class="nf3-copy">
@@ -215,9 +222,35 @@
             ${media.video ? `<button type="button" class="nf3-pause-btn" aria-label="Leállítás / Indítás">❚❚</button>` : ''}
         `;
 
+        const imgEl = section.querySelector('img.nf3-media');
+        if (imgEl) {
+            imgEl.addEventListener('error', () => {
+                const fb = imgEl.dataset.fallback || '';
+                if (fb && imgEl.src !== fb) {
+                    imgEl.dataset.fallback = '';
+                    imgEl.src = fb;
+                } else {
+                    imgEl.remove();
+                }
+            }, { once: false });
+        }
+
         const pauseBtn = section.querySelector('.nf3-pause-btn');
         const videoEl = section.querySelector('video');
         if (pauseBtn && videoEl) {
+            videoEl.addEventListener('error', () => {
+                pauseBtn.remove();
+                if (fallbackSrc) {
+                    const img = document.createElement('img');
+                    img.className = 'nf3-media';
+                    img.src = fallbackSrc;
+                    img.alt = item.title || '';
+                    videoEl.replaceWith(img);
+                } else {
+                    videoEl.remove();
+                }
+            }, { once: true });
+
             pauseBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (videoEl.paused) {
