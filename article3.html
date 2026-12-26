@@ -123,6 +123,12 @@
             font-size: 16px;
             line-height: 1.5;
         }
+        .cta-row {
+            display: inline-flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
         .cta-btn {
             display: inline-flex;
             align-items: center;
@@ -134,6 +140,11 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 16px;
+        }
+        .cta-btn--secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
         }
     </style>
 </head>
@@ -172,8 +183,12 @@
                 }
             }
 
-            const [news3, news2] = await Promise.all([loadJson('news3.json'), loadJson('news2.json')]);
-            const all = [...news3, ...news2];
+            const [news3, news2, news1] = await Promise.all([
+                loadJson('news3.json'),
+                loadJson('news2.json'),
+                loadJson('news1.json')
+            ]);
+            const all = [...news3, ...news2, ...news1];
             const item = all.find((x) => x.id === id) || all[0];
 
             if (!item) {
@@ -185,23 +200,32 @@
             document.title = `${item.title || 'Bejegyzés'} — Steve`;
             titleEl.textContent = item.title || 'Bejegyzés';
 
-            const mobile = isMobile();
-            const video = mobile ? (item.mobileVideo || item.pcVideo || '') : (item.pcVideo || item.mobileVideo || '');
-            const image = mobile ? (item.mobileImage || item.pcImage || '') : (item.pcImage || item.mobileImage || '');
-            const poster = mobile ? (item.posterMobile || image) : (item.posterPc || image);
-            const details = Array.isArray(item.details) ? item.details : [];
+            const render = () => {
+                const mobile = isMobile();
+                const video = mobile ? (item.mobileVideo || item.pcVideo || '') : (item.pcVideo || item.mobileVideo || '');
+                const image = mobile ? (item.mobileImage || item.pcImage || '') : (item.pcImage || item.mobileImage || '');
+                const poster = mobile ? (item.posterMobile || image) : (item.posterPc || image);
+                const details = Array.isArray(item.details) ? item.details : [];
+                const buyUrl = String(item.secondaryUrl || item.buyUrl || '').trim();
 
-            mainEl.innerHTML = `
-                <h1>${esc(item.title || '')}</h1>
-                <p class="sub">${esc(item.subtitle || '')}</p>
-                <div class="hero-panel">
-                    ${video
-                        ? `<video src="${esc(video)}" poster="${esc(poster)}" controls autoplay muted loop playsinline></video>`
-                        : (image ? `<img src="${esc(image)}" alt="${esc(item.title || '')}">` : '')}
-                </div>
-                ${details.length ? `<div class="details">${details.map((d) => `<div class="detail-card">${esc(d)}</div>`).join('')}</div>` : ''}
-                <a class="cta-btn" href="index.html">Vissza a főoldalra</a>
-            `;
+                mainEl.innerHTML = `
+                    <h1>${esc(item.title || '')}</h1>
+                    <p class="sub">${esc(item.subtitle || '')}</p>
+                    <div class="hero-panel">
+                        ${video
+                            ? `<video src="${esc(video)}" poster="${esc(poster)}" controls autoplay muted loop playsinline></video>`
+                            : (image ? `<img src="${esc(image)}" alt="${esc(item.title || '')}">` : '')}
+                    </div>
+                    ${details.length ? `<div class="details">${details.map((d) => `<div class="detail-card">${esc(d)}</div>`).join('')}</div>` : ''}
+                    <div class="cta-row">
+                        ${buyUrl ? `<a class="cta-btn" href="${esc(buyUrl)}">${esc(item.secondaryCta || 'Vásárlás')}</a>` : ''}
+                        <a class="cta-btn cta-btn--secondary" href="index.html">Vissza a főoldalra</a>
+                    </div>
+                `;
+            };
+
+            render();
+            window.addEventListener('resize', render, { passive: true });
 
             if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                 window.SteveFooter.sync();
