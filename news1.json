@@ -119,41 +119,11 @@
       "videosTitle": "Videos",
       "badge": "Developer",
       "videos": [
-        {
-          "title": "Bring Touch to your Mac app",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Design for Touch on Mac",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Bring Live Activities to Mac",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Touch on Mac Group Lab: November 18, 2026",
-          "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Touch on Mac Group Lab: November 19, 2026",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        }
+        { "title": "Bring Touch to your Mac app", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Design for Touch on Mac", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Bring Live Activities to Mac", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Touch on Mac Group Lab: November 18, 2026", "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg", "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Touch on Mac Group Lab: November 19, 2026", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg", "pcVideo": "", "mobileVideo": "" }
       ]
     }
   },
@@ -174,19 +144,16 @@
       "mobilePhoto": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
       "paragraphs": [
         "Az iOS 27.3, iPadOS 27.3, macOS 27.3 és visionOS 27.3 bétaverzióiban elindult a fejlesztői előzetes, amely lehetővé teszi, hogy bármelyik fejlesztő közvetlenül integrálja az alkalmazását a Siri AI-ba.",
-        "Az új generációs Siri AI mélyebben beépül az operációs rendszerekbe és a mindennap használt alkalmazásokba. A természetesebb, társalgási alapú vezérlés segít a felhasználóknak abban, hogy gyorsabban elindítsák az alkalmazások funkcióit – például útvonaltervezéshez, teendők kezeléséhez vagy üzenetküldéshez.",
-        "Az App Intents segítségével a fejlesztők közvetlenül átadhatják az alkalmazásuk tartalmát és műveleteit a Siri AI számára, beleértve a személyes kontextus értelmezését és a képernyőn lévő elemek felismerését. Az összetettebb feladatokhoz több lépést összekötő készségek (skills) is létrehozhatók.",
-        "A beépített Apple alkalmazások – köztük a Naptár, Fájlok, Mail, Térképek, Üzenetek, Fotók, Emlékeztetők és Safari – már tartalmazzák ezeket a képességeket, amelyek mintaként is szolgálnak a külső fejlesztők számára.",
-        "A fejlesztői előzetes korai hozzáférést biztosít a tavaszi App Store beküldés és a későbbi hivatalos megjelenés előtt, hogy a csapatok időben tesztelhessék és finomíthassák az integrációkat."
+        "Az új generációs Siri AI mélyebben beépül az operációs rendszerekbe és a mindennap használt alkalmazásokba.",
+        "Az App Intents segítségével a fejlesztők közvetlenül átadhatják az alkalmazásuk tartalmát és műveleteit a Siri AI számára."
       ],
-      "docLinkPrefix": "Az új API-k használatáról és a tesztelési útmutatókról bővebben itt olvashatsz: ",
+      "docLinkPrefix": "Az új API-k használatáról bővebben itt olvashatsz: ",
       "docLinkText": "dokumentáció",
       "docLinkUrl": "https://developer.apple.com/documentation/",
       "footnotes": [
-        "A Siri AI bétaként érhető el iOS 27.3, iPadOS 27.3, macOS 27.3, watchOS 27.3 és visionOS 27.3 rendszereken, támogatott Apple Intelligence-kompatibilis eszközön.",
-        "A funkció jelenleg nem érhető el az EU-ban iOS, iPadOS és watchOS rendszereken; a támogatott nyelvek köre fokozatosan bővül.",
-        "A Siri AI 13 év alatti felhasználók számára nem érhető el.",
-        "Egyes szerveroldali modellekre épülő funkciók napi használati korlátozás alá eshetnek a terheléstől és a kérés összetettségétől függően."
+        "A Siri AI bétaként érhető el iOS 27.3, iPadOS 27.3, macOS 27.3, watchOS 27.3 és visionOS 27.3 rendszereken.",
+        "A funkció jelenleg nem érhető el az EU-ban iOS, iPadOS és watchOS rendszereken.",
+        "A Siri AI 13 év alatti felhasználók számára nem érhető el."
       ]
     }
   },
@@ -206,69 +173,15 @@
       "videosTitle": "Videos",
       "badge": "Developer",
       "videos": [
-        {
-          "title": "Design for iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Prepare your app for iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Raise the bar with iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Strike a pose with adaptive layouts on iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Leverage multiple displays and scenes on iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "Build a great camera experience for iPhone Duo",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "iPhone Duo Group Lab | Day 1",
-          "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "iPhone Duo Group Lab | Day 2",
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        },
-        {
-          "title": "iPhone Duo Group Lab | Day 3",
-          "pcImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-          "mobileImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-          "pcVideo": "",
-          "mobileVideo": ""
-        }
+        { "title": "Design for iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Prepare your app for iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Raise the bar with iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Strike a pose with adaptive layouts on iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Leverage multiple displays and scenes on iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png", "pcVideo": "", "mobileVideo": "" },
+        { "title": "Build a great camera experience for iPhone Duo", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png", "pcVideo": "", "mobileVideo": "" },
+        { "title": "iPhone Duo Group Lab | Day 1", "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg", "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "iPhone Duo Group Lab | Day 2", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg", "pcVideo": "", "mobileVideo": "" },
+        { "title": "iPhone Duo Group Lab | Day 3", "pcImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg", "mobileImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg", "pcVideo": "", "mobileVideo": "" }
       ]
     }
   },
@@ -276,16 +189,95 @@
     "id": "app-store-awards-2026",
     "template": "awards-grid",
     "cta": "Nyertesek",
-    "title": "App Store Awards",
-    "subtitle": "2026 legjobb appjai és játékai.",
+    "title": "Xcode",
+    "subtitle": "Fejlesztői környezet Apple-platformokra",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
     "url": "article.html?id=app-store-awards-2026",
     "awards": {
-      "winners": [
-        { "category": "iPhone App", "name": "Tiimo", "note": "Év alkalmazása 2026" },
-        { "category": "iPhone Game", "name": "Pokémon TCG Pocket", "note": "Év játéka 2026" }
-      ]
+      "heading": "Xcode",
+      "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
+      "heroImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+      "whatsNew": {
+        "badge": "27",
+        "title": "What's new in Xcode 27",
+        "description": "Valósítsd meg ötleteidet gyorsabban a választott kódoló ügynökökkel, kezeld az eszközeidet a Device Hubban, és finomítsd az appjaidat a továbbfejlesztett tesztelő- és lokalizációs eszközökkel.",
+        "linkText": "Learn more ›",
+        "linkUrl": "https://developer.apple.com/xcode/"
+      },
+      "sections": [
+        {
+          "icon": "hammer",
+          "kicker": "Coding intelligence",
+          "title": "Leverage coding models and agents in Xcode",
+          "paragraphs": [
+            "Az Xcode támogatja a külső kódoló modellek és ügynökök használatát, valamint egyéni skillek és eszközök csatlakoztatását."
+          ],
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg"
+        },
+        {
+          "icon": "hammer",
+          "kicker": "Preview",
+          "title": "Iterate quickly and preview while you work",
+          "paragraphs": [
+            "A SwiftUI, UIKit és AppKit nézetek előnézetei azonnal megjelennek a vásznon, így sötét módban, fekvő tájolásban vagy eltérő betűméretekkel is tesztelheted őket."
+          ],
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg"
+        },
+        {
+          "icon": "hammer",
+          "kicker": "Device Hub",
+          "title": "Prototype on every device, all from your Mac",
+          "paragraphs": [
+            "Gyors prototípus-készítés és tesztelés fizikai eszközökön és szimulátorokon, egységes megjelenéssel."
+          ],
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png"
+        },
+        {
+          "icon": "swift",
+          "kicker": "Test",
+          "title": "Measure, update, observe",
+          "paragraphs": [
+            "A Swift Testing és az XCTest keretrendszerekkel gyorsan futtathatsz egység- és UI-teszteket."
+          ],
+          "pcImage": "",
+          "mobileImage": ""
+        },
+        {
+          "icon": "hammer",
+          "kicker": "Automate",
+          "title": "Continuously build, test, and deliver your apps",
+          "paragraphs": [
+            "Az Xcode Cloud felhőalapú build-, teszt- és terjesztési folyamatokat biztosít a csapatoknak."
+          ],
+          "pcImage": "",
+          "mobileImage": ""
+        },
+        {
+          "icon": "hammer",
+          "kicker": "Debug",
+          "title": "Find and fix bugs",
+          "paragraphs": [
+            "Töréspontok, memóriahasználat-elemzés és anonimizált teljesítményadatok segítenek a hibák gyors feltárásában."
+          ],
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png"
+        },
+        {
+          "icon": "hammer",
+          "kicker": "Optimize",
+          "title": "Get real-time insights",
+          "paragraphs": [
+            "Az Instruments valós időben mutatja a CPU-, GPU-, lemez- és memóriahasználatot."
+          ],
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg"
+        }
+      ],
+      "disclaimer": "Features are subject to change. Some capabilities and services may not be available in all regions or all languages; some feature availability may vary due to local laws and regulations."
     }
   }
 ]
