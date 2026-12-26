@@ -74,15 +74,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 735px;
-                min-height: 735px;
+                height: 650px;
+                min-height: 650px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: 44px 0 0;
+                padding: 40px 0 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -158,7 +158,7 @@
                 flex: 1 1 auto;
                 width: 100%;
                 min-height: 0;
-                margin-top: 22px;
+                margin-top: 20px;
                 padding: 0 80px;
                 display: flex;
                 align-items: flex-end;
@@ -203,9 +203,9 @@
                 .nf3-section {
                     width: 100% !important;
                     max-width: 100% !important;
-                    height: 735px !important;
-                    min-height: 735px !important;
-                    max-height: 735px !important;
+                    height: 650px !important;
+                    min-height: 650px !important;
+                    max-height: 650px !important;
                 }
                 .nf3-media-box {
                     width: 100% !important;
