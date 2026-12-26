@@ -76,134 +76,32 @@
             text-overflow: ellipsis;
             max-width: 68%;
         }
-        .view-wrap {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 0 18px;
-        }
-        .hero-banner {
-            width: 100%;
-            border-radius: 24px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            margin-bottom: 24px;
-            background: var(--surface);
-        }
-        .hero-banner img {
-            width: 100%;
-            height: clamp(220px, 42vw, 420px);
-            object-fit: cover;
-            display: block;
-        }
-        .page-title {
-            font-size: clamp(28px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.12;
-            margin-bottom: 10px;
-        }
-        .page-sub {
-            font-size: 17px;
-            color: var(--muted);
-            line-height: 1.5;
-            margin-bottom: 24px;
-        }
+        .view-wrap { max-width: 780px; margin: 0 auto; padding: 0 18px; }
+        .hero-banner { width: 100%; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 24px; background: var(--surface); }
+        .hero-banner img { width: 100%; height: clamp(220px, 42vw, 420px); object-fit: cover; display: block; }
+        .page-title { font-size: clamp(28px, 5vw, 44px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 10px; }
+        .page-sub { font-size: 17px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
 
         /* 1. Epizódlista */
         .episode-list { display: flex; flex-direction: column; gap: 22px; }
-        .episode-card {
-            display: block;
-            text-decoration: none;
-            background: var(--ep-card-bg);
-            color: var(--ep-card-text);
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1px solid var(--ep-card-border);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
-            transition: transform 0.18s ease;
-        }
+        .episode-card { display: block; text-decoration: none; background: var(--ep-card-bg); color: var(--ep-card-text); border-radius: 22px; overflow: hidden; border: 1px solid var(--ep-card-border); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36); transition: transform 0.18s ease; }
         .episode-card:active { transform: scale(0.99); }
-        .episode-thumb-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #1c1c1e;
-            overflow: hidden;
-        }
+        .episode-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1c1c1e; overflow: hidden; }
         .episode-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .episode-dev-badge {
-            position: absolute;
-            left: 14px;
-            bottom: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 10px;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.42);
-            backdrop-filter: blur(10px);
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1;
-        }
-        .episode-dur {
-            position: absolute;
-            right: 14px;
-            bottom: 14px;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: rgba(0, 0, 0, 0.72);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
+        .episode-dev-badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(10px); color: #ffffff; font-size: 15px; font-weight: 600; line-height: 1; }
+        .episode-dur { position: absolute; right: 14px; bottom: 14px; padding: 4px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.72); color: #ffffff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
         .episode-meta { padding: 16px 18px 18px; }
         .episode-title { font-size: clamp(17px, 2.5vw, 20px); font-weight: 700; line-height: 1.28; color: var(--ep-card-text); }
         .episode-sub { font-size: 15px; color: var(--ep-card-muted); margin-top: 6px; }
 
         /* 2. Showcase — Swift Student Challenge 2027 */
         .ssc-page { width: 100%; background: #0b0c2a; color: #ffffff; text-align: center; }
-        .ssc-hero {
-            position: relative;
-            width: 100%;
-            min-height: 460px;
-            padding: 48px 20px 36px;
-            background:
-                radial-gradient(circle at 50% 24%, rgba(77, 210, 255, 0.42), rgba(29, 25, 96, 0.25) 46%, #0b0c2a 82%),
-                linear-gradient(180deg, #1b78b8 0%, #24196b 58%, #0b0c2a 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            overflow: hidden;
-        }
+        .ssc-hero { position: relative; width: 100%; min-height: 460px; padding: 48px 20px 36px; background: radial-gradient(circle at 50% 24%, rgba(77, 210, 255, 0.42), rgba(29, 25, 96, 0.25) 46%, #0b0c2a 82%), linear-gradient(180deg, #1b78b8 0%, #24196b 58%, #0b0c2a 100%); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; overflow: hidden; }
         .ssc-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.24; mix-blend-mode: screen; pointer-events: none; }
         .ssc-hero-inner { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; }
         .ssc-numeral-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-        .ssc-numeral {
-            font-size: clamp(136px, 34vw, 220px);
-            font-weight: 800;
-            line-height: 0.88;
-            letter-spacing: -0.06em;
-            background: linear-gradient(180deg, rgba(164, 232, 255, 0.92) 0%, rgba(92, 118, 235, 0.72) 55%, rgba(44, 34, 130, 0.45) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            user-select: none;
-        }
-        .ssc-swift-orb {
-            position: absolute;
-            width: clamp(92px, 22vw, 136px);
-            height: clamp(92px, 22vw, 136px);
-            border-radius: 999px;
-            background: radial-gradient(circle at 30% 25%, #8ce8ff 0%, #5872f5 48%, #9b4dff 100%);
-            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(255, 255, 255, 0.65);
-            display: grid;
-            place-items: center;
-            transform: translateY(8px);
-        }
+        .ssc-numeral { font-size: clamp(136px, 34vw, 220px); font-weight: 800; line-height: 0.88; letter-spacing: -0.06em; background: linear-gradient(180deg, rgba(164, 232, 255, 0.92) 0%, rgba(92, 118, 235, 0.72) 55%, rgba(44, 34, 130, 0.45) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+        .ssc-swift-orb { position: absolute; width: clamp(92px, 22vw, 136px); height: clamp(92px, 22vw, 136px); border-radius: 999px; background: radial-gradient(circle at 30% 25%, #8ce8ff 0%, #5872f5 48%, #9b4dff 100%); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(255, 255, 255, 0.65); display: grid; place-items: center; transform: translateY(8px); }
         .ssc-title { font-size: clamp(34px, 7vw, 54px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 24px; }
         .ssc-copy { max-width: 560px; margin: 0 auto; padding: 0 22px 34px; display: flex; flex-direction: column; gap: 20px; }
         .ssc-copy p { font-size: clamp(16px, 2.5vw, 19px); line-height: 1.55; font-weight: 500; color: rgba(255, 255, 255, 0.96); }
@@ -246,7 +144,7 @@
         .touch-dev-badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.78); font-size: 16px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
         .touch-video-title { margin-top: 12px; font-size: clamp(16px, 2.5vw, 19px); font-weight: 500; color: #1d1d1f; line-height: 1.35; }
 
-        /* 5. News Article — Siri AI News and Updates elrendezés */
+        /* 5. News Article — Siri AI News and Updates */
         .news-doc-page { width: 100%; background: #ffffff; color: #1d1d1f; padding: 32px 20px 64px; }
         .news-doc-inner { max-width: 720px; margin: 0 auto; }
         .news-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73; margin-bottom: 10px; }
@@ -260,7 +158,7 @@
         .news-divider { height: 1px; background: #d2d2d7; border: none; margin: 34px 0 24px; }
         .news-footnotes { padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.52; color: #1d1d1f; }
 
-        /* 6. Game Spotlight — Get ready for iPhone Duo videós elrendezés */
+        /* 6. Game Spotlight — Get ready for iPhone Duo */
         .duo-page { width: 100%; background: #ffffff; color: #1d1d1f; }
         .duo-hero { max-width: 780px; margin: 0 auto; padding: 28px 20px 44px; text-align: center; }
         .duo-title { font-size: clamp(36px, 7.5vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; color: #1d1d1f; margin-bottom: 14px; }
@@ -277,12 +175,56 @@
         .duo-dev-badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.78); font-size: 16px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
         .duo-video-title { margin-top: 12px; font-size: clamp(16px, 2.5vw, 19px); font-weight: 500; color: #1d1d1f; line-height: 1.35; }
 
-        /* 7. Awards Grid */
-        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-        .award-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
-        .award-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
-        .award-name { font-size: 18px; font-weight: 700; margin-top: 6px; }
-        .award-note { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+        /* 7. Awards Grid — Xcode 27 dokumentációs / áttekintő oldal */
+        .xcode-page { width: 100%; background: #ffffff; color: #1d1d1f; padding: 34px 20px 56px; }
+        .xcode-inner { max-width: 720px; margin: 0 auto; }
+        .xcode-hero { text-align: center; margin-bottom: 34px; }
+        .xcode-app-icon {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #42a5f5 0%, #1565c0 100%);
+            box-shadow: 0 12px 26px rgba(21, 101, 192, 0.28);
+            display: grid;
+            place-items: center;
+            color: #ffffff;
+        }
+        .xcode-hero-title { font-size: clamp(34px, 6.5vw, 48px); font-weight: 700; letter-spacing: -0.03em; color: #1d1d1f; margin-bottom: 12px; }
+        .xcode-hero-desc { max-width: 620px; margin: 0 auto 26px; font-size: 16px; line-height: 1.52; color: #1d1d1f; }
+        .xcode-hero-img { width: min(620px, 100%); height: auto; display: block; margin: 0 auto; border-radius: 14px; }
+        .xcode-whats-new {
+            background: #f5f5f7;
+            border-radius: 20px;
+            padding: 26px 24px;
+            margin: 28px 0 42px;
+        }
+        .xcode-badge-27 {
+            width: 66px;
+            height: 66px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2d241c 0%, #9b7a5b 55%, #3a2d22 100%);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+        }
+        .xcode-whats-new h2 { font-size: 22px; font-weight: 700; color: #1d1d1f; margin-bottom: 10px; }
+        .xcode-whats-new p { font-size: 15px; line-height: 1.52; color: #1d1d1f; margin-bottom: 12px; }
+        .xcode-learn-more { font-size: 15px; font-weight: 500; color: #0066cc; text-decoration: none; }
+        .xcode-section { margin-bottom: 42px; }
+        .xcode-sec-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+        .xcode-sec-kicker { font-size: 14px; font-weight: 600; color: #424245; margin-bottom: 4px; }
+        .xcode-sec-title { font-size: clamp(26px, 5vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: #1d1d1f; margin-bottom: 14px; }
+        .xcode-sec-body { display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.56; color: #1d1d1f; margin-bottom: 20px; }
+        .xcode-sec-body a { color: #0066cc; text-decoration: none; }
+        .xcode-sec-img-wrap { background: #f5f5f7; border-radius: 18px; padding: 16px; overflow: hidden; }
+        .xcode-sec-img-wrap img { width: 100%; height: auto; border-radius: 10px; display: block; }
+        .xcode-disclaimer { border-top: 1px solid #d2d2d7; padding-top: 18px; font-size: 12px; line-height: 1.5; color: #6e6e73; }
     </style>
 </head>
 <body>
@@ -313,6 +255,8 @@
             const pickImg = (item, pcKey, mobKey) => isMobile() ? (item[mobKey] || item[pcKey] || '') : (item[pcKey] || item[mobKey] || '');
 
             const appleSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>`;
+            const hammerSvg = `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
+            const swiftSvg = `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.5 16.8c-2.2 2-6.3 2.7-10.7.9-3-1.2-5.2-3.4-6.3-5.7 2.2 1.5 4.5 2.2 6.7 2.2-2.6-2.2-4.5-5.2-5.2-8.6 1.9 2.6 4.5 4.9 7.5 6.4-1.1-2.6-1.1-5.3 0-7.5 1.5 3.4 4.1 6.4 7.5 8.3 1.1.7 2.2 1.5 3.4 2.6.8.7 1.1 1.9.7 3-.4 1.1-.8 1.9-1.6 2.6z"/></svg>`;
 
             function renderEpisodesView(item) {
                 const eps = Array.isArray(item.episodes) ? item.episodes : [];
@@ -320,22 +264,8 @@
                 const cards = eps.map((ep) => {
                     const img = pickImg(ep, 'pcImage', 'mobileImage');
                     const vid = isMobile() ? (ep.mobileVideo || ep.pcVideo || '') : (ep.pcVideo || ep.mobileVideo || '');
-                    const href = vid
-                        ? `video.html?${new URLSearchParams({ src: vid, title: ep.title || '', subtitle: ep.subtitle || '', poster: img }).toString()}`
-                        : '#';
-                    return `
-                        <a class="episode-card" href="${esc(href)}">
-                            <div class="episode-thumb-wrap">
-                                ${img ? `<img src="${esc(img)}" alt="${esc(ep.title || '')}" loading="lazy">` : ''}
-                                <span class="episode-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span>
-                                ${ep.duration ? `<span class="episode-dur">${esc(ep.duration)}</span>` : ''}
-                            </div>
-                            <div class="episode-meta">
-                                <div class="episode-title">${esc(ep.title || '')}</div>
-                                <div class="episode-sub">${esc(ep.subtitle || '')}</div>
-                            </div>
-                        </a>
-                    `;
+                    const href = vid ? `video.html?${new URLSearchParams({ src: vid, title: ep.title || '', subtitle: ep.subtitle || '', poster: img }).toString()}` : '#';
+                    return `<a class="episode-card" href="${esc(href)}"><div class="episode-thumb-wrap">${img ? `<img src="${esc(img)}" alt="${esc(ep.title || '')}" loading="lazy">` : ''}<span class="episode-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span>${ep.duration ? `<span class="episode-dur">${esc(ep.duration)}</span>` : ''}</div><div class="episode-meta"><div class="episode-title">${esc(ep.title || '')}</div><div class="episode-sub">${esc(ep.subtitle || '')}</div></div></a>`;
                 }).join('');
                 contentEl.innerHTML = `<section class="view-wrap"><h1 class="page-title">${esc(item.title)}</h1><p class="page-sub">${esc(item.subtitle)}</p><div class="episode-list">${cards}</div></section>`;
             }
@@ -348,64 +278,17 @@
                 const showNotify = sc.showNotifyButton !== false;
                 const notifyLabel = sc.notifyButtonText || 'Notify me';
                 const numeral = sc.numeral || '27';
-
-                contentEl.innerHTML = `
-                    <article class="ssc-page">
-                        <section class="ssc-hero">
-                            ${heroBg ? `<img class="ssc-hero-bg" src="${esc(heroBg)}" alt="">` : ''}
-                            <div class="ssc-hero-inner">
-                                <div class="ssc-numeral-wrap" aria-hidden="true">
-                                    <span class="ssc-numeral">${esc(numeral)}</span>
-                                    <span class="ssc-swift-orb">
-                                        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
-                                            <path d="M52 44c-6 5-17 7-29 2-8-3-14-9-17-15 6 4 12 6 18 6-7-6-12-14-14-23 5 7 12 13 20 20-3-7-3-14 0-20 4 9 11 17 20 22 3 2 6 4 9 7 2 2 3 5 2 8-1 3-2 5-4 7z" fill="#ff6a1a"/>
-                                        </svg>
-                                    </span>
-                                </div>
-                                <h1 class="ssc-title">${esc(sc.title || item.title)}</h1>
-                            </div>
-                        </section>
-                        <section class="ssc-copy">
-                            ${paras}
-                            ${showNotify ? `<button type="button" class="ssc-notify-btn" id="sscNotifyBtn">${esc(notifyLabel)}</button><p class="ssc-notify-status" id="sscNotifyStatus"></p>` : ''}
-                        </section>
-                        ${sc.showPlatforms !== false ? `
-                            <div class="ssc-devices-bar" aria-label="Támogatott Apple-platformok">
-                                <span class="ssc-device-icon" title="iPhone"><svg viewBox="0 0 22 36" width="20" height="32" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="2" y="2" width="18" height="32" rx="4"/></svg></span>
-                                <span class="ssc-device-icon" title="iPad"><svg viewBox="0 0 32 36" width="30" height="32" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="2" y="3" width="28" height="30" rx="4"/></svg></span>
-                                <span class="ssc-device-icon" title="Mac"><svg viewBox="0 0 42 28" width="40" height="28" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="6" y="2" width="30" height="20" rx="2.5"/><path d="M2 25h38" stroke-linecap="round"/></svg></span>
-                                <span class="ssc-device-icon" title="Studio Display"><svg viewBox="0 0 38 30" width="36" height="28" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="3" y="2" width="32" height="20" rx="2.5"/><path d="M19 22v5M12 27h14" stroke-linecap="round"/></svg></span>
-                                <span class="ssc-device-icon" title="Apple Vision Pro"><svg viewBox="0 0 44 24" width="42" height="24" fill="none" stroke="#32ade6" stroke-width="2.4"><rect x="3" y="4" width="38" height="16" rx="8"/><path d="M12 12h20" opacity="0.65"/></svg></span>
-                                <span class="ssc-device-icon" title="Apple Watch"><svg viewBox="0 0 26 36" width="24" height="32" fill="none" stroke="#4d7cff" stroke-width="2.4"><path d="M8 2h10v6H8zM8 28h10v6H8z"/><rect x="4" y="8" width="18" height="20" rx="5"/></svg></span>
-                            </div>
-                        ` : ''}
-                        ${photo ? `<figure class="ssc-photo-block"><img src="${esc(photo)}" alt="${esc(sc.photoAlt || '')}" loading="eager">${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${esc(sc.photoCaption)}</figcaption>` : ''}</figure>` : ''}
-                    </article>
-                `;
+                contentEl.innerHTML = `<article class="ssc-page"><section class="ssc-hero">${heroBg ? `<img class="ssc-hero-bg" src="${esc(heroBg)}" alt="">` : ''}<div class="ssc-hero-inner"><div class="ssc-numeral-wrap" aria-hidden="true"><span class="ssc-numeral">${esc(numeral)}</span><span class="ssc-swift-orb"><svg viewBox="0 0 64 64" width="54" height="54" fill="none"><path d="M52 44c-6 5-17 7-29 2-8-3-14-9-17-15 6 4 12 6 18 6-7-6-12-14-14-23 5 7 12 13 20 20-3-7-3-14 0-20 4 9 11 17 20 22 3 2 6 4 9 7 2 2 3 5 2 8-1 3-2 5-4 7z" fill="#ff6a1a"/></svg></span></div><h1 class="ssc-title">${esc(sc.title || item.title)}</h1></div></section><section class="ssc-copy">${paras}${showNotify ? `<button type="button" class="ssc-notify-btn" id="sscNotifyBtn">${esc(notifyLabel)}</button><p class="ssc-notify-status" id="sscNotifyStatus"></p>` : ''}</section>${sc.showPlatforms !== false ? `<div class="ssc-devices-bar" aria-label="Támogatott Apple-platformok"><span class="ssc-device-icon" title="iPhone"><svg viewBox="0 0 22 36" width="20" height="32" fill="none" stroke="#ff9f0a" stroke-width="2.4"><rect x="2" y="2" width="18" height="32" rx="4"/></svg></span><span class="ssc-device-icon" title="iPad"><svg viewBox="0 0 32 36" width="30" height="32" fill="none" stroke="#5e5ce6" stroke-width="2.4"><rect x="2" y="3" width="28" height="30" rx="4"/></svg></span><span class="ssc-device-icon" title="Mac"><svg viewBox="0 0 42 28" width="40" height="28" fill="none" stroke="#bf5af2" stroke-width="2.4"><rect x="6" y="2" width="30" height="20" rx="2.5"/><path d="M2 25h38" stroke-linecap="round"/></svg></span><span class="ssc-device-icon" title="Studio Display"><svg viewBox="0 0 38 30" width="36" height="28" fill="none" stroke="#30d158" stroke-width="2.4"><rect x="3" y="2" width="32" height="20" rx="2.5"/><path d="M19 22v5M12 27h14" stroke-linecap="round"/></svg></span><span class="ssc-device-icon" title="Apple Vision Pro"><svg viewBox="0 0 44 24" width="42" height="24" fill="none" stroke="#32ade6" stroke-width="2.4"><rect x="3" y="4" width="38" height="16" rx="8"/><path d="M12 12h20" opacity="0.65"/></svg></span><span class="ssc-device-icon" title="Apple Watch"><svg viewBox="0 0 26 36" width="24" height="32" fill="none" stroke="#4d7cff" stroke-width="2.4"><path d="M8 2h10v6H8zM8 28h10v6H8z"/><rect x="4" y="8" width="18" height="20" rx="5"/></svg></span></div>` : ''}${photo ? `<figure class="ssc-photo-block"><img src="${esc(photo)}" alt="${esc(sc.photoAlt || '')}" loading="eager">${sc.photoCaption ? `<figcaption class="ssc-photo-caption">${esc(sc.photoCaption)}</figcaption>` : ''}</figure>` : ''}</article>`;
                 const notifyBtn = document.getElementById('sscNotifyBtn');
                 const notifyStatus = document.getElementById('sscNotifyStatus');
-                if (notifyBtn && notifyStatus) {
-                    notifyBtn.addEventListener('click', () => {
-                        notifyStatus.textContent = 'Értesítés beállítva a Swift Student Challenge 2027 eseményhez.';
-                    });
-                }
+                if (notifyBtn && notifyStatus) notifyBtn.addEventListener('click', () => { notifyStatus.textContent = 'Értesítés beállítva a Swift Student Challenge 2027 eseményhez.'; });
             }
 
             function renderDeveloperCenters(item) {
                 const dc = item.developerCenters || {};
                 const badge = String(dc.badgeImage || '').trim();
                 const photo = pickImg(dc, 'pcPhoto', 'mobilePhoto');
-                contentEl.innerHTML = `
-                    <article class="dev-centers">
-                        <div class="dc-top">
-                            ${badge ? `<div class="dc-pin-wrap"><img class="dc-pin-img" src="${esc(badge)}" alt=""></div>` : ''}
-                            <h1 class="dc-title">${esc(dc.title || item.title)}</h1>
-                            <p class="dc-desc">${esc(dc.description || item.subtitle)}</p>
-                        </div>
-                        ${photo ? `<div class="dc-photo-frame"><img src="${esc(photo)}" alt="${esc(dc.photoAlt || '')}"></div>` : ''}
-                        ${dc.quote ? `<section class="dc-quote-wrap"><blockquote class="dc-quote">“${esc(dc.quote)}”</blockquote><p class="dc-author">${esc(dc.quoteAuthor || '')}</p><p class="dc-role">${esc(dc.quoteRole || '')}</p></section>` : ''}
-                    </article>
-                `;
+                contentEl.innerHTML = `<article class="dev-centers"><div class="dc-top">${badge ? `<div class="dc-pin-wrap"><img class="dc-pin-img" src="${esc(badge)}" alt=""></div>` : ''}<h1 class="dc-title">${esc(dc.title || item.title)}</h1><p class="dc-desc">${esc(dc.description || item.subtitle)}</p></div>${photo ? `<div class="dc-photo-frame"><img src="${esc(photo)}" alt="${esc(dc.photoAlt || '')}"></div>` : ''}${dc.quote ? `<section class="dc-quote-wrap"><blockquote class="dc-quote">“${esc(dc.quote)}”</blockquote><p class="dc-author">${esc(dc.quoteAuthor || '')}</p><p class="dc-role">${esc(dc.quoteRole || '')}</p></section>` : ''}</article>`;
             }
 
             function renderCreatorStoryView(item) {
@@ -414,65 +297,22 @@
                 const videos = Array.isArray(st.videos) ? st.videos : [];
                 const sectionTitle = st.videosTitle || 'Videos';
                 const badgeLabel = st.badge || 'Developer';
-
                 const cards = videos.map((v) => {
                     const img = pickImg(v, 'pcImage', 'mobileImage');
                     const vid = isMobile() ? (v.mobileVideo || v.pcVideo || '') : (v.pcVideo || v.mobileVideo || '');
-                    const href = vid
-                        ? `video.html?${new URLSearchParams({ src: vid, title: v.title || '', subtitle: sectionTitle, poster: img }).toString()}`
-                        : '#';
-                    return `
-                        <a class="touch-video-card" href="${esc(href)}">
-                            <div class="touch-video-thumb">
-                                ${img ? `<img src="${esc(img)}" alt="${esc(v.title || '')}" loading="lazy">` : ''}
-                                <span class="touch-play-btn" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
-                                </span>
-                                <span class="touch-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span>
-                            </div>
-                            <div class="touch-video-title">${esc(v.title || '')}</div>
-                        </a>
-                    `;
+                    const href = vid ? `video.html?${new URLSearchParams({ src: vid, title: v.title || '', subtitle: sectionTitle, poster: img }).toString()}` : '#';
+                    return `<a class="touch-video-card" href="${esc(href)}"><div class="touch-video-thumb">${img ? `<img src="${esc(img)}" alt="${esc(v.title || '')}" loading="lazy">` : ''}<span class="touch-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span><span class="touch-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span></div><div class="touch-video-title">${esc(v.title || '')}</div></a>`;
                 }).join('');
-
-                contentEl.innerHTML = `
-                    <article class="touch-mac-page">
-                        <section class="touch-hero">
-                            <h1 class="touch-title">${esc(st.heading || item.title)}</h1>
-                            <p class="touch-subtitle">${esc(st.subheading || item.subtitle)}</p>
-                            ${hero ? `<img class="touch-device-img" src="${esc(hero)}" alt="${esc(item.title || '')}" loading="eager">` : ''}
-                        </section>
-                        <section class="touch-videos-section">
-                            <div class="touch-videos-inner">
-                                <h2 class="touch-videos-heading">${esc(sectionTitle)}</h2>
-                                <div class="touch-video-list">${cards}</div>
-                            </div>
-                        </section>
-                    </article>
-                `;
+                contentEl.innerHTML = `<article class="touch-mac-page"><section class="touch-hero"><h1 class="touch-title">${esc(st.heading || item.title)}</h1><p class="touch-subtitle">${esc(st.subheading || item.subtitle)}</p>${hero ? `<img class="touch-device-img" src="${esc(hero)}" alt="${esc(item.title || '')}" loading="eager">` : ''}</section><section class="touch-videos-section"><div class="touch-videos-inner"><h2 class="touch-videos-heading">${esc(sectionTitle)}</h2><div class="touch-video-list">${cards}</div></div></section></article>`;
             }
 
             function renderNewsDocView(item) {
                 const doc = item.newsDoc || {};
                 const hero = pickImg(doc, 'pcPhoto', 'mobilePhoto') || pickImg(item, 'pcImage', 'mobileImage');
                 const paras = (Array.isArray(doc.paragraphs) ? doc.paragraphs : []).map(p => `<p>${esc(p)}</p>`).join('');
-                const docLink = doc.docLinkUrl
-                    ? `<p>${esc(doc.docLinkPrefix || 'További részletekért és útmutatókért nézd meg a ')}<a href="${esc(doc.docLinkUrl)}" target="_blank" rel="noopener">${esc(doc.docLinkText || 'dokumentációt')}</a>.</p>`
-                    : '';
+                const docLink = doc.docLinkUrl ? `<p>${esc(doc.docLinkPrefix || 'További részletekért nézd meg a ')}<a href="${esc(doc.docLinkUrl)}" target="_blank" rel="noopener">${esc(doc.docLinkText || 'dokumentációt')}</a>.</p>` : '';
                 const notes = (Array.isArray(doc.footnotes) ? doc.footnotes : []).map(n => `<li>${esc(n)}</li>`).join('');
-
-                contentEl.innerHTML = `
-                    <article class="news-doc-page">
-                        <div class="news-doc-inner">
-                            ${doc.kicker ? `<div class="news-kicker">${esc(doc.kicker)}</div>` : ''}
-                            ${doc.date ? `<div class="news-date">${esc(doc.date)}</div>` : ''}
-                            <h1 class="news-title">${esc(doc.title || item.title)}</h1>
-                            ${hero ? `<div class="news-hero-box"><img src="${esc(hero)}" alt="${esc(doc.title || item.title)}" loading="eager"></div>` : ''}
-                            <div class="news-body">${paras}${docLink}</div>
-                            ${notes ? `<hr class="news-divider"><ul class="news-footnotes">${notes}</ul>` : ''}
-                        </div>
-                    </article>
-                `;
+                contentEl.innerHTML = `<article class="news-doc-page"><div class="news-doc-inner">${doc.kicker ? `<div class="news-kicker">${esc(doc.kicker)}</div>` : ''}${doc.date ? `<div class="news-date">${esc(doc.date)}</div>` : ''}<h1 class="news-title">${esc(doc.title || item.title)}</h1>${hero ? `<div class="news-hero-box"><img src="${esc(hero)}" alt="${esc(doc.title || item.title)}" loading="eager"></div>` : ''}<div class="news-body">${paras}${docLink}</div>${notes ? `<hr class="news-divider"><ul class="news-footnotes">${notes}</ul>` : ''}</div></article>`;
             }
 
             function renderGameSpotlightView(item) {
@@ -481,50 +321,62 @@
                 const videos = Array.isArray(gm.videos) ? gm.videos : [];
                 const sectionTitle = gm.videosTitle || 'Videos';
                 const badgeLabel = gm.badge || 'Developer';
-
                 const cards = videos.map((v) => {
                     const img = pickImg(v, 'pcImage', 'mobileImage');
                     const vid = isMobile() ? (v.mobileVideo || v.pcVideo || '') : (v.pcVideo || v.mobileVideo || '');
-                    const href = vid
-                        ? `video.html?${new URLSearchParams({ src: vid, title: v.title || '', subtitle: sectionTitle, poster: img }).toString()}`
-                        : '#';
+                    const href = vid ? `video.html?${new URLSearchParams({ src: vid, title: v.title || '', subtitle: sectionTitle, poster: img }).toString()}` : '#';
+                    return `<a class="duo-video-card" href="${esc(href)}"><div class="duo-video-thumb">${img ? `<img src="${esc(img)}" alt="${esc(v.title || '')}" loading="lazy">` : ''}<span class="duo-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span><span class="duo-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span></div><div class="duo-video-title">${esc(v.title || '')}</div></a>`;
+                }).join('');
+                contentEl.innerHTML = `<article class="duo-page"><section class="duo-hero"><h1 class="duo-title">${esc(gm.heading || item.title)}</h1><p class="duo-subtitle">${esc(gm.subheading || item.subtitle)}</p>${hero ? `<img class="duo-device-img" src="${esc(hero)}" alt="${esc(item.title || '')}" loading="eager">` : ''}</section><section class="duo-videos-section"><div class="duo-videos-inner"><h2 class="duo-videos-heading">${esc(sectionTitle)}</h2><div class="duo-video-list">${cards}</div></div></section></article>`;
+            }
+
+            function renderAwardsGridView(item) {
+                const aw = item.awards || {};
+                const heroImg = pickImg(aw, 'heroImage', 'heroImage') || pickImg(item, 'pcImage', 'mobileImage');
+                const wn = aw.whatsNew || {};
+                const sections = Array.isArray(aw.sections) ? aw.sections : [];
+
+                const iconMap = {
+                    swift: `<div class="xcode-sec-icon" style="background:#e8f8ed;color:#1b8a3e;">${swiftSvg}</div>`,
+                    hammer: `<div class="xcode-sec-icon" style="background:#e8f1fc;color:#1565c0;">${hammerSvg}</div>`
+                };
+
+                const secHtml = sections.map((s) => {
+                    const img = pickImg(s, 'pcImage', 'mobileImage');
+                    const paras = (s.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
                     return `
-                        <a class="duo-video-card" href="${esc(href)}">
-                            <div class="duo-video-thumb">
-                                ${img ? `<img src="${esc(img)}" alt="${esc(v.title || '')}" loading="lazy">` : ''}
-                                <span class="duo-play-btn" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
-                                </span>
-                                <span class="duo-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span>
-                            </div>
-                            <div class="duo-video-title">${esc(v.title || '')}</div>
-                        </a>
+                        <section class="xcode-section">
+                            ${iconMap[s.icon] || ''}
+                            ${s.kicker ? `<div class="xcode-sec-kicker">${esc(s.kicker)}</div>` : ''}
+                            <h2 class="xcode-sec-title">${esc(s.title || '')}</h2>
+                            <div class="xcode-sec-body">${paras}</div>
+                            ${img ? `<div class="xcode-sec-img-wrap"><img src="${esc(img)}" alt="${esc(s.title || '')}" loading="lazy"></div>` : ''}
+                        </section>
                     `;
                 }).join('');
 
                 contentEl.innerHTML = `
-                    <article class="duo-page">
-                        <section class="duo-hero">
-                            <h1 class="duo-title">${esc(gm.heading || item.title)}</h1>
-                            <p class="duo-subtitle">${esc(gm.subheading || item.subtitle)}</p>
-                            ${hero ? `<img class="duo-device-img" src="${esc(hero)}" alt="${esc(item.title || '')}" loading="eager">` : ''}
-                        </section>
-                        <section class="duo-videos-section">
-                            <div class="duo-videos-inner">
-                                <h2 class="duo-videos-heading">${esc(sectionTitle)}</h2>
-                                <div class="duo-video-list">${cards}</div>
-                            </div>
-                        </section>
+                    <article class="xcode-page">
+                        <div class="xcode-inner">
+                            <section class="xcode-hero">
+                                <div class="xcode-app-icon" aria-hidden="true">${hammerSvg}</div>
+                                <h1 class="xcode-hero-title">${esc(aw.heading || item.title)}</h1>
+                                <p class="xcode-hero-desc">${esc(aw.description || item.subtitle)}</p>
+                                ${heroImg ? `<img class="xcode-hero-img" src="${esc(heroImg)}" alt="${esc(aw.heading || item.title)}" loading="eager">` : ''}
+                            </section>
+                            ${wn.title ? `
+                                <section class="xcode-whats-new">
+                                    <div class="xcode-badge-27" aria-hidden="true">${esc(wn.badge || '27')}</div>
+                                    <h2>${esc(wn.title)}</h2>
+                                    <p>${esc(wn.description || '')}</p>
+                                    ${wn.linkUrl ? `<a class="xcode-learn-more" href="${esc(wn.linkUrl)}" target="_blank" rel="noopener">${esc(wn.linkText || 'Learn more ›')}</a>` : ''}
+                                </section>
+                            ` : ''}
+                            ${secHtml}
+                            ${aw.disclaimer ? `<footer class="xcode-disclaimer">${esc(aw.disclaimer)}</footer>` : ''}
+                        </div>
                     </article>
                 `;
-            }
-
-            function renderAwardsGridView(item) {
-                const winners = (item.awards && item.awards.winners) || [
-                    { category: 'iPhone App', name: 'Tiimo', note: 'Év alkalmazása 2026' },
-                    { category: 'iPhone Game', name: 'Pokémon TCG Pocket', note: 'Év játéka 2026' }
-                ];
-                contentEl.innerHTML = `<section class="view-wrap"><h1 class="page-title">${esc(item.title)}</h1><p class="page-sub">${esc(item.subtitle)}</p><div class="awards-grid">${winners.map(w => `<div class="award-card"><div class="award-cat">${esc(w.category)}</div><div class="award-name">${esc(w.name)}</div><p class="award-note">${esc(w.note)}</p></div>`).join('')}</div></section>`;
             }
 
             function renderByItem(item) {
@@ -536,6 +388,7 @@
                     item.developerCenters ? 'developer-centers' :
                     item.newsDoc ? 'news-doc' :
                     item.game ? 'game-spotlight' :
+                    item.awards ? 'awards-grid' :
                     'creator-story'
                 );
                 switch (tpl) {
