@@ -199,7 +199,7 @@
       "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
       "heroImage": "https://developer.apple.com/xcode/images/h-xcc27-hero-light_2x.png",
       "whatsNew": {
-        "badge": "https://developer.apple.com/assets/elements/icons/ios-27-num-dark/ios-27-num-dark-128x128_2x.png",
+        "badge": "27",
         "title": "What's new in Xcode 27",
         "description": "Valósítsd meg ötleteidet gyorsabban a választott kódoló ügynökökkel, kezeld az eszközeidet a Device Hubban, és finomítsd az appjaidat a továbbfejlesztett tesztelő- és lokalizációs eszközökkel.",
         "linkText": "Learn more ›",
@@ -213,8 +213,8 @@
           "paragraphs": [
             "Az Xcode támogatja a külső kódoló modellek és ügynökök használatát, valamint egyéni skillek és eszközök csatlakoztatását."
           ],
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg"
+          "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-agents-light_2x.png",
+          "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-agents-light_2x.png"
         },
         {
           "icon": "hammer",
@@ -223,8 +223,8 @@
           "paragraphs": [
             "A SwiftUI, UIKit és AppKit nézetek előnézetei azonnal megjelennek a vásznon, így sötét módban, fekvő tájolásban vagy eltérő betűméretekkel is tesztelheted őket."
           ],
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg"
+          "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-previews-light_2x.png",
+          "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-previews-light_2x.png"
         },
         {
           "icon": "hammer",
@@ -233,8 +233,8 @@
           "paragraphs": [
             "Gyors prototípus-készítés és tesztelés fizikai eszközökön és szimulátorokon, egységes megjelenéssel."
           ],
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png"
+          "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-devicehub-light_2x.png",
+          "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-devicehub-light_2x.png"
         },
         {
           "icon": "swift",
@@ -263,8 +263,8 @@
           "paragraphs": [
             "Töréspontok, memóriahasználat-elemzés és anonimizált teljesítményadatok segítenek a hibák gyors feltárásában."
           ],
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png"
+          "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-debug-light_2x.png",
+          "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-debug-light_2x.png"
         },
         {
           "icon": "hammer",
@@ -273,8 +273,8 @@
           "paragraphs": [
             "Az Instruments valós időben mutatja a CPU-, GPU-, lemez- és memóriahasználatot."
           ],
-          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
-          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg"
+          "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-instruments-light_2x.png",
+          "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-instruments-light_2x.png"
         }
       ],
       "disclaimer": "Features are subject to change. Some capabilities and services may not be available in all regions or all languages; some feature availability may vary due to local laws and regulations."
