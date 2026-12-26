@@ -199,7 +199,7 @@
       "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
       "heroImage": "https://developer.apple.com/xcode/images/h-xcc27-hero-light_2x.png",
       "whatsNew": {
-        "badge": "27",
+        "badge": "https://developer.apple.com/assets/elements/icons/ios-27-num-dark/ios-27-num-dark-128x128_2x.png",
         "title": "What's new in Xcode 27",
         "description": "Valósítsd meg ötleteidet gyorsabban a választott kódoló ügynökökkel, kezeld az eszközeidet a Device Hubban, és finomítsd az appjaidat a továbbfejlesztett tesztelő- és lokalizációs eszközökkel.",
         "linkText": "Learn more ›",
