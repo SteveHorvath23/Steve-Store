@@ -67,15 +67,19 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
     "url": "article.html?id=apple-music-replay-2026-embed",
     "showcase": {
+      "numeral": "27",
       "title": "Swift Student Challenge",
       "paragraphs": [
-        "Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal."
+        "Apple is proud to support the next generation of developers, creators, and entrepreneurs with the Swift Student Challenge. The Challenge gives students from around the world the opportunity to showcase their creativity and app development skills.",
+        "Submissions are open February 8–28, 2027. And new this year, students can submit an app for any Apple platform. Sign up now to get notifications about student activities."
       ],
+      "showNotifyButton": true,
+      "notifyButtonText": "Notify me",
       "showPlatforms": true,
       "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
       "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-      "photoAlt": "WWDC26 nyertesek",
-      "photoCaption": "A 2026-os kiemelt nyertesek."
+      "photoAlt": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference.",
+      "photoCaption": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference."
     }
   },
   {
