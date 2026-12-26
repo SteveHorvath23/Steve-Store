@@ -74,7 +74,7 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                min-height: 620px;
+                min-height: 675px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
@@ -82,7 +82,7 @@
                 align-items: center;
                 justify-content: space-between;
                 padding: 44px 24px 28px;
-                gap: 24px;
+                gap: 20px;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -153,9 +153,9 @@
             .nf3-media-box {
                 position: relative;
                 z-index: 1;
-                width: min(1060px, 100%);
-                height: 410px;
-                max-height: 410px;
+                width: min(1140px, 100%);
+                height: 470px;
+                max-height: 470px;
                 margin: 0 auto;
                 display: flex;
                 align-items: center;
@@ -167,11 +167,13 @@
             .nf3-media.is-video {
                 width: 100%;
                 height: 100%;
-                max-height: 410px;
+                max-height: 470px;
                 object-fit: cover;
                 object-position: center;
                 display: block;
                 border-radius: 0 !important;
+                image-rendering: -webkit-optimize-contrast;
+                transform: translateZ(0);
             }
             .nf3-pause-btn {
                 position: absolute;
@@ -195,23 +197,33 @@
                 }
                 .nf3-section {
                     width: 100%;
-                    min-height: 460px;
-                    padding: 34px 18px 20px;
-                    gap: 18px;
+                    height: 500px;
+                    min-height: 500px;
+                    padding: clamp(32px, 4vw, 52px) 20px 0;
+                    gap: 0;
+                    justify-content: flex-start;
                     border-radius: 0 !important;
                 }
                 .nf3-media-box {
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
-                    height: 270px;
-                    max-height: 270px;
+                    height: 100%;
+                    max-height: none;
+                    margin: 0;
                 }
                 .nf3-media,
                 .nf3-media.is-video {
-                    max-height: 270px;
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    max-height: none;
                 }
                 .nf3-pause-btn {
                     right: 16px;
-                    bottom: 16px;
+                    top: 16px;
+                    bottom: auto;
                 }
             }
         `;
