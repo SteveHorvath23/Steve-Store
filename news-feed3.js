@@ -74,15 +74,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 735px;
-                min-height: 735px;
+                min-height: 620px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                justify-content: flex-start;
-                padding: clamp(32px, 4vw, 52px) 24px 0;
+                justify-content: space-between;
+                padding: 44px 24px 28px;
+                gap: 24px;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -106,24 +106,17 @@
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                font-size: clamp(34px, 5vw, 56px);
+                font-size: clamp(34px, 4.6vw, 54px);
                 font-weight: 700;
                 letter-spacing: -0.03em;
                 line-height: 1.06;
             }
             .nf3-subtitle {
                 margin-top: 8px;
-                font-size: clamp(18px, 2.4vw, 26px);
+                font-size: clamp(18px, 2.2vw, 24px);
                 font-weight: 400;
-                line-height: 1.28;
-            }
-            .nf3-section.is-light .nf3-title,
-            .nf3-section.is-light .nf3-subtitle {
-                text-shadow: 0 2px 18px rgba(245, 245, 247, 0.92);
-            }
-            .nf3-section.is-dark .nf3-title,
-            .nf3-section.is-dark .nf3-subtitle {
-                text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+                line-height: 1.3;
+                opacity: 0.9;
             }
             .nf3-cta-row {
                 margin-top: 18px;
@@ -150,57 +143,31 @@
                 color: #ffffff;
             }
             .nf3-section.is-light .nf3-cta--secondary {
-                background: rgba(245, 245, 247, 0.72);
+                background: transparent;
                 color: #0071e3;
             }
             .nf3-section.is-dark .nf3-cta--secondary {
-                background: rgba(0, 0, 0, 0.55);
+                background: rgba(255, 255, 255, 0.08);
                 color: #ffffff;
             }
             .nf3-media-box {
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 24px;
-                right: 24px;
+                position: relative;
                 z-index: 1;
-                margin: 0;
-                padding: 0;
+                width: min(1060px, 100%);
+                height: 410px;
+                max-height: 410px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 border-radius: 0 !important;
                 overflow: hidden;
             }
-            .nf3-media-box::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                pointer-events: none;
-                z-index: 2;
-            }
-            .nf3-section.is-light .nf3-media-box::after {
-                background: linear-gradient(
-                    180deg,
-                    rgba(245, 245, 247, 0.72) 0%,
-                    rgba(245, 245, 247, 0.22) 38%,
-                    rgba(245, 245, 247, 0.04) 70%,
-                    rgba(245, 245, 247, 0.16) 100%
-                );
-            }
-            .nf3-section.is-dark .nf3-media-box::after {
-                background: linear-gradient(
-                    180deg,
-                    rgba(0, 0, 0, 0.68) 0%,
-                    rgba(0, 0, 0, 0.22) 38%,
-                    rgba(0, 0, 0, 0.08) 70%,
-                    rgba(0, 0, 0, 0.28) 100%
-                );
-            }
             .nf3-media,
             .nf3-media.is-video {
-                position: absolute;
-                inset: 0;
                 width: 100%;
                 height: 100%;
-                max-width: 100%;
+                max-height: 410px;
                 object-fit: cover;
                 object-position: center;
                 display: block;
@@ -208,11 +175,11 @@
             }
             .nf3-pause-btn {
                 position: absolute;
-                right: 36px;
-                top: 16px;
+                right: 24px;
+                bottom: 24px;
                 z-index: 5;
-                width: 40px;
-                height: 40px;
+                width: 38px;
+                height: 38px;
                 border-radius: 999px;
                 border: 1px solid rgba(255, 255, 255, 0.28);
                 background: rgba(34, 34, 36, 0.72);
@@ -228,17 +195,23 @@
                 }
                 .nf3-section {
                     width: 100%;
-                    height: 500px;
-                    min-height: 500px;
-                    padding: clamp(32px, 4vw, 52px) 20px 0;
+                    min-height: 460px;
+                    padding: 34px 18px 20px;
+                    gap: 18px;
                     border-radius: 0 !important;
                 }
                 .nf3-media-box {
-                    left: 0;
-                    right: 0;
+                    width: 100%;
+                    height: 270px;
+                    max-height: 270px;
+                }
+                .nf3-media,
+                .nf3-media.is-video {
+                    max-height: 270px;
                 }
                 .nf3-pause-btn {
                     right: 16px;
+                    bottom: 16px;
                 }
             }
         `;
