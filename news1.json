@@ -140,8 +140,8 @@
       "kicker": "NEWS AND UPDATES",
       "date": "2026. november 3.",
       "title": "Siri AI elérhető a fejlesztők számára",
-      "pcPhoto": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
-      "mobilePhoto": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+      "pcPhoto": "https://devimages-cdn.apple.com/wwdc-services/articles/images/511D5BB8-613D-4B6E-BB7A-C19C1991B592/2048.png",
+      "mobilePhoto": "https://devimages-cdn.apple.com/wwdc-services/articles/images/511D5BB8-613D-4B6E-BB7A-C19C1991B592/2048.png",
       "paragraphs": [
         "Az iOS 27.3, iPadOS 27.3, macOS 27.3 és visionOS 27.3 bétaverzióiban elindult a fejlesztői előzetes, amely lehetővé teszi, hogy bármelyik fejlesztő közvetlenül integrálja az alkalmazását a Siri AI-ba.",
         "Az új generációs Siri AI mélyebben beépül az operációs rendszerekbe és a mindennap használt alkalmazásokba.",
@@ -169,7 +169,7 @@
     "game": {
       "heading": "Get ready for iPhone Duo",
       "subheading": "Learn how to prepare your apps for launch on iPhone Duo.",
-      "devicePhoto": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
+      "devicePhoto": "https://developer.apple.com/iphone-duo/images/main_2x.png",
       "videosTitle": "Videos",
       "badge": "Developer",
       "videos": [
@@ -197,7 +197,7 @@
     "awards": {
       "heading": "Xcode",
       "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
-      "heroImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+      "heroImage": "https://developer.apple.com/xcode/images/h-xcc27-hero-light_2x.png",
       "whatsNew": {
         "badge": "27",
         "title": "What's new in Xcode 27",
