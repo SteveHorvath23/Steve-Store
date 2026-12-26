@@ -113,7 +113,48 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
     "url": "article.html?id=apple-music-selfie-sing",
     "story": {
-      "highlights": ["Valós idejű vokálkiemelés", "Közvetlen megosztás", "Egyedi keretek"]
+      "heading": "Get ready for Touch on Mac",
+      "subheading": "Learn how to optimize your apps.",
+      "devicePhoto": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+      "videosTitle": "Videos",
+      "badge": "Developer",
+      "videos": [
+        {
+          "title": "Bring Touch to your Mac app",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Design for Touch on Mac",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Bring Live Activities to Mac",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Touch on Mac Group Lab: November 18, 2026",
+          "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Touch on Mac Group Lab: November 19, 2026",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        }
+      ]
     }
   },
   {
