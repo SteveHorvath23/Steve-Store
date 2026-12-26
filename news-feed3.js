@@ -196,31 +196,31 @@
             @media (max-width: 820px) {
                 #steve-feed3-slot {
                     --nf3-gap: 10px;
-                    width: 100%;
-                    max-width: 100%;
-                    left: 0;
-                    right: 0;
-                    margin: 0;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    margin: 0 !important;
                 }
                 .nf3-feed {
-                    width: 100%;
-                    max-width: 100%;
+                    width: 100% !important;
+                    max-width: 100% !important;
                 }
                 .nf3-divider {
-                    width: 100%;
-                    max-width: 100%;
+                    width: 100% !important;
+                    max-width: 100% !important;
                 }
                 .nf3-section {
-                    width: 100%;
-                    max-width: 100%;
-                    height: 500px;
-                    min-height: 500px;
-                    padding: 32px 20px 0;
-                    justify-content: flex-start;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: 500px !important;
+                    min-height: 500px !important;
+                    padding: 32px 20px 0 !important;
+                    justify-content: flex-start !important;
                     border-radius: 0 !important;
                 }
                 .nf3-copy {
-                    padding: 0;
+                    padding: 0 !important;
                 }
                 .nf3-section.is-light .nf3-title,
                 .nf3-section.is-light .nf3-subtitle {
@@ -231,15 +231,16 @@
                     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
                 }
                 .nf3-media-box {
-                    position: absolute;
-                    inset: 0;
-                    width: 100%;
-                    height: 100%;
-                    min-height: 100%;
-                    margin: 0;
-                    padding: 0;
-                    flex: none;
-                    align-items: stretch;
+                    position: absolute !important;
+                    inset: 0 !important;
+                    width: 100% !important;
+                    height: 100% !important;
+                    min-height: 100% !important;
+                    max-height: none !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    flex: none !important;
+                    display: block !important;
                 }
                 .nf3-media-box::after {
                     content: "";
@@ -268,18 +269,22 @@
                 }
                 .nf3-media,
                 .nf3-media.is-video {
-                    position: absolute;
-                    inset: 0;
-                    width: 100%;
-                    height: 100%;
-                    max-width: 100%;
-                    object-fit: cover;
-                    object-position: center bottom;
+                    position: absolute !important;
+                    inset: 0 !important;
+                    width: 100% !important;
+                    height: 100% !important;
+                    min-width: 100% !important;
+                    min-height: 100% !important;
+                    max-width: none !important;
+                    max-height: none !important;
+                    object-fit: cover !important;
+                    object-position: center bottom !important;
+                    transform: none !important;
                 }
                 .nf3-pause-btn {
-                    right: 16px;
-                    top: 16px;
-                    bottom: auto;
+                    right: 16px !important;
+                    top: 16px !important;
+                    bottom: auto !important;
                 }
             }
         `;
