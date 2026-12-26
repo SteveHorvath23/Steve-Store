@@ -200,7 +200,76 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
     "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026",
     "game": {
-      "features": ["Ünnepi küldetések", "Új helyszínek", "Támogató mód"]
+      "heading": "Get ready for iPhone Duo",
+      "subheading": "Learn how to prepare your apps for launch on iPhone Duo.",
+      "devicePhoto": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
+      "videosTitle": "Videos",
+      "badge": "Developer",
+      "videos": [
+        {
+          "title": "Design for iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Prepare your app for iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Raise the bar with iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Strike a pose with adaptive layouts on iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Leverage multiple displays and scenes on iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "Build a great camera experience for iPhone Duo",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "iPhone Duo Group Lab | Day 1",
+          "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "iPhone Duo Group Lab | Day 2",
+          "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
+          "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        },
+        {
+          "title": "iPhone Duo Group Lab | Day 3",
+          "pcImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+          "mobileImage": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
+          "pcVideo": "",
+          "mobileVideo": ""
+        }
+      ]
     }
   },
   {
