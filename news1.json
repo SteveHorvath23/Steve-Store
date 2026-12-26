@@ -230,85 +230,89 @@
       "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
       "heroImage": "https://developer.apple.com/xcode/images/h-xcc27-hero-light_2x.png",
       "whatsNew": {
-        "badgeImage": "IDE_IRD_A_27_ES_JELVENY_SVG_VAGY_PNG_LINKJET",
-        "title": "What's new in Xcode 27",
-        "description": "Valósítsd meg ötleteidet gyorsabban a választott kódoló ügynökökkel, kezeld az eszközeidet a Device Hubban, és finomítsd az appjaidat a továbbfejlesztett tesztelő- és lokalizációs eszközökkel.",
-        "linkText": "Learn more ›",
-        "linkUrl": "https://developer.apple.com/xcode/"
+        "badgeImage": "https://developer.apple.com/assets/elements/icons/ios-27-num-dark/ios-27-num-dark-128x128_2x.png",
+        "title": "Mi újság az Xcode 27-ben",
+        "description": "Valósítsd meg ötleteidet gyorsabban az Xcode kódoló ügynökei segítségével, amelyeket a választott modell hajt. Testreszabhatod az Xcode-ot a munkamódszeredhez. Kezelje az összes eszközét egy helyen a Device Hub segítségével. Finomítsa tovább alkalmazásait teljesítmény- és tesztelőeszközök frissítésével. És juttasd el alkalmazásodat még több emberhez világszerte a lokalizáció fejlesztéseivel.",
+        "linkText": "",
+        "linkUrl": ""
       },
       "sections": [
         {
           "iconImage": "IDE_IRD_A_KALAPACS_VAGY_CODING_IKON_SVG_PNG_LINKJET",
-          "kicker": "Coding intelligence",
-          "title": "Leverage coding models and agents in Xcode",
+          "kicker": "Kódolási intelligencia",
+          "title": "Használja ki az Xcode-ban a kódolási modelleket és ügynököket",
           "paragraphs": [
-            "Az Xcode támogatja a külső kódoló modellek és ügynökök használatát, valamint egyéni skillek és eszközök csatlakoztatását."
+            "Az Xcode támogatja a kóddal való interakciót a választott modell használatával, beleértve az Anthropic, Google és OpenAI határkódolási modelljeit és ügynökeit. Hozzáadhat bármely, az Agent Client Protocol-lal kompatibilis ügynököt is, és bővítheti az Xcode-ot saját képességeivel és eszközeivel a Model Context Protocol segítségével."
           ],
           "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-agents-light_2x.png",
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-agents-light_2x.png"
         },
         {
           "iconImage": "IDE_IRD_A_PREVIEW_IKON_SVG_PNG_LINKJET",
-          "kicker": "Preview",
-          "title": "Iterate quickly and preview while you work",
+          "kicker": "Előzetes",
+          "title": "Gyorsan iteráljon és tekintse meg előnézetet munka közben",
           "paragraphs": [
-            "A SwiftUI, UIKit és AppKit nézetek előnézetei azonnal megjelennek a vásznon, így sötét módban, fekvő tájolásban vagy eltérő betűméretekkel is tesztelheted őket."
+            "Az Xcode Previews segítségével gyorsan vizualizálhatja a nézetekben végrehajtott változtatásokat az előnézeti vásznon.",
+            "Adjon előnézeteket SwiftUI, UIKit és AppKit nézeteihez az előnézeti makró segítségével, majd állítsa be, hogyan szeretné, hogy az előnézetek megjelenjenek az Xcode előnézeti vásznán vagy programozottan kódban. Ha az élő vagy interaktív előnézet opciót választod, a nézeted úgy jelenik meg és lép interakcióba, mint egy eszközön vagy szimulátoron. Kijelölő módban az előnézet egy pillanatképet jelenít meg a nézetről, hogy interakcióba léphessen a nézet felhasználói felületi elemeivel a vásznon.",
+            "Az előnézetben egy vezérlő kiválasztása kiemeli a megfelelő kódsort a forrásszerkesztőben. Az eszköz beállításait is módosíthatja, hogy szabályozza, hogyan jelenjen meg az előnézet, például Sötét módban, fekvő tájolásban vagy eltérő méretű szövegben."
           ],
           "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-previews-light_2x.png",
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-previews-light_2x.png"
         },
         {
           "iconImage": "IDE_IRD_A_DEVICE_HUB_IKON_SVG_PNG_LINKJET",
-          "kicker": "Device Hub",
-          "title": "Prototype on every device, all from your Mac",
+          "kicker": "Eszközközpont",
+          "title": "Prototípus készítése minden eszközön, mindet a Mac-edről",
           "paragraphs": [
-            "Gyors prototípus-készítés és tesztelés fizikai eszközökön és szimulátorokon, egységes megjelenéssel."
+            "A Device Hub lehetővé teszi alkalmazása gyors prototípus-készítését és tesztelését fizikai eszközökön és szimulátorokon egyaránt, dinamikus átméretezéssel és állítható megjelenéssel. Akár a legújabb eszközre optimalizálsz, akár a régi kompatibilitást tartod fenn, a Device Hub biztosítja, hogy alkalmazásod zökkenőmentes élményt nyújtson minden képernyőn."
           ],
           "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-devicehub-light_2x.png",
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-devicehub-light_2x.png"
         },
         {
-          "iconImage": "IDE_IRD_A_SWIFT_IKON_SVG_PNG_LINKJET",
-          "kicker": "Test",
-          "title": "Measure, update, observe",
+          "iconImage": "https://developer.apple.com/assets/elements/icons/swift-testing/swift-testing-256x256_2x.png",
+          "kicker": "Teszt",
+          "title": "Mérés, frissítés, megfigyelés",
           "paragraphs": [
-            "A Swift Testing és az XCTest keretrendszerekkel gyorsan futtathatsz egység- és UI-teszteket."
+            "Az Xcode olyan forrásokat tartalmaz, amelyek segítenek tesztelni a kódodat, időben felismerni a problémákat, és kiváló minőségű alkalmazásokat és játékokat szállítani. A Swift Testing keretrendszerrel olyan egységteszteket írhatsz, amelyek kihasználják a Swift erőteljes és kifejező nyelvi képességeit. Ha már vannak XCTest-tel írt tesztjeid, akkor ezeket együtt futtathatod az újabb Swift Testing-szel írt tesztekkel, hogy segítsenek a tesztek fokozatosan, saját tempóban történő migrálásában. Az XCTest lehetővé teszi, hogy UI teszteket írj, amelyek az alkalmazás felhasználói felületét irányítják az XCUIAutomation segítségével. Az XCTest beépített teljesítménymérési támogatást is tartalmaz, így biztosíthatod, hogy alkalmazásod a lehető leghatékonyabban fusson."
           ],
           "pcImage": "",
           "mobileImage": ""
         },
         {
-          "iconImage": "IDE_IRD_AZ_AUTOMATE_IKON_SVG_PNG_LINKJET",
-          "kicker": "Automate",
-          "title": "Continuously build, test, and deliver your apps",
+          "iconImage": "https://developer.apple.com/assets/elements/icons/xcode-cloud-dark/xcode-cloud-dark-256x256_2x.png",
+          "kicker": "Automatizál",
+          "title": "Folyamatosan építsd, teszteld és szállítsd alkalmazásaidat",
           "paragraphs": [
-            "Az Xcode Cloud felhőalapú build-, teszt- és terjesztési folyamatokat biztosít a csapatoknak."
+            "Az Xcode Cloud egy folyamatos integrációs és kézbesítési szolgáltatás, amely az Xcode-ba épült, és kifejezetten Apple fejlesztők számára készült. Felgyorsítja a kiváló minőségű alkalmazások fejlesztését és szállítását azáltal, hogy felhőalapú eszközöket hoz össze, amelyek segítenek alkalmazások építésében, automatizált tesztek párhuzamos futtatásában, alkalmazások tesztelésben tesztelésében, valamint felhasználói visszajelzések megtekintésében és kezelésében."
           ],
           "pcImage": "",
           "mobileImage": ""
         },
         {
           "iconImage": "IDE_IRD_A_DEBUG_IKON_SVG_PNG_LINKJET",
-          "kicker": "Debug",
-          "title": "Find and fix bugs",
+          "kicker": "Hibakeresés",
+          "title": "Hibák keresése és javítása",
           "paragraphs": [
-            "Töréspontok, memóriahasználat-elemzés és anonimizált teljesítményadatok segítenek a hibák gyors feltárásában."
+            "Az Xcode tele van olyan eszközökkel, amelyek segítenek átvizsgálni az alkalmazásodat, elkülöníteni a hibákat, megtalálni az összeomlásokat, azonosítani a szűk keresztmetszeteket és még sok mást.",
+            "Az Xcode hibakereső világos képet ad az alkalmazásod viselkedéséről. A végrehajtást meghatározott töréspontoknál szüneteltetheti, megvizsgálhatja a memóriahasználatot szivárgások felkutatására, és figyelheti a változókat, hogy azonosítsa, mikor változik az értékük. Az Xcode Organizer pedig lehetővé teszi, hogy az alkalmazás fejlesztését a kezdetektől a végéig kezelje — beleértve a tesztelést, hibakeresést, építést és telepítést.",
+            "Emellett elemezheti az alkalmazás felhasználóinak anonimizált teljesítményadatait is, hogy felmérje az indítási időket, memóriahasználatot, felhasználói felületre adott reagálást, akkumulátor-terhelést és még sok mást."
           ],
           "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-debug-light_2x.png",
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-debug-light_2x.png"
         },
         {
           "iconImage": "IDE_IRD_AZ_OPTIMIZE_IKON_SVG_PNG_LINKJET",
-          "kicker": "Optimize",
-          "title": "Get real-time insights",
+          "kicker": "Optimalizálás",
+          "title": "Valós idejű betekintések",
           "paragraphs": [
-            "Az Instruments valós időben mutatja a CPU-, GPU-, lemez- és memóriahasználatot."
+            "Az Instruments az alkalmazás teljesítményét a következő szintre emeli, valós idejű betekintést nyújtva, amelyek segítenek gördülékeny és reagáló élményt nyújtani. Az Instruments segítségével idővel grafikus sávként hasonlíthatja össze a CPU, lemez, memória és GPU teljesítményét; azonosítani a teljesítménybeli szűk keresztmetszeteket, majd mélyen belemerülni a kódba, hogy feltárja az okot; közvetlenül elemezd az alkalmazásodat, vagy mintavételezd az egész rendszert nagyon kevés többletterheléssel; és egyedi vizualizációkkal egyedi eszközöket hozhat létre saját kódja és keretrendszerei elemzéséhez."
           ],
           "pcImage": "https://developer.apple.com/xcode/images/h-xcc27-instruments-light_2x.png",
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-instruments-light_2x.png"
         }
       ],
-      "disclaimer": "Features are subject to change. Some capabilities and services may not be available in all regions or all languages; some feature availability may vary due to local laws and regulations."
+      "disclaimer": "A funkciók változhatnak. Egyes képességek és szolgáltatások nem minden régióban vagy minden nyelven érhetők el; Egyes funkciók elérhetősége a helyi törvények és szabályozások miatt változhat."
     }
   }
 ]
