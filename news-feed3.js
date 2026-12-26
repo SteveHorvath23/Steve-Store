@@ -196,34 +196,90 @@
             @media (max-width: 820px) {
                 #steve-feed3-slot {
                     --nf3-gap: 10px;
+                    width: 100%;
+                    max-width: 100%;
+                    left: 0;
+                    right: 0;
+                    margin: 0;
+                }
+                .nf3-feed {
+                    width: 100%;
+                    max-width: 100%;
+                }
+                .nf3-divider {
+                    width: 100%;
+                    max-width: 100%;
                 }
                 .nf3-section {
                     width: 100%;
+                    max-width: 100%;
                     height: 500px;
                     min-height: 500px;
-                    padding: 32px 0 0;
+                    padding: 32px 20px 0;
+                    justify-content: flex-start;
                     border-radius: 0 !important;
                 }
                 .nf3-copy {
-                    padding: 0 20px;
+                    padding: 0;
+                }
+                .nf3-section.is-light .nf3-title,
+                .nf3-section.is-light .nf3-subtitle {
+                    text-shadow: 0 2px 18px rgba(245, 245, 247, 0.92);
+                }
+                .nf3-section.is-dark .nf3-title,
+                .nf3-section.is-dark .nf3-subtitle {
+                    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
                 }
                 .nf3-media-box {
-                    flex: 1 1 auto;
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
-                    min-height: 0;
-                    margin-top: 16px;
+                    height: 100%;
+                    min-height: 100%;
+                    margin: 0;
                     padding: 0;
+                    flex: none;
+                    align-items: stretch;
+                }
+                .nf3-media-box::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    pointer-events: none;
+                    z-index: 2;
+                }
+                .nf3-section.is-light .nf3-media-box::after {
+                    background: linear-gradient(
+                        180deg,
+                        rgba(245, 245, 247, 0.72) 0%,
+                        rgba(245, 245, 247, 0.22) 38%,
+                        rgba(245, 245, 247, 0.04) 70%,
+                        rgba(245, 245, 247, 0.16) 100%
+                    );
+                }
+                .nf3-section.is-dark .nf3-media-box::after {
+                    background: linear-gradient(
+                        180deg,
+                        rgba(0, 0, 0, 0.68) 0%,
+                        rgba(0, 0, 0, 0.22) 38%,
+                        rgba(0, 0, 0, 0.08) 70%,
+                        rgba(0, 0, 0, 0.28) 100%
+                    );
                 }
                 .nf3-media,
                 .nf3-media.is-video {
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
                     height: 100%;
+                    max-width: 100%;
                     object-fit: cover;
                     object-position: center bottom;
                 }
                 .nf3-pause-btn {
                     right: 16px;
-                    bottom: 16px;
+                    top: 16px;
+                    bottom: auto;
                 }
             }
         `;
