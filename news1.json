@@ -60,14 +60,14 @@
   {
     "id": "apple-music-replay-2026-embed",
     "template": "showcase",
-    "cta": "Megnézem",
-    "title": "Apple Music Replay",
-    "subtitle": "Top Songs of 2026: Global lejátszó.",
+    "cta": "Tudjon meg többet",
+    "title": "Swift Diák Kihívás",
+    "subtitle": "Készíts alkalmazást bármely Apple platformra.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
     "url": "article.html?id=apple-music-replay-2026-embed",
     "showcase": {
-      "badgeImage": "IDE_IRD_A_27_ES_JELVENY_SVG_VAGY_PNG_LINKJET",
+      "badgeImage": "https://developer.apple.com/swift-student-challenge/videos/ssc27-hero-desktop_2x.jpg",
       "title": "Swift Student Challenge",
       "paragraphs": [
         "Apple is proud to support the next generation of developers, creators, and entrepreneurs with the Swift Student Challenge. The Challenge gives students from around the world the opportunity to showcase their creativity and app development skills.",
