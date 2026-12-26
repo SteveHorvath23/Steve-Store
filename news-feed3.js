@@ -193,6 +193,26 @@
                 cursor: pointer;
                 backdrop-filter: blur(10px);
             }
+            @media (min-width: 821px) {
+                #steve-feed3-slot,
+                .nf3-feed,
+                .nf3-divider {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+                .nf3-section {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: 735px !important;
+                    min-height: 735px !important;
+                    max-height: 735px !important;
+                }
+                .nf3-media-box {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 0 80px !important;
+                }
+            }
             @media (max-width: 820px) {
                 #steve-feed3-slot {
                     --nf3-gap: 10px;
