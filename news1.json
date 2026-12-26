@@ -67,7 +67,7 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
     "url": "article.html?id=apple-music-replay-2026-embed",
     "showcase": {
-      "numeral": "27",
+      "badgeImage": "IDE_IRD_A_27_ES_JELVENY_SVG_VAGY_PNG_LINKJET",
       "title": "Swift Student Challenge",
       "paragraphs": [
         "Apple is proud to support the next generation of developers, creators, and entrepreneurs with the Swift Student Challenge. The Challenge gives students from around the world the opportunity to showcase their creativity and app development skills.",
@@ -75,7 +75,13 @@
       ],
       "showNotifyButton": true,
       "notifyButtonText": "Notify me",
-      "showPlatforms": true,
+      "platforms": [
+        { "name": "iOS", "iconImage": "IDE_IRD_AZ_IOS_SVG_VAGY_PNG_LINKJET" },
+        { "name": "iPadOS", "iconImage": "IDE_IRD_AZ_IPADOS_SVG_VAGY_PNG_LINKJET" },
+        { "name": "macOS", "iconImage": "IDE_IRD_A_MACOS_SVG_VAGY_PNG_LINKJET" },
+        { "name": "watchOS", "iconImage": "IDE_IRD_A_WATCHOS_SVG_VAGY_PNG_LINKJET" },
+        { "name": "visionOS", "iconImage": "IDE_IRD_A_VISIONOS_SVG_VAGY_PNG_LINKJET" }
+      ],
       "pcPhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-large_2x.jpg",
       "mobilePhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-small_2x.jpg",
       "photoAlt": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference.",
@@ -199,7 +205,7 @@
       "description": "Az Xcode minden eszközt biztosít az Apple-platformokra készülő alkalmazások fejlesztéséhez, teszteléséhez és terjesztéséhez, beleértve a kódoló ügynököket, a profilozó eszközöket és a szimulátorokat.",
       "heroImage": "https://developer.apple.com/xcode/images/h-xcc27-hero-light_2x.png",
       "whatsNew": {
-        "badge": "27",
+        "badgeImage": "IDE_IRD_A_27_ES_JELVENY_SVG_VAGY_PNG_LINKJET",
         "title": "What's new in Xcode 27",
         "description": "Valósítsd meg ötleteidet gyorsabban a választott kódoló ügynökökkel, kezeld az eszközeidet a Device Hubban, és finomítsd az appjaidat a továbbfejlesztett tesztelő- és lokalizációs eszközökkel.",
         "linkText": "Learn more ›",
@@ -207,7 +213,7 @@
       },
       "sections": [
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_A_KALAPACS_VAGY_CODING_IKON_SVG_PNG_LINKJET",
           "kicker": "Coding intelligence",
           "title": "Leverage coding models and agents in Xcode",
           "paragraphs": [
@@ -217,7 +223,7 @@
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-agents-light_2x.png"
         },
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_A_PREVIEW_IKON_SVG_PNG_LINKJET",
           "kicker": "Preview",
           "title": "Iterate quickly and preview while you work",
           "paragraphs": [
@@ -227,7 +233,7 @@
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-previews-light_2x.png"
         },
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_A_DEVICE_HUB_IKON_SVG_PNG_LINKJET",
           "kicker": "Device Hub",
           "title": "Prototype on every device, all from your Mac",
           "paragraphs": [
@@ -237,7 +243,7 @@
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-devicehub-light_2x.png"
         },
         {
-          "icon": "swift",
+          "iconImage": "IDE_IRD_A_SWIFT_IKON_SVG_PNG_LINKJET",
           "kicker": "Test",
           "title": "Measure, update, observe",
           "paragraphs": [
@@ -247,7 +253,7 @@
           "mobileImage": ""
         },
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_AZ_AUTOMATE_IKON_SVG_PNG_LINKJET",
           "kicker": "Automate",
           "title": "Continuously build, test, and deliver your apps",
           "paragraphs": [
@@ -257,7 +263,7 @@
           "mobileImage": ""
         },
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_A_DEBUG_IKON_SVG_PNG_LINKJET",
           "kicker": "Debug",
           "title": "Find and fix bugs",
           "paragraphs": [
@@ -267,7 +273,7 @@
           "mobileImage": "https://developer.apple.com/xcode/images/h-xcc27-debug-light_2x.png"
         },
         {
-          "icon": "hammer",
+          "iconImage": "IDE_IRD_AZ_OPTIMIZE_IKON_SVG_PNG_LINKJET",
           "kicker": "Optimize",
           "title": "Get real-time insights",
           "paragraphs": [
