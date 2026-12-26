@@ -74,15 +74,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 623px;
-                min-height: 623px;
+                height: 735px;
+                min-height: 735px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: clamp(32px, 4vw, 52px) 20px 0;
+                padding: clamp(32px, 4vw, 52px) 24px 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -159,10 +159,11 @@
             }
             .nf3-media-box {
                 position: absolute;
-                inset: 0;
+                top: 0;
+                bottom: 0;
+                left: 24px;
+                right: 24px;
                 z-index: 1;
-                width: 100%;
-                height: 100%;
                 margin: 0;
                 padding: 0;
                 border-radius: 0 !important;
@@ -199,6 +200,7 @@
                 inset: 0;
                 width: 100%;
                 height: 100%;
+                max-width: 100%;
                 object-fit: cover;
                 object-position: center;
                 display: block;
@@ -206,7 +208,7 @@
             }
             .nf3-pause-btn {
                 position: absolute;
-                right: 16px;
+                right: 36px;
                 top: 16px;
                 z-index: 5;
                 width: 40px;
@@ -228,7 +230,15 @@
                     width: 100%;
                     height: 500px;
                     min-height: 500px;
+                    padding: clamp(32px, 4vw, 52px) 20px 0;
                     border-radius: 0 !important;
+                }
+                .nf3-media-box {
+                    left: 0;
+                    right: 0;
+                }
+                .nf3-pause-btn {
+                    right: 16px;
                 }
             }
         `;
