@@ -9,6 +9,12 @@
 
     const isMobile = () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
 
+    const getHost = () =>
+        document.getElementById('steve-feed3-slot') ||
+        document.getElementById('newsFeed3') ||
+        document.getElementById('steve-feed-body') ||
+        document.getElementById('newsScroll');
+
     const pickMedia = (item) => {
         const mobile = isMobile();
         const video = mobile
@@ -33,6 +39,20 @@
 
     const appleMarkSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>`;
 
+    function syncViewportBleed() {
+        const host = getHost();
+        if (!host) return;
+
+        host.style.setProperty('--nf3-bleed-x', '0px');
+        const rect = host.getBoundingClientRect();
+        const clientW = document.documentElement.clientWidth || window.innerWidth || 0;
+        const offset = Math.max(0, rect.left);
+        const bleedW = Math.max(clientW, rect.width + offset * 2);
+
+        host.style.setProperty('--nf3-bleed-x', `${-offset}px`);
+        host.style.setProperty('--nf3-bleed-w', `${bleedW}px`);
+    }
+
     function ensureStyles() {
         let style = document.getElementById('nf3-styles');
         if (!style) {
@@ -48,17 +68,22 @@
             }
             #steve-feed3-slot {
                 --nf3-gap: 12px;
+                --nf3-bleed-x: 0px;
+                --nf3-bleed-w: 100vw;
                 position: relative;
                 border-radius: 0 !important;
-                overflow: hidden;
+                overflow: visible;
                 background: #ffffff;
             }
             .nf3-feed {
+                position: relative;
+                left: var(--nf3-bleed-x, 0px);
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
                 gap: 0;
-                width: 100%;
+                width: var(--nf3-bleed-w, 100vw);
+                max-width: none;
                 margin: 0;
                 padding: 0;
                 background: #ffffff;
@@ -74,15 +99,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 540px;
-                min-height: 540px;
+                height: 460px;
+                min-height: 460px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: 32px 0 0;
+                padding: 26px 0 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -108,20 +133,20 @@
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                font-size: clamp(34px, 4.6vw, 54px);
+                font-size: clamp(32px, 4.4vw, 52px);
                 font-weight: 700;
                 letter-spacing: -0.03em;
                 line-height: 1.06;
             }
             .nf3-subtitle {
-                margin-top: 8px;
-                font-size: clamp(18px, 2.2vw, 24px);
+                margin-top: 6px;
+                font-size: clamp(17px, 2.1vw, 23px);
                 font-weight: 400;
-                line-height: 1.3;
+                line-height: 1.28;
                 opacity: 0.9;
             }
             .nf3-cta-row {
-                margin-top: 16px;
+                margin-top: 14px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -132,9 +157,9 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                padding: 10px 22px;
+                padding: 9px 20px;
                 border-radius: 999px;
-                font-size: 16px;
+                font-size: 15px;
                 font-weight: 500;
                 text-decoration: none;
                 border: 1.5px solid #0071e3;
@@ -158,7 +183,7 @@
                 flex: 1 1 auto;
                 width: 100%;
                 min-height: 0;
-                margin-top: 14px;
+                margin-top: 12px;
                 padding: 0 80px;
                 display: flex;
                 align-items: flex-end;
@@ -180,7 +205,7 @@
             .nf3-pause-btn {
                 position: absolute;
                 right: 96px;
-                bottom: 20px;
+                bottom: 18px;
                 z-index: 5;
                 width: 38px;
                 height: 38px;
@@ -194,47 +219,30 @@
                 backdrop-filter: blur(10px);
             }
             @media (min-width: 821px) {
-                #steve-feed3-slot,
-                .nf3-feed,
-                .nf3-divider {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                }
                 .nf3-section {
                     width: 100% !important;
-                    max-width: 100% !important;
-                    height: 540px !important;
-                    min-height: 540px !important;
-                    max-height: 540px !important;
-                    padding: 32px 0 0 !important;
+                    height: 460px !important;
+                    min-height: 460px !important;
+                    max-height: 460px !important;
+                    padding: 26px 0 0 !important;
                 }
                 .nf3-media-box {
                     width: 100% !important;
                     max-width: 100% !important;
-                    margin-top: 14px !important;
+                    margin-top: 12px !important;
                     padding: 0 80px !important;
                 }
             }
             @media (max-width: 820px) {
                 #steve-feed3-slot {
                     --nf3-gap: 10px;
-                    width: 100% !important;
-                    max-width: 100% !important;
-                    left: 0 !important;
-                    right: 0 !important;
                     margin: 0 !important;
-                }
-                .nf3-feed {
-                    width: 100% !important;
-                    max-width: 100% !important;
                 }
                 .nf3-divider {
                     width: 100% !important;
-                    max-width: 100% !important;
                 }
                 .nf3-section {
                     width: 100% !important;
-                    max-width: 100% !important;
                     height: 500px !important;
                     min-height: 500px !important;
                     padding: 32px 20px 0 !important;
@@ -399,12 +407,7 @@
         if (!Array.isArray(items) || !items.length) return;
         ensureStyles();
 
-        const host =
-            document.getElementById('steve-feed3-slot') ||
-            document.getElementById('newsFeed3') ||
-            document.getElementById('steve-feed-body') ||
-            document.getElementById('newsScroll');
-
+        const host = getHost();
         if (!host) return;
 
         let feed = host.querySelector('.nf3-feed');
@@ -420,6 +423,8 @@
             feed.appendChild(buildSection(item));
             feed.appendChild(createDivider());
         });
+
+        requestAnimationFrame(syncViewportBleed);
     }
 
     window.renderNews3Feed = renderNews3Feed;
@@ -434,17 +439,40 @@
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', autoLoad);
+        document.addEventListener('DOMContentLoaded', () => {
+            syncViewportBleed();
+            autoLoad();
+        });
     } else {
+        syncViewportBleed();
         autoLoad();
     }
 
     let lastMobile = isMobile();
     window.addEventListener('resize', () => {
+        syncViewportBleed();
         const nowMobile = isMobile();
         if (nowMobile !== lastMobile) {
             lastMobile = nowMobile;
             autoLoad();
         }
     }, { passive: true });
+
+    window.addEventListener('load', syncViewportBleed, { passive: true });
+
+    if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(syncViewportBleed);
+        const startObserving = () => {
+            const host = getHost();
+            if (host) {
+                ro.observe(host);
+                if (host.parentElement) ro.observe(host.parentElement);
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startObserving, { once: true });
+        } else {
+            startObserving();
+        }
+    }
 })();
