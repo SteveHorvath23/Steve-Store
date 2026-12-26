@@ -159,18 +159,34 @@
   },
   {
     "id": "apple-watch-activity-2026",
-    "template": "activity-summary",
+    "template": "news-doc",
     "cta": "Megnézem",
-    "title": "Apple Watch",
-    "subtitle": "Aktív év a gyűrűkkel.",
+    "title": "Siri AI elérhető a fejlesztők számára",
+    "subtitle": "Hírek és frissítések",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
     "url": "article.html?id=apple-watch-activity-2026",
-    "activity": {
-      "rings": [
-        { "label": "Mozgás", "value": "100%" },
-        { "label": "Edzés", "value": "365 nap" },
-        { "label": "Állás", "value": "98%" }
+    "newsDoc": {
+      "kicker": "NEWS AND UPDATES",
+      "date": "2026. november 3.",
+      "title": "Siri AI elérhető a fejlesztők számára",
+      "pcPhoto": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
+      "mobilePhoto": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
+      "paragraphs": [
+        "Az iOS 27.3, iPadOS 27.3, macOS 27.3 és visionOS 27.3 bétaverzióiban elindult a fejlesztői előzetes, amely lehetővé teszi, hogy bármelyik fejlesztő közvetlenül integrálja az alkalmazását a Siri AI-ba.",
+        "Az új generációs Siri AI mélyebben beépül az operációs rendszerekbe és a mindennap használt alkalmazásokba. A természetesebb, társalgási alapú vezérlés segít a felhasználóknak abban, hogy gyorsabban elindítsák az alkalmazások funkcióit – például útvonaltervezéshez, teendők kezeléséhez vagy üzenetküldéshez.",
+        "Az App Intents segítségével a fejlesztők közvetlenül átadhatják az alkalmazásuk tartalmát és műveleteit a Siri AI számára, beleértve a személyes kontextus értelmezését és a képernyőn lévő elemek felismerését. Az összetettebb feladatokhoz több lépést összekötő készségek (skills) is létrehozhatók.",
+        "A beépített Apple alkalmazások – köztük a Naptár, Fájlok, Mail, Térképek, Üzenetek, Fotók, Emlékeztetők és Safari – már tartalmazzák ezeket a képességeket, amelyek mintaként is szolgálnak a külső fejlesztők számára.",
+        "A fejlesztői előzetes korai hozzáférést biztosít a tavaszi App Store beküldés és a későbbi hivatalos megjelenés előtt, hogy a csapatok időben tesztelhessék és finomíthassák az integrációkat."
+      ],
+      "docLinkPrefix": "Az új API-k használatáról és a tesztelési útmutatókról bővebben itt olvashatsz: ",
+      "docLinkText": "dokumentáció",
+      "docLinkUrl": "https://developer.apple.com/documentation/",
+      "footnotes": [
+        "A Siri AI bétaként érhető el iOS 27.3, iPadOS 27.3, macOS 27.3, watchOS 27.3 és visionOS 27.3 rendszereken, támogatott Apple Intelligence-kompatibilis eszközön.",
+        "A funkció jelenleg nem érhető el az EU-ban iOS, iPadOS és watchOS rendszereken; a támogatott nyelvek köre fokozatosan bővül.",
+        "A Siri AI 13 év alatti felhasználók számára nem érhető el.",
+        "Egyes szerveroldali modellekre épülő funkciók napi használati korlátozás alá eshetnek a terheléstől és a kérés összetettségétől függően."
       ]
     }
   },
