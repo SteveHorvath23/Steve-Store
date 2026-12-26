@@ -117,6 +117,14 @@
                 font-weight: 400;
                 line-height: 1.28;
             }
+            .nf3-section.is-light .nf3-title,
+            .nf3-section.is-light .nf3-subtitle {
+                text-shadow: 0 2px 18px rgba(245, 245, 247, 0.92);
+            }
+            .nf3-section.is-dark .nf3-title,
+            .nf3-section.is-dark .nf3-subtitle {
+                text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+            }
             .nf3-cta-row {
                 margin-top: 18px;
                 display: inline-flex;
@@ -142,7 +150,7 @@
                 color: #ffffff;
             }
             .nf3-section.is-light .nf3-cta--secondary {
-                background: transparent;
+                background: rgba(245, 245, 247, 0.72);
                 color: #0071e3;
             }
             .nf3-section.is-dark .nf3-cta--secondary {
@@ -150,24 +158,49 @@
                 color: #ffffff;
             }
             .nf3-media-box {
-                position: relative;
+                position: absolute;
+                inset: 0;
                 z-index: 1;
                 width: 100%;
-                flex: 1 1 auto;
-                min-height: 260px;
-                margin-top: 20px;
-                display: flex;
-                align-items: flex-end;
-                justify-content: center;
+                height: 100%;
+                margin: 0;
+                padding: 0;
                 border-radius: 0 !important;
                 overflow: hidden;
             }
+            .nf3-media-box::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                z-index: 2;
+            }
+            .nf3-section.is-light .nf3-media-box::after {
+                background: linear-gradient(
+                    180deg,
+                    rgba(245, 245, 247, 0.72) 0%,
+                    rgba(245, 245, 247, 0.22) 38%,
+                    rgba(245, 245, 247, 0.04) 70%,
+                    rgba(245, 245, 247, 0.16) 100%
+                );
+            }
+            .nf3-section.is-dark .nf3-media-box::after {
+                background: linear-gradient(
+                    180deg,
+                    rgba(0, 0, 0, 0.68) 0%,
+                    rgba(0, 0, 0, 0.22) 38%,
+                    rgba(0, 0, 0, 0.08) 70%,
+                    rgba(0, 0, 0, 0.28) 100%
+                );
+            }
             .nf3-media,
             .nf3-media.is-video {
+                position: absolute;
+                inset: 0;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                object-position: center bottom;
+                object-position: center;
                 display: block;
                 border-radius: 0 !important;
             }
