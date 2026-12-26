@@ -1,5 +1,4 @@
 (function () {
-    const FEED_CONTAINER_IDS = ['newsFeed3', 'news-feed3', 'steveNewsFeed3', 'newsFeed2', 'news-feed2', 'newsFeed'];
     const MOBILE_BREAKPOINT = 820;
 
     const esc = (v) => String(v ?? '')
@@ -35,40 +34,40 @@
         const style = document.createElement('style');
         style.id = 'nf3-styles';
         style.textContent = `
-            .nf3-stack {
+            .nf3-feed {
                 display: flex;
                 flex-direction: column;
-                gap: 14px;
+                gap: 12px;
                 width: 100%;
-                margin-bottom: 14px;
+                margin: 0 0 12px;
             }
-            .nf3-card {
+            .nf3-section {
                 position: relative;
                 width: 100%;
-                min-height: clamp(500px, 64vw, 690px);
+                min-height: clamp(500px, 62vw, 680px);
                 border-radius: 26px;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: clamp(32px, 5vw, 52px) 20px 0;
+                padding: clamp(34px, 5vw, 54px) 20px 0;
                 text-align: center;
                 cursor: pointer;
-                transition: transform 0.2s ease;
+                border: 1px solid var(--entry-glass-border, rgba(255,255,255,0.65));
             }
-            .nf3-card.is-light {
+            .nf3-section.is-light {
                 background: #f5f5f7;
                 color: #1d1d1f;
             }
-            .nf3-card.is-dark {
+            .nf3-section.is-dark {
                 background: #000000;
                 color: #ffffff;
             }
             .nf3-copy {
                 position: relative;
                 z-index: 3;
-                max-width: 680px;
+                max-width: 720px;
                 margin: 0 auto;
             }
             .nf3-title {
@@ -76,19 +75,18 @@
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                font-size: clamp(34px, 5.2vw, 56px);
+                font-size: clamp(34px, 5vw, 56px);
                 font-weight: 700;
                 letter-spacing: -0.03em;
-                line-height: 1.05;
+                line-height: 1.06;
             }
             .nf3-subtitle {
                 margin-top: 8px;
-                font-size: clamp(18px, 2.5vw, 26px);
+                font-size: clamp(18px, 2.4vw, 26px);
                 font-weight: 400;
                 line-height: 1.28;
-                letter-spacing: -0.015em;
             }
-            .nf3-actions {
+            .nf3-cta-row {
                 margin-top: 18px;
                 display: inline-flex;
                 align-items: center;
@@ -96,7 +94,7 @@
                 gap: 12px;
                 flex-wrap: wrap;
             }
-            .nf3-btn {
+            .nf3-cta {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -106,26 +104,25 @@
                 font-weight: 500;
                 text-decoration: none;
                 border: 1.5px solid #0071e3;
-                cursor: pointer;
             }
-            .nf3-btn-primary {
+            .nf3-cta--primary {
                 background: #0071e3;
                 color: #ffffff;
             }
-            .nf3-card.is-light .nf3-btn-secondary {
+            .nf3-section.is-light .nf3-cta--secondary {
                 background: transparent;
                 color: #0071e3;
             }
-            .nf3-card.is-dark .nf3-btn-secondary {
-                background: rgba(0, 0, 0, 0.45);
+            .nf3-section.is-dark .nf3-cta--secondary {
+                background: rgba(0, 0, 0, 0.55);
                 color: #ffffff;
             }
-            .nf3-media-wrap {
+            .nf3-media-box {
                 position: relative;
                 z-index: 1;
                 width: 100%;
                 flex: 1 1 auto;
-                min-height: 290px;
+                min-height: 300px;
                 margin-top: 22px;
                 display: flex;
                 align-items: flex-end;
@@ -133,17 +130,17 @@
             }
             .nf3-media {
                 width: min(920px, 100%);
-                height: clamp(280px, 40vw, 450px);
+                height: clamp(290px, 40vw, 450px);
                 object-fit: contain;
                 object-position: bottom center;
                 display: block;
             }
             .nf3-media.is-video {
                 width: 100%;
-                height: clamp(300px, 44vw, 490px);
+                height: clamp(320px, 45vw, 500px);
                 object-fit: cover;
             }
-            .nf3-toggle-btn {
+            .nf3-pause-btn {
                 position: absolute;
                 right: 16px;
                 top: 16px;
@@ -151,7 +148,7 @@
                 width: 40px;
                 height: 40px;
                 border-radius: 999px;
-                border: 1px solid rgba(255, 255, 255, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.28);
                 background: rgba(34, 34, 36, 0.72);
                 color: #ffffff;
                 display: grid;
@@ -160,7 +157,7 @@
                 backdrop-filter: blur(10px);
             }
             @media (max-width: 820px) {
-                .nf3-card {
+                .nf3-section {
                     border-radius: 22px;
                     min-height: 540px;
                 }
@@ -174,108 +171,102 @@
         document.head.appendChild(style);
     }
 
-    async function fetchJsonSafe(url) {
-        try {
-            const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok) return [];
-            const data = await res.json();
-            return Array.isArray(data) ? data : [];
-        } catch (_) {
-            return [];
-        }
-    }
-
-    function renderCard(item) {
+    function buildSection(item) {
         const themeClass = item.theme === 'dark' ? 'is-dark' : 'is-light';
-        const articleUrl = item.url || `article3.html?id=${encodeURIComponent(item.id || '')}`;
-        const secondaryUrl = item.secondaryUrl || `${articleUrl}#buy`;
+        const url = item.url || `article3.html?id=${encodeURIComponent(item.id || '')}`;
+        const secondaryUrl = item.secondaryUrl || `${url}#buy`;
         const media = pickMedia(item);
         const isWatch = /watch/i.test(`${item.badge || ''} ${item.title || ''}`);
 
-        const card = document.createElement('article');
-        card.className = `nf3-card ${themeClass}`;
-        card.dataset.articleUrl = articleUrl;
+        const section = document.createElement('section');
+        section.className = `nf3-section ${themeClass}`;
 
         const mediaHtml = media.video
             ? `<video class="nf3-media is-video" src="${esc(media.video)}" poster="${esc(media.poster)}" autoplay muted loop playsinline></video>`
             : (media.image ? `<img class="nf3-media" src="${esc(media.image)}" alt="${esc(item.title || '')}" loading="lazy">` : '');
 
-        card.innerHTML = `
+        section.innerHTML = `
             <div class="nf3-copy">
                 <h2 class="nf3-title">${isWatch ? appleMarkSvg : ''}<span>${esc(item.title || '')}</span></h2>
                 ${item.subtitle ? `<p class="nf3-subtitle">${esc(item.subtitle)}</p>` : ''}
-                <div class="nf3-actions">
-                    <a class="nf3-btn nf3-btn-primary" href="${esc(articleUrl)}">${esc(item.primaryCta || 'Bővebben')}</a>
-                    <a class="nf3-btn nf3-btn-secondary" href="${esc(secondaryUrl)}">${esc(item.secondaryCta || 'Vásárlás')}</a>
+                <div class="nf3-cta-row">
+                    <a class="nf3-cta nf3-cta--primary" href="${esc(url)}">${esc(item.primaryCta || 'Bővebben')}</a>
+                    <a class="nf3-cta nf3-cta--secondary" href="${esc(secondaryUrl)}">${esc(item.secondaryCta || 'Vásárlás')}</a>
                 </div>
             </div>
-            <div class="nf3-media-wrap">${mediaHtml}</div>
-            ${media.video ? `<button type="button" class="nf3-toggle-btn" aria-label="Lejátszás / Szünet">❚❚</button>` : ''}
+            <div class="nf3-media-box">${mediaHtml}</div>
+            ${media.video ? `<button type="button" class="nf3-pause-btn" aria-label="Leállítás / Indítás">❚❚</button>` : ''}
         `;
 
-        card.addEventListener('click', (e) => {
+        section.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return;
-            window.location.href = articleUrl;
+            window.location.href = url;
         });
 
-        const toggleBtn = card.querySelector('.nf3-toggle-btn');
-        const videoEl = card.querySelector('video');
-        if (toggleBtn && videoEl) {
-            toggleBtn.addEventListener('click', (e) => {
+        const pauseBtn = section.querySelector('.nf3-pause-btn');
+        const videoEl = section.querySelector('video');
+        if (pauseBtn && videoEl) {
+            pauseBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (videoEl.paused) {
                     videoEl.play().catch(() => {});
-                    toggleBtn.textContent = '❚❚';
+                    pauseBtn.textContent = '❚❚';
                 } else {
                     videoEl.pause();
-                    toggleBtn.textContent = '▶';
+                    pauseBtn.textContent = '▶';
                 }
             });
         }
 
-        return card;
+        return section;
     }
 
-    async function mount() {
+    function renderNews3Feed(items) {
+        if (!Array.isArray(items) || !items.length) return;
         ensureStyles();
-        const items = await fetchJsonSafe('news3.json');
-        if (!items.length) return;
 
-        const existing = document.querySelector('.nf3-stack');
-        if (existing) existing.remove();
+        const host =
+            document.getElementById('steve-feed3-slot') ||
+            document.getElementById('newsFeed3') ||
+            document.getElementById('steve-feed-body') ||
+            document.getElementById('newsScroll');
 
-        const stack = document.createElement('div');
-        stack.className = 'nf3-stack';
-        items.forEach((item) => stack.appendChild(renderCard(item)));
+        if (!host) return;
 
-        const dedicated = document.getElementById('newsFeed3') || document.getElementById('news-feed3') || document.getElementById('steveNewsFeed3');
-        if (dedicated) {
-            dedicated.innerHTML = '';
-            dedicated.appendChild(stack);
-            return;
+        let feed = host.querySelector('.nf3-feed');
+        if (!feed) {
+            feed = document.createElement('div');
+            feed.className = 'nf3-feed';
+            host.prepend(feed);
         }
 
-        const feed2Target = FEED_CONTAINER_IDS.map((id) => document.getElementById(id)).find(Boolean);
-        if (feed2Target) {
-            feed2Target.prepend(stack);
-            return;
-        }
+        feed.innerHTML = '';
+        items.forEach((item) => feed.appendChild(buildSection(item)));
+    }
 
-        document.body.prepend(stack);
+    window.renderNews3Feed = renderNews3Feed;
+
+    async function autoLoad() {
+        try {
+            const res = await fetch(`news3.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (Array.isArray(data)) renderNews3Feed(data);
+        } catch (_) {}
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', mount);
+        document.addEventListener('DOMContentLoaded', autoLoad);
     } else {
-        mount();
+        autoLoad();
     }
 
-    let lastIsMobile = isMobile();
+    let lastMobile = isMobile();
     window.addEventListener('resize', () => {
         const nowMobile = isMobile();
-        if (nowMobile !== lastIsMobile) {
-            lastIsMobile = nowMobile;
-            mount();
+        if (nowMobile !== lastMobile) {
+            lastMobile = nowMobile;
+            autoLoad();
         }
     }, { passive: true });
 })();
