@@ -15,6 +15,23 @@
         document.getElementById('steve-feed-body') ||
         document.getElementById('newsScroll');
 
+    const sanitizeSvg = (raw) => {
+        const s = String(raw || '').trim();
+        if (!/<svg[\s>]/i.test(s) || !/<\/svg>/i.test(s)) return '';
+        if (/on\w+\s*=|javascript:|<script|<iframe|<object|<embed/i.test(s)) return '';
+        return s;
+    };
+
+    const isImageUrl = (raw) => {
+        const s = String(raw || '').trim();
+        if (!s) return false;
+        if (/^data:image\//i.test(s)) return true;
+        if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(s) && /\.(png|jpe?g|webp|gif|svg|avif)(\?.*)?$/i.test(s)) {
+            return true;
+        }
+        return false;
+    };
+
     const pickMedia = (item) => {
         const mobile = isMobile();
         const video = mobile
@@ -38,6 +55,41 @@
     };
 
     const appleMarkSvg = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>`;
+
+    const buildTitleContent = (item, isWatch) => {
+        const mobile = isMobile();
+        const rawTitle = String(item.title || '').trim();
+
+        const svgCandidate = mobile
+            ? (item.titleSvgMobile || item.titleSvg || item.titleSvgPc || '')
+            : (item.titleSvgPc || item.titleSvg || item.titleSvgMobile || '');
+        const imgCandidate = mobile
+            ? (item.titleImageMobile || item.titleImage || item.titleImagePc || '')
+            : (item.titleImagePc || item.titleImage || item.titleImageMobile || '');
+
+        if (rawTitle) {
+            const inlineSvg = sanitizeSvg(rawTitle);
+            if (inlineSvg) {
+                return `<span class="nf3-title-media is-svg">${inlineSvg}</span>`;
+            }
+            if (isImageUrl(rawTitle)) {
+                return `<img class="nf3-title-media is-img" src="${esc(rawTitle)}" alt="${esc(item.badge || item.id || '')}" loading="eager">`;
+            }
+            return `${isWatch ? appleMarkSvg : ''}<span>${esc(rawTitle)}</span>`;
+        }
+
+        const safeSvg = sanitizeSvg(svgCandidate);
+        if (safeSvg) {
+            return `<span class="nf3-title-media is-svg">${safeSvg}</span>`;
+        }
+
+        const imgUrl = String(imgCandidate || '').trim();
+        if (imgUrl) {
+            return `<img class="nf3-title-media is-img" src="${esc(imgUrl)}" alt="${esc(item.badge || item.id || '')}" loading="eager">`;
+        }
+
+        return '';
+    };
 
     function syncViewportBleed() {
         const host = getHost();
@@ -141,10 +193,31 @@
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
+                margin: 0;
                 font-size: clamp(28px, 3.8vw, 44px);
                 font-weight: 700;
                 letter-spacing: -0.03em;
                 line-height: 1.06;
+            }
+            .nf3-title-media.is-svg {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+            .nf3-title-media.is-svg svg {
+                display: block;
+                height: clamp(30px, 4vw, 48px);
+                width: auto;
+                max-width: min(420px, 82vw);
+                fill: currentColor;
+            }
+            .nf3-title-media.is-img {
+                display: block;
+                height: clamp(30px, 4vw, 48px);
+                width: auto;
+                max-width: min(420px, 82vw);
+                object-fit: contain;
             }
             .nf3-subtitle {
                 margin-top: 4px;
@@ -308,6 +381,11 @@
                 .nf3-copy {
                     padding: 0 !important;
                 }
+                .nf3-title-media.is-svg svg,
+                .nf3-title-media.is-img {
+                    height: 36px;
+                    max-width: min(320px, 86vw);
+                }
                 .nf3-section.is-light .nf3-title,
                 .nf3-section.is-light .nf3-subtitle {
                     text-shadow: 0 2px 18px rgba(245, 245, 247, 0.92);
@@ -366,6 +444,7 @@
         const secondaryUrl = String(item.secondaryUrl || item.buyUrl || `${primaryUrl}#buy`).trim();
         const media = pickMedia(item);
         const isWatch = /watch/i.test(`${item.badge || ''} ${item.title || ''}`);
+        const titleContent = buildTitleContent(item, isWatch);
 
         const section = document.createElement('section');
         section.className = `nf3-section ${themeClass}`;
@@ -379,7 +458,7 @@
 
         section.innerHTML = `
             <div class="nf3-copy">
-                <h2 class="nf3-title">${isWatch ? appleMarkSvg : ''}<span>${esc(item.title || '')}</span></h2>
+                ${titleContent ? `<h2 class="nf3-title">${titleContent}</h2>` : ''}
                 ${item.subtitle ? `<p class="nf3-subtitle">${esc(item.subtitle)}</p>` : ''}
                 <div class="nf3-cta-row">
                     <a class="nf3-cta nf3-cta--primary" href="${esc(primaryUrl)}">${esc(item.primaryCta || 'Bővebben')}</a>
@@ -389,6 +468,13 @@
             <div class="nf3-media-box">${mediaHtml}</div>
             ${media.video ? `<button type="button" class="nf3-pause-btn" aria-label="Leállítás / Indítás">❚❚</button>` : ''}
         `;
+
+        const titleImg = section.querySelector('img.nf3-title-media');
+        if (titleImg) {
+            titleImg.addEventListener('error', () => {
+                titleImg.closest('.nf3-title')?.remove();
+            }, { once: true });
+        }
 
         const imgEl = section.querySelector('img.nf3-media');
         if (imgEl) {
