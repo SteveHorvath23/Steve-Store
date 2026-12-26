@@ -247,88 +247,35 @@
         .touch-video-title { margin-top: 12px; font-size: clamp(16px, 2.5vw, 19px); font-weight: 500; color: #1d1d1f; line-height: 1.35; }
 
         /* 5. News Article — Siri AI News and Updates elrendezés */
-        .news-doc-page {
-            width: 100%;
-            background: #ffffff;
-            color: #1d1d1f;
-            padding: 32px 20px 64px;
-        }
-        .news-doc-inner {
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        .news-kicker {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #6e6e73;
-            margin-bottom: 10px;
-        }
-        .news-date {
-            font-size: 15px;
-            font-weight: 500;
-            color: #424245;
-            margin-bottom: 12px;
-        }
-        .news-title {
-            font-size: clamp(32px, 6.2vw, 46px);
-            font-weight: 700;
-            letter-spacing: -0.028em;
-            line-height: 1.1;
-            color: #1d1d1f;
-            margin-bottom: 24px;
-        }
-        .news-hero-box {
-            width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #0d0d10;
-            margin-bottom: 28px;
-            display: grid;
-            place-items: center;
-            aspect-ratio: 16 / 9;
-        }
-        .news-hero-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .news-body {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            font-size: 17px;
-            line-height: 1.58;
-            color: #1d1d1f;
-        }
-        .news-body a {
-            color: #0066cc;
-            text-decoration: none;
-        }
-        .news-body a:hover {
-            text-decoration: underline;
-        }
-        .news-divider {
-            height: 1px;
-            background: #d2d2d7;
-            border: none;
-            margin: 34px 0 24px;
-        }
-        .news-footnotes {
-            padding-left: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            font-size: 15px;
-            line-height: 1.52;
-            color: #1d1d1f;
-        }
+        .news-doc-page { width: 100%; background: #ffffff; color: #1d1d1f; padding: 32px 20px 64px; }
+        .news-doc-inner { max-width: 720px; margin: 0 auto; }
+        .news-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73; margin-bottom: 10px; }
+        .news-date { font-size: 15px; font-weight: 500; color: #424245; margin-bottom: 12px; }
+        .news-title { font-size: clamp(32px, 6.2vw, 46px); font-weight: 700; letter-spacing: -0.028em; line-height: 1.1; color: #1d1d1f; margin-bottom: 24px; }
+        .news-hero-box { width: 100%; border-radius: 14px; overflow: hidden; background: #0d0d10; margin-bottom: 28px; display: grid; place-items: center; aspect-ratio: 16 / 9; }
+        .news-hero-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .news-body { display: flex; flex-direction: column; gap: 18px; font-size: 17px; line-height: 1.58; color: #1d1d1f; }
+        .news-body a { color: #0066cc; text-decoration: none; }
+        .news-body a:hover { text-decoration: underline; }
+        .news-divider { height: 1px; background: #d2d2d7; border: none; margin: 34px 0 24px; }
+        .news-footnotes { padding-left: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.52; color: #1d1d1f; }
 
-        /* 6. Game Spotlight */
-        .game-panel { padding: 22px; border-radius: 24px; border: 1px solid rgba(48, 209, 88, 0.35); background: rgba(48, 209, 88, 0.08); }
-        .feature-list { margin-top: 12px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+        /* 6. Game Spotlight — Get ready for iPhone Duo videós elrendezés */
+        .duo-page { width: 100%; background: #ffffff; color: #1d1d1f; }
+        .duo-hero { max-width: 780px; margin: 0 auto; padding: 28px 20px 44px; text-align: center; }
+        .duo-title { font-size: clamp(36px, 7.5vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; color: #1d1d1f; margin-bottom: 14px; }
+        .duo-subtitle { font-size: clamp(17px, 2.8vw, 21px); font-weight: 500; color: #1d1d1f; margin-bottom: 34px; }
+        .duo-device-img { width: min(440px, 84%); height: auto; display: block; margin: 0 auto; object-fit: contain; }
+        .duo-videos-section { width: 100%; background: #f5f5f7; padding: 36px 20px 56px; }
+        .duo-videos-inner { max-width: 760px; margin: 0 auto; }
+        .duo-videos-heading { font-size: clamp(26px, 5vw, 34px); font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; margin-bottom: 22px; }
+        .duo-video-list { display: flex; flex-direction: column; gap: 26px; }
+        .duo-video-card { display: block; text-decoration: none; color: #1d1d1f; }
+        .duo-video-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #1c1c1e; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14); }
+        .duo-video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .duo-play-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 999px; background: rgba(34, 34, 36, 0.68); backdrop-filter: blur(8px); display: grid; place-items: center; color: #ffffff; }
+        .duo-dev-badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, 0.78); font-size: 16px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+        .duo-video-title { margin-top: 12px; font-size: clamp(16px, 2.5vw, 19px); font-weight: 500; color: #1d1d1f; line-height: 1.35; }
 
         /* 7. Awards Grid */
         .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
@@ -521,10 +468,7 @@
                             ${doc.date ? `<div class="news-date">${esc(doc.date)}</div>` : ''}
                             <h1 class="news-title">${esc(doc.title || item.title)}</h1>
                             ${hero ? `<div class="news-hero-box"><img src="${esc(hero)}" alt="${esc(doc.title || item.title)}" loading="eager"></div>` : ''}
-                            <div class="news-body">
-                                ${paras}
-                                ${docLink}
-                            </div>
+                            <div class="news-body">${paras}${docLink}</div>
                             ${notes ? `<hr class="news-divider"><ul class="news-footnotes">${notes}</ul>` : ''}
                         </div>
                     </article>
@@ -532,9 +476,47 @@
             }
 
             function renderGameSpotlightView(item) {
-                const hero = pickImg(item, 'pcImage', 'mobileImage');
-                const feats = (item.game && item.game.features) || ['Ünnepi küldetések', 'Új helyszínek', 'Támogató mód'];
-                contentEl.innerHTML = `<section class="view-wrap"><div class="game-panel">${hero ? `<div class="hero-banner"><img src="${esc(hero)}" alt=""></div>` : ''}<h1 class="page-title">${esc(item.title)}</h1><p class="page-sub">${esc(item.subtitle)}</p><ul class="feature-list">${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div></section>`;
+                const gm = item.game || {};
+                const hero = pickImg(gm, 'devicePhoto', 'devicePhoto') || pickImg(item, 'pcImage', 'mobileImage');
+                const videos = Array.isArray(gm.videos) ? gm.videos : [];
+                const sectionTitle = gm.videosTitle || 'Videos';
+                const badgeLabel = gm.badge || 'Developer';
+
+                const cards = videos.map((v) => {
+                    const img = pickImg(v, 'pcImage', 'mobileImage');
+                    const vid = isMobile() ? (v.mobileVideo || v.pcVideo || '') : (v.pcVideo || v.mobileVideo || '');
+                    const href = vid
+                        ? `video.html?${new URLSearchParams({ src: vid, title: v.title || '', subtitle: sectionTitle, poster: img }).toString()}`
+                        : '#';
+                    return `
+                        <a class="duo-video-card" href="${esc(href)}">
+                            <div class="duo-video-thumb">
+                                ${img ? `<img src="${esc(img)}" alt="${esc(v.title || '')}" loading="lazy">` : ''}
+                                <span class="duo-play-btn" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+                                </span>
+                                <span class="duo-dev-badge" aria-hidden="true">${appleSvg}<span>${esc(badgeLabel)}</span></span>
+                            </div>
+                            <div class="duo-video-title">${esc(v.title || '')}</div>
+                        </a>
+                    `;
+                }).join('');
+
+                contentEl.innerHTML = `
+                    <article class="duo-page">
+                        <section class="duo-hero">
+                            <h1 class="duo-title">${esc(gm.heading || item.title)}</h1>
+                            <p class="duo-subtitle">${esc(gm.subheading || item.subtitle)}</p>
+                            ${hero ? `<img class="duo-device-img" src="${esc(hero)}" alt="${esc(item.title || '')}" loading="eager">` : ''}
+                        </section>
+                        <section class="duo-videos-section">
+                            <div class="duo-videos-inner">
+                                <h2 class="duo-videos-heading">${esc(sectionTitle)}</h2>
+                                <div class="duo-video-list">${cards}</div>
+                            </div>
+                        </section>
+                    </article>
+                `;
             }
 
             function renderAwardsGridView(item) {
@@ -553,6 +535,7 @@
                     item.showcase ? 'showcase' :
                     item.developerCenters ? 'developer-centers' :
                     item.newsDoc ? 'news-doc' :
+                    item.game ? 'game-spotlight' :
                     'creator-story'
                 );
                 switch (tpl) {
