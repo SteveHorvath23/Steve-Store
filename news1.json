@@ -1,13 +1,12 @@
 [
   {
     "id": "swift-student-challenge-2027",
+    "template": "episodes",
     "cta": "Nézd meg most",
     "title": "Merülj el az ágensalapú programozásban",
     "subtitle": "Fedezd fel, mi szükséges ahhoz, hogy hatékonyan dolgozhass együtt ügynökökkel.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg",
-    "pcVideo": "",
-    "mobileVideo": "",
     "url": "article.html?id=swift-student-challenge-2027",
     "episodes": [
       {
@@ -18,135 +17,108 @@
         "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11411/11411_wide_250x141_2x.jpg",
         "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111478/1/6a838d72-c8b9-4538-af86-2efc38050052/downloads/tech-talks-111478_hd.mp4?dl=1",
         "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111478/1/6a838d72-c8b9-4538-af86-2efc38050052/downloads/tech-talks-111478_hd.mp4?dl=1"
-      },
-      {
-        "title": "A teljesítmény a jellemző | Ügynöki kódolás gyakorlata (4. epizód)",
-        "subtitle": "Tech Talks",
-        "duration": "19:54",
-        "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11410/11410_wide_250x141_2x.jpg",
-        "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11410/11410_wide_250x141_2x.jpg",
-        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111476/1/2a028c01-cb51-4a32-8a1d-534d08ad666c/downloads/tech-talks-111476_hd.mp4?dl=1",
-        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111476/1/2a028c01-cb51-4a32-8a1d-534d08ad666c/downloads/tech-talks-111476_hd.mp4?dl=1"
-      },
-      {
-        "title": "Tervek és érvényesítések | Ügynöki kódolás gyakorlata (3. epizód)",
-        "subtitle": "Tech Talks",
-        "duration": "37:39",
-        "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11408/11408_wide_250x141_2x.jpg",
-        "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11408/11408_wide_250x141_2x.jpg",
-        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111472/1/74608bc8-9eae-40a1-922b-08a9ba6dc724/downloads/tech-talks-111472_hd.mp4?dl=1",
-        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111472/1/74608bc8-9eae-40a1-922b-08a9ba6dc724/downloads/tech-talks-111472_hd.mp4?dl=1"
-      },
-      {
-        "title": "Prototípus szándékkal | Ügynöki kódolás gyakorlata (2. epizód)",
-        "subtitle": "Tech Talks",
-        "duration": "17:59",
-        "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11407/11407_wide_250x141_2x.jpg",
-        "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11407/11407_wide_250x141_2x.jpg",
-        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111471/1/544156c4-17cd-4411-b3cf-e880b7b7b50a/downloads/tech-talks-111471_hd.mp4?dl=1",
-        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111471/1/544156c4-17cd-4411-b3cf-e880b7b7b50a/downloads/tech-talks-111471_hd.mp4?dl=1"
-      },
-      {
-        "title": "Mi változott? | Ügynöki kódolás gyakorlata (1. epizód)",
-        "subtitle": "Tech Talks",
-        "duration": "22:27",
-        "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11406/11406_wide_250x141_2x.jpg",
-        "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/8/11406/11406_wide_250x141_2x.jpg",
-        "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111470/1/bb9a529a-c7bf-4cd3-8752-2c18001bb315/downloads/tech-talks-111470_hd.mp4?dl=1",
-        "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111470/1/bb9a529a-c7bf-4cd3-8752-2c18001bb315/downloads/tech-talks-111470_hd.mp4?dl=1"
       }
     ]
   },
   {
     "id": "apple-music-replay-2026-embed",
+    "template": "showcase",
     "cta": "Megnézem",
     "title": "Apple Music Replay",
     "subtitle": "Top Songs of 2026: Global lejátszó.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
-    "pcVideo": "",
-    "mobileVideo": "",
     "url": "article.html?id=apple-music-replay-2026-embed",
     "showcase": {
-      "layout": "fullbleed",
-      "showNotifyButton": false,
       "title": "Swift Student Challenge",
       "paragraphs": [
-        "Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal. A kihívás lehetőséget ad a világ diákjainak, hogy megmutassák kreativitásukat és alkalmazásfejlesztési tudásukat.",
-        "A pályamunkák benyújtása 2027. február 8. és 28. között tart. Ebben az évben újdonságként a diákok bármely Apple-platformra beküldhetnek alkalmazást. Iratkozz fel most, hogy értesülj a diákoknak szóló programokról."
+        "Az Apple büszkén támogatja a fejlesztők, alkotók és vállalkozók következő generációját a Swift Student Challenge programmal."
       ],
       "showPlatforms": true,
       "pcPhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
       "mobilePhoto": "https://www.apple.com/newsroom/images/2026/06/apple-welcomes-students-to-wwdc26-swift-student-challenge/article/Apple-WWDC26-SSC-winners_big.jpg.large.jpg",
-      "photoAlt": "A 2026-os kiemelt nyertesek az Apple vezetőivel a WWDC konferencián",
-      "photoCaption": "A 2026-os kiemelt nyertesek az Apple vezetőivel a Worldwide Developers Conference eseményén."
+      "photoAlt": "WWDC26 nyertesek",
+      "photoCaption": "A 2026-os kiemelt nyertesek."
     }
   },
   {
     "id": "mls-cup-2026-apple-tv",
+    "template": "developer-centers",
     "cta": "Tudjon meg többet",
     "title": "Apple Fejlesztői Központ Berlin",
     "subtitle": "Csatlakozz hozzánk új eseményekre",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg",
-    "pcVideo": "",
-    "mobileVideo": "",
     "url": "article.html?id=mls-cup-2026-apple-tv",
     "developerCenters": {
-      "badgeType": "apple-pin",
       "badgeImage": "https://developer.apple.com/assets/elements/icons/symbols/apple-logo-pin.svg",
       "title": "Apple fejlesztői központok",
-      "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben. Az Apple Fejlesztői Központok otthont ad személyes Apple fejlesztői üléseknek, laboroknak, workshopoknak és időpontoknak számos kategóriában.",
+      "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben.",
       "pcPhoto": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
       "mobilePhoto": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
       "photoAlt": "Apple Developer Center belső tér",
-      "quote": "Az Apple-hez való közvetlen hozzáférés javította képességeinket, és segített javítani alkalmazásunk felhasználói élményét.",
+      "quote": "Az Apple-hez való közvetlen hozzáférés javította képességeinket.",
       "quoteAuthor": "Michael Simmons",
       "quoteRole": "Fantastical and Cardhop developer"
     }
   },
   {
     "id": "apple-music-selfie-sing",
+    "template": "creator-story",
     "cta": "Részletek",
     "title": "Selfie Sing",
     "subtitle": "Énekelj és oszd meg a videót.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
-    "pcVideo": "",
-    "mobileVideo": "",
-    "url": "article.html?id=apple-music-selfie-sing"
+    "url": "article.html?id=apple-music-selfie-sing",
+    "story": {
+      "highlights": ["Valós idejű vokálkiemelés", "Közvetlen megosztás", "Egyedi keretek"]
+    }
   },
   {
     "id": "apple-watch-activity-2026",
+    "template": "activity-summary",
     "cta": "Megnézem",
     "title": "Apple Watch",
     "subtitle": "Aktív év a gyűrűkkel.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
-    "pcVideo": "",
-    "mobileVideo": "",
-    "url": "article.html?id=apple-watch-activity-2026"
+    "url": "article.html?id=apple-watch-activity-2026",
+    "activity": {
+      "rings": [
+        { "label": "Mozgás", "value": "100%" },
+        { "label": "Edzés", "value": "365 nap" },
+        { "label": "Állás", "value": "98%" }
+      ]
+    }
   },
   {
     "id": "apple-arcade-sneaky-sasquatch-2026",
+    "template": "game-spotlight",
     "cta": "Lejátszás",
     "title": "Sneaky Sasquatch",
     "subtitle": "Ünnepi meglepetés az Arcade-en.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-sept26-announce/small_2x.png",
-    "pcVideo": "",
-    "mobileVideo": "",
-    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026"
+    "url": "article.html?id=apple-arcade-sneaky-sasquatch-2026",
+    "game": {
+      "features": ["Ünnepi küldetések", "Új helyszínek", "Támogató mód"]
+    }
   },
   {
     "id": "app-store-awards-2026",
+    "template": "awards-grid",
     "cta": "Nyertesek",
     "title": "App Store Awards",
     "subtitle": "2026 legjobb appjai és játékai.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg",
-    "pcVideo": "",
-    "mobileVideo": "",
-    "url": "article.html?id=app-store-awards-2026"
+    "url": "article.html?id=app-store-awards-2026",
+    "awards": {
+      "winners": [
+        { "category": "iPhone App", "name": "Tiimo", "note": "Év alkalmazása 2026" },
+        { "category": "iPhone Game", "name": "Pokémon TCG Pocket", "note": "Év játéka 2026" }
+      ]
+    }
   }
 ]
