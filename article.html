@@ -8,6 +8,7 @@
     <style>
         :root {
             --bg: #000000;
+            --surface: #121215;
             --text: #f5f5f7;
             --muted: #a1a1a6;
             --line: rgba(255, 255, 255, 0.16);
@@ -71,61 +72,84 @@
             text-overflow: ellipsis;
             max-width: 68%;
         }
-        .dev-centers {
-            width: 100%;
-            text-align: center;
-        }
-        .dc-top {
-            max-width: 720px;
+        .view-wrap {
+            max-width: 820px;
             margin: 0 auto;
             padding: 0 18px;
         }
-        .dc-pin-wrap {
-            width: 88px;
-            height: 104px;
-            margin: 8px auto 22px;
-            display: grid;
-            place-items: center;
+        .hero-banner {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            margin-bottom: 24px;
+            background: var(--surface);
         }
-        .dc-pin-img {
-            width: 88px;
-            height: 104px;
-            object-fit: contain;
+        .hero-banner img {
+            width: 100%;
+            height: clamp(220px, 42vw, 420px);
+            object-fit: cover;
             display: block;
         }
-        .dc-pin-fallback {
-            width: 88px;
-            height: 104px;
-            background: #ffffff;
-            color: #000000;
-            border-radius: 44px 44px 44px 10px;
-            transform: rotate(-45deg);
-            display: grid;
-            place-items: center;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        }
-        .dc-pin-icon {
-            transform: rotate(45deg);
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-        }
-        .dc-title {
-            font-size: clamp(32px, 6vw, 48px);
+        .page-title {
+            font-size: clamp(28px, 5vw, 44px);
             font-weight: 700;
             letter-spacing: -0.025em;
             line-height: 1.12;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
         }
-        .dc-desc {
-            max-width: 620px;
-            margin: 0 auto 30px;
-            font-size: clamp(16px, 2.4vw, 20px);
-            line-height: 1.55;
+        .page-sub {
+            font-size: 17px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        /* 1. Epizódlista */
+        .episode-list { display: flex; flex-direction: column; gap: 12px; }
+        .episode-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: var(--surface);
             color: var(--text);
-            font-weight: 500;
+            text-decoration: none;
         }
+        .episode-card img {
+            width: 112px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .episode-meta { min-width: 0; flex: 1; }
+        .episode-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+        .episode-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+        .episode-dur { font-size: 12px; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+
+        /* 2. Showcase */
+        .showcase-box {
+            padding: 24px;
+            border-radius: 24px;
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(41, 151, 255, 0.14), rgba(18, 18, 21, 0.92));
+        }
+        .showcase-box p { font-size: 16px; line-height: 1.6; margin-bottom: 14px; }
+        .showcase-photo { width: 100%; border-radius: 18px; margin: 12px 0; display: block; }
+        .showcase-caption { font-size: 13px; color: var(--muted); }
+        .platform-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+        .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+
+        /* 3. Developer Centers (teljes szélességű fotóval) */
+        .dev-centers { width: 100%; text-align: center; }
+        .dc-top { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+        .dc-pin-wrap { width: 88px; height: 104px; margin: 8px auto 22px; display: grid; place-items: center; }
+        .dc-pin-img { width: 88px; height: 104px; object-fit: contain; display: block; }
+        .dc-title { font-size: clamp(32px, 6vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 18px; }
+        .dc-desc { max-width: 620px; margin: 0 auto 30px; font-size: clamp(16px, 2.4vw, 20px); line-height: 1.55; font-weight: 500; }
         .dc-photo-frame {
             position: relative;
             left: 50%;
@@ -133,58 +157,40 @@
             width: 100vw;
             margin-left: -50vw;
             margin-right: -50vw;
-            border-radius: 0;
-            overflow: hidden;
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
             background: #111114;
             margin-bottom: 34px;
         }
-        .dc-photo-frame img {
-            width: 100vw;
-            max-width: none;
-            height: clamp(260px, 52vw, 620px);
-            object-fit: cover;
-            display: block;
-        }
-        .dc-quote-wrap {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 26px 18px 0;
-            border-top: 1px solid var(--line);
-        }
-        .dc-quote {
-            font-size: clamp(19px, 3vw, 26px);
-            font-weight: 600;
-            line-height: 1.38;
-            letter-spacing: -0.015em;
-            margin-bottom: 22px;
-        }
-        .dc-author {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text);
-        }
-        .dc-role {
-            margin-top: 4px;
-            font-size: 15px;
-            font-style: italic;
-            color: var(--muted);
-        }
-        .fallback-card {
-            max-width: 680px;
-            margin: 24px auto;
-            padding: 24px;
-            border-radius: 22px;
-            border: 1px solid var(--line);
-            text-align: left;
-        }
-        .fallback-card img {
-            width: 100%;
-            border-radius: 16px;
-            margin: 16px 0;
-            display: block;
-        }
+        .dc-photo-frame img { width: 100vw; max-width: none; height: clamp(260px, 52vw, 620px); object-fit: cover; display: block; }
+        .dc-quote-wrap { max-width: 600px; margin: 0 auto; padding: 26px 18px 0; border-top: 1px solid var(--line); }
+        .dc-quote { font-size: clamp(19px, 3vw, 26px); font-weight: 600; line-height: 1.38; margin-bottom: 18px; }
+        .dc-author { font-size: 16px; font-weight: 600; }
+        .dc-role { margin-top: 4px; font-size: 15px; font-style: italic; color: var(--muted); }
+
+        /* 4. Creator Story */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .step-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+        .step-num { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .step-text { font-size: 15px; line-height: 1.45; }
+
+        /* 5. Activity Summary */
+        .rings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (max-width: 640px) { .rings-grid { grid-template-columns: 1fr; } }
+        .ring-card { padding: 20px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); text-align: center; }
+        .ring-val { font-size: 32px; font-weight: 700; margin: 6px 0; }
+        .ring-lbl { font-size: 13px; color: var(--muted); }
+
+        /* 6. Game Spotlight */
+        .game-panel { padding: 22px; border-radius: 24px; border: 1px solid rgba(48, 209, 88, 0.35); background: rgba(48, 209, 88, 0.08); }
+        .feature-list { margin-top: 12px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+
+        /* 7. Awards Grid */
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        .award-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+        .award-cat { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
+        .award-name { font-size: 18px; font-weight: 700; margin-top: 6px; }
+        .award-note { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
     </style>
 </head>
 <body>
@@ -201,7 +207,7 @@
     <script>
         (function () {
             const params = new URLSearchParams(window.location.search);
-            const id = params.get('id') || 'mls-cup-2026-apple-tv';
+            const id = params.get('id') || '';
             const contentEl = document.getElementById('articleContent');
             const headerTitleEl = document.getElementById('headerTitle');
 
@@ -210,98 +216,168 @@
                 else window.location.href = 'index.html';
             });
 
-            function isMobileViewport() {
-                return window.matchMedia('(max-width: 820px)').matches;
+            const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const isMobile = () => window.matchMedia('(max-width: 820px)').matches;
+            const pickImg = (item, pcKey, mobKey) => isMobile() ? (item[mobKey] || item[pcKey] || '') : (item[pcKey] || item[mobKey] || '');
+
+            function renderEpisodesView(item) {
+                const eps = Array.isArray(item.episodes) ? item.episodes : [];
+                const cards = eps.map((ep) => {
+                    const img = pickImg(ep, 'pcImage', 'mobileImage');
+                    const vid = isMobile() ? (ep.mobileVideo || ep.pcVideo || '') : (ep.pcVideo || ep.mobileVideo || '');
+                    const href = vid
+                        ? `video.html?${new URLSearchParams({ src: vid, title: ep.title || '', subtitle: ep.subtitle || '', poster: img }).toString()}`
+                        : '#';
+                    return `
+                        <a class="episode-card" href="${esc(href)}">
+                            ${img ? `<img src="${esc(img)}" alt="${esc(ep.title || '')}">` : ''}
+                            <div class="episode-meta">
+                                <div class="episode-title">${esc(ep.title || '')}</div>
+                                <div class="episode-sub">${esc(ep.subtitle || '')}</div>
+                            </div>
+                            ${ep.duration ? `<span class="episode-dur">${esc(ep.duration)}</span>` : ''}
+                        </a>
+                    `;
+                }).join('');
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <h1 class="page-title">${esc(item.title)}</h1>
+                        <p class="page-sub">${esc(item.subtitle)}</p>
+                        <div class="episode-list">${cards}</div>
+                    </section>
+                `;
             }
 
-            function escapeHtml(v) {
-                return String(v ?? '')
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
+            function renderShowcaseView(item) {
+                const sc = item.showcase || {};
+                const photo = pickImg(sc, 'pcPhoto', 'mobilePhoto');
+                const paras = (sc.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('');
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <div class="showcase-box">
+                            <h1 class="page-title">${esc(sc.title || item.title)}</h1>
+                            ${paras}
+                            ${sc.showPlatforms ? `<div class="platform-pills"><span class="pill">iOS</span><span class="pill">iPadOS</span><span class="pill">macOS</span><span class="pill">visionOS</span></div>` : ''}
+                            ${photo ? `<img class="showcase-photo" src="${esc(photo)}" alt="${esc(sc.photoAlt || '')}">` : ''}
+                            ${sc.photoCaption ? `<p class="showcase-caption">${esc(sc.photoCaption)}</p>` : ''}
+                        </div>
+                    </section>
+                `;
             }
 
             function renderDeveloperCenters(item) {
                 const dc = item.developerCenters || {};
-                const badgeImage = String(dc.badgeImage || '').trim();
-                const photoUrl = isMobileViewport()
-                    ? (dc.mobilePhoto || dc.pcPhoto || item.mobileImage || item.pcImage || '')
-                    : (dc.pcPhoto || dc.mobilePhoto || item.pcImage || item.mobileImage || '');
-                const title = dc.title || item.title || 'Apple fejlesztői központok';
-                const desc = dc.description || item.subtitle || '';
-                const quote = dc.quote || '';
-                const author = dc.quoteAuthor || '';
-                const role = dc.quoteRole || '';
-                const alt = dc.photoAlt || title;
-
-                document.title = `${title} — Steve`;
-                headerTitleEl.textContent = title;
-
-                const badgeHtml = badgeImage
-                    ? `<div class="dc-pin-wrap" aria-hidden="true"><img class="dc-pin-img" src="${escapeHtml(badgeImage)}" alt=""></div>`
-                    : `<div class="dc-pin-wrap" aria-hidden="true">
-                        <div class="dc-pin-fallback">
-                            <span class="dc-pin-icon">
-                                <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
-                                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>`;
-
+                const badge = String(dc.badgeImage || '').trim();
+                const photo = pickImg(dc, 'pcPhoto', 'mobilePhoto');
                 contentEl.innerHTML = `
                     <article class="dev-centers">
                         <div class="dc-top">
-                            ${badgeHtml}
-                            <h1 class="dc-title">${escapeHtml(title)}</h1>
-                            ${desc ? `<p class="dc-desc">${escapeHtml(desc)}</p>` : ''}
+                            ${badge ? `<div class="dc-pin-wrap"><img class="dc-pin-img" src="${esc(badge)}" alt=""></div>` : ''}
+                            <h1 class="dc-title">${esc(dc.title || item.title)}</h1>
+                            <p class="dc-desc">${esc(dc.description || item.subtitle)}</p>
                         </div>
-                        ${photoUrl ? `
-                            <div class="dc-photo-frame">
-                                <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(alt)}" loading="eager">
-                            </div>
-                        ` : ''}
-                        ${(quote || author || role) ? `
-                            <section class="dc-quote-wrap" aria-label="Vélemény">
-                                ${quote ? `<blockquote class="dc-quote">“${escapeHtml(quote)}”</blockquote>` : ''}
-                                ${author ? `<p class="dc-author">${escapeHtml(author)}</p>` : ''}
-                                ${role ? `<p class="dc-role">${escapeHtml(role)}</p>` : ''}
-                            </section>
-                        ` : ''}
+                        ${photo ? `<div class="dc-photo-frame"><img src="${esc(photo)}" alt="${esc(dc.photoAlt || '')}"></div>` : ''}
+                        ${dc.quote ? `<section class="dc-quote-wrap"><blockquote class="dc-quote">“${esc(dc.quote)}”</blockquote><p class="dc-author">${esc(dc.quoteAuthor || '')}</p><p class="dc-role">${esc(dc.quoteRole || '')}</p></section>` : ''}
                     </article>
                 `;
+            }
+
+            function renderCreatorStoryView(item) {
+                const hero = pickImg(item, 'pcImage', 'mobileImage');
+                const items = (item.story && item.story.highlights) || ['Valós idejű vokálkiemelés', 'Közvetlen megosztás', 'Egyedi keretek'];
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <div class="hero-banner">${hero ? `<img src="${esc(hero)}" alt="">` : ''}</div>
+                        <h1 class="page-title">${esc(item.title)}</h1>
+                        <p class="page-sub">${esc(item.subtitle)}</p>
+                        <div class="steps-grid">
+                            ${items.map((txt, i) => `<div class="step-card"><div class="step-num">0${i + 1}</div><p class="step-text">${esc(txt)}</p></div>`).join('')}
+                        </div>
+                    </section>
+                `;
+            }
+
+            function renderActivitySummaryView(item) {
+                const stats = (item.activity && item.activity.rings) || [
+                    { label: 'Mozgás', value: '100%' },
+                    { label: 'Edzés', value: '365 nap' },
+                    { label: 'Állás', value: '98%' }
+                ];
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <h1 class="page-title">${esc(item.title)}</h1>
+                        <p class="page-sub">${esc(item.subtitle)}</p>
+                        <div class="rings-grid">
+                            ${stats.map(s => `<div class="ring-card"><div class="ring-lbl">${esc(s.label)}</div><div class="ring-val">${esc(s.value)}</div></div>`).join('')}
+                        </div>
+                    </section>
+                `;
+            }
+
+            function renderGameSpotlightView(item) {
+                const hero = pickImg(item, 'pcImage', 'mobileImage');
+                const feats = (item.game && item.game.features) || ['Ünnepi küldetések', 'Új helyszínek', 'Támogató mód'];
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <div class="game-panel">
+                            ${hero ? `<div class="hero-banner"><img src="${esc(hero)}" alt=""></div>` : ''}
+                            <h1 class="page-title">${esc(item.title)}</h1>
+                            <p class="page-sub">${esc(item.subtitle)}</p>
+                            <ul class="feature-list">${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+                        </div>
+                    </section>
+                `;
+            }
+
+            function renderAwardsGridView(item) {
+                const winners = (item.awards && item.awards.winners) || [
+                    { category: 'iPhone App', name: 'Tiimo', note: 'Év alkalmazása 2026' },
+                    { category: 'iPhone Game', name: 'Pokémon TCG Pocket', note: 'Év játéka 2026' }
+                ];
+                contentEl.innerHTML = `
+                    <section class="view-wrap">
+                        <h1 class="page-title">${esc(item.title)}</h1>
+                        <p class="page-sub">${esc(item.subtitle)}</p>
+                        <div class="awards-grid">
+                            ${winners.map(w => `<div class="award-card"><div class="award-cat">${esc(w.category)}</div><div class="award-name">${esc(w.name)}</div><p class="award-note">${esc(w.note)}</p></div>`).join('')}
+                        </div>
+                    </section>
+                `;
+            }
+
+            function renderByItem(item) {
+                document.title = `${item.title || 'Bejegyzés'} — Steve`;
+                headerTitleEl.textContent = item.title || 'Bejegyzés';
+                const tpl = item.template || (
+                    item.episodes ? 'episodes' :
+                    item.showcase ? 'showcase' :
+                    item.developerCenters ? 'developer-centers' :
+                    'creator-story'
+                );
+                switch (tpl) {
+                    case 'episodes': return renderEpisodesView(item);
+                    case 'showcase': return renderShowcaseView(item);
+                    case 'developer-centers': return renderDeveloperCenters(item);
+                    case 'creator-story': return renderCreatorStoryView(item);
+                    case 'activity-summary': return renderActivitySummaryView(item);
+                    case 'game-spotlight': return renderGameSpotlightView(item);
+                    case 'awards-grid': return renderAwardsGridView(item);
+                    default: return renderCreatorStoryView(item);
+                }
             }
 
             async function init() {
                 try {
                     const res = await fetch(`news1.json?t=${Date.now()}`, { cache: 'no-store' });
                     const list = await res.json();
-                    const item = Array.isArray(list)
-                        ? (list.find(x => x.id === id) || list[2] || list[0])
-                        : null;
-
+                    const item = Array.isArray(list) ? (list.find(x => x.id === id) || list[0]) : null;
                     if (!item) {
-                        contentEl.innerHTML = `<div class="fallback-card"><h1>Bejegyzés nem található</h1></div>`;
+                        contentEl.innerHTML = '<section class="view-wrap"><h1 class="page-title">Bejegyzés nem található</h1></section>';
                         return;
                     }
-
-                    if (item.developerCenters || item.id === 'mls-cup-2026-apple-tv') {
-                        renderDeveloperCenters(item);
-                    } else {
-                        const img = isMobileViewport() ? (item.mobileImage || item.pcImage) : (item.pcImage || item.mobileImage);
-                        document.title = `${item.title || 'Bejegyzés'} — Steve`;
-                        headerTitleEl.textContent = item.title || 'Bejegyzés';
-                        contentEl.innerHTML = `
-                            <div class="fallback-card">
-                                <h1>${escapeHtml(item.title || '')}</h1>
-                                <p class="dc-desc">${escapeHtml(item.subtitle || '')}</p>
-                                ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(item.title || '')}">` : ''}
-                            </div>
-                        `;
-                    }
+                    renderByItem(item);
                 } catch (_) {
-                    contentEl.innerHTML = `<div class="fallback-card"><h1>Hiba a betöltéskor</h1></div>`;
+                    contentEl.innerHTML = '<section class="view-wrap"><h1 class="page-title">Hiba a betöltéskor</h1></section>';
                 }
                 if (window.SteveFooter && typeof window.SteveFooter.sync === 'function') {
                     window.SteveFooter.sync();
