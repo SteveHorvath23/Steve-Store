@@ -67,14 +67,14 @@
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-ssc27/small_2x.png",
     "url": "article.html?id=apple-music-replay-2026-embed",
     "showcase": {
-      "badgeImage": "https://developer.apple.com/swift-student-challenge/videos/ssc27-hero-desktop_2x.jpg",
-      "title": "Swift Student Challenge",
+      "badgeImage": "",
+      "title": "Swift Diák Kihívás",
       "paragraphs": [
-        "Apple is proud to support the next generation of developers, creators, and entrepreneurs with the Swift Student Challenge. The Challenge gives students from around the world the opportunity to showcase their creativity and app development skills.",
-        "Submissions are open February 8–28, 2027. And new this year, students can submit an app for any Apple platform. Sign up now to get notifications about student activities."
+        "Az Apple büszke arra, hogy támogatja a következő generációs fejlesztőket, alkotókat és vállalkozókat a Swift Student Challenge-tel. A kihívás lehetőséget ad a világ minden tájáról érkező diákoknak, hogy bemutassák kreativitásukat és alkalmazásfejlesztési képességeiket.",
+        "A pályázatok 2027. február 8–28. között nyitva állnak. És idén újdonságként a diákok bármelyik Apple platformra beküldhetnek egy alkalmazást. Iratkozz fel most, hogy értesítéseket kapj a diákok tevékenységeiről."
       ],
       "showNotifyButton": true,
-      "notifyButtonText": "Notify me",
+      "notifyButtonText": "Értesíts",
       "platforms": [
         {
           "name": "iPhone",
@@ -103,8 +103,8 @@
       ],
       "pcPhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-large_2x.jpg",
       "mobilePhoto": "https://developer.apple.com/swift-student-challenge/images/hero-ssc26-small_2x.jpg",
-      "photoAlt": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference.",
-      "photoCaption": "2026 Distinguished Winners with Apple leadership at the Worldwide Developers Conference."
+      "photoAlt": "2026-os Kiemelkedő Díjazottak az Apple vezetésével a Worldwide Developers Conference-en.",
+      "photoCaption": "2026-os Kiemelkedő Díjazottak az Apple vezetésével a Worldwide Developers Conference-en."
     }
   },
   {
@@ -119,11 +119,11 @@
     "developerCenters": {
       "badgeImage": "https://developer.apple.com/assets/elements/icons/symbols/apple-logo-pin.svg",
       "title": "Apple fejlesztői központok",
-      "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben.",
+      "description": "Tanulj közvetlenül Apple szakértőktől egy hihetetlen környezetben. Az Apple Fejlesztői Központok otthont ad személyes Apple fejlesztői üléseknek, laboroknak, workshopoknak és időpontoknak számos kategóriában.",
       "pcPhoto": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg",
       "mobilePhoto": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg",
       "photoAlt": "Apple Developer Center belső tér",
-      "quote": "Az Apple-hez való közvetlen hozzáférés javította képességeinket.",
+      "quote": "Az Apple csapata hihetetlenül támogató volt az utamon. A Tasks a legsikeresebb termékünk eddig, és sok tervezési és műszaki tanácsadást tartalmaz, amit nyújtottak. Nagyon hálás vagyok az emberekért és a lehetőségekért!",
       "quoteAuthor": "Michael Simmons",
       "quoteRole": "Fantastical and Cardhop developer"
     }
@@ -131,54 +131,59 @@
   {
     "id": "apple-music-selfie-sing",
     "template": "creator-story",
-    "cta": "Részletek",
-    "title": "Selfie Sing",
-    "subtitle": "Énekelj és oszd meg a videót.",
+    "cta": "Tudjon meg többet",
+    "title": "Köszönjön a Touch-nak Mac-en",
+    "subtitle": "Fedezz fel új videókat és forrásokat.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-mbpt/small_2x.png",
     "url": "article.html?id=apple-music-selfie-sing",
     "story": {
-      "heading": "Get ready for Touch on Mac",
-      "subheading": "Learn how to optimize your apps.",
+      "heading": "Készüljön fel a Touch Mac-re",
+      "subheading": "Ismerje meg, hogyan optimalizálhatja alkalmazásait.",
       "devicePhoto": "https://developer.apple.com/touch-on-mac/images/mbpt-hero_2x.png",
-      "videosTitle": "Videos",
+      "videosTitle": "Videók",
       "badge": "Developer",
       "videos": [
-        { "title": "Bring Touch to your Mac app", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-agentic-coding/small_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111468/1/9a1f840e-293f-4007-a9a7-39544c36176c/downloads/tech-talks-111468_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111468/1/9a1f840e-293f-4007-a9a7-39544c36176c/downloads/tech-talks-111468_hd.mp4?dl=1" },
-        { "title": "Design for Touch on Mac", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-xcode27-xyz/small_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111456/1/e7c060ff-d7ad-4dd0-a12f-6f918d7a008d/downloads/tech-talks-111456_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111456/1/e7c060ff-d7ad-4dd0-a12f-6f918d7a008d/downloads/tech-talks-111456_hd.mp4?dl=1" },
-        { "title": "Bring Live Activities to Mac", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111467/1/29eb0348-372b-4b4b-8b26-1aef42d0456a/downloads/tech-talks-111467_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111467/1/29eb0348-372b-4b4b-8b26-1aef42d0456a/downloads/tech-talks-111467_hd.mp4?dl=1" },
-        { "title": "Touch on Mac Group Lab: November 18, 2026", "pcImage": "https://developer.apple.com/events/developer-centers/images/hero-large_2x.jpg", "mobileImage": "https://developer.apple.com/events/developer-centers/images/hero-medium_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/292/1/8c191d57-de2c-441c-88b2-722b5d37dc8b/downloads/meet-with-apple-292_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/292/1/8c191d57-de2c-441c-88b2-722b5d37dc8b/downloads/meet-with-apple-292_hd.mp4?dl=1" },
-        { "title": "Touch on Mac Group Lab: November 19, 2026", "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/large_2x.jpg", "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-berlin/small_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/293/1/ba00615a-e03f-4fb9-9e3e-3e2016c06349/downloads/meet-with-apple-293_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/293/1/ba00615a-e03f-4fb9-9e3e-3e2016c06349/downloads/meet-with-apple-293_hd.mp4?dl=1" }
+        { "title": "Bring Touch to your Mac app", "pcImage": "https://developer.apple.com/touch-on-mac/images/video-bringtouch_2x.jpg", "mobileImage": "https://developer.apple.com/touch-on-mac/images/video-bringtouch_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111468/1/9a1f840e-293f-4007-a9a7-39544c36176c/downloads/tech-talks-111468_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111468/1/9a1f840e-293f-4007-a9a7-39544c36176c/downloads/tech-talks-111468_hd.mp4?dl=1" },
+        { "title": "Design for Touch on Mac", "pcImage": "https://developer.apple.com/touch-on-mac/images/video-designfor_2x.jpg", "mobileImage": "https://developer.apple.com/touch-on-mac/images/video-designfor_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111456/1/e7c060ff-d7ad-4dd0-a12f-6f918d7a008d/downloads/tech-talks-111456_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111456/1/e7c060ff-d7ad-4dd0-a12f-6f918d7a008d/downloads/tech-talks-111456_hd.mp4?dl=1" },
+        { "title": "Bring Live Activities to Mac", "pcImage": "https://developer.apple.com/touch-on-mac/images/video-bringlive_2x.jpg", "mobileImage": "https://developer.apple.com/touch-on-mac/images/video-bringlive_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111467/1/29eb0348-372b-4b4b-8b26-1aef42d0456a/downloads/tech-talks-111467_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/tech-talks/111467/1/29eb0348-372b-4b4b-8b26-1aef42d0456a/downloads/tech-talks-111467_hd.mp4?dl=1" },
+        { "title": "Touch on Mac Group Lab: November 18, 2026", "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/11417/11417_wide_900x506_2x.jpg", "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/11417/11417_wide_900x506_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/292/1/8c191d57-de2c-441c-88b2-722b5d37dc8b/downloads/meet-with-apple-292_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/292/1/8c191d57-de2c-441c-88b2-722b5d37dc8b/downloads/meet-with-apple-292_hd.mp4?dl=1" },
+        { "title": "Touch on Mac Group Lab: November 19, 2026", "pcImage": "https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/11418/11418_wide_900x506_2x.jpg", "mobileImage": "https://devimages-cdn.apple.com/wwdc-services/images/BC742FC2-04CD-4DDA-9F29-C074010922E7/11418/11418_wide_900x506_2x.jpg", "pcVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/293/1/ba00615a-e03f-4fb9-9e3e-3e2016c06349/downloads/meet-with-apple-293_hd.mp4?dl=1", "mobileVideo": "https://devstreaming-cdn.apple.com/videos/meet-with-apple/2025/293/1/ba00615a-e03f-4fb9-9e3e-3e2016c06349/downloads/meet-with-apple-293_hd.mp4?dl=1" }
       ]
     }
   },
   {
     "id": "apple-watch-activity-2026",
     "template": "news-doc",
-    "cta": "Megnézem",
-    "title": "Siri AI elérhető a fejlesztők számára",
-    "subtitle": "Hírek és frissítések",
+    "cta": "Tudjon meg többet",
+    "title": "Siri AI mostantól minden fejlesztő számára nyitva",
+    "subtitle": "Fedezze fel az új Fejlesztői Előnézetet.",
     "pcImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/large_2x.png",
     "mobileImage": "https://developer.apple.com/home/images/media-gallery/tile-siri-ai/small_2x.png",
     "url": "article.html?id=apple-watch-activity-2026",
     "newsDoc": {
-      "kicker": "NEWS AND UPDATES",
+      "kicker": "Hírek és frissítések",
       "date": "2026. november 3.",
-      "title": "Siri AI elérhető a fejlesztők számára",
+      "title": "A Siri AI mostantól minden fejlesztő számára nyitva áll",
       "pcPhoto": "https://devimages-cdn.apple.com/wwdc-services/articles/images/511D5BB8-613D-4B6E-BB7A-C19C1991B592/2048.png",
       "mobilePhoto": "https://devimages-cdn.apple.com/wwdc-services/articles/images/511D5BB8-613D-4B6E-BB7A-C19C1991B592/2048.png",
       "paragraphs": [
-        "Az iOS 27.3, iPadOS 27.3, macOS 27.3 és visionOS 27.3 bétaverzióiban elindult a fejlesztői előzetes, amely lehetővé teszi, hogy bármelyik fejlesztő közvetlenül integrálja az alkalmazását a Siri AI-ba.",
-        "Az új generációs Siri AI mélyebben beépül az operációs rendszerekbe és a mindennap használt alkalmazásokba.",
-        "Az App Intents segítségével a fejlesztők közvetlenül átadhatják az alkalmazásuk tartalmát és műveleteit a Siri AI számára."
+        "A mai iOS 27.3, iPadOS 27.3, macOS 27.3 és visionOS 27.3 béta verziókkal kezdve egy új Fejlesztői Előnézet lehetővé teszi bármely fejlesztő számára, hogy integrálja alkalmazását a Siri AI-val, új lehetőségeket kínálva a vállalkozásoknak és fejlesztőknek, hogy elérjék és szolgálják ügyfeleiket.",
+        "A Siri AI, a Siri teljesen új verziója, amely sokkal képesebb, beszélgetősebb és személyesebb, úgy lett tervezve, hogy mélyen beépüljön az Apple operációs rendszereibe és az emberek mindennapi használatú alkalmazásaiba, beleértve a fejlesztői ökoszisztémánk alkalmazásait is. Fejlesztők ezrei már integráltak Siri-t, hogy a felhasználók útbaigazítást kérhessenek, teendőlistát kezeljenek, üzenetet küldjenek vagy bepótolhassák a hangoskönyvet. A Siri AI számos nyelven elérhető, többek között angolul, franciául, japánul, koreaiul, portugálul és spanyolul, és hamarosan bővülni fog a hagyományos kínai, norvég, török és vietnami nyelvek támogatására. Világszerte egyre többen fordulnak a Siri AI-hoz, hogy nap mint nap elvégezzék a feladatokat, ami azt jelenti, hogy több ügyfél fedezhet fel és használhat alkalmazásokat pusztán kéréssel.",
+        "A mai előzetes lehetővé teszi, hogy bármely alkalmazás közvetlenül a Siri AI-ba vigye tartalmát és műveleteit az App Intents használatával, megkönnyítve az összes alkalmazás számára, hogy hozzáférjen a Siri AI legújabb képességeihez, beleértve a személyes kontextus megértését, képernyőn történő tudatosságot, természetes nyelvet és még sok mást. Így az emberek egyszerűen saját szavaikkal kérhetnek segítséget, és a Siri AI bármilyen egyedi műveletet végrehajt, amit létrehoztál, a szállítás ellenőrzésétől a foglaláson át a rendelés leadásáig. Összetett kérések esetén olyan készségeket is bevezetünk, amelyek lehetővé teszik, hogy megtanítsd a Siri AI-nak, hogyan kombináljon több műveletet egyetlen élménnyé. És a Siri AI mostantól bármilyen entitást képes felszínre hozni a Spotlight szemantikai indexében, nem csak azokat, amelyek illeszkednek egy meglévő sémához.",
+        "Ezeket az új funkciókat számos Apple alkalmazásban kezdtük el bevezetni, beleértve a Naptárt, Fájlokat, Findert, Naplót, Levelet, Térképeket, Üzeneteket, Zenét, Jegyzeteket, Fotókat, Előnézetet, Emlékeztetőket, Safarit, Parancsikonokat és Időjárást, hogy a felhasználók például megtalálják a múlt héten meglátogatott kávézót, vagy archiválják azokat a fájlokat, amelyeket több mint egy éve nem nyitottak meg. Most már sokkal több akció is elérhető példaként, hogy hivatkozhass. Ha szeretnéd megtudni, mit tehetsz az egyes alkalmazásokban, csak kérdezd meg a Siri AI-t.",
+        "Ez a fejlesztői béta bepillantást nyújt a Siri AI alkalmazás céljaiba a fejlesztőknek. Ezzel a korai Fejlesztői Előnézettel az alkalmazásod közvetlenül együttműködhet a Siri AI-val, így első betekintést nyerhetsz az ügyfelek elérésére és kiszolgálására. Ez az előnézet korai hozzáférést biztosít, mielőtt néhány hónap múlva először szállítaná a vásárlóknak; és mivel tavasszal megnyílik a beküldés az App Store-ba, a fejlesztőknek idejük van felfedezni, építeni és alakítani élményeiket a megjelenés előtt. Próbáld ki, és oszd meg a visszajelzéseidet.",
+        "Ahogy korán felfedezed, további részleteket is megosztunk a Siri AI által lehetővé tett élmények feltételeiről és használati szabályzatairól. Hamarosan többet is megosztok.",
+        "Ha többet szeretne megtudni az új API-król, használatukról, valamint arról, hogyan értékelheti alkalmazása Siri AI-val való élményét, olvassa el az új dokumentációt."
       ],
-      "docLinkPrefix": "Az új API-k használatáról bővebben itt olvashatsz: ",
-      "docLinkText": "dokumentáció",
-      "docLinkUrl": "https://developer.apple.com/documentation/",
+      "docLinkPrefix": "",
+      "docLinkText": "",
+      "docLinkUrl": "",
       "footnotes": [
-        "A Siri AI bétaként érhető el iOS 27.3, iPadOS 27.3, macOS 27.3, watchOS 27.3 és visionOS 27.3 rendszereken.",
-        "A funkció jelenleg nem érhető el az EU-ban iOS, iPadOS és watchOS rendszereken.",
-        "A Siri AI 13 év alatti felhasználók számára nem érhető el."
+        "A Siri AI béta verzióban érhető el iOS 27.3, iPadOS 27.3, macOS 27.3, watchOS 27.3 és visionOS 27.3 verziókban, és Apple Intelligence-kompatibilis eszközt igényel, amely támogatott nyelvet állít be. Elérhető angol, francia, japán, koreai, portugál és spanyol nyelven. Egyes funkciók nem minden régióban vagy nyelven érhetők el.",
+        "A Siri AI jelenleg nem érhető el az EU-ban iOS, iPadOS és watchOS rendszerekre. Az Apple konstruktívan dolgozik az EU-val, hogy előrelépési utat találjon.",
+        "A Siri AI nem érhető el 13 év alatti felhasználók számára.",
+        "Bizonyos Apple Intelligencia funkciók, amelyek szerveroldali modellekre támaszkodnak, napi használati korlátok alá esnek, beleértve, de nem kizárólagosan, a Siri AI-t, az intelligens fotószerkesztő eszközöket, az Image Playgroundot és az AFM 3 Cloud modelleket a Gyorsikonokban. A napi limitek funkcióktól, kérések összetettségétől, rendszerigénytől, rendszerszabályzatoktól és egyéb tényezőktől függően változhatnak. A jövőben kibővített hozzáférés az ilyen funkciókhoz díj ellenében lesz elérhető. E funkciók használata az Apple Intelligence általános szerződési feltételeinek és kikötéseinek megfelelően történik."
       ]
     }
   },
