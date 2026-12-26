@@ -213,9 +213,9 @@
                 .nf3-section {
                     width: 100% !important;
                     max-width: 100% !important;
-                    height: min(680px, 82dvh) !important;
-                    min-height: 540px !important;
-                    padding: 40px 20px 28px !important;
+                    height: 500px !important;
+                    min-height: 500px !important;
+                    padding: 32px 20px 0 !important;
                     justify-content: flex-start !important;
                     border-radius: 0 !important;
                 }
@@ -224,19 +224,19 @@
                 }
                 .nf3-section.is-light .nf3-title,
                 .nf3-section.is-light .nf3-subtitle {
-                    text-shadow: 0 2px 18px rgba(245, 245, 247, 0.95);
+                    text-shadow: 0 2px 18px rgba(245, 245, 247, 0.92);
                 }
                 .nf3-section.is-dark .nf3-title,
                 .nf3-section.is-dark .nf3-subtitle {
-                    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.92);
+                    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
                 }
                 .nf3-media-box {
                     position: absolute !important;
                     inset: 0 !important;
                     width: 100% !important;
-                    height: 100% !important;
-                    min-height: 100% !important;
-                    max-height: none !important;
+                    height: 500px !important;
+                    min-height: 500px !important;
+                    max-height: 500px !important;
                     margin: 0 !important;
                     padding: 0 !important;
                     flex: none !important;
@@ -252,19 +252,19 @@
                 .nf3-section.is-light .nf3-media-box::after {
                     background: linear-gradient(
                         180deg,
-                        rgba(245, 245, 247, 0.86) 0%,
-                        rgba(245, 245, 247, 0.36) 36%,
-                        rgba(245, 245, 247, 0.05) 70%,
-                        rgba(245, 245, 247, 0.14) 100%
+                        rgba(245, 245, 247, 0.72) 0%,
+                        rgba(245, 245, 247, 0.22) 38%,
+                        rgba(245, 245, 247, 0.04) 70%,
+                        rgba(245, 245, 247, 0.16) 100%
                     );
                 }
                 .nf3-section.is-dark .nf3-media-box::after {
                     background: linear-gradient(
                         180deg,
-                        rgba(0, 0, 0, 0.84) 0%,
-                        rgba(0, 0, 0, 0.30) 36%,
-                        rgba(0, 0, 0, 0.05) 70%,
-                        rgba(0, 0, 0, 0.20) 100%
+                        rgba(0, 0, 0, 0.68) 0%,
+                        rgba(0, 0, 0, 0.22) 38%,
+                        rgba(0, 0, 0, 0.08) 70%,
+                        rgba(0, 0, 0, 0.28) 100%
                     );
                 }
                 .nf3-media,
@@ -272,13 +272,13 @@
                     position: absolute !important;
                     inset: 0 !important;
                     width: 100% !important;
-                    height: 100% !important;
+                    height: 500px !important;
                     min-width: 100% !important;
-                    min-height: 100% !important;
-                    max-width: none !important;
-                    max-height: none !important;
+                    min-height: 500px !important;
+                    max-width: 100% !important;
+                    max-height: 500px !important;
                     object-fit: cover !important;
-                    object-position: center !important;
+                    object-position: center bottom !important;
                     transform: none !important;
                 }
                 .nf3-pause-btn {
