@@ -43,37 +43,35 @@
                 box-sizing: border-box;
             }
             #steve-feed3-slot {
-                width: 100vw;
+                width: 100%;
                 max-width: 100vw;
                 position: relative;
-                left: 50%;
-                right: 50%;
-                margin-left: -50vw;
-                margin-right: -50vw;
                 border-radius: 0 !important;
                 overflow-x: clip;
             }
             .nf3-feed {
                 display: flex;
                 flex-direction: column;
+                align-items: center;
                 gap: 12px;
-                width: 100vw;
+                width: 100%;
                 max-width: 100vw;
                 margin: 0 0 12px;
                 border-radius: 0 !important;
             }
             .nf3-section {
                 position: relative;
-                width: 100vw;
+                width: 1262px;
                 max-width: 100vw;
-                min-height: clamp(500px, 62vw, 680px);
+                height: 623px;
+                min-height: 623px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: clamp(34px, 5vw, 54px) 20px 0;
+                padding: clamp(32px, 4vw, 52px) 20px 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -143,11 +141,10 @@
             .nf3-media-box {
                 position: relative;
                 z-index: 1;
-                width: 100vw;
-                max-width: 100vw;
+                width: 100%;
                 flex: 1 1 auto;
-                min-height: 300px;
-                margin-top: 22px;
+                min-height: 260px;
+                margin-top: 20px;
                 display: flex;
                 align-items: flex-end;
                 justify-content: center;
@@ -156,9 +153,8 @@
             }
             .nf3-media,
             .nf3-media.is-video {
-                width: 100vw;
-                max-width: 100vw;
-                height: clamp(300px, 44vw, 490px);
+                width: 100%;
+                height: 100%;
                 object-fit: cover;
                 object-position: center bottom;
                 display: block;
@@ -182,13 +178,10 @@
             }
             @media (max-width: 820px) {
                 .nf3-section {
-                    min-height: 540px;
-                    border-radius: 0 !important;
-                }
-                .nf3-media,
-                .nf3-media.is-video {
-                    width: 100vw;
-                    height: 340px;
+                    width: 440px;
+                    max-width: 100vw;
+                    height: 500px;
+                    min-height: 500px;
                     border-radius: 0 !important;
                 }
             }
