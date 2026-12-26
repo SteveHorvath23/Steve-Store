@@ -47,7 +47,7 @@
                 box-sizing: border-box;
             }
             #steve-feed3-slot {
-                width: 100%;
+                width: 100vw;
                 max-width: 100vw;
                 position: relative;
                 border-radius: 0 !important;
@@ -58,11 +58,18 @@
                 flex-direction: column;
                 align-items: center;
                 gap: 0;
-                width: 100%;
+                width: 100vw;
                 max-width: 100vw;
                 margin: 0 0 12px;
                 border-radius: 0 !important;
-                border-top: 3px solid #ffffff;
+            }
+            .nf3-divider {
+                flex: 0 0 5px;
+                width: 100vw;
+                max-width: 100vw;
+                height: 5px;
+                background: #ffffff;
+                border-radius: 0 !important;
             }
             .nf3-section {
                 position: relative;
@@ -80,7 +87,6 @@
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
-                border-bottom: 3px solid #ffffff !important;
             }
             .nf3-section.is-light {
                 background: #f5f5f7;
@@ -194,6 +200,13 @@
         `;
     }
 
+    function createDivider() {
+        const div = document.createElement('div');
+        div.className = 'nf3-divider';
+        div.setAttribute('aria-hidden', 'true');
+        return div;
+    }
+
     function buildSection(item) {
         const themeClass = item.theme === 'dark' ? 'is-dark' : 'is-light';
         const primaryUrl = String(item.primaryUrl || item.url || `article3.html?id=${encodeURIComponent(item.id || '')}`).trim();
@@ -288,7 +301,11 @@
         }
 
         feed.innerHTML = '';
-        items.forEach((item) => feed.appendChild(buildSection(item)));
+        feed.appendChild(createDivider());
+        items.forEach((item) => {
+            feed.appendChild(buildSection(item));
+            feed.appendChild(createDivider());
+        });
     }
 
     window.renderNews3Feed = renderNews3Feed;
