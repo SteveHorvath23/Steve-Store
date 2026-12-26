@@ -48,20 +48,17 @@
             }
             #steve-feed3-slot {
                 --nf3-gap: 12px;
-                width: 100vw;
-                max-width: 100vw;
                 position: relative;
                 border-radius: 0 !important;
-                overflow-x: clip;
+                overflow: hidden;
                 background: #ffffff;
             }
             .nf3-feed {
                 display: flex;
                 flex-direction: column;
-                align-items: center;
+                align-items: stretch;
                 gap: 0;
-                width: 100vw;
-                max-width: 100vw;
+                width: 100%;
                 margin: 0;
                 padding: 0;
                 background: #ffffff;
@@ -69,16 +66,14 @@
             }
             .nf3-divider {
                 flex: 0 0 var(--nf3-gap);
-                width: 100vw;
-                max-width: 100vw;
+                width: 100%;
                 height: var(--nf3-gap);
                 background: #ffffff;
                 border-radius: 0 !important;
             }
             .nf3-section {
                 position: relative;
-                width: 1262px;
-                max-width: 100vw;
+                width: 100%;
                 height: 623px;
                 min-height: 623px;
                 border-radius: 0 !important;
@@ -197,8 +192,7 @@
                     --nf3-gap: 10px;
                 }
                 .nf3-section {
-                    width: 440px;
-                    max-width: 100vw;
+                    width: 100%;
                     height: 500px;
                     min-height: 500px;
                     border-radius: 0 !important;
