@@ -47,11 +47,13 @@
                 box-sizing: border-box;
             }
             #steve-feed3-slot {
+                --nf3-gap: 12px;
                 width: 100vw;
                 max-width: 100vw;
                 position: relative;
                 border-radius: 0 !important;
                 overflow-x: clip;
+                background: #ffffff;
             }
             .nf3-feed {
                 display: flex;
@@ -60,14 +62,16 @@
                 gap: 0;
                 width: 100vw;
                 max-width: 100vw;
-                margin: 0 0 12px;
+                margin: 0;
+                padding: 0;
+                background: #ffffff;
                 border-radius: 0 !important;
             }
             .nf3-divider {
-                flex: 0 0 5px;
+                flex: 0 0 var(--nf3-gap);
                 width: 100vw;
                 max-width: 100vw;
-                height: 5px;
+                height: var(--nf3-gap);
                 background: #ffffff;
                 border-radius: 0 !important;
             }
@@ -189,6 +193,9 @@
                 backdrop-filter: blur(10px);
             }
             @media (max-width: 820px) {
+                #steve-feed3-slot {
+                    --nf3-gap: 10px;
+                }
                 .nf3-section {
                     width: 440px;
                     max-width: 100vw;
