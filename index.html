@@ -442,7 +442,6 @@
             .sc-subtitle { font-size: 17px; }
         }
 
-        /* Csak webapp módban teljes kijelzős igazítás */
         body.device-webapp,
         body.device-webapp html {
             width: 100vw;
@@ -568,6 +567,7 @@
                 <div class="news-section">
                     <div class="news-scroll" id="newsScroll">
                         <div id="steve-carousel-slot"></div>
+                        <div id="steve-feed3-slot"></div>
                         <div id="steve-feed-body"></div>
                     </div>
                 </div>
@@ -577,6 +577,7 @@
 
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=20261225-2"></script>
+    <script src="news-feed3.js?v=20261226-1"></script>
     <script src="news-feed2.js?v=20261225-2"></script>
     <script src="steve.footer.js?v=20261225-6"></script>
 
@@ -1103,6 +1104,16 @@
 
                 const legacySection = scroller.querySelector('#steveNewsJsonSection');
                 if (legacySection) legacySection.remove();
+
+                if (window.renderNews3Feed && typeof window.renderNews3Feed === 'function') {
+                    try {
+                        const res3 = await fetch(`news3.json?t=${Date.now()}`, { cache: 'no-store' });
+                        if (res3.ok) {
+                            const data3 = await res3.json();
+                            if (Array.isArray(data3)) window.renderNews3Feed(data3);
+                        }
+                    } catch (_) {}
+                }
 
                 if (window.renderNews2Feed && typeof window.renderNews2Feed === 'function') {
                     try {
