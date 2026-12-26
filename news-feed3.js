@@ -74,15 +74,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                min-height: 675px;
+                height: 735px;
+                min-height: 735px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                justify-content: space-between;
-                padding: 44px 24px 28px;
-                gap: 20px;
+                justify-content: flex-start;
+                padding: 44px 0 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -100,6 +100,8 @@
                 z-index: 3;
                 max-width: 720px;
                 margin: 0 auto;
+                padding: 0 24px;
+                flex: 0 0 auto;
             }
             .nf3-title {
                 display: inline-flex;
@@ -153,12 +155,13 @@
             .nf3-media-box {
                 position: relative;
                 z-index: 1;
-                width: min(1140px, 100%);
-                height: 470px;
-                max-height: 470px;
-                margin: 0 auto;
+                flex: 1 1 auto;
+                width: 100%;
+                min-height: 0;
+                margin-top: 22px;
+                padding: 0 80px;
                 display: flex;
-                align-items: center;
+                align-items: flex-end;
                 justify-content: center;
                 border-radius: 0 !important;
                 overflow: hidden;
@@ -167,9 +170,8 @@
             .nf3-media.is-video {
                 width: 100%;
                 height: 100%;
-                max-height: 470px;
                 object-fit: cover;
-                object-position: center;
+                object-position: center bottom;
                 display: block;
                 border-radius: 0 !important;
                 image-rendering: -webkit-optimize-contrast;
@@ -177,8 +179,8 @@
             }
             .nf3-pause-btn {
                 position: absolute;
-                right: 24px;
-                bottom: 24px;
+                right: 96px;
+                bottom: 20px;
                 z-index: 5;
                 width: 38px;
                 height: 38px;
@@ -199,31 +201,29 @@
                     width: 100%;
                     height: 500px;
                     min-height: 500px;
-                    padding: clamp(32px, 4vw, 52px) 20px 0;
-                    gap: 0;
-                    justify-content: flex-start;
+                    padding: 32px 0 0;
                     border-radius: 0 !important;
                 }
+                .nf3-copy {
+                    padding: 0 20px;
+                }
                 .nf3-media-box {
-                    position: absolute;
-                    inset: 0;
+                    flex: 1 1 auto;
                     width: 100%;
-                    height: 100%;
-                    max-height: none;
-                    margin: 0;
+                    min-height: 0;
+                    margin-top: 16px;
+                    padding: 0;
                 }
                 .nf3-media,
                 .nf3-media.is-video {
-                    position: absolute;
-                    inset: 0;
                     width: 100%;
                     height: 100%;
-                    max-height: none;
+                    object-fit: cover;
+                    object-position: center bottom;
                 }
                 .nf3-pause-btn {
                     right: 16px;
-                    top: 16px;
-                    bottom: auto;
+                    bottom: 16px;
                 }
             }
         `;
