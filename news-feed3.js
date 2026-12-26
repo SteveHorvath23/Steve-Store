@@ -232,7 +232,8 @@
                 }
                 .nf3-media-box {
                     position: absolute !important;
-                    inset: 0 !important;
+                    top: 0 !important;
+                    left: 0 !important;
                     width: 100% !important;
                     height: 500px !important;
                     min-height: 500px !important;
@@ -270,7 +271,8 @@
                 .nf3-media,
                 .nf3-media.is-video {
                     position: absolute !important;
-                    inset: 0 !important;
+                    top: 0 !important;
+                    left: 0 !important;
                     width: 100% !important;
                     height: 500px !important;
                     min-width: 100% !important;
