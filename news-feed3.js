@@ -38,14 +38,19 @@
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
-                width: 100%;
-                margin: 0 0 12px;
+                width: calc(100% + 32px);
+                margin: 0 -16px 12px;
+            }
+            body.device-webapp .nf3-feed {
+                width: calc(100% + 24px + env(safe-area-inset-left) + env(safe-area-inset-right));
+                margin-left: calc(-12px - env(safe-area-inset-left));
+                margin-right: calc(-12px - env(safe-area-inset-right));
             }
             .nf3-section {
                 position: relative;
                 width: 100%;
                 min-height: clamp(500px, 62vw, 680px);
-                border-radius: 26px;
+                border-radius: 0;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
@@ -53,8 +58,9 @@
                 justify-content: flex-start;
                 padding: clamp(34px, 5vw, 54px) 20px 0;
                 text-align: center;
-                cursor: pointer;
-                border: 1px solid var(--entry-glass-border, rgba(255,255,255,0.65));
+                cursor: default;
+                border-top: 1px solid var(--entry-glass-border, rgba(255,255,255,0.45));
+                border-bottom: 1px solid var(--entry-glass-border, rgba(255,255,255,0.45));
             }
             .nf3-section.is-light {
                 background: #f5f5f7;
@@ -104,6 +110,7 @@
                 font-weight: 500;
                 text-decoration: none;
                 border: 1.5px solid #0071e3;
+                cursor: pointer;
             }
             .nf3-cta--primary {
                 background: #0071e3;
@@ -129,10 +136,10 @@
                 justify-content: center;
             }
             .nf3-media {
-                width: min(920px, 100%);
-                height: clamp(290px, 40vw, 450px);
-                object-fit: contain;
-                object-position: bottom center;
+                width: 100%;
+                height: clamp(290px, 40vw, 460px);
+                object-fit: cover;
+                object-position: center bottom;
                 display: block;
             }
             .nf3-media.is-video {
@@ -158,13 +165,13 @@
             }
             @media (max-width: 820px) {
                 .nf3-section {
-                    border-radius: 22px;
+                    border-radius: 0;
                     min-height: 540px;
                 }
                 .nf3-media,
                 .nf3-media.is-video {
                     width: 100%;
-                    height: 330px;
+                    height: 340px;
                 }
             }
         `;
@@ -173,8 +180,8 @@
 
     function buildSection(item) {
         const themeClass = item.theme === 'dark' ? 'is-dark' : 'is-light';
-        const url = item.url || `article3.html?id=${encodeURIComponent(item.id || '')}`;
-        const secondaryUrl = item.secondaryUrl || `${url}#buy`;
+        const primaryUrl = String(item.primaryUrl || item.url || `article3.html?id=${encodeURIComponent(item.id || '')}`).trim();
+        const secondaryUrl = String(item.secondaryUrl || item.buyUrl || `${primaryUrl}#buy`).trim();
         const media = pickMedia(item);
         const isWatch = /watch/i.test(`${item.badge || ''} ${item.title || ''}`);
 
@@ -190,18 +197,13 @@
                 <h2 class="nf3-title">${isWatch ? appleMarkSvg : ''}<span>${esc(item.title || '')}</span></h2>
                 ${item.subtitle ? `<p class="nf3-subtitle">${esc(item.subtitle)}</p>` : ''}
                 <div class="nf3-cta-row">
-                    <a class="nf3-cta nf3-cta--primary" href="${esc(url)}">${esc(item.primaryCta || 'Bővebben')}</a>
+                    <a class="nf3-cta nf3-cta--primary" href="${esc(primaryUrl)}">${esc(item.primaryCta || 'Bővebben')}</a>
                     <a class="nf3-cta nf3-cta--secondary" href="${esc(secondaryUrl)}">${esc(item.secondaryCta || 'Vásárlás')}</a>
                 </div>
             </div>
             <div class="nf3-media-box">${mediaHtml}</div>
             ${media.video ? `<button type="button" class="nf3-pause-btn" aria-label="Leállítás / Indítás">❚❚</button>` : ''}
         `;
-
-        section.addEventListener('click', (e) => {
-            if (e.target.closest('a, button')) return;
-            window.location.href = url;
-        });
 
         const pauseBtn = section.querySelector('.nf3-pause-btn');
         const videoEl = section.querySelector('video');
