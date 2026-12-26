@@ -107,8 +107,8 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 390px;
-                min-height: 390px;
+                height: 550px;
+                min-height: 550px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
@@ -229,9 +229,9 @@
             @media (min-width: 821px) {
                 .nf3-section {
                     width: 100% !important;
-                    height: 390px !important;
-                    min-height: 390px !important;
-                    max-height: 390px !important;
+                    height: 550px !important;
+                    min-height: 550px !important;
+                    max-height: 550px !important;
                     padding: 20px 0 0 !important;
                 }
                 .nf3-media-box {
