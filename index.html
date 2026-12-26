@@ -247,10 +247,22 @@
             width: 100%;
             height: 100%;
             overflow-y: auto;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
             padding: calc(84px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
             background: transparent;
+        }
+
+        /* Edge-to-edge slot a news3.json tartalomnak, sarokkerekítés nélkül */
+        #steve-feed3-slot {
+            width: 100vw;
+            max-width: 100vw;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 0 !important;
+            overflow-x: clip;
         }
 
         .steve-hero-carousel {
@@ -577,7 +589,7 @@
 
     <script src="lock-schedule.js"></script>
     <script src="news-feed.js?v=20261225-2"></script>
-    <script src="news-feed3.js?v=20261226-1"></script>
+    <script src="news-feed3.js?v=20261226-2"></script>
     <script src="news-feed2.js?v=20261225-2"></script>
     <script src="steve.footer.js?v=20261225-6"></script>
 
@@ -1110,7 +1122,9 @@
                         const res3 = await fetch(`news3.json?t=${Date.now()}`, { cache: 'no-store' });
                         if (res3.ok) {
                             const data3 = await res3.json();
-                            if (Array.isArray(data3)) window.renderNews3Feed(data3);
+                            if (Array.isArray(data3) && data3.length) {
+                                window.renderNews3Feed(data3);
+                            }
                         }
                     } catch (_) {}
                 }
