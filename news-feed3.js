@@ -43,13 +43,17 @@
         const host = getHost();
         if (!host) return;
 
-        host.style.setProperty('--nf3-bleed-x', '0px');
+        host.style.overflow = 'visible';
+        host.style.overflowX = 'visible';
+        host.style.maxWidth = 'none';
+
         const rect = host.getBoundingClientRect();
         const clientW = document.documentElement.clientWidth || window.innerWidth || 0;
-        const offset = Math.max(0, rect.left);
-        const bleedW = Math.max(clientW, rect.width + offset * 2);
+        const leftOffset = rect.left;
+        const rightGap = Math.max(0, clientW - rect.right);
+        const bleedW = Math.max(clientW, rect.width + Math.max(0, leftOffset) + rightGap);
 
-        host.style.setProperty('--nf3-bleed-x', `${-offset}px`);
+        host.style.setProperty('--nf3-bleed-x', `${-leftOffset}px`);
         host.style.setProperty('--nf3-bleed-w', `${bleedW}px`);
     }
 
@@ -61,6 +65,9 @@
             document.head.appendChild(style);
         }
         style.textContent = `
+            html, body {
+                overflow-x: clip;
+            }
             #steve-feed3-slot,
             .nf3-feed,
             .nf3-feed * {
@@ -71,8 +78,9 @@
                 --nf3-bleed-x: 0px;
                 --nf3-bleed-w: 100vw;
                 position: relative;
+                width: 100%;
                 border-radius: 0 !important;
-                overflow: visible;
+                overflow: visible !important;
                 background: #ffffff;
             }
             .nf3-feed {
@@ -83,7 +91,7 @@
                 align-items: stretch;
                 gap: 0;
                 width: var(--nf3-bleed-w, 100vw);
-                max-width: none;
+                max-width: none !important;
                 margin: 0;
                 padding: 0;
                 background: #ffffff;
@@ -99,15 +107,15 @@
             .nf3-section {
                 position: relative;
                 width: 100%;
-                height: 460px;
-                min-height: 460px;
+                height: 390px;
+                min-height: 390px;
                 border-radius: 0 !important;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
-                padding: 26px 0 0;
+                padding: 20px 0 0;
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
@@ -133,33 +141,33 @@
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                font-size: clamp(32px, 4.4vw, 52px);
+                font-size: clamp(28px, 3.8vw, 44px);
                 font-weight: 700;
                 letter-spacing: -0.03em;
                 line-height: 1.06;
             }
             .nf3-subtitle {
-                margin-top: 6px;
-                font-size: clamp(17px, 2.1vw, 23px);
+                margin-top: 4px;
+                font-size: clamp(15px, 1.8vw, 20px);
                 font-weight: 400;
-                line-height: 1.28;
+                line-height: 1.25;
                 opacity: 0.9;
             }
             .nf3-cta-row {
-                margin-top: 14px;
+                margin-top: 12px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                gap: 12px;
+                gap: 10px;
                 flex-wrap: wrap;
             }
             .nf3-cta {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                padding: 9px 20px;
+                padding: 8px 18px;
                 border-radius: 999px;
-                font-size: 15px;
+                font-size: 14px;
                 font-weight: 500;
                 text-decoration: none;
                 border: 1.5px solid #0071e3;
@@ -183,7 +191,7 @@
                 flex: 1 1 auto;
                 width: 100%;
                 min-height: 0;
-                margin-top: 12px;
+                margin-top: 10px;
                 padding: 0 80px;
                 display: flex;
                 align-items: flex-end;
@@ -205,10 +213,10 @@
             .nf3-pause-btn {
                 position: absolute;
                 right: 96px;
-                bottom: 18px;
+                bottom: 16px;
                 z-index: 5;
-                width: 38px;
-                height: 38px;
+                width: 36px;
+                height: 36px;
                 border-radius: 999px;
                 border: 1px solid rgba(255, 255, 255, 0.28);
                 background: rgba(34, 34, 36, 0.72);
@@ -221,15 +229,15 @@
             @media (min-width: 821px) {
                 .nf3-section {
                     width: 100% !important;
-                    height: 460px !important;
-                    min-height: 460px !important;
-                    max-height: 460px !important;
-                    padding: 26px 0 0 !important;
+                    height: 390px !important;
+                    min-height: 390px !important;
+                    max-height: 390px !important;
+                    padding: 20px 0 0 !important;
                 }
                 .nf3-media-box {
                     width: 100% !important;
                     max-width: 100% !important;
-                    margin-top: 12px !important;
+                    margin-top: 10px !important;
                     padding: 0 80px !important;
                 }
             }
