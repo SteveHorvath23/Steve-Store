@@ -57,11 +57,12 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                gap: 12px;
+                gap: 0;
                 width: 100%;
                 max-width: 100vw;
                 margin: 0 0 12px;
                 border-radius: 0 !important;
+                border-top: 3px solid #ffffff;
             }
             .nf3-section {
                 position: relative;
@@ -79,6 +80,7 @@
                 text-align: center;
                 cursor: default;
                 border: 0 !important;
+                border-bottom: 3px solid #ffffff !important;
             }
             .nf3-section.is-light {
                 background: #f5f5f7;
