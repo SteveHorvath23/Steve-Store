@@ -128,7 +128,7 @@
                     <nav class="steve-footer-legal" aria-label="Oldal navigáció">
                         <a href="status.html" data-footer-nav="status">Rendszerállapot</a>
                         <span class="steve-legal-sep" aria-hidden="true">|</span>
-                        <a href="article.html" data-footer-nav="articles">Cikkek</a>
+                        <a href="article.html" data-footer-nav="articles">Apple Beta Software program</a>
                     </nav>
                     <span class="steve-footer-copy">${copyText}</span>
                 </div>
