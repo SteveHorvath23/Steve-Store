@@ -67,7 +67,6 @@
       text-align: center;
     }
 
-    /* Pontkoszorú embléma (védjegyes logó nélkül) */
     .ring-logo {
       position: relative;
       width: 168px;
@@ -291,7 +290,6 @@
     #status.error { color: var(--error); }
     #status.success { color: var(--success); }
 
-    /* PC / Asztali kártyás megjelenés (2. kép) */
     @media (min-width: 820px) {
       html, body, .page-shell {
         background: var(--bg-desktop);
@@ -394,7 +392,6 @@
   </div>
 
   <script>
-    // Nagyítás- és szövegmentés-tiltás
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     document.addEventListener("dragstart", (e) => e.preventDefault());
     document.addEventListener("wheel", (e) => {
@@ -406,7 +403,6 @@
       }
     });
 
-    // Színes pontkoszorú rajzolása
     (function drawRing() {
       const canvas = document.getElementById("ringCanvas");
       if (!canvas) return;
@@ -549,7 +545,7 @@
           await signInWithEmailAndPassword(auth, email, password);
           setStatus("Sikeres belépés! Átirányítás...", "success");
         }
-        window.location.href = "./video.html";
+        window.location.href = "./extras.html";
       } catch (err) {
         setStatus(mapError(err.code), "error");
       } finally {
