@@ -100,5 +100,39 @@
       "Azonnali váltás a kompakt külső nézet és a kibővített belső munkafelület között.",
       "Külön PC- és mobil-optimalizált médiaforrások támogatása."
     ]
+  },
+  {
+    "id": "ipad-newest-generation-2026",
+    "theme": "light",
+    "badge": "",
+    "title": "iPad",
+    "titleImage": "",
+    "titleImagePc": "",
+    "titleImageMobile": "",
+    "titleSvg": "",
+    "titleSvgPc": "",
+    "titleSvgMobile": "",
+    "subtitle": "Az A16 chip gyorsaságával és",
+    "subtitlePc": "",
+    "subtitleMobile": "",
+    "subtitleContinue": "megduplázott méretű alaptárhellyel.",
+    "subtitleContinuePc": "",
+    "subtitleContinueMobile": "",
+    "primaryCta": "Bővebben",
+    "primaryUrl": "https://www.apple.com/hu/ipad-11/",
+    "secondaryCta": "Vásárlás",
+    "secondaryUrl": "https://www.apple.com/hu/shop/goto/buy_ipad/ipad",
+    "url": "article3.html?id=iphone-newest-generation-2026",
+    "pcImage": "https://www.apple.com/v/homepage/images/ipad/a/promo_ipad__d9p5bux2okuq_large_2x.jpg",
+    "mobileImage": "https://www.apple.com/v/homepage/images/ipad/a/promo_ipad__d9p5bux2okuq_small_2x.jpg",
+    "pcVideo": "",
+    "mobileVideo": "",
+    "posterPc": "",
+    "posterMobile": "",
+    "details": [
+      "Új, kétoldalas hajlítható kijelzős kialakítás és megerősített keret.",
+      "Azonnali váltás a kompakt külső nézet és a kibővített belső munkafelület között.",
+      "Külön PC- és mobil-optimalizált médiaforrások támogatása."
+    ]
   }
 ]
