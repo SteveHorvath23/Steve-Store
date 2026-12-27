@@ -60,8 +60,8 @@
             ? String(item.subtitleMobile || item.subtitle || '').trim()
             : String(item.subtitlePc || item.subtitle || '').trim();
         const line2 = mobile
-            ? String(item.subtitle2Mobile || item.subtitle2 || '').trim()
-            : String(item.subtitle2Pc || item.subtitle2 || '').trim();
+            ? String(item.subtitleContinueMobile || item.subtitle2Mobile || item.subtitleContinue || item.subtitle2 || '').trim()
+            : String(item.subtitleContinuePc || item.subtitle2Pc || item.subtitleContinue || item.subtitle2 || '').trim();
         return { line1, line2 };
     };
 
@@ -231,17 +231,16 @@
                 object-fit: contain;
             }
             .nf3-subtitle {
-                margin: 4px 0 0;
-                font-size: clamp(15px, 1.8vw, 20px);
+                margin: 6px auto 0;
+                max-width: 640px;
+                font-size: clamp(16px, 1.9vw, 21px);
                 font-weight: 400;
-                line-height: 1.25;
-                opacity: 0.9;
-            }
-            .nf3-subtitle--line2 {
-                margin: 2px 0 0;
+                line-height: 1.3;
+                letter-spacing: -0.01em;
+                opacity: 0.92;
             }
             .nf3-cta-row {
-                margin-top: 12px;
+                margin-top: 14px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -395,6 +394,11 @@
                 .nf3-copy {
                     padding: 0 !important;
                 }
+                .nf3-subtitle {
+                    font-size: 21px !important;
+                    line-height: 1.32 !important;
+                    max-width: 340px !important;
+                }
                 .nf3-title-media.is-svg svg,
                 .nf3-title-media.is-img {
                     height: 36px;
@@ -460,6 +464,9 @@
         const isWatch = /watch/i.test(`${item.badge || ''} ${item.title || ''}`);
         const titleContent = buildTitleContent(item, isWatch);
         const { line1, line2 } = pickSubtitles(item);
+        const subtitleHtml = line1 || line2
+            ? `<p class="nf3-subtitle">${esc(line1)}${line1 && line2 ? '<br class="nf3-sub-br">' : ''}${esc(line2)}</p>`
+            : '';
 
         const section = document.createElement('section');
         section.className = `nf3-section ${themeClass}`;
@@ -474,8 +481,7 @@
         section.innerHTML = `
             <div class="nf3-copy">
                 ${titleContent ? `<h2 class="nf3-title">${titleContent}</h2>` : ''}
-                ${line1 ? `<p class="nf3-subtitle">${esc(line1)}</p>` : ''}
-                ${line2 ? `<p class="nf3-subtitle nf3-subtitle--line2">${esc(line2)}</p>` : ''}
+                ${subtitleHtml}
                 <div class="nf3-cta-row">
                     <a class="nf3-cta nf3-cta--primary" href="${esc(primaryUrl)}">${esc(item.primaryCta || 'Bővebben')}</a>
                     <a class="nf3-cta nf3-cta--secondary" href="${esc(secondaryUrl)}">${esc(item.secondaryCta || 'Vásárlás')}</a>
