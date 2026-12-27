@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Steve Store – Extra tartalmak</title>
+  <style>
+    :root {
+      --bg-mobile: #121214;
+      --bg-desktop: #09090b;
+      --card-bg: #1c1c1e;
+      --surface-bg: #2c2c2e;
+      --border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent: #2997ff;
+      --btn-light: #ffffff;
+      --btn-light-text: #111113;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-mobile);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Áttetsző felső sáv */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 56px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(28, 28, 30, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .account-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-email {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-logout {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background: #3a3a3c;
+    }
+
+    /* Tartalom burkoló */
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .shell.is-ready {
+      opacity: 1;
+    }
+
+    .hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(41, 151, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .tile {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tile h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tile p {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .btn-action {
+      align-self: flex-start;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--btn-light);
+      color: var(--btn-light-text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (min-width: 760px) {
+      html, body {
+        background: var(--bg-desktop);
+      }
+
+      .hero {
+        padding: 42px 38px;
+        border-radius: 36px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .tile {
+        border-radius: 30px;
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">Steve Store</a>
+    <div class="account-controls">
+      <span id="userEmail" class="user-email">Ellenőrzés...</span>
+      <button id="logoutBtn" class="btn-logout" type="button">Kijelentkezés</button>
+    </div>
+  </header>
+
+  <main id="protectedShell" class="shell">
+    <section class="hero">
+      <span class="badge">Tagi zóna</span>
+      <h1>Extra tartalmak</h1>
+      <p>
+        Köszöntünk a bejelentkezett felületen. Itt érheted el a fiókhoz kötött exkluzív videókat,
+        beállításokat és különleges anyagokat.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="tile">
+        <div>
+          <h2>Exkluzív videólejátszó</h2>
+          <p>Folytasd a megtekintést a Steve Store videóoldalán a bejelentkezett fiókoddal.</p>
+        </div>
+        <a class="btn-action" href="./video.html">Megnyitás</a>
+      </article>
+
+      <article class="tile">
+        <div>
+          <h2>Különleges gyűjtemény</h2>
+          <p>Ide illesztheted be a későbbi extra kártyákat, kuponokat vagy letölthető anyagokat.</p>
+        </div>
+        <a class="btn-action" href="./index.html">Főoldal</a>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("dragstart", (e) => e.preventDefault());
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDrw0ei5eLLeEHxJxdcUDnO0U8_epRfY4A",
+      authDomain: "stevestorehu.firebaseapp.com",
+      projectId: "stevestorehu",
+      storageBucket: "stevestorehu.firebasestorage.app",
+      messagingSenderId: "652978605015",
+      appId: "1:652978605015:web:d3ea95879d7a744a701992",
+      measurementId: "G-JHXR353XQX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const shell = document.getElementById("protectedShell");
+    const userEmailEl = document.getElementById("userEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("./login.html");
+        return;
+      }
+      userEmailEl.textContent = user.email || "Bejelentkezve";
+      shell.classList.add("is-ready");
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace("./login.html");
+    });
+  </script>
+</body>
+</html>
