@@ -56,5 +56,34 @@
       "Gyűrűalapú napi aktivitáskövetés és személyre szabott edzéscélok.",
       "Külön PC- és telefon-videólinkekkel is működő hero kártya."
     ]
+  },
+  {
+    "id": "iphone-newest-generation-2026",
+    "theme": "light",
+    "badge": "",
+    "title": "iPhone",
+    "titleImage": "",
+    "titleImagePc": "",
+    "titleImageMobile": "",
+    "titleSvg": "",
+    "titleSvgPc": "",
+    "titleSvgMobile": "",
+    "subtitle": "Bemutatkozik az iPhone-ok legújabb generációja.",
+    "primaryCta": "Bővebben",
+    "primaryUrl": "https://www.apple.com/hu/iphone/",
+    "secondaryCta": "Vásárlás",
+    "secondaryUrl": "https://www.apple.com/hu/shop/goto/buy_iphone",
+    "url": "article3.html?id=iphone-newest-generation-2026",
+    "pcImage": "https://www.apple.com/hu/homepage/images/heroes/iphone-family/hero_iphone_family__be5jkzxszb1e_largetall_2x.jpg",
+    "mobileImage": "https://www.apple.com/hu/homepage/images/heroes/iphone-family/hero_iphone_family__be5jkzxszb1e_small_2x.jpg",
+    "pcVideo": "",
+    "mobileVideo": "",
+    "posterPc": "",
+    "posterMobile": "",
+    "details": [
+      "Új, kétoldalas hajlítható kijelzős kialakítás és megerősített keret.",
+      "Azonnali váltás a kompakt külső nézet és a kibővített belső munkafelület között.",
+      "Külön PC- és mobil-optimalizált médiaforrások támogatása."
+    ]
   }
 ]
