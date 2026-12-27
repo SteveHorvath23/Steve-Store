@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belépés – Steve Store</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p { font-size: 14px; color: #6e6e73; margin: 0 0 20px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid #d2d2d7;
+      font-size: 15px;
+      background: #fff;
+    }
+    .actions { display: flex; gap: 10px; }
+    button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-login { background: #1d1d1f; color: #fff; }
+    .btn-register { background: #e8e8ed; color: #1d1d1f; }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #3a3a3c;
+      min-height: 18px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Fiók – Steve Store</h1>
+    <p>Regisztrálj emaillel és jelszóval, vagy lépj be az extra tartalmakhoz.</p>
+    <input id="email" type="email" placeholder="Email cím" autocomplete="email" />
+    <input id="password" type="password" placeholder="Jelszó (min. 6 karakter)" autocomplete="current-password" />
+    <div class="actions">
+      <button id="loginBtn" class="btn-login" type="button">Belépés</button>
+      <button id="registerBtn" class="btn-register" type="button">Regisztráció</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDrw0ei5eLLeEHxJxdcUDnO0U8_epRfY4A",
+      authDomain: "stevestorehu.firebaseapp.com",
+      projectId: "stevestorehu",
+      storageBucket: "stevestorehu.firebasestorage.app",
+      messagingSenderId: "652978605015",
+      appId: "1:652978605015:web:d3ea95879d7a744a701992",
+      measurementId: "G-JHXR353XQX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const statusEl = document.getElementById("status");
+
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      statusEl.textContent = "Fiók létrehozása...";
+      try {
+        await createUserWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
+        statusEl.textContent = "Sikeres regisztráció! Átirányítás...";
+        window.location.href = "./video.html";
+      } catch (err) {
+        statusEl.textContent = "Hiba: " + err.message;
+      }
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      statusEl.textContent = "Belépés folyamatban...";
+      try {
+        await signInWithEmailAndPassword(auth, emailEl.value.trim(), passwordEl.value);
+        window.location.href = "./video.html";
+      } catch (err) {
+        statusEl.textContent = "Hiba: " + err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        statusEl.textContent = "Bejelentkezve: " + user.email;
+      }
+    });
+  </script>
+</body>
+</html>
