@@ -394,6 +394,14 @@
                 .nf3-copy {
                     padding: 0 !important;
                 }
+                .nf3-title {
+                    font-size: 36px !important;
+                    line-height: 1.06 !important;
+                }
+                .nf3-title svg {
+                    width: 28px !important;
+                    height: 28px !important;
+                }
                 .nf3-subtitle {
                     font-size: 21px !important;
                     line-height: 1.32 !important;
@@ -401,8 +409,8 @@
                 }
                 .nf3-title-media.is-svg svg,
                 .nf3-title-media.is-img {
-                    height: 36px;
-                    max-width: min(320px, 86vw);
+                    height: 44px !important;
+                    max-width: min(350px, 90vw) !important;
                 }
                 .nf3-section.is-light .nf3-title,
                 .nf3-section.is-light .nf3-subtitle {
