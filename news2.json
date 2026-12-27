@@ -1,7 +1,7 @@
 [
   {
     "id": "apple-developer-program",
-    "cta": "https://developer.apple.com/assets/elements/icons/symbols/person-3.svg",
+    "cta": "",
     "title": "Apple Developer Program",
     "subtitle": "Csatlakozz az Apple Developer Programhoz, hogy az App Store-on keresztül világszerte elérd az ügyfeleket iPhone-on, iPaden, Macen, Apple Watchon, Apple TV-n és Apple Vision Prón. Hozzáférést kapsz a bétaszoftverekhez, a fejlett alkalmazásfunkciókhoz, a kiterjedt bétatesztelő eszközökhöz és az alkalmazáselemzésekhez is.",
     "pcImage": "",
@@ -18,7 +18,7 @@
     "showcase": {
       "layout": "fullbleed",
       "edgeToEdge": true,
-      "icon": "users",
+      "icon": "https://developer.apple.com/assets/elements/icons/symbols/person-3.svg",
       "gradient": "linear-gradient(180deg, #b858c8 0%, #6d47c8 48%, #4732a8 100%)",
       "title": "Apple Developer Program",
       "text": "Csatlakozz az Apple Developer Programhoz, hogy az App Store-on keresztül világszerte elérd az ügyfeleket iPhone-on, iPaden, Macen, Apple Watchon, Apple TV-n és Apple Vision Prón. Hozzáférést kapsz a bétaszoftverekhez, a fejlett alkalmazásfunkciókhoz, a kiterjedt bétatesztelő eszközökhöz és az alkalmazáselemzésekhez is."
