@@ -1,7 +1,7 @@
 [
   {
     "id": "apple-developer-program",
-    "cta": "",
+    "cta": "https://developer.apple.com/assets/elements/icons/symbols/person-3.svg",
     "title": "Apple Developer Program",
     "subtitle": "Csatlakozz az Apple Developer Programhoz, hogy az App Store-on keresztül világszerte elérd az ügyfeleket iPhone-on, iPaden, Macen, Apple Watchon, Apple TV-n és Apple Vision Prón. Hozzáférést kapsz a bétaszoftverekhez, a fejlett alkalmazásfunkciókhoz, a kiterjedt bétatesztelő eszközökhöz és az alkalmazáselemzésekhez is.",
     "pcImage": "",
