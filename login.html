@@ -54,7 +54,6 @@
       display: block;
     }
 
-    /* 1–2. KÉP: Főoldal (mobil + PC) */
     .landing-hero {
       max-width: 760px;
       margin: 0 auto;
@@ -200,7 +199,6 @@
       margin: 0 auto;
     }
 
-    /* 3–4. KÉP: Regisztráció és Bejelentkezés nézet (mobil + PC azonos) */
     .auth-wrap {
       max-width: 520px;
       margin: 0 auto;
@@ -352,7 +350,6 @@
       min-height: 20px;
     }
 
-    /* 5–6. KÉP: Szerződés nézet (csak sikeres regisztráció utáni első belépéskor) */
     .agreement-wrap {
       max-width: 780px;
       margin: 0 auto;
@@ -457,7 +454,6 @@
   </style>
 </head>
 <body>
-  <!-- 1–2. KÉP: FŐOLDAL -->
   <section id="viewLanding" class="view active">
     <div class="landing-hero">
       <div class="devices-banner" aria-hidden="true">
@@ -497,7 +493,6 @@
     </div>
   </section>
 
-  <!-- 3–4. KÉP: REGISZTRÁCIÓ / BEJELENTKEZÉS -->
   <section id="viewAuth" class="view">
     <div class="auth-wrap">
       <div class="purple-badge" aria-hidden="true">!</div>
@@ -555,13 +550,12 @@
     </div>
   </section>
 
-  <!-- 5–6. KÉP: SZERZŐDÉS (CSAK REGISZTRÁCIÓ UTÁNI ELSŐ BELÉPÉSKOR) -->
   <section id="viewAgreement" class="view">
     <div class="agreement-wrap">
       <h1 class="agreement-title">Szerződés</h1>
       <p class="agreement-intro">
-        Kérjük, figyelmesen olvassa el a Steve Store Beta Software program megállapodását. Ez az
-        első belépéskor jelenik meg a sikeres regisztráció után.
+        Kérjük, figyelmesen olvassa el a Steve Store Beta Software program megállapodását. Elutasítás
+        esetén a fiók nem kerül mentésre, és újra kell regisztrálnia.
       </p>
 
       <div class="purple-badge" style="margin-bottom: 20px;" aria-hidden="true">!</div>
@@ -590,7 +584,6 @@
   </section>
 
   <script>
-    // Nagyítás, kicsinyítés, másolás és mentés tiltása
     document.addEventListener("wheel", (e) => {
       if (e.ctrlKey || e.metaKey) e.preventDefault();
     }, { passive: false });
@@ -624,6 +617,7 @@
       getAuth,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      deleteUser,
       signOut
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -651,8 +645,8 @@
     const authForm = document.getElementById("authForm");
     const authStatus = document.getElementById("authStatus");
 
-    let authMode = "login"; // "register" | "login"
-    let pendingFirstLoginUid = null;
+    let authMode = "login";
+    let pendingNewUser = null;
 
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
@@ -699,18 +693,17 @@
 
       authStatus.textContent = "Feldolgozás...";
       try {
-        let cred;
         const shouldRegister = forceRegister || authMode === "register";
         if (shouldRegister) {
-          cred = await createUserWithEmailAndPassword(auth, email, password);
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          pendingNewUser = cred.user;
           localStorage.setItem(`needsFirstAgreement_${cred.user.uid}`, "1");
-          pendingFirstLoginUid = cred.user.uid;
           showView(viewAgreement);
         } else {
-          cred = await signInWithEmailAndPassword(auth, email, password);
+          const cred = await signInWithEmailAndPassword(auth, email, password);
           const needsAgreement = localStorage.getItem(`needsFirstAgreement_${cred.user.uid}`) === "1";
           if (needsAgreement) {
-            pendingFirstLoginUid = cred.user.uid;
+            pendingNewUser = cred.user;
             showView(viewAgreement);
           } else {
             window.location.href = "./extras.html";
@@ -732,8 +725,9 @@
 
     document.querySelectorAll(".agree-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (pendingFirstLoginUid) {
-          localStorage.removeItem(`needsFirstAgreement_${pendingFirstLoginUid}`);
+        if (pendingNewUser) {
+          localStorage.removeItem(`needsFirstAgreement_${pendingNewUser.uid}`);
+          pendingNewUser = null;
         }
         window.location.href = "./extras.html";
       });
@@ -741,8 +735,22 @@
 
     document.querySelectorAll(".decline-trigger").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        await signOut(auth);
-        showView(viewLanding);
+        const activeUser = pendingNewUser || auth.currentUser;
+        try {
+          if (activeUser) {
+            localStorage.removeItem(`needsFirstAgreement_${activeUser.uid}`);
+            await deleteUser(activeUser);
+          }
+        } catch {
+          await signOut(auth);
+        } finally {
+          pendingNewUser = null;
+          emailInput.value = "";
+          passwordInput.value = "";
+          updateReadyState();
+          openAuth("register");
+          authStatus.textContent = "A szerződést elutasította, a fiók nem lett mentve. Kérjük, regisztráljon újra.";
+        }
       });
     });
   </script>
