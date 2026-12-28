@@ -14,23 +14,13 @@
     {
       "heading": "Kezdés",
       "paragraphs": [
-        {
-          "before": "Az Apple Beta Software program mostantól elérhető az iOS 27 rendszerhez. Ha Ön új tag, kérjük, ",
-          "linkText": "regisztrálja iOS-eszközét",
-          "url": "#register-ios",
-          "after": ". A regisztrációt követően értesítést kap, ha új bétaverzió érhető el, és telepítheti azt a Szoftverfrissítésből az iOS-eszközére."
-        }
+        "Az Apple Beta Software program mostantól elérhető az iOS 27 rendszerhez. Ha Ön új tag, kérjük, regisztrálja iOS-eszközét. A regisztrációt követően értesítést kap, ha új bétaverzió érhető el, és telepítheti azt a Szoftverfrissítésből az iOS-eszközére."
       ]
     },
     {
       "heading": "Visszajelzés küldése",
       "paragraphs": [
-        {
-          "before": "Az iOS bétaverziója tartalmazza a beépített Visszajelzési asszisztens appot, amely a főképernyő második oldaláról indítható. Ha olyan problémával találkozik, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) ",
-          "linkText": "Visszajelzési asszisztens",
-          "url": "#feedback-assistant",
-          "after": " segítségével."
-        }
+        "Az iOS bétaverziója tartalmazza a beépített Visszajelzési asszisztens appot, amely a főképernyő második oldaláról indítható. Ha olyan problémával találkozik, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
       ]
     },
     {
