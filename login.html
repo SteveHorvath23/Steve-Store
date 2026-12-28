@@ -759,6 +759,8 @@
     const auth = getAuth(app);
     const persistenceReady = setPersistence(auth, browserLocalPersistence);
 
+    const MEMBER_HUB_URL = "./member-hub.html";
+
     const viewLanding = document.getElementById("viewLanding");
     const viewAuth = document.getElementById("viewAuth");
     const viewAgreement = document.getElementById("viewAgreement");
@@ -854,7 +856,7 @@
         showView(viewAgreement);
         return false;
       }
-      window.location.replace("./extras.html");
+      window.location.replace(MEMBER_HUB_URL);
       return true;
     }
 
@@ -899,7 +901,7 @@
           markAgreementAccepted(activeUser.uid);
         }
         pendingNewUser = null;
-        window.location.replace("./extras.html");
+        window.location.replace(MEMBER_HUB_URL);
       });
     });
 
