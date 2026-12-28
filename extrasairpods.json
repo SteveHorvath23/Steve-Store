@@ -1,1 +1,48 @@
-
+{
+  "layout": "guide",
+  "id": "airpods",
+  "title": "AirPods-firmware",
+  "subtitle": "Ikonikus. Most már szuperszonikus.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/airpod-hero-2x-1051f9de8d46582a13cab9c060abad6aec72c3fd267655d8ed40a52d95bc0a59.png",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/airpod-hero-1x-168651d732e34ff166443f96dfc04ffb72fbee18c7e77719646f8daebca0d26b.png",
+  "mobileSvg": "",
+  "pcSvg": "",
+  "svg": "",
+  "heroAlt": "AirPods-firmware útmutató",
+  "description": "A személyre szabott térbeli hangzás dinamikus fejkövetéssel * minden irányban megszólaltatja a hangot Ön körül, így háromdimenziós hallgatási élményt biztosít zenéhez, tv-műsorokhoz, filmekhez, játékokhoz és egyéb tartalmakhoz.",
+  "sections": [
+    {
+      "heading": "Kezdés",
+      "paragraphs": [
+        "Az Apple Beta Software program már elérhető az AirPodshoz. AirPods regisztrálása a legfrissebb bétaverzióknak a Bluetooth-beállítások menüből való beszerzéséhez.",
+        "Az AirPods nyilvános béta jelenleg ezeken az eszközökön támogatott:",
+        "• AirPods Pro 2 MagSafe töltőtokkal (USB-C)",
+        "• AirPods Pro 2 MagSafe töltőtokkal (Lightning)",
+        "• AirPods 4",
+        "• Aktív zajkioltással rendelkező AirPods 4",
+        "• AirPods Pro 3",
+        "• AirPods Max 2"
+      ]
+    },
+    {
+      "heading": "Visszajelzés küldése",
+      "paragraphs": [
+        "Az AirPods bétaverziója a bétaprogramban regisztrált iOS-, iPadOS- és macOS-eszközökön futó Visszajelzési asszisztens appal működik. Ha olyan problémával találkozik az AirPodson, amely megoldásra szorul, küldje el a visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
+      ]
+    },
+    {
+      "heading": "Diagnosztikai és használati adatok",
+      "paragraphs": [
+        "Az AirPods-elemzés adatai beállítás olyan fájlokat hoz létre, amelyekkel az Apple képes az Ön AirPods eszközével kapcsolatos hibákat elhárítani, és amelyek segítenek az Apple-nek a termékei és szolgáltatásai javításában. Alapértelmezés szerint ez a beállítás le van tiltva. Miután engedélyezi, a naplózás 96 órán keresztül engedélyezve marad, majd automatikusan ismét le lesz tiltva.",
+        "További naplózás engedélyezéséhez csatlakoztassa az AirPodsot Bluetoothon keresztül a Macjéhez vagy az iPhone-jához/iPadjéhez. Válassza a Rendszerbeállítások (Mac)/Beállítások (iPhone/iPad) > Bluetooth menüpontot, és válassza az AirPodsa melletti ⓘ . A kapcsolóval kapcsolja be az „AirPods-elemzés adatai” lehetőséget a további naplózáshoz."
+      ]
+    },
+    {
+      "heading": "Az AirPodsa használata",
+      "paragraphs": [
+        "Az AirPods bétafrissítései még fejlesztés alatt állnak, ami azt jelenti, hogy esetleg egyes funkciók nem működnek a várt módon, és előfordulhat, hogy adataik nem kompatibilisek visszafelé."
+      ]
+    }
+  ],
+  "footnote": "Kompatibilis hardver és szoftver szükséges. Kompatibilis tartalommal működik, támogatott appokban. Nem minden tartalom érhető el Dolby Atmos formátumban. TrueDepth-kamerával rendelkező iPhone szükséges ahhoz, hogy személyes profilt hozzon létre a térbeli hangzáshoz, amely szinkronizálva lesz a legújabb operációsrendszer-szoftvert (többek közt iOS-t, iPadOS-t, macOS-t és tvOS-t) futtató Apple-eszközökön."
+}
