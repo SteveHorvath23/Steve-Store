@@ -1,15 +1,15 @@
 {
   "layout": "guide",
-  "id": "ipados",
-  "title": "iPadOS 27",
-  "subtitle": "Jobban használható. Intuitívabb. Személyesebb.",
-  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-small-2x-0b6bb6a774eeb01cbd2c5cf18e623dc69bd0eef9a65532120d0b090fefcf6ea1.png",
-  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-large-1x-8de8cdefa53e5f720001f9e92c8003748b4da6722078636e365931485454894b.png",
+  "id": "macos",
+  "title": "macOS 27 Golden Gate",
+  "subtitle": "Személyesebb. Kifinomultabb.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/macos-hero-small-2x-27d4bc2b733533ff52e3c1a9a6151e703209daff88c9bf4c13ec12d86addd7d7.png",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/macos-hero-large-1x-c88ada0ee8af0b0e49bc7a9ab5a80746298f146b3b2be56d7544ee3d47b01dc8.png",
   "mobileSvg": "",
   "pcSvg": "",
   "svg": "",
   "heroAlt": "iOS 27 képernyőképek",
-  "description": "Az iPadOS 27 egy jelentős frissítés, amely tartalmazza az Apple Intelligence következő generációját, és bemutatja a Siri AI-t. Az erőteljes új szülői felügyeleti funkciók és a Képernyőidő jelentős frissítései intuitívabbá és könnyebben használhatóvá teszik a funkciót, így a szülők biztosak lehetnek abban, hogy a megfelelő digitális élményt biztosítják gyermekük számára. A kulcsfontosságú területeken, például a megjelenés, a teljesítmény, a keresés és a rendszer egyéb részein végrehajtott fejlesztéseknek köszönhetően az iPadOS 27 által nyújtott élmény kifinomultabbá vált, és magasabb szintre emelkedett, így még jobb használni.",
+  "description": "A macOS 27 egy jelentős frissítés, amely tartalmazza az Apple Intelligence következő generációját a Siri AI-jal – Siri egy teljesen új verzióját, amely sokkal intelligensebb, tájékozottabb és ügyesebb. Az erőteljes új szülői felügyeleti funkciók és a Képernyőidő jelentős frissítései intuitívabbá és könnyebben használhatóvá teszik a funkciót, így a szülők biztosak lehetnek abban, hogy a megfelelő digitális élményt biztosítják gyermekük számára. A Macje még reszponzívabbá, megbízhatóbbá és élvezetesebbé válik a mindennapi használat során a dizájn, a teljesítmény, a keresés és más területek finomításainak köszönhetően.",
   "sections": [
     {
       "heading": "Kezdés",
