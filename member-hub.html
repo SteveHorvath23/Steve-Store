@@ -20,11 +20,14 @@
       --text: #1d1d1f;
       --muted: #6e6e73;
       --blue: #0071e3;
+      --danger: #d92d20;
+      --danger-bg: rgba(217, 45, 32, 0.08);
       --border: rgba(0, 0, 0, 0.12);
       --accent: #0071e3;
       --liquid-bg: rgba(255, 255, 255, 0.84);
       --liquid-border: rgba(255, 255, 255, 0.94);
       --liquid-ring: rgba(0, 0, 0, 0.06);
+      --popover-bg: #ffffff;
       --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
     }
 
@@ -34,11 +37,14 @@
       --text: #f5f5f7;
       --muted: #a1a1a6;
       --blue: #2997ff;
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.14);
       --border: rgba(255, 255, 255, 0.16);
       --accent: #2997ff;
       --liquid-bg: rgba(28, 28, 32, 0.86);
       --liquid-border: rgba(255, 255, 255, 0.18);
       --liquid-ring: rgba(255, 255, 255, 0.06);
+      --popover-bg: #18181d;
       --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
@@ -129,7 +135,7 @@
     }
 
     .theme-seg-btn.active { background: var(--accent); color: #ffffff; }
-    .header-user-email, .header-logout-btn { display: none !important; }
+    .header-user-email, .header-logout-btn, #headerLogoutIconBtn { display: none !important; }
 
     .account-popover-wrap { display: none; position: relative; align-items: center; }
     .account-popover-wrap[data-auth-visible="1"] { display: inline-flex; }
@@ -139,7 +145,7 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--liquid-bg);
+      background: var(--section-alt);
       display: none;
       align-items: center;
       justify-content: center;
@@ -162,34 +168,68 @@
       pointer-events: none;
     }
 
-    #headerLogoutIconBtn img {
-      width: 78%;
-      height: 78%;
-      object-fit: contain;
-      border-radius: 0;
-    }
-
     body.theme-dark .header-icon-btn img { filter: invert(1) brightness(1.08); }
-    body.theme-dark #headerLogoutIconBtn img { filter: none !important; }
 
     .account-email-popover {
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
-      width: max-content;
+      min-width: 224px;
       max-width: calc(100vw - 32px);
-      padding: 8px 13px;
-      border-radius: 14px;
-      background: var(--liquid-bg);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid var(--liquid-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--liquid-ring);
+      padding: 10px;
+      border-radius: 16px;
+      background: var(--popover-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1200;
+    }
+
+    .account-email-popover[hidden] { display: none; }
+
+    .account-email-text {
       font-size: 12.5px;
       font-weight: 500;
-      color: var(--text);
+      color: var(--muted);
+      padding: 2px 6px 8px;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
-      z-index: 1200;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .popover-logout-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .popover-logout-btn:hover { background: var(--danger-bg); }
+
+    .popover-logout-btn img {
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: brightness(0) saturate(100%) invert(24%) sepia(87%) saturate(3825%) hue-rotate(353deg) brightness(91%) contrast(96%);
+    }
+
+    body.theme-dark .popover-logout-btn img {
+      filter: brightness(0) saturate(100%) invert(42%) sepia(98%) saturate(2675%) hue-rotate(338deg) brightness(102%) contrast(103%);
     }
 
     @media (max-width: 819px) {
@@ -352,15 +392,19 @@
             alt=""
           />
         </button>
-        <div class="account-email-popover" id="accountEmailPopover" hidden></div>
+        <div class="account-email-popover" id="accountEmailPopover" hidden>
+          <div class="account-email-text" id="accountEmailText"></div>
+          <button type="button" class="popover-logout-btn" id="popoverLogoutBtn">
+            <span>Kijelentkezés</span>
+            <img
+              src="https://appleseedcdn.apple.com/sp/assets/icons/icon-sign-out-rect-ad70590c47aa82c65f5f3b88a467c2de53024462e5bee4c9457ba44c94d3f44c.svg"
+              alt=""
+            />
+          </button>
+        </div>
       </div>
 
-      <button type="button" class="header-icon-btn" id="headerLogoutIconBtn" data-auth-visible="0" aria-label="Kijelentkezés">
-        <img
-          src="https://appleseedcdn.apple.com/sp/assets/icons/icon-sign-out-rect-ad70590c47aa82c65f5f3b88a467c2de53024462e5bee4c9457ba44c94d3f44c.svg"
-          alt=""
-        />
-      </button>
+      <button type="button" class="header-icon-btn" id="headerLogoutIconBtn" data-auth-visible="0" aria-label="Kijelentkezés" hidden></button>
     </div>
   </header>
 
@@ -556,6 +600,8 @@
     const accountPopoverWrap = document.getElementById("accountPopoverWrap");
     const accountPopoverBtn = document.getElementById("accountPopoverBtn");
     const accountEmailPopover = document.getElementById("accountEmailPopover");
+    const accountEmailText = document.getElementById("accountEmailText");
+    const popoverLogoutBtn = document.getElementById("popoverLogoutBtn");
     const headerLogoutIconBtn = document.getElementById("headerLogoutIconBtn");
 
     function syncHeaderAuthUI(user) {
@@ -565,15 +611,15 @@
         userEmailEl.textContent = email;
         userEmailEl.hidden = false;
         logoutBtn.hidden = false;
-        accountEmailPopover.textContent = email;
+        accountEmailText.textContent = email;
         accountPopoverWrap.dataset.authVisible = "1";
         accountPopoverBtn.dataset.authVisible = "1";
-        headerLogoutIconBtn.dataset.authVisible = "1";
+        headerLogoutIconBtn.dataset.authVisible = "0";
       } else {
         userEmailEl.textContent = "";
         userEmailEl.hidden = true;
         logoutBtn.hidden = true;
-        accountEmailPopover.textContent = "";
+        accountEmailText.textContent = "";
         accountEmailPopover.hidden = true;
         accountPopoverBtn.setAttribute("aria-expanded", "false");
         accountPopoverWrap.dataset.authVisible = "0";
@@ -604,6 +650,7 @@
     }
 
     logoutBtn.addEventListener("click", handleLogout);
+    popoverLogoutBtn.addEventListener("click", handleLogout);
     headerLogoutIconBtn.addEventListener("click", handleLogout);
   </script>
 
