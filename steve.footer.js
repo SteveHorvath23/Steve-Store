@@ -1,7 +1,7 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '6';
+    const RENDER_VERSION = '7';
 
     let attachedTarget = null;
     let sentinel = null;
@@ -27,20 +27,16 @@
                 max-width: 980px;
                 background: transparent;
                 color: var(--text-secondary, #6e6e73);
-                border-top: 1px solid var(--line-color, rgba(0, 0, 0, 0.14));
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(10px);
-                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-                clear: both;
-            }
-            footer.steve-footer--flow.is-visible {
+                border-top: 1px solid var(--line-color, rgba(128, 128, 128, 0.25));
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
+                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+                clear: both;
+                z-index: 5;
             }
             .steve-footer-inner {
-                padding: 16px 4px calc(18px + env(safe-area-inset-bottom));
+                padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
                 font-size: 13px;
                 line-height: 1.5;
                 font-weight: 400;
@@ -59,23 +55,24 @@
                 order: 1;
             }
             .steve-footer-copy {
-                color: var(--text-secondary, #6e6e73);
+                color: var(--text-secondary, #8e8e93);
                 order: 2;
             }
             .steve-footer-legal a {
-                color: var(--text-secondary, #6e6e73);
+                color: var(--text-secondary, #8e8e93);
                 text-decoration: none;
             }
             .steve-footer-legal a:hover {
                 color: var(--text, #1d1d1f);
                 text-decoration: underline;
             }
-            .steve-legal-sep {
-                color: var(--line-color, rgba(0, 0, 0, 0.22));
-                user-select: none;
+            body.theme-dark .steve-footer-legal a:hover,
+            html[data-theme="dark"] .steve-footer-legal a:hover {
+                color: #f5f5f7;
             }
-            body.theme-dark .steve-legal-sep {
-                color: rgba(255, 255, 255, 0.22);
+            .steve-legal-sep {
+                color: var(--line-color, rgba(128, 128, 128, 0.35));
+                user-select: none;
             }
         `;
         document.head.appendChild(style);
@@ -155,20 +152,7 @@
     function updateVisibility() {
         const footer = document.getElementById(FOOTER_ID);
         if (!footer || !footer.classList.contains('steve-footer--flow')) return;
-
-        const scrollEl = getScrollContainer();
-        if (!scrollEl || isWindowScroller(scrollEl)) {
-            const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-            const fits = docHeight <= window.innerHeight + 8;
-            const nearBottom = (window.scrollY + window.innerHeight) >= (docHeight - 160);
-            footer.classList.toggle('is-visible', fits || nearBottom);
-            return;
-        }
-
-        const fitsWithoutScroll = scrollEl.scrollHeight <= scrollEl.clientHeight + 8;
-        const nearBottom = (scrollEl.scrollTop + scrollEl.clientHeight) >= (scrollEl.scrollHeight - 160);
-        const sentinelNear = sentinel ? (sentinel.getBoundingClientRect().top <= window.innerHeight + 80) : false;
-        footer.classList.toggle('is-visible', fitsWithoutScroll || nearBottom || sentinelNear);
+        footer.classList.add('is-visible');
     }
 
     function syncPlacement() {
@@ -192,7 +176,7 @@
             }
 
             footer.classList.remove('steve-footer--hidden');
-            footer.classList.add('steve-footer--flow');
+            footer.classList.add('steve-footer--flow', 'is-visible');
 
             const scrollEl = getScrollContainer();
             if (scrollEl && !isWindowScroller(scrollEl)) {
