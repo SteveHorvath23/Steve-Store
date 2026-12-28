@@ -403,13 +403,6 @@
       margin-bottom: 14px;
     }
 
-    .guide-section a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .guide-section a:hover { text-decoration: underline; }
-
     @media (min-width: 820px) {
       .guide-doc { max-width: 740px; padding-top: 14px; }
       .guide-title { font-size: 46px; }
@@ -644,12 +637,8 @@
     function renderParagraph(p) {
       if (typeof p === 'string') return `<p>${escapeHtml(p)}</p>`;
       if (!p || typeof p !== 'object') return '';
-      const before = escapeHtml(p.before || '');
-      const after = escapeHtml(p.after || '');
-      const linkText = escapeHtml(p.linkText || '');
-      const href = escapeHtml(p.url || '#');
-      const linkHtml = linkText ? `<a href="${href}">${linkText}</a>` : '';
-      return `<p>${before}${linkHtml}${after}</p>`;
+      const combined = `${p.before || ''}${p.linkText || ''}${p.after || ''}`.trim();
+      return combined ? `<p>${escapeHtml(combined)}</p>` : '';
     }
 
     function renderGuideLayout(data) {
