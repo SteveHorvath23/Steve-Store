@@ -16,7 +16,6 @@
       --blue: #0071e3;
       --blue-hover: #0077ed;
       --blue-soft: #9ec5f8;
-      --pill-dark: #1d1d1f;
       --border: #d2d2d7;
       --error: #c41e1e;
     }
@@ -63,7 +62,6 @@
       -webkit-user-drag: none;
     }
 
-    /* Cím feletti hero kép (1–2. kép arányaihoz igazítva) */
     .hero-picture {
       display: block;
       width: 100%;
@@ -81,7 +79,6 @@
       -webkit-user-drag: none;
     }
 
-    /* „Hogyan vehetek részt…” feletti kép */
     .how-picture {
       display: block;
       width: 82px;
@@ -278,15 +275,12 @@
     }
 
     .auth-actions {
-      max-width: 460px;
+      max-width: 430px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 14px;
-      align-items: start;
     }
 
     .btn-continue {
+      width: 100%;
       height: 52px;
       border-radius: 14px;
       border: 0;
@@ -299,33 +293,6 @@
 
     .btn-continue.ready {
       background: var(--blue);
-    }
-
-    .passkey-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-passkey {
-      width: 100%;
-      height: 52px;
-      border-radius: 14px;
-      border: 0;
-      background: var(--pill-dark);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0 12px;
-    }
-
-    .passkey-note {
-      font-size: 13px;
-      line-height: 1.35;
-      color: var(--muted);
-      max-width: 210px;
     }
 
     .back-link-row {
@@ -453,12 +420,6 @@
         font-size: 16px;
       }
     }
-
-    @media (max-width: 460px) {
-      .auth-actions {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
 </head>
 <body>
@@ -554,14 +515,6 @@
 
         <div class="auth-actions">
           <button id="continueBtn" class="btn-continue" type="submit">Folytatás</button>
-          <div class="passkey-box">
-            <button id="passkeyBtn" class="btn-passkey" type="button">
-              Bejelentkezés jelkulccsal
-            </button>
-            <div class="passkey-note">
-              Firebase azonosítás · Extra tartalmakhoz
-            </div>
-          </div>
         </div>
 
         <div id="authStatus" class="status-msg" role="status"></div>
@@ -682,7 +635,6 @@
     const emailInput = document.getElementById("emailInput");
     const passwordInput = document.getElementById("passwordInput");
     const continueBtn = document.getElementById("continueBtn");
-    const passkeyBtn = document.getElementById("passkeyBtn");
     const authForm = document.getElementById("authForm");
     const authStatus = document.getElementById("authStatus");
 
@@ -702,11 +654,11 @@
       if (mode === "register") {
         authHeading.textContent = "Regisztráljon a bétaszoftver-programhoz használt fiókjával";
         passwordInput.autocomplete = "new-password";
-        passkeyBtn.textContent = "Fiók mentése";
+        continueBtn.textContent = "Fiók mentése";
       } else {
         authHeading.textContent = "Jelentkezzen be a bétaszoftver-programhoz használt fiókjába";
         passwordInput.autocomplete = "current-password";
-        passkeyBtn.textContent = "Bejelentkezés jelkulccsal";
+        continueBtn.textContent = "Folytatás";
       }
       showView(viewAuth);
     }
@@ -736,7 +688,7 @@
       }
     });
 
-    async function submitAuth(forceRegister = false) {
+    async function submitAuth() {
       const email = emailInput.value.trim();
       const password = passwordInput.value;
       if (!email || password.length < 6) {
@@ -747,8 +699,7 @@
       authStatus.textContent = "Feldolgozás...";
       try {
         await persistenceReady;
-        const shouldRegister = forceRegister || authMode === "register";
-        if (shouldRegister) {
+        if (authMode === "register") {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           pendingNewUser = cred.user;
           localStorage.setItem(`needsFirstAgreement_${cred.user.uid}`, "1");
@@ -770,11 +721,7 @@
 
     authForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      submitAuth(false);
-    });
-
-    passkeyBtn.addEventListener("click", () => {
-      submitAuth(authMode === "register");
+      submitAuth();
     });
 
     document.querySelectorAll(".agree-trigger").forEach((btn) => {
