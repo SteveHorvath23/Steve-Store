@@ -4,25 +4,21 @@
   <meta charset="UTF-8" />
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
-  <title>Steve Store – Fiók</title>
+  <title>Steve Store Beta Program</title>
   <style>
     :root {
-      --bg-mobile: #121214;
-      --bg-desktop: #09090b;
-      --card-bg: #1c1c1e;
-      --input-bg: #2c2c2e;
-      --input-border: rgba(255, 255, 255, 0.14);
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1a6;
-      --link-blue: #2997ff;
-      --btn-primary: #254f7a;
-      --btn-primary-hover: #2f6296;
-      --btn-light: #ffffff;
-      --btn-light-text: #111113;
-      --error: #ff453a;
-      --success: #32d74b;
+      --bg: #ffffff;
+      --section-alt: #f5f5f7;
+      --text: #1d1d1f;
+      --muted: #424245;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-soft: #9ec5f8;
+      --pill-dark: #1d1d1f;
+      --border: #d2d2d7;
+      --error: #c41e1e;
     }
 
     * {
@@ -35,220 +31,281 @@
       user-select: none;
       -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+      touch-action: pan-y;
     }
 
     html, body {
       width: 100%;
       min-height: 100%;
-      background: var(--bg-mobile);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .page-shell {
+    .view {
+      display: none;
       min-height: 100vh;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px 36px;
-      background: var(--bg-mobile);
     }
 
-    .auth-panel {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .ring-logo {
-      position: relative;
-      width: 168px;
-      height: 168px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 26px;
-    }
-
-    .ring-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .center-mark {
-      position: relative;
-      z-index: 2;
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      backdrop-filter: blur(8px);
-    }
-
-    h1 {
-      font-size: 30px;
-      line-height: 1.16;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      max-width: 340px;
-      margin-bottom: 26px;
-    }
-
-    .form-area {
-      width: 100%;
-      max-width: 350px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .input-box {
-      width: 100%;
-      height: 54px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 14px;
-      padding: 0 16px;
-      color: var(--text-primary);
-      font-size: 16px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .input-box::placeholder {
-      color: #8e8e93;
-    }
-
-    .input-box:focus {
-      border-color: var(--link-blue);
-      box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.25);
-    }
-
-    .password-wrap {
-      position: relative;
-      margin-top: 12px;
-      display: none;
-    }
-
-    .password-wrap.is-visible {
+    .view.active {
       display: block;
     }
 
-    .password-wrap .input-box {
-      padding-right: 48px;
+    /* 1–2. KÉP: Főoldal (mobil + PC) */
+    .landing-hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 22px 56px;
+      text-align: center;
     }
 
-    .toggle-eye {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: 0;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 8px;
-      cursor: pointer;
-    }
-
-    .mode-switch-row {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    .link-btn {
-      background: transparent;
-      border: 0;
-      color: var(--link-blue);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 2px 0;
-      text-align: left;
-    }
-
-    .link-btn:hover {
-      text-decoration: underline;
-    }
-
-    .privacy-badge {
-      margin: 24px auto 12px;
-      width: 34px;
-      height: 24px;
-      border-radius: 7px;
-      background: rgba(41, 151, 255, 0.16);
-      color: var(--link-blue);
+    .devices-banner {
+      width: 100%;
+      max-width: 560px;
+      height: 132px;
+      margin: 0 auto 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f5f5f7 0%, #e8e8ed 100%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .mock-device {
+      background: #1d1d1f;
+      border-radius: 12px;
+      border: 2px solid #3a3a3c;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+    .mock-phone { width: 42px; height: 84px; }
+    .mock-tablet { width: 86px; height: 74px; }
+    .mock-laptop { width: 156px; height: 92px; border-radius: 10px 10px 4px 4px; }
+    .mock-watch { width: 28px; height: 34px; border-radius: 8px; }
+
+    .landing-title {
+      font-size: 38px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      max-width: 440px;
+      margin: 0 auto 20px;
+    }
+
+    .landing-copy {
+      font-size: 18px;
+      line-height: 1.48;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .subhead {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .links-stack button {
+      background: transparent;
+      border: 0;
+      color: var(--blue);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .links-stack button:hover {
+      text-decoration: underline;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .already-member {
+      margin-top: 16px;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .already-member button {
+      background: transparent;
+      border: 0;
+      color: var(--blue);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .how-section {
+      background: var(--section-alt);
+      padding: 54px 22px 68px;
+      text-align: center;
+    }
+
+    .purple-badge {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #b56cff, #6e35d9);
+      box-shadow: 0 12px 26px rgba(110, 53, 217, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 800;
+    }
+
+    .how-title {
+      font-size: 34px;
+      line-height: 1.12;
+      font-weight: 700;
+      max-width: 420px;
+      margin: 0 auto 18px;
+    }
+
+    .how-copy {
+      font-size: 18px;
+      line-height: 1.48;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* 3–4. KÉP: Regisztráció és Bejelentkezés nézet (mobil + PC azonos) */
+    .auth-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 36px 22px 54px;
+      text-align: center;
+    }
+
+    .auth-wrap .purple-badge {
+      width: 76px;
+      height: 76px;
+      font-size: 40px;
+      margin-bottom: 22px;
+    }
+
+    .auth-title {
+      font-size: 32px;
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+
+    .field-stack {
+      max-width: 430px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid #86868b;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 17px;
+      padding: 0 16px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+    }
+
+    .info-icon-row {
+      max-width: 430px;
+      margin: 26px auto 10px;
+      text-align: left;
+    }
+
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 20px;
+      border-radius: 6px;
+      background: #e8f1fc;
+      color: var(--blue);
       font-size: 13px;
       font-weight: 700;
     }
 
-    .privacy-copy {
-      font-size: 12.5px;
-      line-height: 1.48;
-      color: var(--text-secondary);
+    .auth-privacy {
+      max-width: 430px;
+      margin: 0 auto 28px;
       text-align: left;
-      margin-bottom: 24px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--muted);
     }
 
-    .privacy-copy span.inline-link {
-      color: var(--link-blue);
-      cursor: pointer;
+    .auth-privacy span {
+      color: var(--blue);
     }
 
-    .actions-grid {
+    .auth-actions {
+      max-width: 460px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 12px;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 14px;
       align-items: start;
     }
 
     .btn-continue {
-      height: 50px;
-      border: 0;
+      height: 52px;
       border-radius: 14px;
-      background: var(--btn-primary);
+      border: 0;
+      background: var(--blue-soft);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-continue:hover {
-      background: var(--btn-primary-hover);
+    .btn-continue.ready {
+      background: var(--blue);
     }
 
-    .btn-continue:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .passkey-col {
+    .passkey-box {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -257,179 +314,308 @@
 
     .btn-passkey {
       width: 100%;
-      height: 50px;
-      border: 0;
+      height: 52px;
       border-radius: 14px;
-      background: var(--btn-light);
-      color: var(--btn-light-text);
-      font-size: 14.5px;
+      border: 0;
+      background: var(--pill-dark);
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
       padding: 0 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .device-note {
-      font-size: 12px;
-      line-height: 1.35;
-      color: var(--text-secondary);
-      text-align: center;
-    }
-
-    #status {
-      margin-top: 16px;
-      min-height: 20px;
+    .passkey-note {
       font-size: 13px;
-      line-height: 1.4;
-      color: var(--text-secondary);
+      line-height: 1.35;
+      color: var(--muted);
+      max-width: 210px;
+    }
+
+    .back-link-row {
+      margin-top: 24px;
+    }
+
+    .back-link-row button {
+      background: transparent;
+      border: 0;
+      color: var(--blue);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      max-width: 430px;
+      margin: 16px auto 0;
+      font-size: 14px;
+      color: var(--error);
+      min-height: 20px;
+    }
+
+    /* 5–6. KÉP: Szerződés nézet (csak sikeres regisztráció utáni első belépéskor) */
+    .agreement-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 22px 48px;
       text-align: center;
     }
 
-    #status.error { color: var(--error); }
-    #status.success { color: var(--success); }
+    .agreement-title {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .agreement-intro {
+      max-width: 580px;
+      margin: 0 auto 22px;
+      font-size: 17px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .agreement-box {
+      border: 1px solid #9e9ea4;
+      background: #ffffff;
+      padding: 20px;
+      text-align: left;
+      font-size: 17px;
+      line-height: 1.42;
+      font-weight: 600;
+      max-height: 360px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .agreement-pdf {
+      margin: 22px 0 24px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .agreement-pdf span {
+      color: var(--blue);
+    }
+
+    .agreement-actions-mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .btn-agree {
+      height: 52px;
+      border-radius: 14px;
+      border: 0;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-decline {
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .agreement-actions-desktop {
+      display: none;
+    }
 
     @media (min-width: 820px) {
-      html, body, .page-shell {
-        background: var(--bg-desktop);
+      .landing-title { font-size: 48px; max-width: 560px; }
+      .agreement-actions-mobile { display: none; }
+      .agreement-actions-desktop {
+        display: flex;
+        justify-content: flex-end;
+        gap: 14px;
+        margin-top: 12px;
       }
-
-      .page-shell {
-        padding: 40px 24px;
-      }
-
-      .auth-panel {
-        max-width: 560px;
-        background: var(--card-bg);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 38px;
-        padding: 54px 48px 46px;
-        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-      }
-
-      h1 {
-        font-size: 34px;
-        max-width: 390px;
+      .agreement-actions-desktop .btn-decline,
+      .agreement-actions-desktop .btn-agree {
+        border-radius: 999px;
+        padding: 0 26px;
+        height: 44px;
+        font-size: 16px;
       }
     }
 
-    @media (max-width: 430px) {
-      .actions-grid {
+    @media (max-width: 460px) {
+      .auth-actions {
         grid-template-columns: 1fr;
-      }
-      .btn-passkey {
-        white-space: normal;
-        height: auto;
-        min-height: 48px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <main class="auth-panel" aria-label="Steve Store bejelentkezés">
-      <div class="ring-logo" aria-hidden="true">
-        <canvas id="ringCanvas" class="ring-canvas" width="336" height="336"></canvas>
-        <div class="center-mark">S</div>
+  <!-- 1–2. KÉP: FŐOLDAL -->
+  <section id="viewLanding" class="view active">
+    <div class="landing-hero">
+      <div class="devices-banner" aria-hidden="true">
+        <div class="mock-device mock-watch"></div>
+        <div class="mock-device mock-phone"></div>
+        <div class="mock-device mock-laptop"></div>
+        <div class="mock-device mock-tablet"></div>
       </div>
 
-      <h1 id="headline">Jelentkezzen be a Steve Store-fiókjába</h1>
+      <h1 class="landing-title">Steve Store Beta Software program</h1>
+      <p class="landing-copy">
+        Segíthet, hogy a valaha volt legjobb rendszerünkké tegyük a Steve Store kiadásait. Tagként
+        hozzáférhet az előzetes verziókhoz és az extra tartalmakhoz.
+      </p>
 
-      <form id="authForm" class="form-area" novalidate>
-        <input
-          id="emailInput"
-          class="input-box"
-          type="email"
-          placeholder="E-mail-cím"
-          autocomplete="email"
-          required
-        />
+      <div class="subhead">Bővebben a következő kiadásokról.</div>
+      <div class="links-stack">
+        <button type="button" data-open="register">Steve OS 27 &gt;</button>
+        <button type="button" data-open="register">Steve Pad 27 &gt;</button>
+        <button type="button" data-open="register">Steve Desk 27 &gt;</button>
+        <button type="button" data-open="register">Extra Média &gt;</button>
+      </div>
 
-        <div id="passwordWrap" class="password-wrap is-visible">
+      <button id="goRegisterBtn" class="pill-btn" type="button">Regisztráció</button>
+      <div class="already-member">
+        Ön már tag? <button id="goLoginBtn" type="button">Bejelentkezés &gt;</button>
+      </div>
+    </div>
+
+    <div class="how-section">
+      <div class="purple-badge" aria-hidden="true">!</div>
+      <h2 class="how-title">Hogyan vehetek részt a programban?</h2>
+      <p class="how-copy">
+        A Steve Store Beta program tagjaként regisztrálhatja fiókját, hogy hozzáférjen az extra
+        tartalmakhoz és kipróbálhassa az új funkciókat.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3–4. KÉP: REGISZTRÁCIÓ / BEJELENTKEZÉS -->
+  <section id="viewAuth" class="view">
+    <div class="auth-wrap">
+      <div class="purple-badge" aria-hidden="true">!</div>
+      <h1 id="authHeading" class="auth-title">
+        Jelentkezzen be a bétaszoftver-programhoz használt fiókjába
+      </h1>
+
+      <form id="authForm" novalidate>
+        <div class="field-stack">
+          <input
+            id="emailInput"
+            class="auth-input"
+            type="email"
+            placeholder="E-mail-cím"
+            autocomplete="email"
+            required
+          />
           <input
             id="passwordInput"
-            class="input-box"
+            class="auth-input"
             type="password"
             placeholder="Jelszó (min. 6 karakter)"
             autocomplete="current-password"
             required
           />
-          <button id="toggleEye" class="toggle-eye" type="button">Mutat</button>
         </div>
 
-        <div class="mode-switch-row">
-          <button id="toggleModeBtn" class="link-btn" type="button">
-            Steve Store-fiók létrehozása
-          </button>
-          <button id="resetPassBtn" class="link-btn" type="button">
-            Elfelejtett jelszó
-          </button>
+        <div class="info-icon-row">
+          <span class="info-chip">i</span>
         </div>
-
-        <div class="privacy-badge" aria-hidden="true">i</div>
-        <p class="privacy-copy">
-          A fiókadatait arra használjuk, hogy biztonságosan bejelentkezhessen és hozzáférhessen az extra
-          tartalmakhoz. A rendszer biztonsági és hitelesítési célból rögzíti a belépési állapotot.
-          <span id="infoToggle" class="inline-link">Az adatok kezelésének áttekintése…</span>
+        <p class="auth-privacy">
+          A fiókadatait arra használjuk, hogy biztonságosan bejelentkezhessen és hozzáférhessen az
+          extra tartalmakhoz. A rendszer biztonsági és hitelesítési célból rögzíti a belépési
+          állapotot. <span>Az adatok kezelésének áttekintése…</span>
         </p>
 
-        <div class="actions-grid">
-          <button id="submitBtn" class="btn-continue" type="submit">Folytatás</button>
-          <div class="passkey-col">
-            <button id="registerQuickBtn" class="btn-passkey" type="button">
-              Regisztráció mentése
+        <div class="auth-actions">
+          <button id="continueBtn" class="btn-continue" type="submit">Folytatás</button>
+          <div class="passkey-box">
+            <button id="passkeyBtn" class="btn-passkey" type="button">
+              Bejelentkezés jelkulccsal
             </button>
-            <div class="device-note">
-              Firebase azonosítás engedélyezve · Extra tartalomhoz
+            <div class="passkey-note">
+              Firebase azonosítás · Extra tartalmakhoz
             </div>
           </div>
         </div>
 
-        <div id="status" role="status" aria-live="polite"></div>
+        <div id="authStatus" class="status-msg" role="status"></div>
+
+        <div class="back-link-row">
+          <button id="backToLandingBtn" type="button">&lt; Vissza a főoldalra</button>
+        </div>
       </form>
-    </main>
-  </div>
+    </div>
+  </section>
+
+  <!-- 5–6. KÉP: SZERZŐDÉS (CSAK REGISZTRÁCIÓ UTÁNI ELSŐ BELÉPÉSKOR) -->
+  <section id="viewAgreement" class="view">
+    <div class="agreement-wrap">
+      <h1 class="agreement-title">Szerződés</h1>
+      <p class="agreement-intro">
+        Kérjük, figyelmesen olvassa el a Steve Store Beta Software program megállapodását. Ez az
+        első belépéskor jelenik meg a sikeres regisztráció után.
+      </p>
+
+      <div class="purple-badge" style="margin-bottom: 20px;" aria-hidden="true">!</div>
+
+      <div class="agreement-box">
+        PLEASE SCROLL DOWN AND READ ALL OF THE FOLLOWING TERMS AND CONDITIONS OF THIS STEVE STORE
+        BETA SOFTWARE PROGRAM AGREEMENT (“AGREEMENT”) CAREFULLY. BY CLICKING ON THE “ELFOGADÁS”
+        BUTTON, YOU ARE AGREEING TO BE BOUND BY ALL TERMS OF THIS AGREEMENT AND TO ACCESS THE
+        PROTECTED EXTRA CONTENT ON STEVESTORE.HU.
+      </div>
+
+      <div class="agreement-pdf">
+        Tekintse meg a megállapodást <span>PDF formátumban</span>.
+      </div>
+
+      <div class="agreement-actions-mobile">
+        <button class="btn-agree agree-trigger" type="button">Elfogadás</button>
+        <button class="btn-decline decline-trigger" type="button">Elutasítás</button>
+      </div>
+
+      <div class="agreement-actions-desktop">
+        <button class="btn-decline decline-trigger" type="button">Elutasítás</button>
+        <button class="btn-agree agree-trigger" type="button">Elfogadás</button>
+      </div>
+    </div>
+  </section>
 
   <script>
-    document.addEventListener("contextmenu", (e) => e.preventDefault());
-    document.addEventListener("dragstart", (e) => e.preventDefault());
+    // Nagyítás, kicsinyítés, másolás és mentés tiltása
     document.addEventListener("wheel", (e) => {
-      if (e.ctrlKey) e.preventDefault();
+      if (e.ctrlKey || e.metaKey) e.preventDefault();
     }, { passive: false });
+
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("copy", (e) => e.preventDefault());
+    document.addEventListener("cut", (e) => e.preventDefault());
+    document.addEventListener("selectstart", (e) => e.preventDefault());
+    document.addEventListener("dragstart", (e) => e.preventDefault());
+
     document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0", "c", "u", "s"].includes(e.key.toLowerCase())) {
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "_", "0", "c", "x", "a", "s", "u", "p"].includes(k)) {
         e.preventDefault();
       }
+      if (e.key === "F12") e.preventDefault();
     });
-
-    (function drawRing() {
-      const canvas = document.getElementById("ringCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const cx = size / 2;
-      const cy = size / 2;
-      const rings = [
-        { r: 138, count: 44, dot: 5.2, hueStart: 12 },
-        { r: 112, count: 36, dot: 4.7, hueStart: 28 },
-        { r: 88,  count: 28, dot: 4.2, hueStart: 45 }
-      ];
-
-      ctx.clearRect(0, 0, size, size);
-      rings.forEach((ring, rIdx) => {
-        for (let i = 0; i < ring.count; i++) {
-          const angle = (i / ring.count) * Math.PI * 2 - Math.PI / 2;
-          const x = cx + Math.cos(angle) * ring.r;
-          const y = cy + Math.sin(angle) * ring.r;
-          const hue = (ring.hueStart + (i / ring.count) * 320 + rIdx * 24) % 360;
-          ctx.beginPath();
-          ctx.arc(x, y, ring.dot, 0, Math.PI * 2);
-          ctx.fillStyle = `hsl(${hue}, 82%, 64%)`;
-          ctx.fill();
-        }
-      });
-    })();
   </script>
 
   <script type="module">
@@ -438,8 +624,7 @@
       getAuth,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      onAuthStateChanged
+      signOut
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
     const firebaseConfig = {
@@ -455,132 +640,110 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    let isRegisterMode = false;
-
-    const headline = document.getElementById("headline");
+    const viewLanding = document.getElementById("viewLanding");
+    const viewAuth = document.getElementById("viewAuth");
+    const viewAgreement = document.getElementById("viewAgreement");
+    const authHeading = document.getElementById("authHeading");
     const emailInput = document.getElementById("emailInput");
     const passwordInput = document.getElementById("passwordInput");
-    const toggleEye = document.getElementById("toggleEye");
-    const toggleModeBtn = document.getElementById("toggleModeBtn");
-    const resetPassBtn = document.getElementById("resetPassBtn");
-    const infoToggle = document.getElementById("infoToggle");
+    const continueBtn = document.getElementById("continueBtn");
+    const passkeyBtn = document.getElementById("passkeyBtn");
     const authForm = document.getElementById("authForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const registerQuickBtn = document.getElementById("registerQuickBtn");
-    const statusEl = document.getElementById("status");
+    const authStatus = document.getElementById("authStatus");
 
-    function setStatus(msg, type = "") {
-      statusEl.textContent = msg;
-      statusEl.className = type;
+    let authMode = "login"; // "register" | "login"
+    let pendingFirstLoginUid = null;
+
+    function showView(target) {
+      [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo(0, 0);
     }
 
-    function applyMode() {
-      if (isRegisterMode) {
-        headline.textContent = "Hozzon létre Steve Store-fiókot";
-        toggleModeBtn.textContent = "Már van fiókom? Bejelentkezés";
-        submitBtn.textContent = "Fiók mentése";
+    function openAuth(mode) {
+      authMode = mode;
+      authStatus.textContent = "";
+      if (mode === "register") {
+        authHeading.textContent = "Regisztráljon a bétaszoftver-programhoz használt fiókjával";
         passwordInput.autocomplete = "new-password";
+        passkeyBtn.textContent = "Fiók mentése";
       } else {
-        headline.textContent = "Jelentkezzen be a Steve Store-fiókjába";
-        toggleModeBtn.textContent = "Steve Store-fiók létrehozása";
-        submitBtn.textContent = "Folytatás";
+        authHeading.textContent = "Jelentkezzen be a bétaszoftver-programhoz használt fiókjába";
         passwordInput.autocomplete = "current-password";
+        passkeyBtn.textContent = "Bejelentkezés jelkulccsal";
       }
-      setStatus("");
+      showView(viewAuth);
     }
 
-    toggleModeBtn.addEventListener("click", () => {
-      isRegisterMode = !isRegisterMode;
-      applyMode();
+    document.getElementById("goRegisterBtn").addEventListener("click", () => openAuth("register"));
+    document.querySelectorAll('[data-open="register"]').forEach((el) => {
+      el.addEventListener("click", () => openAuth("register"));
     });
+    document.getElementById("goLoginBtn").addEventListener("click", () => openAuth("login"));
+    document.getElementById("backToLandingBtn").addEventListener("click", () => showView(viewLanding));
 
-    toggleEye.addEventListener("click", () => {
-      const hidden = passwordInput.type === "password";
-      passwordInput.type = hidden ? "text" : "password";
-      toggleEye.textContent = hidden ? "Elrejt" : "Mutat";
-    });
-
-    infoToggle.addEventListener("click", () => {
-      setStatus("A jelszó titkosítva a Firebase Authentication rendszerében tárolódik.");
-    });
-
-    function mapError(code) {
-      switch (code) {
-        case "auth/invalid-email":
-          return "Érvénytelen e-mail-cím.";
-        case "auth/email-already-in-use":
-          return "Ez az e-mail-cím már regisztrálva van.";
-        case "auth/weak-password":
-          return "A jelszónak legalább 6 karakteresnek kell lennie.";
-        case "auth/invalid-credential":
-        case "auth/wrong-password":
-        case "auth/user-not-found":
-          return "Hibás e-mail-cím vagy jelszó.";
-        case "auth/too-many-requests":
-          return "Túl sok próbálkozás. Próbálja meg később.";
-        default:
-          return "Hiba történt a művelet során.";
-      }
+    function updateReadyState() {
+      const ok = emailInput.value.trim().includes("@") && passwordInput.value.length >= 6;
+      continueBtn.classList.toggle("ready", ok);
     }
+    emailInput.addEventListener("input", updateReadyState);
+    passwordInput.addEventListener("input", updateReadyState);
 
-    async function handleAuth(forceRegister = false) {
+    async function submitAuth(forceRegister = false) {
       const email = emailInput.value.trim();
       const password = passwordInput.value;
-
       if (!email || password.length < 6) {
-        setStatus("Adjon meg érvényes e-mail-címet és legalább 6 karakteres jelszót.", "error");
+        authStatus.textContent = "Adjon meg érvényes e-mail-címet és legalább 6 karakteres jelszót.";
         return;
       }
 
-      submitBtn.disabled = true;
-      registerQuickBtn.disabled = true;
-
+      authStatus.textContent = "Feldolgozás...";
       try {
-        if (forceRegister || isRegisterMode) {
-          setStatus("Fiók létrehozása és mentése...");
-          await createUserWithEmailAndPassword(auth, email, password);
-          setStatus("Fiók elmentve! Átirányítás...", "success");
+        let cred;
+        const shouldRegister = forceRegister || authMode === "register";
+        if (shouldRegister) {
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+          localStorage.setItem(`needsFirstAgreement_${cred.user.uid}`, "1");
+          pendingFirstLoginUid = cred.user.uid;
+          showView(viewAgreement);
         } else {
-          setStatus("Bejelentkezés folyamatban...");
-          await signInWithEmailAndPassword(auth, email, password);
-          setStatus("Sikeres belépés! Átirányítás...", "success");
+          cred = await signInWithEmailAndPassword(auth, email, password);
+          const needsAgreement = localStorage.getItem(`needsFirstAgreement_${cred.user.uid}`) === "1";
+          if (needsAgreement) {
+            pendingFirstLoginUid = cred.user.uid;
+            showView(viewAgreement);
+          } else {
+            window.location.href = "./extras.html";
+          }
         }
-        window.location.href = "./extras.html";
       } catch (err) {
-        setStatus(mapError(err.code), "error");
-      } finally {
-        submitBtn.disabled = false;
-        registerQuickBtn.disabled = false;
+        authStatus.textContent = "Hiba: " + err.message;
       }
     }
 
     authForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      handleAuth(false);
+      submitAuth(false);
     });
 
-    registerQuickBtn.addEventListener("click", () => {
-      handleAuth(true);
+    passkeyBtn.addEventListener("click", () => {
+      submitAuth(authMode === "register");
     });
 
-    resetPassBtn.addEventListener("click", async () => {
-      const email = emailInput.value.trim();
-      if (!email) {
-        setStatus("Írja be az e-mail-címét a jelszó-visszaállításhoz.", "error");
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        setStatus("Visszaállító e-mail elküldve.", "success");
-      } catch (err) {
-        setStatus(mapError(err.code), "error");
-      }
+    document.querySelectorAll(".agree-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (pendingFirstLoginUid) {
+          localStorage.removeItem(`needsFirstAgreement_${pendingFirstLoginUid}`);
+        }
+        window.location.href = "./extras.html";
+      });
     });
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setStatus(`Bejelentkezve: ${user.email}`, "success");
-      }
+    document.querySelectorAll(".decline-trigger").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await signOut(auth);
+        showView(viewLanding);
+      });
     });
   </script>
 </body>
