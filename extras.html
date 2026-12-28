@@ -186,14 +186,7 @@
       filter: invert(1) brightness(1.08);
     }
 
-    /* Kijelentkezés gomb/ikon: sötét módban is világos módú szín */
-    body.theme-dark #headerLogoutIconBtn,
-    body.theme-dark .header-logout-btn {
-      background: rgba(255, 255, 255, 0.84);
-      border-color: rgba(0, 0, 0, 0.12);
-      color: #0071e3;
-    }
-
+    /* Csak a kijelentkezés ikon képe marad világos módú színben sötét módban */
     body.theme-dark #headerLogoutIconBtn img {
       filter: none !important;
     }
