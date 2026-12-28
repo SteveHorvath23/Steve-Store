@@ -20,7 +20,7 @@
       --text: #1d1d1f;
       --muted: #6e6e73;
       --blue: #0071e3;
-      --border: #d2d2d7;
+      --border: rgba(0, 0, 0, 0.12);
       --accent: #0071e3;
       --liquid-bg: rgba(255, 255, 255, 0.84);
       --liquid-border: rgba(255, 255, 255, 0.94);
@@ -34,7 +34,7 @@
       --text: #f5f5f7;
       --muted: #a1a1a6;
       --blue: #2997ff;
-      --border: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
       --accent: #2997ff;
       --liquid-bg: rgba(28, 28, 32, 0.86);
       --liquid-border: rgba(255, 255, 255, 0.18);
@@ -42,7 +42,6 @@
       --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    /* Minden elemnél tiltva a kijelölés, mentés, húzás és a kattintás */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -54,7 +53,6 @@
       -webkit-touch-callout: none !important;
       -webkit-user-drag: none !important;
       -webkit-tap-highlight-color: transparent !important;
-      pointer-events: none !important;
       touch-action: pan-y;
     }
 
@@ -67,10 +65,9 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
-      pointer-events: auto !important; /* Csak a görgetéshez */
     }
 
-    /* Lebegő fejléc */
+    /* Beépített fejléc (Extras stílussal) */
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -78,7 +75,7 @@
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
       height: 54px;
-      padding: 0 16px 0 22px;
+      padding: 0 12px 0 22px;
       border-radius: 999px;
       background: var(--liquid-bg);
       backdrop-filter: blur(28px) saturate(200%);
@@ -88,16 +85,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       z-index: 1000;
     }
 
-    .logo {
-      text-decoration: none;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-    }
-
+    .header-left { display: flex; align-items: center; min-width: 0; }
+    .logo { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; }
     .logo-handwriting {
       font-family: 'Caveat', cursive;
       font-size: 34px;
@@ -107,19 +100,115 @@
       display: inline-block;
     }
 
-    .header-tag {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
+    .header-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      min-width: 0;
     }
 
-    /* Fő tartalom */
+    .theme-segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--liquid-bg);
+      flex-shrink: 0;
+    }
+
+    .theme-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .theme-seg-btn.active { background: var(--accent); color: #ffffff; }
+    .header-user-email, .header-logout-btn { display: none !important; }
+
+    .account-popover-wrap { display: none; position: relative; align-items: center; }
+    .account-popover-wrap[data-auth-visible="1"] { display: inline-flex; }
+
+    .header-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--liquid-bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .header-icon-btn[data-auth-visible="1"] { display: inline-flex; }
+    .header-icon-btn:hover { border-color: var(--accent); }
+
+    .header-icon-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+      display: block;
+      pointer-events: none;
+    }
+
+    #headerLogoutIconBtn img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      border-radius: 0;
+    }
+
+    body.theme-dark .header-icon-btn img { filter: invert(1) brightness(1.08); }
+    body.theme-dark #headerLogoutIconBtn img { filter: none !important; }
+
+    .account-email-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: var(--liquid-bg);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--liquid-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--liquid-ring);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      z-index: 1200;
+    }
+
+    @media (max-width: 819px) {
+      header.steve-header { padding: 0 10px 0 18px; }
+      .header-right { gap: 6px; }
+    }
+
+    /* Fő tartalom: teljesen kattinthatatlan */
     main.posts-container {
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
       padding: calc(96px + env(safe-area-inset-top)) 20px 64px;
+      pointer-events: none !important;
+    }
+
+    main.posts-container * {
+      pointer-events: none !important;
     }
 
     .page-header {
@@ -247,10 +336,37 @@
 <body class="device-pc">
 
   <header class="steve-header">
-    <div class="logo">
-      <span class="logo-handwriting">Steve</span>
+    <div class="header-left">
+      <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
+        <span class="logo-handwriting">Steve</span>
+      </a>
     </div>
-    <div class="header-tag">Beta Software Program</div>
+    <div class="header-right">
+      <div class="theme-segmented" id="headerThemeSegmented" role="group" aria-label="Téma választása">
+        <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+        <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+        <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+      </div>
+      <span class="header-user-email" id="headerUserEmail" hidden></span>
+      <button type="button" class="header-logout-btn" id="headerLogoutBtn" hidden>Kijelentkezés</button>
+
+      <div class="account-popover-wrap" id="accountPopoverWrap" data-auth-visible="0">
+        <button type="button" class="header-icon-btn" id="accountPopoverBtn" data-auth-visible="0" aria-label="Fiók e-mail-cím" aria-expanded="false">
+          <img
+            src="https://appleseedcdn.apple.com/sp/assets/icons/icon-account-a8926e59fcb1875eca8281945685915b2759c9058eea15f4767dec42104d0889.svg"
+            alt=""
+          />
+        </button>
+        <div class="account-email-popover" id="accountEmailPopover" hidden></div>
+      </div>
+
+      <button type="button" class="header-icon-btn" id="headerLogoutIconBtn" data-auth-visible="0" aria-label="Kijelentkezés">
+        <img
+          src="https://appleseedcdn.apple.com/sp/assets/icons/icon-sign-out-rect-ad70590c47aa82c65f5f3b88a467c2de53024462e5bee4c9457ba44c94d3f44c.svg"
+          alt=""
+        />
+      </button>
+    </div>
   </header>
 
   <main class="posts-container">
@@ -337,7 +453,7 @@
   </main>
 
   <script>
-    // Hosszabb címsori útvonal a member-hub.html fájlhoz (újratöltéskor is stabil)
+    // Hosszabb címsori útvonal a member-hub.html fájlhoz
     (function expandMemberHubUrl() {
       try {
         const basePath = window.location.pathname.replace(/\/member-hub\.html.*$/, '/member-hub.html');
@@ -348,30 +464,53 @@
       } catch (_) {}
     })();
 
-    // Automatikus világos / sötét téma a készülék beállításai alapján
+    // Témaváltó kezelése
+    const THEME_STORAGE_KEY = 'steve_theme_mode';
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    function syncTheme() {
-      const saved = localStorage.getItem('steve_theme_mode') || 'auto';
-      const isDark = saved === 'dark' || (saved === 'auto' && systemDarkQuery.matches);
+
+    function applyThemeMode(mode) {
+      const normalized = (mode === 'light' || mode === 'dark') ? mode : 'auto';
+      try { localStorage.setItem(THEME_STORAGE_KEY, normalized); } catch (_) {}
+      const isDark = normalized === 'dark' || (normalized === 'auto' && systemDarkQuery.matches);
       document.body.classList.toggle('theme-dark', isDark);
+      document.querySelectorAll('.theme-seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === normalized);
+      });
     }
-    systemDarkQuery.addEventListener('change', syncTheme);
-    syncTheme();
 
-    // Jobb klikk tiltása (szöveg- és képmentés ellen)
+    document.querySelectorAll('.theme-seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyThemeMode(btn.dataset.theme));
+    });
+    systemDarkQuery.addEventListener('change', () => {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'auto';
+      if (saved === 'auto') applyThemeMode('auto');
+    });
+    applyThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'auto');
+
+    // Fiók e-mail popover kezelése
+    const accountPopoverBtnEl = document.getElementById('accountPopoverBtn');
+    const accountEmailPopoverEl = document.getElementById('accountEmailPopover');
+
+    accountPopoverBtnEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = accountEmailPopoverEl.hidden;
+      accountEmailPopoverEl.hidden = !willOpen;
+      accountPopoverBtnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!accountEmailPopoverEl.hidden && !e.target.closest('#accountPopoverWrap')) {
+        accountEmailPopoverEl.hidden = true;
+        accountPopoverBtnEl.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Jobb klikk, húzás, másolás, kivágás, kijelölés tiltása
     document.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
-
-    // Húzás / másolás / kivágás tiltása
     document.addEventListener('dragstart', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('copy', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('cut', (e) => e.preventDefault(), { passive: false });
     document.addEventListener('selectstart', (e) => e.preventDefault(), { passive: false });
-
-    // Kattintások blokkolása az egész oldalon
-    document.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-    }, true);
 
     // Nagyítás (pinch-to-zoom és dupla koppintás) tiltása mobilon
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
@@ -409,6 +548,87 @@
         }
       }
     }, { passive: false });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDrw0ei5eLLeEHxJxdcUDnO0U8_epRfY4A",
+      authDomain: "stevestorehu.firebaseapp.com",
+      projectId: "stevestorehu",
+      storageBucket: "stevestorehu.firebasestorage.app",
+      messagingSenderId: "652978605015",
+      appId: "1:652978605015:web:d3ea95879d7a744a701992",
+      measurementId: "G-JHXR353XQX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const persistenceReady = setPersistence(auth, browserLocalPersistence);
+
+    const themeSeg = document.getElementById("headerThemeSegmented");
+    const userEmailEl = document.getElementById("headerUserEmail");
+    const logoutBtn = document.getElementById("headerLogoutBtn");
+    const accountPopoverWrap = document.getElementById("accountPopoverWrap");
+    const accountPopoverBtn = document.getElementById("accountPopoverBtn");
+    const accountEmailPopover = document.getElementById("accountEmailPopover");
+    const headerLogoutIconBtn = document.getElementById("headerLogoutIconBtn");
+
+    function syncHeaderAuthUI(user) {
+      const email = user && user.email ? user.email : "";
+      if (email) {
+        themeSeg.hidden = true;
+        userEmailEl.textContent = email;
+        userEmailEl.hidden = false;
+        logoutBtn.hidden = false;
+        accountEmailPopover.textContent = email;
+        accountPopoverWrap.dataset.authVisible = "1";
+        accountPopoverBtn.dataset.authVisible = "1";
+        headerLogoutIconBtn.dataset.authVisible = "1";
+      } else {
+        userEmailEl.textContent = "";
+        userEmailEl.hidden = true;
+        logoutBtn.hidden = true;
+        accountEmailPopover.textContent = "";
+        accountEmailPopover.hidden = true;
+        accountPopoverBtn.setAttribute("aria-expanded", "false");
+        accountPopoverWrap.dataset.authVisible = "0";
+        accountPopoverBtn.dataset.authVisible = "0";
+        headerLogoutIconBtn.dataset.authVisible = "0";
+        themeSeg.hidden = false;
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      syncHeaderAuthUI(user);
+      if (!user) {
+        window.location.replace("./login.html");
+        return;
+      }
+      const needsFirstAgreement = localStorage.getItem(`needsFirstAgreement_${user.uid}`) === "1";
+      const accepted = localStorage.getItem(`agreementAccepted_${user.uid}`) === "1";
+      if (needsFirstAgreement || !accepted) {
+        window.location.replace("./login.html");
+      }
+    });
+
+    async function handleLogout() {
+      await persistenceReady;
+      await signOut(auth);
+      syncHeaderAuthUI(null);
+      window.location.replace("./login.html");
+    }
+
+    logoutBtn.addEventListener("click", handleLogout);
+    headerLogoutIconBtn.addEventListener("click", handleLogout);
   </script>
 
   <script src="./steve.footer.js" defer></script>
