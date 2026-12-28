@@ -22,6 +22,7 @@
       --liquid-bg: rgba(255, 255, 255, 0.84);
       --liquid-border: rgba(255, 255, 255, 0.94);
       --liquid-ring: rgba(0, 0, 0, 0.06);
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
     }
 
     body.theme-dark {
@@ -35,6 +36,7 @@
       --liquid-bg: rgba(28, 28, 32, 0.86);
       --liquid-border: rgba(255, 255, 255, 0.18);
       --liquid-ring: rgba(255, 255, 255, 0.06);
+      --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -164,26 +166,171 @@
     main.extras-main {
       max-width: 980px;
       margin: 0 auto;
-      padding: calc(96px + env(safe-area-inset-top)) 20px 64px;
+      padding: calc(82px + env(safe-area-inset-top)) 16px 64px;
     }
 
-    .extras-card {
+    /* Első tartalom közvetlenül a fejléc alatt (telefon + PC megjelenés) */
+    .beta-guide-hero {
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 20px 38px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .beta-guide-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .beta-guide-title {
+      font-size: 38px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      max-width: 360px;
+      margin: 0 auto 18px;
+    }
+
+    .beta-guide-copy {
+      font-size: 19px;
+      line-height: 1.48;
+      font-weight: 400;
+      color: var(--text);
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    .beta-guide-copy--desktop {
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      main.extras-main {
+        padding-top: calc(84px + env(safe-area-inset-top));
+      }
+
+      .beta-guide-hero {
+        padding: 46px 28px 48px;
+        margin-bottom: 34px;
+      }
+
+      .beta-guide-title {
+        font-size: 46px;
+        max-width: none;
+        margin-bottom: 16px;
+      }
+
+      .beta-guide-copy--mobile {
+        display: none;
+      }
+
+      .beta-guide-copy--desktop {
+        display: block;
+        font-size: 20px;
+        line-height: 1.5;
+        max-width: 780px;
+      }
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .extra-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .extra-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: rgba(128, 128, 136, 0.12);
+      overflow: hidden;
+    }
+
+    .extra-media-wrap img,
+    .extra-media-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .extra-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .extra-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .extra-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .extra-subtitle {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .extra-cta-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .extra-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .extras-empty {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 28px 24px;
-    }
-
-    .extras-title {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .extras-copy {
-      font-size: 16px;
-      line-height: 1.5;
+      text-align: center;
       color: var(--muted);
     }
   </style>
@@ -207,14 +354,30 @@
   </header>
 
   <main class="extras-main">
-    <section class="extras-card">
-      <h1 class="extras-title">Extra tartalmak</h1>
-      <p class="extras-copy" id="extrasStatus">Hitelesítés ellenőrzése…</p>
+    <section class="beta-guide-hero" aria-labelledby="betaGuideTitle">
+      <div class="beta-guide-inner">
+        <h1 class="beta-guide-title" id="betaGuideTitle">Útmutató a bétaszoftverekhez</h1>
+        <p class="beta-guide-copy beta-guide-copy--mobile">
+          Az Apple Beta Software program lehetővé teszi, hogy kipróbálja a kiadás előtti
+          szoftvereket, és visszajelzéseivel segítsen nekünk még jobbá tenni azokat. Ebben az
+          útmutatóban információkat talál a legújabb bétakiadásokról és arról, hogyan kezdheti el.
+          Térjen vissza rendszeresen a frissítésekért.
+        </p>
+        <p class="beta-guide-copy beta-guide-copy--desktop">
+          Az Apple Beta Software program lehetővé teszi, hogy kipróbálja a kiadás előtti
+          szoftvereket, és visszajelzéseivel segítsen nekünk még jobbá tenni azokat. Ebben az
+          útmutatóban információkat talál a legújabb bétakiadásokról és arról, hogyan kezdheti el.
+          Térjen vissza rendszeresen a frissítésekért.
+        </p>
+      </div>
     </section>
+
+    <section class="extras-grid" id="extrasGrid" aria-live="polite"></section>
   </main>
 
   <script>
     const THEME_STORAGE_KEY = 'steve_theme_mode';
+    const EXTRAS_JSON_URL = './extras.json';
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     function applyThemeMode(mode) {
@@ -235,6 +398,102 @@
       if (saved === 'auto') applyThemeMode('auto');
     });
     applyThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'auto');
+
+    function escapeHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia('(max-width: 819px)').matches;
+    }
+
+    function isVideoUrl(url) {
+      return /\.(mp4|webm|mov|m4v|ogv|m3u8)(\?|#|$)/i.test(String(url || '').trim());
+    }
+
+    function resolveMedia(item) {
+      const mobile = isMobileViewport();
+      const video = mobile
+        ? (item.mobileVideo || item.video || item.pcVideo || '')
+        : (item.pcVideo || item.video || item.mobileVideo || '');
+      const image = mobile
+        ? (item.mobileImage || item.image || item.poster || item.pcImage || '')
+        : (item.pcImage || item.image || item.poster || item.mobileImage || '');
+      return { video: String(video || '').trim(), image: String(image || '').trim() };
+    }
+
+    function resolveHref(item, media) {
+      const rawUrl = String(item.url || '').trim();
+      const videoSrc = media.video || (isVideoUrl(rawUrl) ? rawUrl : '');
+      if (videoSrc) {
+        const q = new URLSearchParams({
+          src: videoSrc,
+          title: item.title || 'Videólejátszó',
+          subtitle: item.subtitle || item.lead || item.tag || '',
+          poster: media.image || ''
+        });
+        return `video.html?${q.toString()}`;
+      }
+      return rawUrl || '#';
+    }
+
+    function renderExtras(items) {
+      const grid = document.getElementById('extrasGrid');
+      if (!grid) return;
+
+      if (!Array.isArray(items) || !items.length) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const media = resolveMedia(item);
+        const href = resolveHref(item, media);
+        const title = item.title || 'Extra elem';
+        const subtitle = item.subtitle || item.lead || '';
+        const cta = item.cta || (media.video ? 'Lejátszás' : 'Megnyitás');
+        const metaParts = [item.tag, item.date].filter(Boolean);
+
+        const mediaHtml = media.video
+          ? `<video src="${escapeHtml(media.video)}" ${media.image ? `poster="${escapeHtml(media.image)}"` : ''} muted loop playsinline autoplay preload="metadata"></video>`
+          : (media.image ? `<img src="${escapeHtml(media.image)}" alt="${escapeHtml(title)}" loading="lazy" />` : '');
+
+        return `
+          <a class="extra-card" href="${escapeHtml(href)}">
+            <div class="extra-media-wrap">${mediaHtml}</div>
+            <div class="extra-body">
+              ${metaParts.length ? `<div class="extra-meta">${escapeHtml(metaParts.join(' • '))}</div>` : ''}
+              <h2 class="extra-title">${escapeHtml(title)}</h2>
+              ${subtitle ? `<p class="extra-subtitle">${escapeHtml(subtitle)}</p>` : ''}
+              <div class="extra-cta-row">
+                <span class="extra-cta">${escapeHtml(cta)}</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    async function loadExtrasJson() {
+      const grid = document.getElementById('extrasGrid');
+      try {
+        const res = await fetch(`${EXTRAS_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderExtras(Array.isArray(data) ? data : (data.items || []));
+      } catch (_) {
+        if (grid) grid.innerHTML = '';
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      loadExtrasJson();
+    });
   </script>
 
   <script type="module">
@@ -264,7 +523,6 @@
     const themeSeg = document.getElementById("headerThemeSegmented");
     const userEmailEl = document.getElementById("headerUserEmail");
     const logoutBtn = document.getElementById("headerLogoutBtn");
-    const extrasStatus = document.getElementById("extrasStatus");
 
     function syncHeaderAuthUI(user) {
       const email = user && user.email ? user.email : "";
@@ -273,7 +531,6 @@
         userEmailEl.textContent = email;
         userEmailEl.hidden = false;
         logoutBtn.hidden = false;
-        extrasStatus.textContent = `Bejelentkezve mint ${email}.`;
       } else {
         userEmailEl.textContent = "";
         userEmailEl.hidden = true;
@@ -282,7 +539,7 @@
       }
     }
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       syncHeaderAuthUI(user);
       if (!user) {
         window.location.replace("./login.html");
@@ -292,7 +549,9 @@
       const accepted = localStorage.getItem(`agreementAccepted_${user.uid}`) === "1";
       if (needsFirstAgreement || !accepted) {
         window.location.replace("./login.html");
+        return;
       }
+      await loadExtrasJson();
     });
 
     logoutBtn.addEventListener("click", async () => {
