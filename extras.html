@@ -405,6 +405,15 @@
       margin-bottom: 14px;
     }
 
+    .guide-footnote {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
     @media (min-width: 820px) {
       .guide-doc { max-width: 740px; padding-top: 14px; }
       .guide-title { font-size: 46px; }
@@ -672,6 +681,10 @@
           }).join('')
         : '';
 
+      const footnoteHtml = data.footnote
+        ? `<p class="guide-footnote">${escapeHtml(data.footnote)}</p>`
+        : '';
+
       grid.innerHTML = `
         <article class="guide-doc">
           ${mediaHtml ? `<div class="guide-media-box">${mediaHtml}</div>` : ''}
@@ -679,6 +692,7 @@
           ${data.subtitle ? `<p class="guide-subtitle">${escapeHtml(data.subtitle)}</p>` : ''}
           ${data.description ? `<p class="guide-lead">${escapeHtml(data.description)}</p>` : ''}
           ${sectionsHtml}
+          ${footnoteHtml}
         </article>
       `;
     }
