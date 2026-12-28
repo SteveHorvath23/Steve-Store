@@ -387,33 +387,7 @@
       line-height: 1.48;
       color: var(--muted);
       max-width: 540px;
-      margin: 0 auto 24px;
-    }
-
-    .subhead {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .links-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .links-stack button {
-      background: transparent;
-      border: 0;
-      color: var(--blue);
-      font-size: 17px;
-      cursor: pointer;
-    }
-
-    .links-stack button:hover {
-      text-decoration: underline;
+      margin: 0 auto 28px;
     }
 
     .pill-btn {
@@ -724,14 +698,6 @@
         hozzáférhet az előzetes verziókhoz és az extra tartalmakhoz.
       </p>
 
-      <div class="subhead">Bővebben a következő kiadásokról.</div>
-      <div class="links-stack">
-        <button type="button" data-open="register">Steve OS 27 &gt;</button>
-        <button type="button" data-open="register">Steve Pad 27 &gt;</button>
-        <button type="button" data-open="register">Steve Desk 27 &gt;</button>
-        <button type="button" data-open="register">Extra Média &gt;</button>
-      </div>
-
       <button id="goRegisterBtn" class="pill-btn" type="button">Regisztráció</button>
       <div class="already-member">
         Ön már tag? <button id="goLoginBtn" type="button">Bejelentkezés &gt;</button>
@@ -1011,9 +977,6 @@
     }
 
     document.getElementById("goRegisterBtn").addEventListener("click", () => openAuth("register"));
-    document.querySelectorAll('[data-open="register"]').forEach((el) => {
-      el.addEventListener("click", () => openAuth("register"));
-    });
     document.getElementById("goLoginBtn").addEventListener("click", () => openAuth("login"));
 
     function updateReadyState() {
