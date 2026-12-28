@@ -186,6 +186,18 @@
       filter: invert(1) brightness(1.08);
     }
 
+    /* Kijelentkezés gomb/ikon: sötét módban is világos módú szín */
+    body.theme-dark #headerLogoutIconBtn,
+    body.theme-dark .header-logout-btn {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(0, 0, 0, 0.12);
+      color: #0071e3;
+    }
+
+    body.theme-dark #headerLogoutIconBtn img {
+      filter: none !important;
+    }
+
     .account-email-popover {
       position: absolute;
       top: calc(100% + 10px);
@@ -330,7 +342,6 @@
       background: var(--text);
     }
 
-    /* Telefonos ikonméret (változatlan) */
     .os-tab-icon {
       width: 30px;
       height: 26px;
@@ -437,7 +448,6 @@
         padding: 14px 4px 16px;
       }
 
-      /* PC-n picit nagyobb ikonok */
       .os-tab-icon {
         width: 40px;
         height: 36px;
