@@ -1,15 +1,15 @@
 {
   "layout": "guide",
-  "id": "ipados",
-  "title": "iPadOS 27",
-  "subtitle": "Jobban használható. Intuitívabb. Személyesebb.",
-  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-small-2x-0b6bb6a774eeb01cbd2c5cf18e623dc69bd0eef9a65532120d0b090fefcf6ea1.png",
-  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-large-1x-8de8cdefa53e5f720001f9e92c8003748b4da6722078636e365931485454894b.png",
+  "id": "watchos",
+  "title": "watchOS 27",
+  "subtitle": "Kényelmes. Személyes. Intelligens. Mindez a csuklóján.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/watchos-hero-small-2x-4ef50766c9ba6854e6a99b324b75b72189fcca7836d186a02bfd3a91e99e6425.png",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/watchos-hero-large-1x-1fbc326c57b484de630e3b51e89ddfe5c39df3a2670ca95cfb70c3b0af79904f.png",
   "mobileSvg": "",
   "pcSvg": "",
   "svg": "",
   "heroAlt": "iOS 27 képernyőképek",
-  "description": "Az iPadOS 27 egy jelentős frissítés, amely tartalmazza az Apple Intelligence következő generációját, és bemutatja a Siri AI-t. Az erőteljes új szülői felügyeleti funkciók és a Képernyőidő jelentős frissítései intuitívabbá és könnyebben használhatóvá teszik a funkciót, így a szülők biztosak lehetnek abban, hogy a megfelelő digitális élményt biztosítják gyermekük számára. A kulcsfontosságú területeken, például a megjelenés, a teljesítmény, a keresés és a rendszer egyéb részein végrehajtott fejlesztéseknek köszönhetően az iPadOS 27 által nyújtott élmény kifinomultabbá vált, és magasabb szintre emelkedett, így még jobb használni.",
+  "description": "A watchOS 27 az eddigi legintelligensebb és legjobban személyre szabott élményt kínálja Apple Watchon. Siri Apple Intelligence által működtetett teljesen új verziójának, a Siri AI-nak köszönhetően az új Siri app lehetővé teszi, hogy útközben is folytassa a beszélgetéseket. Siri azon képessége, hogy kihasználja az Apple Intelligence funkcióit – például a személyes kontextus megértését és a széles körű világismeretet – hihetetlenül intelligens társsá teszi az Apple Watchot a csuklóján. A Workout Buddy frissítéseivel, a perimenopauzához és menopauzához kapcsolódó tapasztalattal, az Intelligens pakli új javaslataival és az új egykezes koppintási kézmozdulattal a watchOS 27 még kényelmesebbé és személyesebbé teszi a mindennapi interakciókat.",
   "sections": [
     {
       "heading": "Kezdés",
