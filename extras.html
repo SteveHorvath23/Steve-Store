@@ -515,13 +515,13 @@
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const DEFAULT_OS_TABS = [
-      { id: 'ios', label: 'iOS', icon: '', svg: '', json: './extrasios.json' },
-      { id: 'ipados', label: 'iPadOS', icon: '', svg: '', json: './extrasipados.json' },
-      { id: 'macos', label: 'macOS', icon: '', svg: '', json: './extrasmacos.json' },
-      { id: 'tvos', label: 'tvOS', icon: '', svg: '', json: './extrastvos.json' },
-      { id: 'watchos', label: 'watchOS', icon: '', svg: '', json: './extraswatchos.json' },
-      { id: 'homepod', label: 'HomePod-szoftver', icon: '', svg: '', json: './extrashomepod.json' },
-      { id: 'airpods', label: 'AirPods-firmware', icon: '', svg: '', json: './extrasairpods.json' }
+      { id: 'ios', label: 'iOS', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/ios-dce7c42dbbca658d0ee0965849f92152b2bfe17a49f6cad0794c9a33110e907d.svg', json: './extrasios.json' },
+      { id: 'ipados', label: 'iPadOS', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/ipados-6c3c3177c24a195de04f87879f46e9966e65bfdd6e542bc9c7c68c50971f0625.svg', json: './extrasipados.json' },
+      { id: 'macos', label: 'macOS', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/macos-14910fcc10a3572dcc3519baf939063cf8e769a9286886d6ca4991d36c9ace35.svg', json: './extrasmacos.json' },
+      { id: 'tvos', label: 'tvOS', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/tvos-506c234d193885d218e522d96e4e675372f715579fe5bbc048ab825e97a98464.svg', json: './extrastvos.json' },
+      { id: 'watchos', label: 'watchOS', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/watchos-c404abbb9d0b3d0a2770581156219de47e9daff7b67a91d0c8d2b3d884f13832.svg', json: './extraswatchos.json' },
+      { id: 'homepod', label: 'HomePod-szoftver', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/homepod-99101236554f1c00ea75d707539c62d775eaf67b3473ff7b20b3bfff0aa0d39d.svg', json: './extrashomepod.json' },
+      { id: 'airpods', label: 'AirPods-firmware', icon: '', svg: 'https://appleseedcdn.apple.com/sp/assets/icons/airpod-93cf7238a3cea123d1c9fe624ff369c36b6fe07695c7e4f66039925c0d78bb81.svg', json: './extrasairpods.json' }
     ];
 
     let activeOsTabs = DEFAULT_OS_TABS.slice();
