@@ -162,6 +162,7 @@
       justify-content: center;
       cursor: pointer;
       padding: 0;
+      overflow: hidden;
       flex-shrink: 0;
       transition: border-color 0.18s ease, transform 0.15s ease;
     }
@@ -175,9 +176,10 @@
     }
 
     .header-icon-btn img {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
       display: block;
       pointer-events: none;
     }
