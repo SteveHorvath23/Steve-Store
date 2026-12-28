@@ -1,15 +1,15 @@
 {
   "layout": "guide",
-  "id": "ipados",
-  "title": "iPadOS 27",
-  "subtitle": "Jobban használható. Intuitívabb. Személyesebb.",
-  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-small-2x-0b6bb6a774eeb01cbd2c5cf18e623dc69bd0eef9a65532120d0b090fefcf6ea1.png",
-  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-large-1x-8de8cdefa53e5f720001f9e92c8003748b4da6722078636e365931485454894b.png",
+  "id": "tvos",
+  "title": "tvOS 27",
+  "subtitle": "Az Apple-élmény. Filmszerű minden értelemben.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/tvos-hero-small-2x-c28345fff709daca6dfd87d00689378c5ca8bcd02ebfa34ec03d3ca90efa7baa.png",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/tvos-hero-large-1x-133145020783ff40a9d95fa78549772282a53a17f315ac6c29f2aa73b6f7b2cd.png",
   "mobileSvg": "",
   "pcSvg": "",
   "svg": "",
   "heroAlt": "iOS 27 képernyőképek",
-  "description": "Az iPadOS 27 egy jelentős frissítés, amely tartalmazza az Apple Intelligence következő generációját, és bemutatja a Siri AI-t. Az erőteljes új szülői felügyeleti funkciók és a Képernyőidő jelentős frissítései intuitívabbá és könnyebben használhatóvá teszik a funkciót, így a szülők biztosak lehetnek abban, hogy a megfelelő digitális élményt biztosítják gyermekük számára. A kulcsfontosságú területeken, például a megjelenés, a teljesítmény, a keresés és a rendszer egyéb részein végrehajtott fejlesztéseknek köszönhetően az iPadOS 27 által nyújtott élmény kifinomultabbá vált, és magasabb szintre emelkedett, így még jobb használni.",
+  "description": "Az Apple TV 4K minden eddiginél tökéletesebb kép- és hangminőségben egyesíti az Ön kedvenc Apple-szolgáltatásait az összes streamelőappjával a szupergyors A15 Bionic chipnek köszönhetően. Nagyszerű FaceTime-élményben lehet része a televízióján. 1 amely elhozza Önnek a barátait és a családtagjait a nappalijába - az otthonában lévő legnagyobb méretű képernyőre. Ezenkívül az eszközeivel és az okosotthon-kiegészítőivel való zökkenőmentes interakciónak köszönhetően 2 megvan benne minden, amit Ön szeret az Apple-ben – moziba illő látvánnyal.",
   "sections": [
     {
       "heading": "Kezdés",
