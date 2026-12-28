@@ -26,10 +26,7 @@
       margin: 0;
       padding: 0;
       -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
       user-select: none;
-      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: pan-y;
     }
@@ -94,14 +91,10 @@
       cursor: pointer;
     }
 
-    .btn-logout:hover {
-      background: #3a3a3c;
-    }
-
     .shell {
       max-width: 980px;
       margin: 0 auto;
-      padding: 28px 18px 56px;
+      padding: 28px 18px 36px;
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -211,7 +204,7 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-dark">
   <header class="topbar">
     <a class="brand" href="./index.html">Steve Store</a>
     <div class="account-controls">
@@ -250,34 +243,26 @@
   </main>
 
   <script>
-    // Nagyítás és kicsinyítés tiltása (egér + érintőképernyő + billentyűzet)
     document.addEventListener("wheel", (e) => {
       if (e.ctrlKey || e.metaKey) e.preventDefault();
     }, { passive: false });
-
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
-
     document.addEventListener("touchmove", (e) => {
       if (e.touches && e.touches.length > 1) e.preventDefault();
     }, { passive: false });
-
-    // Másolás, kijelölés, mentés/letöltés és forráskód-gyorsbillentyűk tiltása
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     document.addEventListener("copy", (e) => e.preventDefault());
     document.addEventListener("cut", (e) => e.preventDefault());
     document.addEventListener("selectstart", (e) => e.preventDefault());
     document.addEventListener("dragstart", (e) => e.preventDefault());
-
     document.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "_", "0", "c", "x", "a", "s", "u", "p"].includes(k)) {
         e.preventDefault();
       }
-      if (e.key === "F12") {
-        e.preventDefault();
-      }
+      if (e.key === "F12") e.preventDefault();
     });
   </script>
 
@@ -285,6 +270,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -301,6 +288,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    setPersistence(auth, browserLocalPersistence);
 
     const shell = document.getElementById("protectedShell");
     const userEmailEl = document.getElementById("userEmail");
@@ -313,6 +301,7 @@
       }
       userEmailEl.textContent = user.email || "Bejelentkezve";
       shell.classList.add("is-ready");
+      window.SteveFooter?.sync();
     });
 
     logoutBtn.addEventListener("click", async () => {
@@ -320,5 +309,7 @@
       window.location.replace("./login.html");
     });
   </script>
+
+  <script src="./steve.footer.js" defer></script>
 </body>
 </html>
