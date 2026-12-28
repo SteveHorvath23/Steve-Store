@@ -66,6 +66,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Megszokott fejléc: logó balra, téma jobbra */
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -73,7 +74,7 @@
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
       height: 54px;
-      padding: 0 14px;
+      padding: 0 12px 0 22px;
       border-radius: 999px;
       background: var(--liquid-bg);
       backdrop-filter: blur(28px) saturate(200%);
@@ -83,46 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       z-index: 1000;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .header-back-btn {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .header-back-btn.is-visible {
-      display: inline-flex;
-    }
-
-    .header-back-btn:hover {
-      background: rgba(0, 113, 227, 0.08);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: auto;
     }
 
     .logo {
@@ -167,6 +129,37 @@
       color: #fff;
     }
 
+    /* Vissza sáv a fejléc alatt */
+    .subnav-bar {
+      display: none;
+      width: min(980px, calc(100% - 24px));
+      margin: calc(78px + env(safe-area-inset-top)) auto 0;
+      padding: 2px 4px;
+    }
+
+    .subnav-bar.is-visible {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .subnav-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 0;
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .subnav-back-btn:hover {
+      text-decoration: underline;
+    }
+
     .view {
       display: none;
       min-height: 100vh;
@@ -176,6 +169,11 @@
 
     .view.active {
       display: block;
+    }
+
+    .view.has-subnav {
+      padding-top: 8px;
+      min-height: calc(100vh - 78px - env(safe-area-inset-top));
     }
 
     .media-slot {
@@ -342,7 +340,7 @@
     .auth-wrap {
       max-width: 520px;
       margin: 0 auto;
-      padding: 24px 22px 54px;
+      padding: 16px 22px 54px;
       text-align: center;
     }
 
@@ -431,7 +429,7 @@
     .agreement-wrap {
       max-width: 780px;
       margin: 0 auto;
-      padding: 24px 22px 48px;
+      padding: 16px 22px 48px;
       text-align: center;
     }
 
@@ -536,20 +534,19 @@
 </head>
 <body class="device-pc">
   <header class="steve-header">
-    <div class="header-left">
-      <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">&lt; Vissza</button>
-    </div>
-    <div class="header-right">
-      <div class="theme-segmented" role="group" aria-label="Téma választása">
-        <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-        <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-        <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-      </div>
-      <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
-        <span class="logo-handwriting">Steve</span>
-      </a>
+    <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
+      <span class="logo-handwriting">Steve</span>
+    </a>
+    <div class="theme-segmented" role="group" aria-label="Téma választása">
+      <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+      <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+      <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
     </div>
   </header>
+
+  <nav class="subnav-bar" id="subnavBar" aria-label="Visszalépés">
+    <button type="button" class="subnav-back-btn" id="subnavBackBtn">&lt; Vissza</button>
+  </nav>
 
   <section id="viewLanding" class="view active">
     <div class="landing-hero">
@@ -752,35 +749,33 @@
     const continueBtn = document.getElementById("continueBtn");
     const authForm = document.getElementById("authForm");
     const authStatus = document.getElementById("authStatus");
-    const headerBackBtn = document.getElementById("headerBackBtn");
+    const subnavBar = document.getElementById("subnavBar");
+    const subnavBackBtn = document.getElementById("subnavBackBtn");
 
     let authMode = "login";
     let pendingNewUser = null;
     let isDecliningAgreement = false;
 
-    function syncBackButtonVisibility(target) {
-      const showBack = target === viewAuth || target === viewAgreement;
-      headerBackBtn.classList.toggle("is-visible", showBack);
+    function syncSubnav(target) {
+      const showSubnav = target === viewAuth || target === viewAgreement;
+      subnavBar.classList.toggle("is-visible", showSubnav);
+      [viewLanding, viewAuth, viewAgreement].forEach((v) => {
+        v.classList.toggle("has-subnav", showSubnav && v === target);
+      });
     }
 
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
       target.classList.add("active");
-      syncBackButtonVisibility(target);
+      syncSubnav(target);
       window.scrollTo(0, 0);
       window.SteveFooter?.sync();
     }
 
-    syncBackButtonVisibility(viewLanding);
+    syncSubnav(viewLanding);
 
-    headerBackBtn.addEventListener("click", () => {
-      if (viewAuth.classList.contains("active") || viewAgreement.classList.contains("active")) {
-        showView(viewLanding);
-      } else if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "./index.html";
-      }
+    subnavBackBtn.addEventListener("click", () => {
+      showView(viewLanding);
     });
 
     function openAuth(mode) {
