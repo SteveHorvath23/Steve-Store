@@ -66,7 +66,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Fejléc (Steve pill + Vissza + Téma) */
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -74,7 +73,7 @@
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
       height: 54px;
-      padding: 0 12px 0 14px;
+      padding: 0 14px;
       border-radius: 999px;
       background: var(--liquid-bg);
       backdrop-filter: blur(28px) saturate(200%);
@@ -96,7 +95,7 @@
     }
 
     .header-back-btn {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 4px;
       height: 34px;
@@ -111,8 +110,19 @@
       white-space: nowrap;
     }
 
+    .header-back-btn.is-visible {
+      display: inline-flex;
+    }
+
     .header-back-btn:hover {
       background: rgba(0, 113, 227, 0.08);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
     }
 
     .logo {
@@ -528,14 +538,16 @@
   <header class="steve-header">
     <div class="header-left">
       <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">&lt; Vissza</button>
+    </div>
+    <div class="header-right">
+      <div class="theme-segmented" role="group" aria-label="Téma választása">
+        <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+        <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+        <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+      </div>
       <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
         <span class="logo-handwriting">Steve</span>
       </a>
-    </div>
-    <div class="theme-segmented" role="group" aria-label="Téma választása">
-      <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-      <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-      <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
     </div>
   </header>
 
@@ -746,12 +758,20 @@
     let pendingNewUser = null;
     let isDecliningAgreement = false;
 
+    function syncBackButtonVisibility(target) {
+      const showBack = target === viewAuth || target === viewAgreement;
+      headerBackBtn.classList.toggle("is-visible", showBack);
+    }
+
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
       target.classList.add("active");
+      syncBackButtonVisibility(target);
       window.scrollTo(0, 0);
       window.SteveFooter?.sync();
     }
+
+    syncBackButtonVisibility(viewLanding);
 
     headerBackBtn.addEventListener("click", () => {
       if (viewAuth.classList.contains("active") || viewAgreement.classList.contains("active")) {
