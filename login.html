@@ -66,7 +66,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Megszokott fejléc: logó balra, téma jobbra */
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -129,12 +128,11 @@
       color: #fff;
     }
 
-    /* Vissza sáv a fejléc alatt */
     .subnav-bar {
       display: none;
       width: min(980px, calc(100% - 24px));
       margin: calc(78px + env(safe-area-inset-top)) auto 0;
-      padding: 2px 4px;
+      padding: 2px 0;
     }
 
     .subnav-bar.is-visible {
@@ -146,18 +144,29 @@
     .subnav-back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: transparent;
-      border: 0;
-      color: var(--blue);
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--liquid-bg);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--liquid-border);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06), 0 0 0 0.5px var(--liquid-ring);
+      color: var(--text);
       font-size: 15px;
       font-weight: 500;
-      padding: 6px 4px;
       cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .subnav-back-btn:hover {
-      text-decoration: underline;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .subnav-back-btn:active {
+      transform: scale(0.97);
     }
 
     .view {
