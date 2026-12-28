@@ -174,8 +174,8 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 28px 12px 32px;
-      margin: 0 auto 24px;
+      padding: 28px 12px 26px;
+      margin: 0 auto 12px;
       text-align: center;
     }
 
@@ -207,14 +207,125 @@
       display: none;
     }
 
+    /* Rendszer-választó sáv (extras.json-ból töltve) */
+    .os-tabs-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin: 0 auto 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .os-tabs-track {
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 6px;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      padding-right: 36px;
+    }
+
+    .os-tabs-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .os-tab-btn {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 96px;
+      padding: 14px 14px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      transition: color 0.18s ease;
+    }
+
+    .os-tab-btn:hover,
+    .os-tab-btn.is-active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .os-tab-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--text);
+    }
+
+    .os-tab-icon {
+      width: 34px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: currentColor;
+    }
+
+    .os-tab-icon svg {
+      width: 32px;
+      height: 28px;
+      display: block;
+    }
+
+    .os-tab-icon img {
+      width: 32px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .os-tab-label {
+      max-width: 112px;
+      white-space: normal;
+    }
+
+    .os-tabs-next {
+      position: sticky;
+      right: 0;
+      height: 74px;
+      width: 36px;
+      flex: 0 0 36px;
+      border: none;
+      background: linear-gradient(90deg, transparent 0%, var(--bg) 55%);
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 300;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .os-tabs-next:hover {
+      color: var(--text);
+    }
+
     @media (min-width: 820px) {
       main.extras-main {
         padding-top: calc(84px + env(safe-area-inset-top));
       }
 
       .beta-guide-hero {
-        padding: 40px 20px 44px;
-        margin-bottom: 30px;
+        padding: 40px 20px 36px;
+        margin-bottom: 18px;
       }
 
       .beta-guide-title {
@@ -232,6 +343,22 @@
         font-size: 20px;
         line-height: 1.5;
         max-width: 780px;
+      }
+
+      .os-tabs-track {
+        justify-content: space-between;
+        padding-right: 0;
+        overflow-x: visible;
+      }
+
+      .os-tab-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 16px 8px 18px;
+      }
+
+      .os-tabs-next {
+        display: none;
       }
     }
 
@@ -372,13 +499,31 @@
       </div>
     </section>
 
+    <nav class="os-tabs-wrap" id="osTabsWrap" aria-label="Bétaszoftver kategóriák">
+      <div class="os-tabs-track" id="osTabsTrack" role="tablist"></div>
+      <button type="button" class="os-tabs-next" id="osTabsNext" aria-label="További kategóriák">&rsaquo;</button>
+    </nav>
+
     <section class="extras-grid" id="extrasGrid" aria-live="polite"></section>
   </main>
 
   <script>
     const THEME_STORAGE_KEY = 'steve_theme_mode';
-    const EXTRAS_JSON_URL = './extras.json';
+    const EXTRAS_NAV_JSON_URL = './extras.json';
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const DEFAULT_OS_TABS = [
+      { id: 'ios', label: 'iOS', json: './extrasios.json' },
+      { id: 'ipados', label: 'iPadOS', json: './extrasipados.json' },
+      { id: 'macos', label: 'macOS', json: './extrasmacos.json' },
+      { id: 'tvos', label: 'tvOS', json: './extrastvos.json' },
+      { id: 'watchos', label: 'watchOS', json: './extraswatchos.json' },
+      { id: 'homepod', label: 'HomePod-szoftver', json: './extrashomepod.json' },
+      { id: 'airpods', label: 'AirPods-firmware', json: './extrasairpods.json' }
+    ];
+
+    let activeOsTabs = DEFAULT_OS_TABS.slice();
+    let activeTabIndex = 0;
 
     function applyThemeMode(mode) {
       const normalized = (mode === 'light' || mode === 'dark') ? mode : 'auto';
@@ -406,6 +551,42 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function getOsIconSvg(id) {
+      const key = String(id || '').toLowerCase();
+      if (key.includes('ipad')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="22" height="26" rx="3.5"/><circle cx="18" cy="25.2" r="1.1" fill="currentColor" stroke="none"/></svg>';
+      }
+      if (key.includes('mac')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="28" height="19" rx="2.5"/><path d="M15 23l-1 5h8l-1-5"/><path d="M11 28h14"/></svg>';
+      }
+      if (key.includes('tv')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="30" height="19" rx="2.5"/><path d="M11 27.5h14"/></svg>';
+      }
+      if (key.includes('watch')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 6V2.5h10V6M13 26v3.5h10V26"/><rect x="10" y="6" width="16" height="20" rx="5.5"/></svg>';
+      }
+      if (key.includes('homepod')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 11c0-3 3-5 6.5-5s6.5 2 6.5 5v9.5c0 2.5-3 4-6.5 4s-6.5-1.5-6.5-4z"/><path d="M21 15.5c1.3-.8 3-1.2 4.8-1.2 3.3 0 6.2 1.5 6.2 3.8v5.4c0 2-2.9 3.2-6.2 3.2-2.2 0-4.2-.5-5.3-1.3"/></svg>';
+      }
+      if (key.includes('airpods')) {
+        return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 6a5.5 5.5 0 0 0-5.5 5.5c0 2.4 1.5 4.4 3.6 5.2V27h1.9V6z"/><path d="M23 6a5.5 5.5 0 0 1 5.5 5.5c0 2.4-1.5 4.4-3.6 5.2V27H23V6z"/></svg>';
+      }
+      return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="13.5" height="25" rx="2.6"/><rect x="20.5" y="9" width="10.5" height="19.5" rx="2.3"/><path d="M10 6.5h3.5M24.2 11.8h3"/></svg>';
+    }
+
+    function normalizeOsTabs(raw) {
+      if (!Array.isArray(raw) || !raw.length) return DEFAULT_OS_TABS.slice();
+      const mapped = raw.map((item, idx) => {
+        const fallback = DEFAULT_OS_TABS[idx] || DEFAULT_OS_TABS[0];
+        const label = String(item.label || item.title || item.name || fallback.label).trim();
+        const id = String(item.id || label || fallback.id).toLowerCase().replace(/[^a-z0-9]/g, '');
+        const json = String(item.json || item.url || item.file || fallback.json).trim();
+        const icon = String(item.icon || item.image || '').trim();
+        return { id, label, json, icon };
+      }).filter((t) => t.label && t.json);
+      return mapped.length ? mapped : DEFAULT_OS_TABS.slice();
     }
 
     function isMobileViewport() {
@@ -442,7 +623,7 @@
       return rawUrl || '#';
     }
 
-    function renderExtras(items) {
+    function renderExtrasItems(items) {
       const grid = document.getElementById('extrasGrid');
       if (!grid) return;
 
@@ -479,20 +660,78 @@
       }).join('');
     }
 
-    async function loadExtrasJson() {
+    async function loadTabJson(tabIndex) {
+      const tab = activeOsTabs[tabIndex] || activeOsTabs[0];
+      if (!tab) return;
       const grid = document.getElementById('extrasGrid');
       try {
-        const res = await fetch(`${EXTRAS_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const sep = tab.json.includes('?') ? '&' : '?';
+        const res = await fetch(`${tab.json}${sep}t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        renderExtras(Array.isArray(data) ? data : (data.items || []));
+        renderExtrasItems(Array.isArray(data) ? data : (data.items || []));
       } catch (_) {
         if (grid) grid.innerHTML = '';
       }
     }
 
+    function renderOsTabs() {
+      const track = document.getElementById('osTabsTrack');
+      if (!track) return;
+
+      track.innerHTML = activeOsTabs.map((tab, idx) => {
+        const active = idx === activeTabIndex;
+        const iconHtml = tab.icon
+          ? `<img src="${escapeHtml(tab.icon)}" alt="" />`
+          : getOsIconSvg(tab.id || tab.label);
+        return `
+          <button
+            type="button"
+            class="os-tab-btn${active ? ' is-active' : ''}"
+            role="tab"
+            aria-selected="${active ? 'true' : 'false'}"
+            data-index="${idx}"
+          >
+            <span class="os-tab-icon" aria-hidden="true">${iconHtml}</span>
+            <span class="os-tab-label">${escapeHtml(tab.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      track.querySelectorAll('.os-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.index);
+          if (Number.isNaN(idx)) return;
+          activeTabIndex = idx;
+          renderOsTabs();
+          await loadTabJson(idx);
+        });
+      });
+    }
+
+    document.getElementById('osTabsNext').addEventListener('click', () => {
+      const track = document.getElementById('osTabsTrack');
+      if (!track) return;
+      track.scrollBy({ left: 220, behavior: 'smooth' });
+    });
+
+    async function initExtrasContent() {
+      try {
+        const res = await fetch(`${EXTRAS_NAV_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          activeOsTabs = normalizeOsTabs(Array.isArray(data) ? data : (data.tabs || data.items || []));
+        }
+      } catch (_) {
+        activeOsTabs = DEFAULT_OS_TABS.slice();
+      }
+      activeTabIndex = 0;
+      renderOsTabs();
+      await loadTabJson(activeTabIndex);
+    }
+
     window.addEventListener('resize', () => {
-      loadExtrasJson();
+      loadTabJson(activeTabIndex);
     });
   </script>
 
@@ -551,7 +790,7 @@
         window.location.replace("./login.html");
         return;
       }
-      await loadExtrasJson();
+      await initExtrasContent();
     });
 
     logoutBtn.addEventListener("click", async () => {
