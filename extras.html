@@ -141,7 +141,6 @@
       display: none !important;
     }
 
-    /* Fiók ikon + Apple-üveg lenyíló keret (mobilon és PC-n is e-mail ikonként) */
     .account-popover-wrap {
       display: none;
       position: relative;
@@ -207,14 +206,6 @@
       z-index: 1200;
     }
 
-    /* PC-n (820px+) csak a fiókikon + lenyíló e-mail marad, a kijelentkezés ikon rejtve */
-    @media (min-width: 820px) {
-      #headerLogoutIconBtn {
-        display: none !important;
-      }
-    }
-
-    /* Mobil (819px alatt): fiókikon + kijelentkezés ikon */
     @media (max-width: 819px) {
       header.steve-header {
         padding: 0 10px 0 18px;
@@ -231,7 +222,6 @@
       padding: calc(82px + env(safe-area-inset-top)) 16px 64px;
     }
 
-    /* Első tartalom közvetlenül a fejléc alatt — háttérszín nélkül */
     .beta-guide-hero {
       width: 100%;
       background: transparent;
@@ -269,7 +259,6 @@
       display: none;
     }
 
-    /* Rendszer-választó sáv (extras.json-ból töltve) */
     .os-tabs-wrap {
       position: relative;
       display: flex;
@@ -341,6 +330,7 @@
       background: var(--text);
     }
 
+    /* Telefonos ikonméret (változatlan) */
     .os-tab-icon {
       width: 30px;
       height: 26px;
@@ -364,7 +354,6 @@
       -webkit-user-drag: none;
     }
 
-    /* Sötét módban láthatóvá tesszük a sötét vonalas SVG/ikonokat (kivéve data-no-invert="1") */
     body.theme-dark .os-tab-icon img:not([data-no-invert="1"]),
     body.theme-dark .os-tab-icon svg:not([data-no-invert="1"]) {
       filter: invert(1) brightness(1.12);
@@ -446,6 +435,22 @@
         flex: 1 1 0;
         min-width: 0;
         padding: 14px 4px 16px;
+      }
+
+      /* PC-n picit nagyobb ikonok */
+      .os-tab-icon {
+        width: 40px;
+        height: 36px;
+      }
+
+      .os-tab-icon svg {
+        width: 38px;
+        height: 34px;
+      }
+
+      .os-tab-icon img {
+        width: 38px;
+        height: 34px;
       }
 
       .os-tabs-nav {
@@ -682,16 +687,10 @@
       const rawIcon = String(tab.icon || '').trim();
       const noInvertAttr = tab.noInvert ? ' data-no-invert="1"' : '';
 
-      if (rawSvg && rawSvg.startsWith('<svg')) {
-        return rawSvg;
-      }
-      if (rawIcon && rawIcon.startsWith('<svg')) {
-        return rawIcon;
-      }
+      if (rawSvg && rawSvg.startsWith('<svg')) return rawSvg;
+      if (rawIcon && rawIcon.startsWith('<svg')) return rawIcon;
       const src = rawIcon || rawSvg;
-      if (src) {
-        return `<img src="${escapeHtml(src)}" alt="" loading="lazy"${noInvertAttr} />`;
-      }
+      if (src) return `<img src="${escapeHtml(src)}" alt="" loading="lazy"${noInvertAttr} />`;
       return getOsIconSvg(tab.id || tab.label);
     }
 
