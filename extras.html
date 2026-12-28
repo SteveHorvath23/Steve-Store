@@ -6,41 +6,35 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
-  <title>Steve Store – Extra tartalmak</title>
+  <title>Steve Store — Extra tartalmak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-mobile: #121214;
-      --bg-desktop: #09090b;
-      --card-bg: #1c1c1e;
-      --surface-bg: #2c2c2e;
-      --border: rgba(255, 255, 255, 0.12);
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1a6;
-      --accent: #2997ff;
-      --btn-light: #ffffff;
-      --btn-light-text: #111113;
-      --liquid-bg: rgba(28, 28, 32, 0.86);
-      --liquid-border: rgba(255, 255, 255, 0.18);
-      --liquid-ring: rgba(255, 255, 255, 0.06);
-    }
-
-    body:not(.theme-dark) {
-      --bg-mobile: #f5f5f7;
-      --bg-desktop: #f5f5f7;
-      --card-bg: #ffffff;
-      --surface-bg: #ececef;
-      --border: rgba(0, 0, 0, 0.12);
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
       --accent: #0071e3;
-      --btn-light: #1d1d1f;
-      --btn-light-text: #ffffff;
+      --accent-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.12);
       --liquid-bg: rgba(255, 255, 255, 0.84);
       --liquid-border: rgba(255, 255, 255, 0.94);
       --liquid-ring: rgba(0, 0, 0, 0.06);
+    }
+
+    body.theme-dark {
+      --bg: #07070a;
+      --surface: #141418;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --accent: #2997ff;
+      --accent-hover: #40a4ff;
+      --border: rgba(255, 255, 255, 0.16);
+      --liquid-bg: rgba(28, 28, 32, 0.86);
+      --liquid-border: rgba(255, 255, 255, 0.18);
+      --liquid-ring: rgba(255, 255, 255, 0.06);
     }
 
     * {
@@ -50,13 +44,13 @@
       -webkit-user-select: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      touch-action: pan-y;
     }
 
     html, body {
+      width: 100%;
       min-height: 100%;
-      background: var(--bg-mobile);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -70,7 +64,7 @@
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
       height: 54px;
-      padding: 0 12px 0 14px;
+      padding: 0 12px 0 22px;
       border-radius: 999px;
       background: var(--liquid-bg);
       backdrop-filter: blur(28px) saturate(200%);
@@ -80,36 +74,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       z-index: 1000;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
       min-width: 0;
-    }
-
-    .header-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     .logo {
       text-decoration: none;
-      color: var(--text-primary);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
     }
@@ -123,33 +100,12 @@
       display: inline-block;
     }
 
-    .account-controls {
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-left: auto;
       min-width: 0;
-    }
-
-    .user-email {
-      font-size: 12px;
-      color: var(--text-secondary);
-      max-width: 150px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .btn-logout {
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-bg);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     .theme-segmented {
@@ -167,155 +123,93 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .theme-seg-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
     }
 
-    .shell {
+    .header-user-email {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .header-logout-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--liquid-bg);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .header-logout-btn:hover {
+      border-color: var(--accent);
+    }
+
+    main.extras-main {
       max-width: 980px;
       margin: 0 auto;
-      padding: calc(86px + env(safe-area-inset-top)) 18px 36px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      padding: calc(96px + env(safe-area-inset-top)) 20px 64px;
     }
 
-    .shell.is-ready {
-      opacity: 1;
-    }
-
-    .hero {
-      background: var(--card-bg);
+    .extras-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px 24px;
-      margin-bottom: 20px;
+      border-radius: 26px;
+      padding: 28px 24px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(41, 151, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
+    .extras-title {
       font-size: 32px;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
-    .hero p {
-      font-size: 15px;
+    .extras-copy {
+      font-size: 16px;
       line-height: 1.5;
-      color: var(--text-secondary);
-      max-width: 620px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .tile {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .tile h2 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
-    .tile p { font-size: 14px; line-height: 1.48; color: var(--text-secondary); }
-
-    .btn-action {
-      align-self: flex-start;
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: 0;
-      background: var(--btn-light);
-      color: var(--btn-light-text);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    @media (min-width: 760px) {
-      html, body { background: var(--bg-desktop); }
-      .hero { padding: 42px 38px; border-radius: 36px; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-      .tile { border-radius: 30px; padding: 28px; }
-    }
-
-    @media (max-width: 640px) {
-      .user-email, .theme-segmented { display: none; }
+      color: var(--muted);
     }
   </style>
 </head>
-<body class="theme-dark">
+<body class="device-pc">
   <header class="steve-header">
     <div class="header-left">
-      <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">&lt; Vissza</button>
-      <a href="index.html" class="logo" aria-label="Steve főoldal">
+      <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
         <span class="logo-handwriting">Steve</span>
       </a>
     </div>
-    <div class="account-controls">
-      <span id="userEmail" class="user-email">Ellenőrzés...</span>
-      <div class="theme-segmented" role="group" aria-label="Téma választása">
+    <div class="header-right">
+      <div class="theme-segmented" id="headerThemeSegmented" role="group" aria-label="Téma választása">
         <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-        <button type="button" class="theme-seg-btn active" data-theme="dark">Sötét</button>
-        <button type="button" class="theme-seg-btn" data-theme="auto">Auto</button>
+        <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+        <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
       </div>
-      <button id="logoutBtn" class="btn-logout" type="button">Kijelentkezés</button>
+      <span class="header-user-email" id="headerUserEmail" hidden></span>
+      <button type="button" class="header-logout-btn" id="headerLogoutBtn" hidden>Kijelentkezés</button>
     </div>
   </header>
 
-  <main id="protectedShell" class="shell">
-    <section class="hero">
-      <span class="badge">Tagi zóna</span>
-      <h1>Extra tartalmak</h1>
-      <p>
-        Köszöntünk a bejelentkezett felületen. Itt érheted el a fiókhoz kötött exkluzív videókat,
-        beállításokat és különleges anyagokat.
-      </p>
-    </section>
-
-    <section class="grid">
-      <article class="tile">
-        <div>
-          <h2>Exkluzív videólejátszó</h2>
-          <p>Folytasd a megtekintést a Steve Store videóoldalán a bejelentkezett fiókoddal.</p>
-        </div>
-        <a class="btn-action" href="./video.html">Megnyitás</a>
-      </article>
-
-      <article class="tile">
-        <div>
-          <h2>Különleges gyűjtemény</h2>
-          <p>Ide illesztheted be a későbbi extra kártyákat, kuponokat vagy letölthető anyagokat.</p>
-        </div>
-        <a class="btn-action" href="./index.html">Főoldal</a>
-      </article>
+  <main class="extras-main">
+    <section class="extras-card">
+      <h1 class="extras-title">Extra tartalmak</h1>
+      <p class="extras-copy" id="extrasStatus">Hitelesítés ellenőrzése…</p>
     </section>
   </main>
 
@@ -341,14 +235,6 @@
       if (saved === 'auto') applyThemeMode('auto');
     });
     applyThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'auto');
-
-    document.getElementById("headerBackBtn").addEventListener("click", () => {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "./index.html";
-      }
-    });
   </script>
 
   <script type="module">
@@ -373,24 +259,46 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    setPersistence(auth, browserLocalPersistence);
+    const persistenceReady = setPersistence(auth, browserLocalPersistence);
 
-    const shell = document.getElementById("protectedShell");
-    const userEmailEl = document.getElementById("userEmail");
-    const logoutBtn = document.getElementById("logoutBtn");
+    const themeSeg = document.getElementById("headerThemeSegmented");
+    const userEmailEl = document.getElementById("headerUserEmail");
+    const logoutBtn = document.getElementById("headerLogoutBtn");
+    const extrasStatus = document.getElementById("extrasStatus");
+
+    function syncHeaderAuthUI(user) {
+      const email = user && user.email ? user.email : "";
+      if (email) {
+        themeSeg.hidden = true;
+        userEmailEl.textContent = email;
+        userEmailEl.hidden = false;
+        logoutBtn.hidden = false;
+        extrasStatus.textContent = `Bejelentkezve mint ${email}.`;
+      } else {
+        userEmailEl.textContent = "";
+        userEmailEl.hidden = true;
+        logoutBtn.hidden = true;
+        themeSeg.hidden = false;
+      }
+    }
 
     onAuthStateChanged(auth, (user) => {
+      syncHeaderAuthUI(user);
       if (!user) {
         window.location.replace("./login.html");
         return;
       }
-      userEmailEl.textContent = user.email || "Bejelentkezve";
-      shell.classList.add("is-ready");
-      window.SteveFooter?.sync();
+      const needsFirstAgreement = localStorage.getItem(`needsFirstAgreement_${user.uid}`) === "1";
+      const accepted = localStorage.getItem(`agreementAccepted_${user.uid}`) === "1";
+      if (needsFirstAgreement || !accepted) {
+        window.location.replace("./login.html");
+      }
     });
 
     logoutBtn.addEventListener("click", async () => {
+      await persistenceReady;
       await signOut(auth);
+      syncHeaderAuthUI(null);
       window.location.replace("./login.html");
     });
   </script>
