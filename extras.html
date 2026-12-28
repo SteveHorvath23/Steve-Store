@@ -290,6 +290,8 @@
       height: 28px;
       object-fit: contain;
       display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
     }
 
     .os-tab-label {
@@ -513,13 +515,13 @@
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const DEFAULT_OS_TABS = [
-      { id: 'ios', label: 'iOS', json: './extrasios.json' },
-      { id: 'ipados', label: 'iPadOS', json: './extrasipados.json' },
-      { id: 'macos', label: 'macOS', json: './extrasmacos.json' },
-      { id: 'tvos', label: 'tvOS', json: './extrastvos.json' },
-      { id: 'watchos', label: 'watchOS', json: './extraswatchos.json' },
-      { id: 'homepod', label: 'HomePod-szoftver', json: './extrashomepod.json' },
-      { id: 'airpods', label: 'AirPods-firmware', json: './extrasairpods.json' }
+      { id: 'ios', label: 'iOS', icon: '', svg: '', json: './extrasios.json' },
+      { id: 'ipados', label: 'iPadOS', icon: '', svg: '', json: './extrasipados.json' },
+      { id: 'macos', label: 'macOS', icon: '', svg: '', json: './extrasmacos.json' },
+      { id: 'tvos', label: 'tvOS', icon: '', svg: '', json: './extrastvos.json' },
+      { id: 'watchos', label: 'watchOS', icon: '', svg: '', json: './extraswatchos.json' },
+      { id: 'homepod', label: 'HomePod-szoftver', icon: '', svg: '', json: './extrashomepod.json' },
+      { id: 'airpods', label: 'AirPods-firmware', icon: '', svg: '', json: './extrasairpods.json' }
     ];
 
     let activeOsTabs = DEFAULT_OS_TABS.slice();
@@ -576,6 +578,23 @@
       return '<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="13.5" height="25" rx="2.6"/><rect x="20.5" y="9" width="10.5" height="19.5" rx="2.3"/><path d="M10 6.5h3.5M24.2 11.8h3"/></svg>';
     }
 
+    function renderTabIcon(tab) {
+      const rawSvg = String(tab.svg || '').trim();
+      const rawIcon = String(tab.icon || '').trim();
+
+      if (rawSvg && rawSvg.startsWith('<svg')) {
+        return rawSvg;
+      }
+      if (rawIcon && rawIcon.startsWith('<svg')) {
+        return rawIcon;
+      }
+      const src = rawIcon || rawSvg;
+      if (src) {
+        return `<img src="${escapeHtml(src)}" alt="" loading="lazy" />`;
+      }
+      return getOsIconSvg(tab.id || tab.label);
+    }
+
     function normalizeOsTabs(raw) {
       if (!Array.isArray(raw) || !raw.length) return DEFAULT_OS_TABS.slice();
       const mapped = raw.map((item, idx) => {
@@ -584,7 +603,8 @@
         const id = String(item.id || label || fallback.id).toLowerCase().replace(/[^a-z0-9]/g, '');
         const json = String(item.json || item.url || item.file || fallback.json).trim();
         const icon = String(item.icon || item.image || '').trim();
-        return { id, label, json, icon };
+        const svg = String(item.svg || '').trim();
+        return { id, label, json, icon, svg };
       }).filter((t) => t.label && t.json);
       return mapped.length ? mapped : DEFAULT_OS_TABS.slice();
     }
@@ -681,9 +701,6 @@
 
       track.innerHTML = activeOsTabs.map((tab, idx) => {
         const active = idx === activeTabIndex;
-        const iconHtml = tab.icon
-          ? `<img src="${escapeHtml(tab.icon)}" alt="" />`
-          : getOsIconSvg(tab.id || tab.label);
         return `
           <button
             type="button"
@@ -692,7 +709,7 @@
             aria-selected="${active ? 'true' : 'false'}"
             data-index="${idx}"
           >
-            <span class="os-tab-icon" aria-hidden="true">${iconHtml}</span>
+            <span class="os-tab-icon" aria-hidden="true">${renderTabIcon(tab)}</span>
             <span class="os-tab-label">${escapeHtml(tab.label)}</span>
           </button>
         `;
