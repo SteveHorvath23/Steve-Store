@@ -1,1 +1,43 @@
-
+{
+  "layout": "guide",
+  "id": "homepod",
+  "title": "HomePod 27‑es szoftververzió",
+  "subtitle": "Az otthon hangszórói.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/homepod-hero-large-2x-5151066ac1951fa8ee9e1adea884aec0d00938461df0a16b3de151d2ba26310c.jpg",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/homepod-hero-large-1x-91ebc28a73ddca74d5d27c024a0a2f87a27d388dbfc53f2c99f16deb58ed2250.jpg",
+  "mobileSvg": "",
+  "pcSvg": "",
+  "svg": "",
+  "heroAlt": "watchOS 27 képernyőképek",
+  "description": "Egy HomePoddal vagy HomePod minivel felerősíthet minden olyan hallgatási élményt, amely fontos Önnek. Ezenkívül egy olyan könnyedén csatlakoztatott okosotthon is rendelkezésére áll (beépített Sirivel), amely privát jellegű és biztonságos.",
+  "sections": [
+    {
+      "heading": "Kezdés",
+      "paragraphs": [
+        "Az Apple Beta Software program már elérhető a HomePod-szoftver 27-es verziójához. a HomePod mini vagy a 2. generációs HomePod regisztrálása a legfrissebb bétaverzióknak az Otthon app Szoftverfrissítés funkciójából való beszerzéséhez."
+      ]
+    },
+    {
+      "heading": "Visszajelzés küldése",
+      "paragraphs": [
+        "A HomePod bétaverziója a bétában részt vevő iOS-, iPadOS- vagy macOS-eszközökön futó Visszajelzési asszisztens appal működik. Ha a HomePod mini vagy a 2. generációs HomePod esetében olyan problémával találkozik, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
+      ]
+    },
+    {
+      "heading": "Diagnosztikai és használati adatok",
+      "paragraphs": [
+        "Annak érdekében, hogy az Apple javíthassa szoftverei és szolgáltatásai minőségét és teljesítményét, a HomePod bétaverziója automatikusan névtelen diagnosztikai és használati adatokat küld az Apple-nek. Ezek közé tartoznak az összeomlásokra, lefagyásokra, kernelpánikokra vonatkozó információk, valamint az Apple-től és harmadik féltől származó szoftverek, hardverek és szolgáltatások használatára vonatkozó információk. Az ilyen diagnosztikai és használati adatok automatikus továbbítását a következő helyen állíthatja le:",
+        "1. Az iOS- vagy iPadOS-eszközön lévő Otthon appban koppintson a HomePod elemre.",
+        "2. Koppintás ⚙ .",
+        "3. Koppintson az „Elemzések és fejlesztések” lehetőségre.",
+        "4. Kapcsolja ki a „HomePod elemzésének megosztása” lehetőséget."
+      ]
+    },
+    {
+      "heading": "A HomePod-hangszórók használata",
+      "paragraphs": [
+        "A HomePod bétafrissítései még fejlesztés alatt állnak, ami azt jelenti, hogy egyes appok és szolgáltatások nem működnek a várt módon, és előfordulhat, hogy adataik nem kompatibilisek visszafelé."
+      ]
+    }
+  ]
+}
