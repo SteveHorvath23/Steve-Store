@@ -775,6 +775,29 @@
     let pendingNewUser = null;
     let isDecliningAgreement = false;
 
+    function needsFirstAgreement(uid) {
+      return localStorage.getItem(`needsFirstAgreement_${uid}`) === "1";
+    }
+
+    function hasAcceptedAgreement(uid) {
+      return localStorage.getItem(`agreementAccepted_${uid}`) === "1";
+    }
+
+    function markAgreementPending(uid) {
+      localStorage.setItem(`needsFirstAgreement_${uid}`, "1");
+      localStorage.removeItem(`agreementAccepted_${uid}`);
+    }
+
+    function markAgreementAccepted(uid) {
+      localStorage.setItem(`agreementAccepted_${uid}`, "1");
+      localStorage.removeItem(`needsFirstAgreement_${uid}`);
+    }
+
+    function clearAgreementFlags(uid) {
+      localStorage.removeItem(`needsFirstAgreement_${uid}`);
+      localStorage.removeItem(`agreementAccepted_${uid}`);
+    }
+
     function syncHeaderNav(target) {
       const showBack = target === viewAuth || target === viewAgreement;
       headerBackBtn.classList.toggle("is-visible", showBack);
@@ -823,15 +846,21 @@
     emailInput.addEventListener("input", updateReadyState);
     passwordInput.addEventListener("input", updateReadyState);
 
+    function routeAuthenticatedUser(user) {
+      const mustAcceptAgreement = needsFirstAgreement(user.uid) || !hasAcceptedAgreement(user.uid);
+      if (mustAcceptAgreement) {
+        pendingNewUser = user;
+        markAgreementPending(user.uid);
+        showView(viewAgreement);
+        return false;
+      }
+      window.location.replace("./extras.html");
+      return true;
+    }
+
     onAuthStateChanged(auth, (user) => {
       if (!user || isDecliningAgreement) return;
-      const needsAgreement = localStorage.getItem(`needsFirstAgreement_${user.uid}`) === "1";
-      if (needsAgreement) {
-        pendingNewUser = user;
-        showView(viewAgreement);
-      } else {
-        window.location.replace("./extras.html");
-      }
+      routeAuthenticatedUser(user);
     });
 
     async function submitAuth() {
@@ -847,17 +876,11 @@
         if (authMode === "register") {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           pendingNewUser = cred.user;
-          localStorage.setItem(`needsFirstAgreement_${cred.user.uid}`, "1");
+          markAgreementPending(cred.user.uid);
           showView(viewAgreement);
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, password);
-          const needsAgreement = localStorage.getItem(`needsFirstAgreement_${cred.user.uid}`) === "1";
-          if (needsAgreement) {
-            pendingNewUser = cred.user;
-            showView(viewAgreement);
-          } else {
-            window.location.replace("./extras.html");
-          }
+          routeAuthenticatedUser(cred.user);
         }
       } catch (err) {
         authStatus.textContent = "Hiba: " + err.message;
@@ -871,10 +894,11 @@
 
     document.querySelectorAll(".agree-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (pendingNewUser) {
-          localStorage.removeItem(`needsFirstAgreement_${pendingNewUser.uid}`);
-          pendingNewUser = null;
+        const activeUser = pendingNewUser || auth.currentUser;
+        if (activeUser) {
+          markAgreementAccepted(activeUser.uid);
         }
+        pendingNewUser = null;
         window.location.replace("./extras.html");
       });
     });
@@ -885,7 +909,7 @@
         const activeUser = pendingNewUser || auth.currentUser;
         try {
           if (activeUser) {
-            localStorage.removeItem(`needsFirstAgreement_${activeUser.uid}`);
+            clearAgreementFlags(activeUser.uid);
             await deleteUser(activeUser);
           }
         } catch {
