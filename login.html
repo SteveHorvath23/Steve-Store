@@ -7,28 +7,31 @@
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
   <title>Steve Store Beta Software program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --section-alt: #f5f5f7;
+      --bg: #f5f5f7;
+      --section-alt: #ffffff;
       --text: #1d1d1f;
-      --muted: #424245;
+      --muted: #6e6e73;
       --blue: #0071e3;
       --blue-hover: #0077ed;
       --blue-soft: #9ec5f8;
       --border: #d2d2d7;
       --error: #c41e1e;
       --accent: #0071e3;
-      --header-bg: rgba(255, 255, 255, 0.86);
-      --header-border: rgba(0, 0, 0, 0.1);
-      --header-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+      --liquid-bg: rgba(255, 255, 255, 0.84);
+      --liquid-border: rgba(255, 255, 255, 0.94);
+      --liquid-ring: rgba(0, 0, 0, 0.06);
       --back-bg: rgba(0, 0, 0, 0.04);
-      --back-border: rgba(0, 0, 0, 0.12);
+      --back-border: rgba(0, 0, 0, 0.10);
     }
 
     body.theme-dark {
-      --bg: #050506;
-      --section-alt: #111114;
+      --bg: #07070a;
+      --section-alt: #141418;
       --text: #f5f5f7;
       --muted: #a1a1a6;
       --blue: #2997ff;
@@ -36,11 +39,11 @@
       --blue-soft: #2b4c73;
       --border: rgba(255, 255, 255, 0.16);
       --accent: #2997ff;
-      --header-bg: #111214;
-      --header-border: rgba(255, 255, 255, 0.14);
-      --header-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      --back-bg: rgba(255, 255, 255, 0.03);
-      --back-border: rgba(255, 255, 255, 0.15);
+      --liquid-bg: rgba(28, 28, 32, 0.86);
+      --liquid-border: rgba(255, 255, 255, 0.18);
+      --liquid-ring: rgba(255, 255, 255, 0.06);
+      --back-bg: rgba(255, 255, 255, 0.05);
+      --back-border: rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -73,14 +76,14 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
-      height: 58px;
-      padding: 0 8px;
+      height: 54px;
+      padding: 0 12px 0 22px;
       border-radius: 999px;
-      background: var(--header-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--header-border);
-      box-shadow: var(--header-shadow);
+      background: var(--liquid-bg);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--liquid-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07), 0 0 0 0.5px var(--liquid-ring);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,27 +91,54 @@
       z-index: 1000;
     }
 
+    body.device-webapp header.steve-header {
+      top: calc(8px + env(safe-area-inset-top));
+      width: min(980px, calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    }
+
     .header-left {
       display: flex;
       align-items: center;
+      gap: 10px;
       min-width: 0;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo.is-hidden {
+      display: none;
+    }
+
+    .logo-handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      font-weight: 600;
+      transform: rotate(-2.5deg) translateY(1px);
+      line-height: 1;
+      display: inline-block;
     }
 
     .header-back-btn {
       display: none;
       align-items: center;
       gap: 6px;
-      height: 42px;
-      padding: 0 18px;
+      height: 38px;
+      padding: 0 15px;
       border-radius: 999px;
       background: var(--back-bg);
       border: 1px solid var(--back-border);
       color: var(--accent);
-      font-size: 16px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
     .header-back-btn.is-visible {
@@ -123,7 +153,6 @@
       display: flex;
       align-items: center;
       margin-left: auto;
-      padding-right: 4px;
     }
 
     .theme-segmented {
@@ -131,7 +160,7 @@
       padding: 2px;
       border-radius: 999px;
       border: 1.5px solid var(--accent);
-      background: transparent;
+      background: var(--liquid-bg);
       flex-shrink: 0;
     }
 
@@ -141,14 +170,14 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .theme-seg-btn.active {
       background: var(--accent);
-      color: #ffffff;
+      color: #fff;
     }
 
     .view {
@@ -352,7 +381,7 @@
       height: 54px;
       border-radius: 14px;
       border: 1px solid #86868b;
-      background: var(--bg);
+      background: var(--section-alt);
       color: var(--text);
       font-size: 17px;
       padding: 0 16px;
@@ -487,7 +516,7 @@
       height: 52px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--section-alt);
       color: var(--blue);
       font-size: 18px;
       font-weight: 500;
@@ -518,19 +547,22 @@
     }
   </style>
 </head>
-<body class="device-pc theme-dark">
+<body class="device-pc">
   <header class="steve-header">
     <div class="header-left">
       <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">
         <span aria-hidden="true">&larr;</span>
         <span>Vissza</span>
       </button>
+      <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
+        <span class="logo-handwriting">Steve</span>
+      </a>
     </div>
     <div class="header-right">
       <div class="theme-segmented" role="group" aria-label="Téma választása">
         <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-        <button type="button" class="theme-seg-btn active" data-theme="dark">Sötét</button>
-        <button type="button" class="theme-seg-btn" data-theme="auto">Auto</button>
+        <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+        <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
       </div>
     </div>
   </header>
@@ -737,25 +769,27 @@
     const authForm = document.getElementById("authForm");
     const authStatus = document.getElementById("authStatus");
     const headerBackBtn = document.getElementById("headerBackBtn");
+    const headerLogo = document.getElementById("headerLogo");
 
     let authMode = "login";
     let pendingNewUser = null;
     let isDecliningAgreement = false;
 
-    function syncBackButton(target) {
+    function syncHeaderNav(target) {
       const showBack = target === viewAuth || target === viewAgreement;
       headerBackBtn.classList.toggle("is-visible", showBack);
+      headerLogo.classList.toggle("is-hidden", showBack);
     }
 
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
       target.classList.add("active");
-      syncBackButton(target);
+      syncHeaderNav(target);
       window.scrollTo(0, 0);
       window.SteveFooter?.sync();
     }
 
-    syncBackButton(viewLanding);
+    syncHeaderNav(viewLanding);
 
     headerBackBtn.addEventListener("click", () => {
       showView(viewLanding);
