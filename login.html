@@ -54,7 +54,6 @@
       display: block;
     }
 
-    /* Kép-/SVG-helyek (1–4. kép arányaihoz igazítva) */
     .media-slot {
       display: block;
       object-fit: contain;
@@ -93,7 +92,6 @@
       margin-bottom: 20px;
     }
 
-    /* 1–2. KÉP: Főoldal */
     .landing-hero {
       max-width: 760px;
       margin: 0 auto;
@@ -198,7 +196,6 @@
       margin: 0 auto;
     }
 
-    /* 3. KÉP: Regisztráció / Bejelentkezés */
     .auth-wrap {
       max-width: 520px;
       margin: 0 auto;
@@ -330,7 +327,6 @@
       min-height: 20px;
     }
 
-    /* 5–6. KÉP: Szerződés */
     .agreement-wrap {
       max-width: 780px;
       margin: 0 auto;
@@ -443,7 +439,6 @@
   </style>
 </head>
 <body>
-  <!-- 1–2. KÉP: FŐOLDAL -->
   <section id="viewLanding" class="view active">
     <div class="landing-hero">
       <img id="heroBanner" class="media-slot hero-banner-img" alt="Steve Store eszközök" />
@@ -478,7 +473,6 @@
     </div>
   </section>
 
-  <!-- 3. KÉP: REGISZTRÁCIÓ / BEJELENTKEZÉS -->
   <section id="viewAuth" class="view">
     <div class="auth-wrap">
       <img id="authBadge" class="media-slot auth-badge-img" alt="Fiók embléma" />
@@ -536,7 +530,6 @@
     </div>
   </section>
 
-  <!-- 5–6. KÉP: SZERZŐDÉS -->
   <section id="viewAgreement" class="view">
     <div class="agreement-wrap">
       <h1 class="agreement-title">Szerződés</h1>
@@ -571,7 +564,6 @@
   </section>
 
   <script>
-    // Kép- és SVG-linkek (cseréld le a saját URL-jeidre vagy .svg fájljaira)
     const MEDIA_SLOTS = {
       heroBanner:
         "data:image/svg+xml;utf8," +
@@ -601,7 +593,6 @@
     document.getElementById("agreementBadge").src = MEDIA_SLOTS.howBadge;
     document.getElementById("privacyBadge").src = MEDIA_SLOTS.privacyBadge;
 
-    // Nagyítás, kicsinyítés, másolás és mentés tiltása
     document.addEventListener("wheel", (e) => {
       if (e.ctrlKey || e.metaKey) e.preventDefault();
     }, { passive: false });
@@ -633,9 +624,12 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       deleteUser,
+      onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -651,6 +645,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const persistenceReady = setPersistence(auth, browserLocalPersistence);
 
     const viewLanding = document.getElementById("viewLanding");
     const viewAuth = document.getElementById("viewAuth");
@@ -665,6 +660,7 @@
 
     let authMode = "login";
     let pendingNewUser = null;
+    let isDecliningAgreement = false;
 
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
@@ -701,6 +697,17 @@
     emailInput.addEventListener("input", updateReadyState);
     passwordInput.addEventListener("input", updateReadyState);
 
+    onAuthStateChanged(auth, (user) => {
+      if (!user || isDecliningAgreement) return;
+      const needsAgreement = localStorage.getItem(`needsFirstAgreement_${user.uid}`) === "1";
+      if (needsAgreement) {
+        pendingNewUser = user;
+        showView(viewAgreement);
+      } else {
+        window.location.replace("./extras.html");
+      }
+    });
+
     async function submitAuth(forceRegister = false) {
       const email = emailInput.value.trim();
       const password = passwordInput.value;
@@ -711,6 +718,7 @@
 
       authStatus.textContent = "Feldolgozás...";
       try {
+        await persistenceReady;
         const shouldRegister = forceRegister || authMode === "register";
         if (shouldRegister) {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -724,7 +732,7 @@
             pendingNewUser = cred.user;
             showView(viewAgreement);
           } else {
-            window.location.href = "./extras.html";
+            window.location.replace("./extras.html");
           }
         }
       } catch (err) {
@@ -747,12 +755,13 @@
           localStorage.removeItem(`needsFirstAgreement_${pendingNewUser.uid}`);
           pendingNewUser = null;
         }
-        window.location.href = "./extras.html";
+        window.location.replace("./extras.html");
       });
     });
 
     document.querySelectorAll(".decline-trigger").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        isDecliningAgreement = true;
         const activeUser = pendingNewUser || auth.currentUser;
         try {
           if (activeUser) {
@@ -768,6 +777,7 @@
           updateReadyState();
           openAuth("register");
           authStatus.textContent = "A szerződést elutasította, a fiók nem lett mentve. Kérjük, regisztráljon újra.";
+          isDecliningAgreement = false;
         }
       });
     });
