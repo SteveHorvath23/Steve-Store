@@ -136,41 +136,23 @@
       color: #ffffff;
     }
 
-    .header-user-email {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
+    .header-user-email,
     .header-logout-btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--liquid-bg);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      display: none !important;
     }
 
-    .header-logout-btn:hover {
-      border-color: var(--accent);
-    }
-
-    /* Mobil fiók- és kijelentkezés ikonok (PC-n rejtve) */
-    .mobile-account-wrap {
+    /* Fiók ikon + Apple-üveg lenyíló keret (mobilon és PC-n is e-mail ikonként) */
+    .account-popover-wrap {
       display: none;
       position: relative;
+      align-items: center;
     }
 
-    .mobile-icon-btn {
+    .account-popover-wrap[data-auth-visible="1"] {
+      display: inline-flex;
+    }
+
+    .header-icon-btn {
       width: 34px;
       height: 34px;
       border-radius: 999px;
@@ -182,9 +164,18 @@
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
+      transition: border-color 0.18s ease, transform 0.15s ease;
     }
 
-    .mobile-icon-btn img {
+    .header-icon-btn[data-auth-visible="1"] {
+      display: inline-flex;
+    }
+
+    .header-icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .header-icon-btn img {
       width: 18px;
       height: 18px;
       object-fit: contain;
@@ -192,11 +183,11 @@
       pointer-events: none;
     }
 
-    body.theme-dark .mobile-icon-btn img {
+    body.theme-dark .header-icon-btn img {
       filter: invert(1) brightness(1.08);
     }
 
-    .mobile-email-popover {
+    .account-email-popover {
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
@@ -216,6 +207,14 @@
       z-index: 1200;
     }
 
+    /* PC-n (820px+) csak a fiókikon + lenyíló e-mail marad, a kijelentkezés ikon rejtve */
+    @media (min-width: 820px) {
+      #headerLogoutIconBtn {
+        display: none !important;
+      }
+    }
+
+    /* Mobil (819px alatt): fiókikon + kijelentkezés ikon */
     @media (max-width: 819px) {
       header.steve-header {
         padding: 0 10px 0 18px;
@@ -223,20 +222,6 @@
 
       .header-right {
         gap: 6px;
-      }
-
-      .header-user-email,
-      .header-logout-btn {
-        display: none !important;
-      }
-
-      .mobile-account-wrap[data-auth-visible="1"] {
-        display: inline-flex;
-        align-items: center;
-      }
-
-      .mobile-icon-btn[data-auth-visible="1"] {
-        display: inline-flex;
       }
     }
 
@@ -379,6 +364,12 @@
       -webkit-user-drag: none;
     }
 
+    /* Sötét módban láthatóvá tesszük a sötét vonalas SVG/ikonokat (kivéve data-no-invert="1") */
+    body.theme-dark .os-tab-icon img:not([data-no-invert="1"]),
+    body.theme-dark .os-tab-icon svg:not([data-no-invert="1"]) {
+      filter: invert(1) brightness(1.12);
+    }
+
     .os-tab-label {
       max-width: 96px;
       white-space: normal;
@@ -500,6 +491,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: none !important;
     }
 
     .extra-body {
@@ -551,15 +543,6 @@
       font-size: 14px;
       font-weight: 600;
     }
-
-    .extras-empty {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 24px;
-      text-align: center;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body class="device-pc">
@@ -578,17 +561,17 @@
       <span class="header-user-email" id="headerUserEmail" hidden></span>
       <button type="button" class="header-logout-btn" id="headerLogoutBtn" hidden>Kijelentkezés</button>
 
-      <div class="mobile-account-wrap" id="mobileAccountWrap" data-auth-visible="0">
-        <button type="button" class="mobile-icon-btn" id="mobileAccountBtn" aria-label="Fiók e-mail-cím" aria-expanded="false">
+      <div class="account-popover-wrap" id="accountPopoverWrap" data-auth-visible="0">
+        <button type="button" class="header-icon-btn" id="accountPopoverBtn" data-auth-visible="0" aria-label="Fiók e-mail-cím" aria-expanded="false">
           <img
             src="https://appleseedcdn.apple.com/sp/assets/icons/icon-account-a8926e59fcb1875eca8281945685915b2759c9058eea15f4767dec42104d0889.svg"
             alt=""
           />
         </button>
-        <div class="mobile-email-popover" id="mobileEmailPopover" hidden></div>
+        <div class="account-email-popover" id="accountEmailPopover" hidden></div>
       </div>
 
-      <button type="button" class="mobile-icon-btn" id="mobileLogoutBtn" aria-label="Kijelentkezés">
+      <button type="button" class="header-icon-btn" id="headerLogoutIconBtn" data-auth-visible="0" aria-label="Kijelentkezés">
         <img
           src="https://appleseedcdn.apple.com/sp/assets/icons/icon-sign-out-rect-ad70590c47aa82c65f5f3b88a467c2de53024462e5bee4c9457ba44c94d3f44c.svg"
           alt=""
@@ -697,6 +680,7 @@
     function renderTabIcon(tab) {
       const rawSvg = String(tab.svg || '').trim();
       const rawIcon = String(tab.icon || '').trim();
+      const noInvertAttr = tab.noInvert ? ' data-no-invert="1"' : '';
 
       if (rawSvg && rawSvg.startsWith('<svg')) {
         return rawSvg;
@@ -706,7 +690,7 @@
       }
       const src = rawIcon || rawSvg;
       if (src) {
-        return `<img src="${escapeHtml(src)}" alt="" loading="lazy" />`;
+        return `<img src="${escapeHtml(src)}" alt="" loading="lazy"${noInvertAttr} />`;
       }
       return getOsIconSvg(tab.id || tab.label);
     }
@@ -720,7 +704,8 @@
         const json = String(item.json || item.url || item.file || fallback.json).trim();
         const icon = String(item.icon || item.image || '').trim();
         const svg = String(item.svg || fallback.svg || '').trim();
-        return { id, label, json, icon, svg };
+        const noInvert = Boolean(item.noInvert || item.darkSafe);
+        return { id, label, json, icon, svg, noInvert };
       }).filter((t) => t.label && t.json);
       return mapped.length ? mapped : DEFAULT_OS_TABS.slice();
     }
@@ -897,21 +882,20 @@
       loadTabJson(activeTabIndex);
     });
 
-    // Mobil e-mail lenyíló keret kezelése
-    const mobileAccountBtnEl = document.getElementById('mobileAccountBtn');
-    const mobileEmailPopoverEl = document.getElementById('mobileEmailPopover');
+    const accountPopoverBtnEl = document.getElementById('accountPopoverBtn');
+    const accountEmailPopoverEl = document.getElementById('accountEmailPopover');
 
-    mobileAccountBtnEl.addEventListener('click', (e) => {
+    accountPopoverBtnEl.addEventListener('click', (e) => {
       e.stopPropagation();
-      const willOpen = mobileEmailPopoverEl.hidden;
-      mobileEmailPopoverEl.hidden = !willOpen;
-      mobileAccountBtnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      const willOpen = accountEmailPopoverEl.hidden;
+      accountEmailPopoverEl.hidden = !willOpen;
+      accountPopoverBtnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
 
     document.addEventListener('click', (e) => {
-      if (!mobileEmailPopoverEl.hidden && !e.target.closest('#mobileAccountWrap')) {
-        mobileEmailPopoverEl.hidden = true;
-        mobileAccountBtnEl.setAttribute('aria-expanded', 'false');
+      if (!accountEmailPopoverEl.hidden && !e.target.closest('#accountPopoverWrap')) {
+        accountEmailPopoverEl.hidden = true;
+        accountPopoverBtnEl.setAttribute('aria-expanded', 'false');
       }
     });
   </script>
@@ -943,10 +927,10 @@
     const themeSeg = document.getElementById("headerThemeSegmented");
     const userEmailEl = document.getElementById("headerUserEmail");
     const logoutBtn = document.getElementById("headerLogoutBtn");
-    const mobileAccountWrap = document.getElementById("mobileAccountWrap");
-    const mobileAccountBtn = document.getElementById("mobileAccountBtn");
-    const mobileEmailPopover = document.getElementById("mobileEmailPopover");
-    const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
+    const accountPopoverWrap = document.getElementById("accountPopoverWrap");
+    const accountPopoverBtn = document.getElementById("accountPopoverBtn");
+    const accountEmailPopover = document.getElementById("accountEmailPopover");
+    const headerLogoutIconBtn = document.getElementById("headerLogoutIconBtn");
 
     function syncHeaderAuthUI(user) {
       const email = user && user.email ? user.email : "";
@@ -955,20 +939,20 @@
         userEmailEl.textContent = email;
         userEmailEl.hidden = false;
         logoutBtn.hidden = false;
-        mobileEmailPopover.textContent = email;
-        mobileAccountWrap.dataset.authVisible = "1";
-        mobileAccountBtn.dataset.authVisible = "1";
-        mobileLogoutBtn.dataset.authVisible = "1";
+        accountEmailPopover.textContent = email;
+        accountPopoverWrap.dataset.authVisible = "1";
+        accountPopoverBtn.dataset.authVisible = "1";
+        headerLogoutIconBtn.dataset.authVisible = "1";
       } else {
         userEmailEl.textContent = "";
         userEmailEl.hidden = true;
         logoutBtn.hidden = true;
-        mobileEmailPopover.textContent = "";
-        mobileEmailPopover.hidden = true;
-        mobileAccountBtn.setAttribute("aria-expanded", "false");
-        mobileAccountWrap.dataset.authVisible = "0";
-        mobileAccountBtn.dataset.authVisible = "0";
-        mobileLogoutBtn.dataset.authVisible = "0";
+        accountEmailPopover.textContent = "";
+        accountEmailPopover.hidden = true;
+        accountPopoverBtn.setAttribute("aria-expanded", "false");
+        accountPopoverWrap.dataset.authVisible = "0";
+        accountPopoverBtn.dataset.authVisible = "0";
+        headerLogoutIconBtn.dataset.authVisible = "0";
         themeSeg.hidden = false;
       }
     }
@@ -996,7 +980,7 @@
     }
 
     logoutBtn.addEventListener("click", handleLogout);
-    mobileLogoutBtn.addEventListener("click", handleLogout);
+    headerLogoutIconBtn.addEventListener("click", handleLogout);
   </script>
 
   <script src="./steve.footer.js" defer></script>
