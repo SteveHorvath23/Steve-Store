@@ -14,25 +14,25 @@
     {
       "heading": "Kezdés",
       "paragraphs": [
-        "Az Apple Beta Software program mostantól elérhető az iPadOS 27 rendszerhez. Ha Ön új tag, kérjük, regisztrálja iPadjét. A regisztrációt követően értesítést kap, ha új bétaverzió érhető el, és telepítheti azt a Szoftverfrissítésből az iPadjére."
+        "Az Apple Beta Software program már elérhető a tvOS 27 rendszerhez. Regisztrálja az Apple TV-jét a legfrissebb bétaverziók Szoftverfrissítés funkcióból való beszerzéséhez."
       ]
     },
     {
       "heading": "Visszajelzés küldése",
       "paragraphs": [
-        "Az iPadOS bétaverziója tartalmazza a beépített Visszajelzési asszisztens appot, amely a főképernyő második oldaláról indítható. Ha olyan problémával találkozik, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
+        "A tvOS bétaverziója a bétaprogramban regisztrált iOS-, iPadOS- vagy macOS-eszközökön futó Visszajelzési asszisztens appal működik. Ha olyan problémával találkozik az Apple TV‑n, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
       ]
     },
     {
       "heading": "Diagnosztikai és használati adatok",
       "paragraphs": [
-        "Annak érdekében, hogy az Apple javíthassa a szoftverei és szolgáltatásai minőségét és teljesítményét, az iPadOS-bétaverzió automatikusan névtelen diagnosztikai és használati adatokat küld az Apple-nek. Ezek közé tartoznak az összeomlásokra, lefagyásokra, kernelpánikokra vonatkozó információk, valamint az Apple-től és harmadik féltől származó szoftverek, hardverek és szolgáltatások használatára vonatkozó információk. A diagnosztikai és használati adatok automatikus továbbítását a Beállítások > Adatvédelem és biztonság > Elemzések és fejlesztések menüpontban állíthatja le."
+        "Annak érdekében, hogy az Apple javíthassa szoftverei és szolgáltatásai minőségét és teljesítményét, a tvOS-bétaverzió automatikusan névtelen diagnosztikai és használati adatokat küld az Apple-nek. Ezek közé tartoznak az összeomlásokra, lefagyásokra, kernelpánikokra vonatkozó információk, valamint az Apple-től és harmadik féltől származó szoftverek, hardverek és szolgáltatások használatára vonatkozó információk. A diagnosztikai és használati adatok automatikus továbbítását a Beállítások > Általános > Adatvédelem és biztonság > Apple TV-elemzés menüpontban állíthatja le."
       ]
     },
     {
-      "heading": "Az iPad biztonsági mentése",
+      "heading": "Az Apple TV használata",
       "paragraphs": [
-        "Az iPadOS bétaverziója még fejlesztés alatt áll, ami azt jelenti, hogy egyes appok és szolgáltatások nem működnek a várt módon, és előfordulhat, hogy adataik nem kompatibilisek visszafelé. A szoftver telepítése előtt mindenképpen készítsen biztonsági másolatot az iPadjéről az iClouddal vagy a számítógépével."
+        "A tvOS bétafrissítései még fejlesztés alatt állnak, ami azt jelenti, hogy egyes appok és szolgáltatások nem működnek a várt módon, és előfordulhat, hogy adataik nem kompatibilisek visszafelé. Mivel az Apple TV vásárlásait és adatait a felhőben tárolja, nincs szükség biztonsági mentésre az Apple TV‑ről. Előfordulhat azonban, hogy az appok újratelepítésekor vagy a bétaprogramból való kilépéskor újra meg kell adnia a fiókadatokat."
       ]
     }
   ]
