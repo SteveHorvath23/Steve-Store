@@ -7,9 +7,6 @@
     content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
   <title>Steve Store Beta Software program</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -22,14 +19,16 @@
       --border: #d2d2d7;
       --error: #c41e1e;
       --accent: #0071e3;
-      --liquid-bg: rgba(255, 255, 255, 0.84);
-      --liquid-border: rgba(255, 255, 255, 0.94);
-      --liquid-ring: rgba(0, 0, 0, 0.06);
+      --header-bg: rgba(255, 255, 255, 0.86);
+      --header-border: rgba(0, 0, 0, 0.1);
+      --header-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+      --back-bg: rgba(0, 0, 0, 0.04);
+      --back-border: rgba(0, 0, 0, 0.12);
     }
 
     body.theme-dark {
-      --bg: #07070a;
-      --section-alt: #141418;
+      --bg: #050506;
+      --section-alt: #111114;
       --text: #f5f5f7;
       --muted: #a1a1a6;
       --blue: #2997ff;
@@ -37,9 +36,11 @@
       --blue-soft: #2b4c73;
       --border: rgba(255, 255, 255, 0.16);
       --accent: #2997ff;
-      --liquid-bg: rgba(28, 28, 32, 0.86);
-      --liquid-border: rgba(255, 255, 255, 0.18);
-      --liquid-ring: rgba(255, 255, 255, 0.06);
+      --header-bg: #111214;
+      --header-border: rgba(255, 255, 255, 0.14);
+      --header-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --back-bg: rgba(255, 255, 255, 0.03);
+      --back-border: rgba(255, 255, 255, 0.15);
     }
 
     * {
@@ -72,35 +73,57 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(980px, calc(100% - 24px));
-      height: 54px;
-      padding: 0 12px 0 22px;
+      height: 58px;
+      padding: 0 8px;
       border-radius: 999px;
-      background: var(--liquid-bg);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid var(--liquid-border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07), 0 0 0 0.5px var(--liquid-ring);
+      background: var(--header-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--header-border);
+      box-shadow: var(--header-shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       z-index: 1000;
     }
 
-    .logo {
-      text-decoration: none;
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
+    .header-left {
+      display: flex;
       align-items: center;
+      min-width: 0;
     }
 
-    .logo-handwriting {
-      font-family: 'Caveat', cursive;
-      font-size: 34px;
-      font-weight: 600;
-      transform: rotate(-2.5deg) translateY(1px);
-      line-height: 1;
-      display: inline-block;
+    .header-back-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--back-bg);
+      border: 1px solid var(--back-border);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .header-back-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .header-back-btn:active {
+      transform: scale(0.97);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      padding-right: 4px;
     }
 
     .theme-segmented {
@@ -108,7 +131,7 @@
       padding: 2px;
       border-radius: 999px;
       border: 1.5px solid var(--accent);
-      background: var(--liquid-bg);
+      background: transparent;
       flex-shrink: 0;
     }
 
@@ -118,77 +141,25 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .theme-seg-btn.active {
       background: var(--accent);
-      color: #fff;
-    }
-
-    /* Rögzített (sticky) Vissza sáv a fejléc alatt görgetés közben is */
-    .subnav-bar {
-      display: none;
-      position: sticky;
-      top: calc(76px + env(safe-area-inset-top));
-      width: min(980px, calc(100% - 24px));
-      margin: calc(78px + env(safe-area-inset-top)) auto 0;
-      padding: 2px 0;
-      z-index: 950;
-      pointer-events: none;
-    }
-
-    .subnav-bar.is-visible {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .subnav-back-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--liquid-bg);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid var(--liquid-border);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--liquid-ring);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .subnav-back-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .subnav-back-btn:active {
-      transform: scale(0.97);
+      color: #ffffff;
     }
 
     .view {
       display: none;
       min-height: 100vh;
       width: 100%;
-      padding-top: calc(78px + env(safe-area-inset-top));
+      padding-top: calc(84px + env(safe-area-inset-top));
     }
 
     .view.active {
       display: block;
-    }
-
-    .view.has-subnav {
-      padding-top: 8px;
-      min-height: calc(100vh - 78px - env(safe-area-inset-top));
     }
 
     .media-slot {
@@ -355,7 +326,7 @@
     .auth-wrap {
       max-width: 520px;
       margin: 0 auto;
-      padding: 16px 22px 54px;
+      padding: 20px 22px 54px;
       text-align: center;
     }
 
@@ -444,7 +415,7 @@
     .agreement-wrap {
       max-width: 780px;
       margin: 0 auto;
-      padding: 16px 22px 48px;
+      padding: 20px 22px 48px;
       text-align: center;
     }
 
@@ -547,21 +518,22 @@
     }
   </style>
 </head>
-<body class="device-pc">
+<body class="device-pc theme-dark">
   <header class="steve-header">
-    <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
-      <span class="logo-handwriting">Steve</span>
-    </a>
-    <div class="theme-segmented" role="group" aria-label="Téma választása">
-      <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-      <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-      <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+    <div class="header-left">
+      <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">
+        <span aria-hidden="true">&larr;</span>
+        <span>Vissza</span>
+      </button>
+    </div>
+    <div class="header-right">
+      <div class="theme-segmented" role="group" aria-label="Téma választása">
+        <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+        <button type="button" class="theme-seg-btn active" data-theme="dark">Sötét</button>
+        <button type="button" class="theme-seg-btn" data-theme="auto">Auto</button>
+      </div>
     </div>
   </header>
-
-  <nav class="subnav-bar" id="subnavBar" aria-label="Visszalépés">
-    <button type="button" class="subnav-back-btn" id="subnavBackBtn">&lt; Vissza</button>
-  </nav>
 
   <section id="viewLanding" class="view active">
     <div class="landing-hero">
@@ -764,32 +736,28 @@
     const continueBtn = document.getElementById("continueBtn");
     const authForm = document.getElementById("authForm");
     const authStatus = document.getElementById("authStatus");
-    const subnavBar = document.getElementById("subnavBar");
-    const subnavBackBtn = document.getElementById("subnavBackBtn");
+    const headerBackBtn = document.getElementById("headerBackBtn");
 
     let authMode = "login";
     let pendingNewUser = null;
     let isDecliningAgreement = false;
 
-    function syncSubnav(target) {
-      const showSubnav = target === viewAuth || target === viewAgreement;
-      subnavBar.classList.toggle("is-visible", showSubnav);
-      [viewLanding, viewAuth, viewAgreement].forEach((v) => {
-        v.classList.toggle("has-subnav", showSubnav && v === target);
-      });
+    function syncBackButton(target) {
+      const showBack = target === viewAuth || target === viewAgreement;
+      headerBackBtn.classList.toggle("is-visible", showBack);
     }
 
     function showView(target) {
       [viewLanding, viewAuth, viewAgreement].forEach((v) => v.classList.remove("active"));
       target.classList.add("active");
-      syncSubnav(target);
+      syncBackButton(target);
       window.scrollTo(0, 0);
       window.SteveFooter?.sync();
     }
 
-    syncSubnav(viewLanding);
+    syncBackButton(viewLanding);
 
-    subnavBackBtn.addEventListener("click", () => {
+    headerBackBtn.addEventListener("click", () => {
       showView(viewLanding);
     });
 
