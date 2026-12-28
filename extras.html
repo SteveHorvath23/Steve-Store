@@ -103,6 +103,7 @@
     }
 
     .header-right {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -163,6 +164,82 @@
       border-color: var(--accent);
     }
 
+    /* Mobil fiók- és kijelentkezés ikonok (PC-n rejtve) */
+    .mobile-account-wrap {
+      display: none;
+      position: relative;
+    }
+
+    .mobile-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--liquid-bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .mobile-icon-btn img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    body.theme-dark .mobile-icon-btn img {
+      filter: invert(1) brightness(1.08);
+    }
+
+    .mobile-email-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: var(--liquid-bg);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid var(--liquid-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--liquid-ring);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      z-index: 1200;
+    }
+
+    @media (max-width: 819px) {
+      header.steve-header {
+        padding: 0 10px 0 18px;
+      }
+
+      .header-right {
+        gap: 6px;
+      }
+
+      .header-user-email,
+      .header-logout-btn {
+        display: none !important;
+      }
+
+      .mobile-account-wrap[data-auth-visible="1"] {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .mobile-icon-btn[data-auth-visible="1"] {
+        display: inline-flex;
+      }
+    }
+
     main.extras-main {
       max-width: 980px;
       margin: 0 auto;
@@ -221,13 +298,21 @@
       display: flex;
       align-items: stretch;
       justify-content: flex-start;
-      gap: 6px;
+      gap: 0;
       width: 100%;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
       scroll-behavior: smooth;
-      padding-right: 36px;
+      padding: 0 28px;
+    }
+
+    .os-tabs-track.at-start {
+      padding-left: 0;
+    }
+
+    .os-tabs-track.at-end {
+      padding-right: 0;
     }
 
     .os-tabs-track::-webkit-scrollbar {
@@ -237,21 +322,21 @@
     .os-tab-btn {
       position: relative;
       flex: 0 0 auto;
-      min-width: 96px;
-      padding: 14px 14px 16px;
+      min-width: 78px;
+      padding: 12px 7px 14px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.18;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 10px;
+      gap: 7px;
       transition: color 0.18s ease;
     }
 
@@ -272,22 +357,22 @@
     }
 
     .os-tab-icon {
-      width: 34px;
-      height: 30px;
+      width: 30px;
+      height: 26px;
       display: grid;
       place-items: center;
       color: currentColor;
     }
 
     .os-tab-icon svg {
-      width: 32px;
-      height: 28px;
+      width: 28px;
+      height: 25px;
       display: block;
     }
 
     .os-tab-icon img {
-      width: 32px;
-      height: 28px;
+      width: 28px;
+      height: 25px;
       object-fit: contain;
       display: block;
       pointer-events: none;
@@ -295,28 +380,41 @@
     }
 
     .os-tab-label {
-      max-width: 112px;
+      max-width: 96px;
       white-space: normal;
     }
 
-    .os-tabs-next {
-      position: sticky;
-      right: 0;
-      height: 74px;
-      width: 36px;
-      flex: 0 0 36px;
+    .os-tabs-nav {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 30px;
       border: none;
-      background: linear-gradient(90deg, transparent 0%, var(--bg) 55%);
       color: var(--muted);
       font-size: 22px;
       font-weight: 300;
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      z-index: 3;
     }
 
-    .os-tabs-next:hover {
+    .os-tabs-nav.is-visible {
+      display: inline-flex;
+    }
+
+    .os-tabs-prev {
+      left: 0;
+      background: linear-gradient(270deg, transparent 0%, var(--bg) 65%);
+    }
+
+    .os-tabs-next {
+      right: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--bg) 65%);
+    }
+
+    .os-tabs-nav:hover {
       color: var(--text);
     }
 
@@ -349,18 +447,18 @@
 
       .os-tabs-track {
         justify-content: space-between;
-        padding-right: 0;
+        padding: 0;
         overflow-x: visible;
       }
 
       .os-tab-btn {
         flex: 1 1 0;
         min-width: 0;
-        padding: 16px 8px 18px;
+        padding: 14px 4px 16px;
       }
 
-      .os-tabs-next {
-        display: none;
+      .os-tabs-nav {
+        display: none !important;
       }
     }
 
@@ -479,6 +577,23 @@
       </div>
       <span class="header-user-email" id="headerUserEmail" hidden></span>
       <button type="button" class="header-logout-btn" id="headerLogoutBtn" hidden>Kijelentkezés</button>
+
+      <div class="mobile-account-wrap" id="mobileAccountWrap" data-auth-visible="0">
+        <button type="button" class="mobile-icon-btn" id="mobileAccountBtn" aria-label="Fiók e-mail-cím" aria-expanded="false">
+          <img
+            src="https://appleseedcdn.apple.com/sp/assets/icons/icon-account-a8926e59fcb1875eca8281945685915b2759c9058eea15f4767dec42104d0889.svg"
+            alt=""
+          />
+        </button>
+        <div class="mobile-email-popover" id="mobileEmailPopover" hidden></div>
+      </div>
+
+      <button type="button" class="mobile-icon-btn" id="mobileLogoutBtn" aria-label="Kijelentkezés">
+        <img
+          src="https://appleseedcdn.apple.com/sp/assets/icons/icon-sign-out-rect-ad70590c47aa82c65f5f3b88a467c2de53024462e5bee4c9457ba44c94d3f44c.svg"
+          alt=""
+        />
+      </button>
     </div>
   </header>
 
@@ -502,8 +617,9 @@
     </section>
 
     <nav class="os-tabs-wrap" id="osTabsWrap" aria-label="Bétaszoftver kategóriák">
-      <div class="os-tabs-track" id="osTabsTrack" role="tablist"></div>
-      <button type="button" class="os-tabs-next" id="osTabsNext" aria-label="További kategóriák">&rsaquo;</button>
+      <button type="button" class="os-tabs-nav os-tabs-prev" id="osTabsPrev" aria-label="Előző kategóriák">&lsaquo;</button>
+      <div class="os-tabs-track at-start" id="osTabsTrack" role="tablist"></div>
+      <button type="button" class="os-tabs-nav os-tabs-next" id="osTabsNext" aria-label="További kategóriák">&rsaquo;</button>
     </nav>
 
     <section class="extras-grid" id="extrasGrid" aria-live="polite"></section>
@@ -603,10 +719,29 @@
         const id = String(item.id || label || fallback.id).toLowerCase().replace(/[^a-z0-9]/g, '');
         const json = String(item.json || item.url || item.file || fallback.json).trim();
         const icon = String(item.icon || item.image || '').trim();
-        const svg = String(item.svg || '').trim();
+        const svg = String(item.svg || fallback.svg || '').trim();
         return { id, label, json, icon, svg };
       }).filter((t) => t.label && t.json);
       return mapped.length ? mapped : DEFAULT_OS_TABS.slice();
+    }
+
+    function updateTabsScrollArrows() {
+      const track = document.getElementById('osTabsTrack');
+      const prevBtn = document.getElementById('osTabsPrev');
+      const nextBtn = document.getElementById('osTabsNext');
+      if (!track || !prevBtn || !nextBtn) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const scrollLeft = track.scrollLeft;
+      const isOverflowing = maxScroll > 6;
+
+      const showPrev = isOverflowing && scrollLeft > 6;
+      const showNext = isOverflowing && scrollLeft < maxScroll - 6;
+
+      prevBtn.classList.toggle('is-visible', showPrev);
+      nextBtn.classList.toggle('is-visible', showNext);
+      track.classList.toggle('at-start', !showPrev);
+      track.classList.toggle('at-end', !showNext);
     }
 
     function isMobileViewport() {
@@ -699,6 +834,7 @@
       const track = document.getElementById('osTabsTrack');
       if (!track) return;
 
+      const prevScrollLeft = track.scrollLeft;
       track.innerHTML = activeOsTabs.map((tab, idx) => {
         const active = idx === activeTabIndex;
         return `
@@ -715,6 +851,8 @@
         `;
       }).join('');
 
+      track.scrollLeft = prevScrollLeft;
+
       track.querySelectorAll('.os-tab-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const idx = Number(btn.dataset.index);
@@ -724,12 +862,19 @@
           await loadTabJson(idx);
         });
       });
+
+      requestAnimationFrame(updateTabsScrollArrows);
     }
 
+    const osTabsTrackEl = document.getElementById('osTabsTrack');
+    osTabsTrackEl.addEventListener('scroll', updateTabsScrollArrows, { passive: true });
+
+    document.getElementById('osTabsPrev').addEventListener('click', () => {
+      osTabsTrackEl.scrollBy({ left: -210, behavior: 'smooth' });
+    });
+
     document.getElementById('osTabsNext').addEventListener('click', () => {
-      const track = document.getElementById('osTabsTrack');
-      if (!track) return;
-      track.scrollBy({ left: 220, behavior: 'smooth' });
+      osTabsTrackEl.scrollBy({ left: 210, behavior: 'smooth' });
     });
 
     async function initExtrasContent() {
@@ -748,7 +893,26 @@
     }
 
     window.addEventListener('resize', () => {
+      updateTabsScrollArrows();
       loadTabJson(activeTabIndex);
+    });
+
+    // Mobil e-mail lenyíló keret kezelése
+    const mobileAccountBtnEl = document.getElementById('mobileAccountBtn');
+    const mobileEmailPopoverEl = document.getElementById('mobileEmailPopover');
+
+    mobileAccountBtnEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = mobileEmailPopoverEl.hidden;
+      mobileEmailPopoverEl.hidden = !willOpen;
+      mobileAccountBtnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileEmailPopoverEl.hidden && !e.target.closest('#mobileAccountWrap')) {
+        mobileEmailPopoverEl.hidden = true;
+        mobileAccountBtnEl.setAttribute('aria-expanded', 'false');
+      }
     });
   </script>
 
@@ -779,6 +943,10 @@
     const themeSeg = document.getElementById("headerThemeSegmented");
     const userEmailEl = document.getElementById("headerUserEmail");
     const logoutBtn = document.getElementById("headerLogoutBtn");
+    const mobileAccountWrap = document.getElementById("mobileAccountWrap");
+    const mobileAccountBtn = document.getElementById("mobileAccountBtn");
+    const mobileEmailPopover = document.getElementById("mobileEmailPopover");
+    const mobileLogoutBtn = document.getElementById("mobileLogoutBtn");
 
     function syncHeaderAuthUI(user) {
       const email = user && user.email ? user.email : "";
@@ -787,10 +955,20 @@
         userEmailEl.textContent = email;
         userEmailEl.hidden = false;
         logoutBtn.hidden = false;
+        mobileEmailPopover.textContent = email;
+        mobileAccountWrap.dataset.authVisible = "1";
+        mobileAccountBtn.dataset.authVisible = "1";
+        mobileLogoutBtn.dataset.authVisible = "1";
       } else {
         userEmailEl.textContent = "";
         userEmailEl.hidden = true;
         logoutBtn.hidden = true;
+        mobileEmailPopover.textContent = "";
+        mobileEmailPopover.hidden = true;
+        mobileAccountBtn.setAttribute("aria-expanded", "false");
+        mobileAccountWrap.dataset.authVisible = "0";
+        mobileAccountBtn.dataset.authVisible = "0";
+        mobileLogoutBtn.dataset.authVisible = "0";
         themeSeg.hidden = false;
       }
     }
@@ -810,12 +988,15 @@
       await initExtrasContent();
     });
 
-    logoutBtn.addEventListener("click", async () => {
+    async function handleLogout() {
       await persistenceReady;
       await signOut(auth);
       syncHeaderAuthUI(null);
       window.location.replace("./login.html");
-    });
+    }
+
+    logoutBtn.addEventListener("click", handleLogout);
+    mobileLogoutBtn.addEventListener("click", handleLogout);
   </script>
 
   <script src="./steve.footer.js" defer></script>
