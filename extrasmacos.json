@@ -1,1 +1,39 @@
-
+{
+  "layout": "guide",
+  "id": "ipados",
+  "title": "iPadOS 27",
+  "subtitle": "Jobban használható. Intuitívabb. Személyesebb.",
+  "mobileImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-small-2x-0b6bb6a774eeb01cbd2c5cf18e623dc69bd0eef9a65532120d0b090fefcf6ea1.png",
+  "pcImage": "https://appleseedcdn.apple.com/sp/assets/guide/overview/ipados-hero-large-1x-8de8cdefa53e5f720001f9e92c8003748b4da6722078636e365931485454894b.png",
+  "mobileSvg": "",
+  "pcSvg": "",
+  "svg": "",
+  "heroAlt": "iOS 27 képernyőképek",
+  "description": "Az iPadOS 27 egy jelentős frissítés, amely tartalmazza az Apple Intelligence következő generációját, és bemutatja a Siri AI-t. Az erőteljes új szülői felügyeleti funkciók és a Képernyőidő jelentős frissítései intuitívabbá és könnyebben használhatóvá teszik a funkciót, így a szülők biztosak lehetnek abban, hogy a megfelelő digitális élményt biztosítják gyermekük számára. A kulcsfontosságú területeken, például a megjelenés, a teljesítmény, a keresés és a rendszer egyéb részein végrehajtott fejlesztéseknek köszönhetően az iPadOS 27 által nyújtott élmény kifinomultabbá vált, és magasabb szintre emelkedett, így még jobb használni.",
+  "sections": [
+    {
+      "heading": "Kezdés",
+      "paragraphs": [
+        "Az Apple Beta Software program mostantól elérhető az iPadOS 27 rendszerhez. Ha Ön új tag, kérjük, regisztrálja iPadjét. A regisztrációt követően értesítést kap, ha új bétaverzió érhető el, és telepítheti azt a Szoftverfrissítésből az iPadjére."
+      ]
+    },
+    {
+      "heading": "Visszajelzés küldése",
+      "paragraphs": [
+        "Az iPadOS bétaverziója tartalmazza a beépített Visszajelzési asszisztens appot, amely a főképernyő második oldaláról indítható. Ha olyan problémával találkozik, amely megoldásra szorul, küldje el visszajelzését az Apple-nek a(z) Visszajelzési asszisztens segítségével."
+      ]
+    },
+    {
+      "heading": "Diagnosztikai és használati adatok",
+      "paragraphs": [
+        "Annak érdekében, hogy az Apple javíthassa a szoftverei és szolgáltatásai minőségét és teljesítményét, az iPadOS-bétaverzió automatikusan névtelen diagnosztikai és használati adatokat küld az Apple-nek. Ezek közé tartoznak az összeomlásokra, lefagyásokra, kernelpánikokra vonatkozó információk, valamint az Apple-től és harmadik féltől származó szoftverek, hardverek és szolgáltatások használatára vonatkozó információk. A diagnosztikai és használati adatok automatikus továbbítását a Beállítások > Adatvédelem és biztonság > Elemzések és fejlesztések menüpontban állíthatja le."
+      ]
+    },
+    {
+      "heading": "Az iPad biztonsági mentése",
+      "paragraphs": [
+        "Az iPadOS bétaverziója még fejlesztés alatt áll, ami azt jelenti, hogy egyes appok és szolgáltatások nem működnek a várt módon, és előfordulhat, hogy adataik nem kompatibilisek visszafelé. A szoftver telepítése előtt mindenképpen készítsen biztonsági másolatot az iPadjéről az iClouddal vagy a számítógépével."
+      ]
+    }
+  ]
+}
