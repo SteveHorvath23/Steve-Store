@@ -1,11 +1,26 @@
 (function () {
     const FOOTER_ID = 'steveFooter';
     const SCROLL_RESTORE_KEY = 'steve_feed_restore_scroll_v1';
-    const RENDER_VERSION = '7';
+    const RENDER_VERSION = '8';
 
     let attachedTarget = null;
     let sentinel = null;
     let syncing = false;
+
+    // Automatikusan betölti a lock-schedule.js-t minden olyan oldalon,
+    // ahol a lábléc fut, de a lock-schedule.js még nincs bekötve.
+    function ensureLockScheduleLoaded() {
+        const path = (window.location.pathname || '').toLowerCase();
+        if (path.endsWith('/login.html') || path === 'login.html') return;
+
+        const alreadyLoaded = document.querySelector('script[src*="lock-schedule.js"]');
+        if (alreadyLoaded) return;
+
+        const script = document.createElement('script');
+        script.src = 'lock-schedule.js';
+        script.defer = true;
+        document.head.appendChild(script);
+    }
 
     function getCopyrightText() {
         const year = new Date().getFullYear();
@@ -209,6 +224,7 @@
     }
 
     function init() {
+        ensureLockScheduleLoaded();
         injectStyles();
         syncPlacement();
         window.addEventListener('resize', syncPlacement, { passive: true });
