@@ -371,7 +371,6 @@
 
     .view {
       display: none;
-      min-height: 100vh;
       width: 100%;
       padding-top: calc(84px + env(safe-area-inset-top));
     }
@@ -688,6 +687,47 @@
 
     .agreement-actions-desktop { display: none; }
 
+    footer.steve-footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 26px 22px calc(32px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer.steve-footer.is-hidden,
+    body.steve-header-locked footer.steve-footer {
+      display: none !important;
+    }
+
+    .steve-footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steve-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .steve-footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .steve-footer-links a:hover {
+      color: var(--accent);
+    }
+
     @media (min-width: 820px) {
       .hero-picture { max-width: 720px; margin-bottom: 32px; }
       .hero-banner-img { max-height: 290px; }
@@ -886,6 +926,17 @@
     </div>
   </section>
 
+  <footer class="steve-footer" id="steveFooter">
+    <div class="steve-footer-inner">
+      <div class="steve-footer-links">
+        <a href="index.html">Főoldal</a>
+        <a href="#viewAuth" id="footerLoginLink">Bejelentkezés</a>
+        <a href="#viewAgreement" id="footerTermsLink">Szerződés</a>
+      </div>
+      <p data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
+    </div>
+  </footer>
+
   <script src="lock-schedule.js"></script>
   <script>
     const THEME_STORAGE_KEY = 'steve_theme_mode';
@@ -898,12 +949,14 @@
 
     function applyHeaderLockState(result) {
       const header = document.getElementById('steveHeader');
+      const footer = document.getElementById('steveFooter');
       const lockScreen = document.getElementById('lockScreen');
       if (!header || !lockScreen || isLoginPage()) return;
 
       const locked = Boolean(result && result.locked);
       header.toggleAttribute('data-header-locked', locked);
       document.body.classList.toggle('steve-header-locked', locked);
+      if (footer) footer.classList.toggle('is-hidden', locked);
       lockScreen.classList.toggle('active', locked);
       lockScreen.setAttribute('aria-hidden', String(!locked));
       if (!locked) return;
@@ -940,6 +993,18 @@
 
     syncHeaderLock();
     setInterval(syncHeaderLock, 15000);
+
+    window.SteveFooter = {
+      sync() {
+        const footer = document.getElementById('steveFooter');
+        if (!footer) return;
+        const locked = document.body.classList.contains('steve-header-locked');
+        footer.classList.toggle('is-hidden', locked);
+        const copyText = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
+        footer.querySelectorAll('[data-dynamic-copyright]').forEach((el) => { el.textContent = copyText; });
+      }
+    };
+    window.SteveFooter.sync();
 
     function applyThemeMode(mode) {
       const normalized = (mode === 'light' || mode === 'dark') ? mode : 'auto';
@@ -1118,6 +1183,14 @@
 
     document.getElementById("goRegisterBtn").addEventListener("click", () => openAuth("register"));
     document.getElementById("goLoginBtn").addEventListener("click", () => openAuth("login"));
+    document.getElementById("footerLoginLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      openAuth("login");
+    });
+    document.getElementById("footerTermsLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      showView(viewAgreement);
+    });
 
     function updateReadyState() {
       const ok = emailInput.value.trim().includes("@") && passwordInput.value.length >= 6;
