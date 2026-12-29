@@ -94,6 +94,57 @@
       z-index: 1000;
     }
 
+    header.steve-header[data-header-locked="true"],
+    body.steve-header-locked header.steve-header {
+      display: none !important;
+    }
+
+    .steve-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: #07070b;
+      color: #f5f5f7;
+    }
+    body:not(.theme-dark) .steve-lock-screen {
+      background: #eef2f8;
+      color: #1d1d1f;
+    }
+    .steve-lock-screen.active { display: flex; }
+    .steve-lock-logo {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(68px, 14vw, 108px);
+      font-weight: 600;
+      transform: rotate(-2.5deg);
+      line-height: 1;
+    }
+    .steve-lock-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(128, 128, 136, 0.35);
+    }
+    .steve-lock-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 520px;
+    }
+    .steve-lock-clock {
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 136, 0.3);
+    }
+
     .header-left { display: flex; align-items: center; min-width: 0; }
     .logo { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; }
     .logo-handwriting {
@@ -369,8 +420,14 @@
   </style>
 </head>
 <body class="device-pc">
+  <div class="steve-lock-screen" id="steveLockScreen" aria-hidden="true">
+    <span class="steve-lock-logo">Steve</span>
+    <span class="steve-lock-badge" id="steveLockBadge">Időzített zárolás</span>
+    <div class="steve-lock-messages" id="steveLockMessages"></div>
+    <span class="steve-lock-clock" id="steveLockClock"></span>
+  </div>
 
-  <header class="steve-header">
+  <header class="steve-header" id="steveHeader" data-lock-guard="header">
     <div class="header-left">
       <a href="./index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
         <span class="logo-handwriting">Steve</span>
@@ -487,7 +544,63 @@
     </div>
   </main>
 
+  <script src="lock-schedule.js"></script>
   <script>
+    function isLoginPage() {
+      const p = (window.location.pathname || '').toLowerCase();
+      return p.endsWith('/login.html') || p === 'login.html';
+    }
+
+    function applyHeaderLockState(result) {
+      const header = document.getElementById('steveHeader');
+      const lockScreen = document.getElementById('steveLockScreen');
+      if (!header || !lockScreen || isLoginPage()) return;
+
+      const locked = Boolean(result && result.locked);
+      if (locked) {
+        header.setAttribute('data-header-locked', 'true');
+        document.body.classList.add('steve-header-locked');
+
+        const badge = document.getElementById('steveLockBadge');
+        const msgs = document.getElementById('steveLockMessages');
+        const clock = document.getElementById('steveLockClock');
+
+        if (badge && result.rule && result.rule.badge) badge.textContent = result.rule.badge;
+        if (msgs && Array.isArray(result.lines)) {
+          msgs.innerHTML = '';
+          result.lines.forEach((line) => {
+            const p = document.createElement('p');
+            p.textContent = line.text || '';
+            if (line.size) p.style.fontSize = line.size;
+            msgs.appendChild(p);
+          });
+        }
+        if (clock) clock.textContent = result.clockText || '';
+        lockScreen.classList.add('active');
+        lockScreen.setAttribute('aria-hidden', 'false');
+      } else {
+        header.removeAttribute('data-header-locked');
+        document.body.classList.remove('steve-header-locked');
+        lockScreen.classList.remove('active');
+        lockScreen.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    async function syncHeaderLock() {
+      if (isLoginPage()) return;
+      const engine = window.SteveLockEngine;
+      if (!engine) return;
+      try {
+        let res = { locked: false };
+        if (typeof engine.sync === 'function') res = await engine.sync(new Date(), false);
+        else if (typeof engine.check === 'function') res = engine.check(new Date());
+        applyHeaderLockState(res);
+      } catch (_) {}
+    }
+
+    syncHeaderLock();
+    setInterval(syncHeaderLock, 15000);
+
     // Biztonságos, frissítésálló hosszú cím: csak # hash után, sosem írja át a /member-hub.html útvonalat
     (function keepRefreshSafeHashUrl() {
       try {
