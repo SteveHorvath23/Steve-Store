@@ -26,6 +26,8 @@
       --liquid-ring: rgba(0, 0, 0, 0.06);
       --popover-bg: #ffffff;
       --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --lock-lead-size: 22px;
+      --lock-body-size: 14px;
     }
 
     body.theme-dark {
@@ -65,6 +67,70 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #07070b;
+      color: #f5f5f7;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    body:not(.theme-dark) .lock-screen { background: #eef2f8; color: #1d1d1f; }
+    .lock-screen.active { display: flex; }
+
+    .lock-event-bg { position: absolute; inset: -16%; z-index: 0; pointer-events: none; overflow: hidden; }
+    .lock-event-wash {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 190deg at 50% 48%, rgba(0, 199, 255, 0.46), rgba(94, 92, 230, 0.50), rgba(255, 55, 95, 0.38), rgba(255, 159, 10, 0.40), rgba(48, 209, 88, 0.34), rgba(0, 199, 255, 0.46));
+      filter: blur(50px) saturate(160%);
+      transform-origin: 50% 50%;
+      animation: eventPrismSpin 12s linear infinite;
+      opacity: 0.82;
+    }
+    body:not(.theme-dark) .lock-event-wash { opacity: 0.60; filter: blur(58px) saturate(140%); }
+    .lock-event-ribbon {
+      position: absolute;
+      width: 145%;
+      height: 46%;
+      left: -22%;
+      top: 27%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(64, 200, 255, 0) 0%, rgba(64, 200, 255, 0.46) 22%, rgba(191, 90, 242, 0.52) 50%, rgba(255, 138, 101, 0.46) 78%, rgba(255, 138, 101, 0) 100%);
+      filter: blur(32px);
+      mix-blend-mode: screen;
+      animation: eventRibbonWave 6.5s ease-in-out infinite alternate;
+    }
+    body:not(.theme-dark) .lock-event-ribbon { mix-blend-mode: multiply; opacity: 0.42; }
+    .lock-event-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(7, 7, 11, 0.12) 0%, rgba(7, 7, 11, 0.76) 78%); }
+    body:not(.theme-dark) .lock-event-vignette { background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.34) 0%, rgba(238, 242, 248, 0.84) 80%); }
+
+    @keyframes eventPrismSpin { 0% { transform: rotate(0deg) scale(1.06); } 50% { transform: rotate(180deg) scale(1.14); } 100% { transform: rotate(360deg) scale(1.06); } }
+    @keyframes eventRibbonWave { 0% { transform: translateY(-12%) rotate(-8deg) scaleX(0.96); } 100% { transform: translateY(14%) rotate(7deg) scaleX(1.08); } }
+    @media (prefers-reduced-motion: reduce) { .lock-event-wash, .lock-event-ribbon { animation: none; } }
+
+    .lock-screen > *:not(.lock-event-bg) { position: relative; z-index: 1; }
+    .lock-screen > .lock-theme-toggle { position: fixed; z-index: 2; }
+    .lock-screen > .lock-copyright { position: fixed; left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 2; text-align: center; font-size: 12px; opacity: 0.72; pointer-events: none; }
+    .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
+    .lock-logo { font-family: 'Caveat', cursive; font-size: clamp(72px, 15vw, 112px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; color: #f5f5f7; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+    body:not(.theme-dark) .lock-logo { color: #1d1d1f; text-shadow: 0 4px 18px rgba(255, 255, 255, 0.65); }
+    .lock-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.26); }
+    body:not(.theme-dark) .lock-badge { background: rgba(255, 255, 255, 0.72); border-color: rgba(255, 255, 255, 0.9); }
+    .lock-messages { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+    .lock-line--lead { font-size: var(--lock-lead-size); font-weight: 600; }
+    .lock-line--body { font-size: var(--lock-body-size); opacity: 0.82; }
+    .lock-clock { font-size: 13px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.22); }
+    body:not(.theme-dark) .lock-clock { background: rgba(255, 255, 255, 0.65); border-color: rgba(255, 255, 255, 0.88); }
+
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -89,52 +155,6 @@
     header.steve-header[data-header-locked="true"],
     body.steve-header-locked header.steve-header {
       display: none !important;
-    }
-
-    .steve-lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
-      background: #07070b;
-      color: #f5f5f7;
-    }
-    body:not(.theme-dark) .steve-lock-screen {
-      background: #eef2f8;
-      color: #1d1d1f;
-    }
-    .steve-lock-screen.active { display: flex; }
-    .steve-lock-logo {
-      font-family: 'Caveat', cursive;
-      font-size: clamp(68px, 14vw, 108px);
-      font-weight: 600;
-      transform: rotate(-2.5deg);
-      line-height: 1;
-    }
-    .steve-lock-badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid rgba(128, 128, 136, 0.35);
-    }
-    .steve-lock-messages {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: 520px;
-    }
-    .steve-lock-clock {
-      font-size: 13px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(128, 128, 136, 0.3);
     }
 
     .header-left { display: flex; align-items: center; min-width: 0; }
@@ -571,11 +591,22 @@
   </style>
 </head>
 <body class="device-pc">
-  <div class="steve-lock-screen" id="steveLockScreen" aria-hidden="true">
-    <span class="steve-lock-logo">Steve</span>
-    <span class="steve-lock-badge" id="steveLockBadge">Időzített zárolás</span>
-    <div class="steve-lock-messages" id="steveLockMessages"></div>
-    <span class="steve-lock-clock" id="steveLockClock"></span>
+  <div class="lock-screen" id="lockScreen" aria-hidden="true">
+    <div class="lock-event-bg" aria-hidden="true">
+      <div class="lock-event-wash"></div>
+      <div class="lock-event-ribbon"></div>
+      <div class="lock-event-vignette"></div>
+    </div>
+    <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
+      <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
+      <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
+      <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
+    </div>
+    <span class="lock-logo">Steve</span>
+    <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
+    <div class="lock-messages" id="lockMessages"></div>
+    <span class="lock-clock" id="lockClock"></span>
+    <p class="lock-copyright" data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
   </div>
 
   <header class="steve-header" id="steveHeader" data-lock-guard="header">
@@ -935,55 +966,58 @@
     document.getElementById('osTabsPrev').addEventListener('click', () => osTabsTrackEl.scrollBy({ left: -210, behavior: 'smooth' }));
     document.getElementById('osTabsNext').addEventListener('click', () => osTabsTrackEl.scrollBy({ left: 210, behavior: 'smooth' }));
 
-    function applyHeaderLockState(result) {
+    function syncHeaderLockState(locked) {
       const header = document.getElementById('steveHeader');
-      const lockScreen = document.getElementById('steveLockScreen');
-      if (!header || !lockScreen || isLoginPage()) return;
-
-      const locked = Boolean(result && result.locked);
-      if (locked) {
-        header.setAttribute('data-header-locked', 'true');
-        document.body.classList.add('steve-header-locked');
-
-        const badge = document.getElementById('steveLockBadge');
-        const msgs = document.getElementById('steveLockMessages');
-        const clock = document.getElementById('steveLockClock');
-
-        if (badge && result.rule && result.rule.badge) badge.textContent = result.rule.badge;
-        if (msgs && Array.isArray(result.lines)) {
-          msgs.innerHTML = '';
-          result.lines.forEach((line) => {
-            const p = document.createElement('p');
-            p.textContent = line.text || '';
-            if (line.size) p.style.fontSize = line.size;
-            msgs.appendChild(p);
-          });
-        }
-        if (clock) clock.textContent = result.clockText || '';
-        lockScreen.classList.add('active');
-        lockScreen.setAttribute('aria-hidden', 'false');
-      } else {
+      if (!header) return;
+      if (isLoginPage()) {
         header.removeAttribute('data-header-locked');
         document.body.classList.remove('steve-header-locked');
-        lockScreen.classList.remove('active');
-        lockScreen.setAttribute('aria-hidden', 'true');
+        return;
       }
+      header.toggleAttribute('data-header-locked', Boolean(locked));
+      document.body.classList.toggle('steve-header-locked', Boolean(locked));
     }
 
-    async function syncHeaderLock() {
-      if (isLoginPage()) return;
+    function applyLockResult(result) {
+      const lockScreen = document.getElementById('lockScreen');
+      if (!lockScreen || isLoginPage()) return;
+      const locked = Boolean(result && result.locked);
+      syncHeaderLockState(locked);
+      lockScreen.classList.toggle('active', locked);
+      lockScreen.setAttribute('aria-hidden', String(!locked));
+      if (!locked) return;
+
+      const badge = document.getElementById('lockBadge');
+      const msgs = document.getElementById('lockMessages');
+      const clock = document.getElementById('lockClock');
+      if (badge && result.rule && result.rule.badge) badge.textContent = result.rule.badge;
+      if (msgs && Array.isArray(result.lines)) {
+        msgs.innerHTML = '';
+        result.lines.forEach((line, idx) => {
+          const p = document.createElement('p');
+          p.className = idx === 0 ? 'lock-line--lead' : 'lock-line--body';
+          p.textContent = line.text || '';
+          msgs.appendChild(p);
+        });
+      }
+      if (clock) clock.textContent = result.clockText || '';
+      const copyText = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
+      document.querySelectorAll('[data-dynamic-copyright]').forEach((el) => { el.textContent = copyText; });
+    }
+
+    async function syncLock() {
       const engine = window.SteveLockEngine;
       if (!engine) return;
       try {
-        let res = { locked: false };
-        if (typeof engine.sync === 'function') res = await engine.sync(new Date(), false);
-        else if (typeof engine.check === 'function') res = engine.check(new Date());
-        applyHeaderLockState(res);
+        const res = typeof engine.sync === 'function'
+          ? await engine.sync(new Date(), false)
+          : (typeof engine.check === 'function' ? engine.check(new Date()) : { locked: false });
+        applyLockResult(res);
       } catch (_) {}
     }
 
     async function initExtrasContent() {
-      await syncHeaderLock();
+      await syncLock();
       try {
         const res = await fetch(`${EXTRAS_NAV_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
@@ -996,7 +1030,7 @@
       activeTabIndex = 0;
       renderOsTabs();
       await loadTabJson(activeTabIndex);
-      setInterval(syncHeaderLock, 15000);
+      setInterval(syncLock, 15000);
     }
 
     window.addEventListener('resize', () => {
