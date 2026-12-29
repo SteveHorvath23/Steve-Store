@@ -86,6 +86,57 @@
       z-index: 1000;
     }
 
+    header.steve-header[data-header-locked="true"],
+    body.steve-header-locked header.steve-header {
+      display: none !important;
+    }
+
+    .steve-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: #07070b;
+      color: #f5f5f7;
+    }
+    body:not(.theme-dark) .steve-lock-screen {
+      background: #eef2f8;
+      color: #1d1d1f;
+    }
+    .steve-lock-screen.active { display: flex; }
+    .steve-lock-logo {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(68px, 14vw, 108px);
+      font-weight: 600;
+      transform: rotate(-2.5deg);
+      line-height: 1;
+    }
+    .steve-lock-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(128, 128, 136, 0.35);
+    }
+    .steve-lock-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 520px;
+    }
+    .steve-lock-clock {
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 136, 0.3);
+    }
+
     .header-left { display: flex; align-items: center; min-width: 0; }
     .logo { text-decoration: none; color: var(--text); display: inline-flex; align-items: center; }
     .logo-handwriting {
@@ -371,7 +422,6 @@
       .os-tabs-nav { display: none !important; }
     }
 
-    /* Útmutató nézet (extrasios.json layout: "guide") */
     .guide-doc {
       max-width: 680px;
       margin: 8px auto 0;
@@ -463,7 +513,6 @@
       .guide-section p { font-size: 18.5px; }
     }
 
-    /* Kártyarács (egyéb kategóriákhoz) */
     .extras-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -522,7 +571,14 @@
   </style>
 </head>
 <body class="device-pc">
-  <header class="steve-header">
+  <div class="steve-lock-screen" id="steveLockScreen" aria-hidden="true">
+    <span class="steve-lock-logo">Steve</span>
+    <span class="steve-lock-badge" id="steveLockBadge">Időzített zárolás</span>
+    <div class="steve-lock-messages" id="steveLockMessages"></div>
+    <span class="steve-lock-clock" id="steveLockClock"></span>
+  </div>
+
+  <header class="steve-header" id="steveHeader" data-lock-guard="header">
     <div class="header-left">
       <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
         <span class="logo-handwriting">Steve</span>
@@ -588,6 +644,7 @@
     <section class="extras-grid" id="extrasGrid" aria-live="polite"></section>
   </main>
 
+  <script src="lock-schedule.js"></script>
   <script>
     const THEME_STORAGE_KEY = 'steve_theme_mode';
     const EXTRAS_NAV_JSON_URL = './extras.json';
@@ -605,6 +662,11 @@
 
     let activeOsTabs = DEFAULT_OS_TABS.slice();
     let activeTabIndex = 0;
+
+    function isLoginPage() {
+      const p = (window.location.pathname || '').toLowerCase();
+      return p.endsWith('/login.html') || p === 'login.html';
+    }
 
     function applyThemeMode(mode) {
       const normalized = (mode === 'light' || mode === 'dark') ? mode : 'auto';
@@ -873,7 +935,55 @@
     document.getElementById('osTabsPrev').addEventListener('click', () => osTabsTrackEl.scrollBy({ left: -210, behavior: 'smooth' }));
     document.getElementById('osTabsNext').addEventListener('click', () => osTabsTrackEl.scrollBy({ left: 210, behavior: 'smooth' }));
 
+    function applyHeaderLockState(result) {
+      const header = document.getElementById('steveHeader');
+      const lockScreen = document.getElementById('steveLockScreen');
+      if (!header || !lockScreen || isLoginPage()) return;
+
+      const locked = Boolean(result && result.locked);
+      if (locked) {
+        header.setAttribute('data-header-locked', 'true');
+        document.body.classList.add('steve-header-locked');
+
+        const badge = document.getElementById('steveLockBadge');
+        const msgs = document.getElementById('steveLockMessages');
+        const clock = document.getElementById('steveLockClock');
+
+        if (badge && result.rule && result.rule.badge) badge.textContent = result.rule.badge;
+        if (msgs && Array.isArray(result.lines)) {
+          msgs.innerHTML = '';
+          result.lines.forEach((line) => {
+            const p = document.createElement('p');
+            p.textContent = line.text || '';
+            if (line.size) p.style.fontSize = line.size;
+            msgs.appendChild(p);
+          });
+        }
+        if (clock) clock.textContent = result.clockText || '';
+        lockScreen.classList.add('active');
+        lockScreen.setAttribute('aria-hidden', 'false');
+      } else {
+        header.removeAttribute('data-header-locked');
+        document.body.classList.remove('steve-header-locked');
+        lockScreen.classList.remove('active');
+        lockScreen.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    async function syncHeaderLock() {
+      if (isLoginPage()) return;
+      const engine = window.SteveLockEngine;
+      if (!engine) return;
+      try {
+        let res = { locked: false };
+        if (typeof engine.sync === 'function') res = await engine.sync(new Date(), false);
+        else if (typeof engine.check === 'function') res = engine.check(new Date());
+        applyHeaderLockState(res);
+      } catch (_) {}
+    }
+
     async function initExtrasContent() {
+      await syncHeaderLock();
       try {
         const res = await fetch(`${EXTRAS_NAV_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
@@ -886,6 +996,7 @@
       activeTabIndex = 0;
       renderOsTabs();
       await loadTabJson(activeTabIndex);
+      setInterval(syncHeaderLock, 15000);
     }
 
     window.addEventListener('resize', () => {
@@ -896,107 +1007,21 @@
     const accountPopoverBtnEl = document.getElementById('accountPopoverBtn');
     const accountEmailPopoverEl = document.getElementById('accountEmailPopover');
 
-    accountPopoverBtnEl.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = accountEmailPopoverEl.hidden;
-      accountEmailPopoverEl.hidden = !willOpen;
-      accountPopoverBtnEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!accountEmailPopoverEl.hidden && !e.target.closest('#accountPopoverWrap')) {
-        accountEmailPopoverEl.hidden = true;
+    if (accountPopoverBtnEl && accountEmailPopoverEl) {
+      accountPopoverBtnEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = accountEmailPopoverEl.hasAttribute('hidden');
+        if (isHidden) accountEmailPopoverEl.removeAttribute('hidden');
+        else accountEmailPopoverEl.setAttribute('hidden', '');
+        accountPopoverBtnEl.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', () => {
+        accountEmailPopoverEl.setAttribute('hidden', '');
         accountPopoverBtnEl.setAttribute('aria-expanded', 'false');
-      }
-    });
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {
-      getAuth,
-      setPersistence,
-      browserLocalPersistence,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDrw0ei5eLLeEHxJxdcUDnO0U8_epRfY4A",
-      authDomain: "stevestorehu.firebaseapp.com",
-      projectId: "stevestorehu",
-      storageBucket: "stevestorehu.firebasestorage.app",
-      messagingSenderId: "652978605015",
-      appId: "1:652978605015:web:d3ea95879d7a744a701992",
-      measurementId: "G-JHXR353XQX"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const persistenceReady = setPersistence(auth, browserLocalPersistence);
-
-    const themeSeg = document.getElementById("headerThemeSegmented");
-    const userEmailEl = document.getElementById("headerUserEmail");
-    const logoutBtn = document.getElementById("headerLogoutBtn");
-    const accountPopoverWrap = document.getElementById("accountPopoverWrap");
-    const accountPopoverBtn = document.getElementById("accountPopoverBtn");
-    const accountEmailPopover = document.getElementById("accountEmailPopover");
-    const accountEmailText = document.getElementById("accountEmailText");
-    const popoverLogoutBtn = document.getElementById("popoverLogoutBtn");
-    const headerLogoutIconBtn = document.getElementById("headerLogoutIconBtn");
-
-    function syncHeaderAuthUI(user) {
-      const email = user && user.email ? user.email : "";
-      if (email) {
-        themeSeg.hidden = true;
-        userEmailEl.textContent = email;
-        userEmailEl.hidden = false;
-        logoutBtn.hidden = false;
-        accountEmailText.textContent = email;
-        accountPopoverWrap.dataset.authVisible = "1";
-        accountPopoverBtn.dataset.authVisible = "1";
-        headerLogoutIconBtn.dataset.authVisible = "0";
-      } else {
-        userEmailEl.textContent = "";
-        userEmailEl.hidden = true;
-        logoutBtn.hidden = true;
-        accountEmailText.textContent = "";
-        accountEmailPopover.hidden = true;
-        accountPopoverBtn.setAttribute("aria-expanded", "false");
-        accountPopoverWrap.dataset.authVisible = "0";
-        accountPopoverBtn.dataset.authVisible = "0";
-        headerLogoutIconBtn.dataset.authVisible = "0";
-        themeSeg.hidden = false;
-      }
+      });
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      syncHeaderAuthUI(user);
-      if (!user) {
-        window.location.replace("./login.html");
-        return;
-      }
-      const needsFirstAgreement = localStorage.getItem(`needsFirstAgreement_${user.uid}`) === "1";
-      const accepted = localStorage.getItem(`agreementAccepted_${user.uid}`) === "1";
-      if (needsFirstAgreement || !accepted) {
-        window.location.replace("./login.html");
-        return;
-      }
-      await initExtrasContent();
-    });
-
-    async function handleLogout() {
-      await persistenceReady;
-      await signOut(auth);
-      syncHeaderAuthUI(null);
-      window.location.replace("./login.html");
-    }
-
-    logoutBtn.addEventListener("click", handleLogout);
-    popoverLogoutBtn.addEventListener("click", handleLogout);
-    headerLogoutIconBtn.addEventListener("click", handleLogout);
+    initExtrasContent();
   </script>
-
-  <script src="./steve.footer.js" defer></script>
 </body>
 </html>
