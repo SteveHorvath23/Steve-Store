@@ -30,8 +30,6 @@
       --popover-bg: #ffffff;
       --back-bg: rgba(0, 0, 0, 0.04);
       --back-border: rgba(0, 0, 0, 0.10);
-      --lock-lead-size: 22px;
-      --lock-body-size: 14px;
     }
 
     body.theme-dark {
@@ -78,70 +76,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: #07070b;
-      color: #f5f5f7;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px;
-      text-align: center;
-      isolation: isolate;
-      overflow: hidden;
-    }
-    body:not(.theme-dark) .lock-screen { background: #eef2f8; color: #1d1d1f; }
-    .lock-screen.active { display: flex; }
-
-    .lock-event-bg { position: absolute; inset: -16%; z-index: 0; pointer-events: none; overflow: hidden; }
-    .lock-event-wash {
-      position: absolute;
-      inset: 0;
-      background: conic-gradient(from 190deg at 50% 48%, rgba(0, 199, 255, 0.46), rgba(94, 92, 230, 0.50), rgba(255, 55, 95, 0.38), rgba(255, 159, 10, 0.40), rgba(48, 209, 88, 0.34), rgba(0, 199, 255, 0.46));
-      filter: blur(50px) saturate(160%);
-      transform-origin: 50% 50%;
-      animation: eventPrismSpin 12s linear infinite;
-      opacity: 0.82;
-    }
-    body:not(.theme-dark) .lock-event-wash { opacity: 0.60; filter: blur(58px) saturate(140%); }
-    .lock-event-ribbon {
-      position: absolute;
-      width: 145%;
-      height: 46%;
-      left: -22%;
-      top: 27%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(64, 200, 255, 0) 0%, rgba(64, 200, 255, 0.46) 22%, rgba(191, 90, 242, 0.52) 50%, rgba(255, 138, 101, 0.46) 78%, rgba(255, 138, 101, 0) 100%);
-      filter: blur(32px);
-      mix-blend-mode: screen;
-      animation: eventRibbonWave 6.5s ease-in-out infinite alternate;
-    }
-    body:not(.theme-dark) .lock-event-ribbon { mix-blend-mode: multiply; opacity: 0.42; }
-    .lock-event-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(7, 7, 11, 0.12) 0%, rgba(7, 7, 11, 0.76) 78%); }
-    body:not(.theme-dark) .lock-event-vignette { background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.34) 0%, rgba(238, 242, 248, 0.84) 80%); }
-
-    @keyframes eventPrismSpin { 0% { transform: rotate(0deg) scale(1.06); } 50% { transform: rotate(180deg) scale(1.14); } 100% { transform: rotate(360deg) scale(1.06); } }
-    @keyframes eventRibbonWave { 0% { transform: translateY(-12%) rotate(-8deg) scaleX(0.96); } 100% { transform: translateY(14%) rotate(7deg) scaleX(1.08); } }
-    @media (prefers-reduced-motion: reduce) { .lock-event-wash, .lock-event-ribbon { animation: none; } }
-
-    .lock-screen > *:not(.lock-event-bg) { position: relative; z-index: 1; }
-    .lock-screen > .lock-theme-toggle { position: fixed; z-index: 2; }
-    .lock-screen > .lock-copyright { position: fixed; left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 2; text-align: center; font-size: 12px; opacity: 0.72; pointer-events: none; }
-    .lock-theme-toggle { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
-    .lock-logo { font-family: 'Caveat', cursive; font-size: clamp(72px, 15vw, 112px); font-weight: 600; transform: rotate(-2.5deg); line-height: 1; color: #f5f5f7; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
-    body:not(.theme-dark) .lock-logo { color: #1d1d1f; text-shadow: 0 4px 18px rgba(255, 255, 255, 0.65); }
-    .lock-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.26); }
-    body:not(.theme-dark) .lock-badge { background: rgba(255, 255, 255, 0.72); border-color: rgba(255, 255, 255, 0.9); }
-    .lock-messages { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
-    .lock-line--lead { font-size: var(--lock-lead-size); font-weight: 600; }
-    .lock-line--body { font-size: var(--lock-body-size); opacity: 0.82; }
-    .lock-clock { font-size: 13px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.22); }
-    body:not(.theme-dark) .lock-clock { background: rgba(255, 255, 255, 0.65); border-color: rgba(255, 255, 255, 0.88); }
-
     header.steve-header {
       position: fixed;
       top: calc(12px + env(safe-area-inset-top));
@@ -161,11 +95,6 @@
       justify-content: space-between;
       gap: 10px;
       z-index: 1000;
-    }
-
-    header.steve-header[data-header-locked="true"],
-    body.steve-header-locked header.steve-header {
-      display: none !important;
     }
 
     body.device-webapp header.steve-header {
@@ -371,6 +300,7 @@
 
     .view {
       display: none;
+      min-height: 100vh;
       width: 100%;
       padding-top: calc(84px + env(safe-area-inset-top));
     }
@@ -687,47 +617,6 @@
 
     .agreement-actions-desktop { display: none; }
 
-    footer.steve-footer {
-      width: 100%;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      padding: 26px 22px calc(32px + env(safe-area-inset-bottom));
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    footer.steve-footer.is-hidden,
-    body.steve-header-locked footer.steve-footer {
-      display: none !important;
-    }
-
-    .steve-footer-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .steve-footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    .steve-footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .steve-footer-links a:hover {
-      color: var(--accent);
-    }
-
     @media (min-width: 820px) {
       .hero-picture { max-width: 720px; margin-bottom: 32px; }
       .hero-banner-img { max-height: 290px; }
@@ -751,25 +640,7 @@
   </style>
 </head>
 <body class="device-pc">
-  <div class="lock-screen" id="lockScreen" aria-hidden="true">
-    <div class="lock-event-bg" aria-hidden="true">
-      <div class="lock-event-wash"></div>
-      <div class="lock-event-ribbon"></div>
-      <div class="lock-event-vignette"></div>
-    </div>
-    <div class="theme-segmented lock-theme-toggle" role="group" aria-label="Téma választása a zárolási oldalon">
-      <button type="button" class="theme-seg-btn" data-theme="light">Világos</button>
-      <button type="button" class="theme-seg-btn" data-theme="dark">Sötét</button>
-      <button type="button" class="theme-seg-btn active" data-theme="auto">Auto</button>
-    </div>
-    <span class="lock-logo">Steve</span>
-    <span class="lock-badge" id="lockBadge">Időzített zárolás</span>
-    <div class="lock-messages" id="lockMessages"></div>
-    <span class="lock-clock" id="lockClock"></span>
-    <p class="lock-copyright" data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-  </div>
-
-  <header class="steve-header" id="steveHeader" data-lock-guard="header">
+  <header class="steve-header">
     <div class="header-left">
       <button type="button" class="header-back-btn" id="headerBackBtn" aria-label="Vissza">
         <span aria-hidden="true">&larr;</span>
@@ -926,85 +797,9 @@
     </div>
   </section>
 
-  <footer class="steve-footer" id="steveFooter">
-    <div class="steve-footer-inner">
-      <div class="steve-footer-links">
-        <a href="index.html">Főoldal</a>
-        <a href="#viewAuth" id="footerLoginLink">Bejelentkezés</a>
-        <a href="#viewAgreement" id="footerTermsLink">Szerződés</a>
-      </div>
-      <p data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
-    </div>
-  </footer>
-
-  <script src="lock-schedule.js"></script>
   <script>
     const THEME_STORAGE_KEY = 'steve_theme_mode';
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function isLoginPage() {
-      const p = (window.location.pathname || '').toLowerCase();
-      return p.endsWith('/login.html') || p === 'login.html';
-    }
-
-    function applyHeaderLockState(result) {
-      const header = document.getElementById('steveHeader');
-      const footer = document.getElementById('steveFooter');
-      const lockScreen = document.getElementById('lockScreen');
-      if (!header || !lockScreen || isLoginPage()) return;
-
-      const locked = Boolean(result && result.locked);
-      header.toggleAttribute('data-header-locked', locked);
-      document.body.classList.toggle('steve-header-locked', locked);
-      if (footer) footer.classList.toggle('is-hidden', locked);
-      lockScreen.classList.toggle('active', locked);
-      lockScreen.setAttribute('aria-hidden', String(!locked));
-      if (!locked) return;
-
-      const badge = document.getElementById('lockBadge');
-      const msgs = document.getElementById('lockMessages');
-      const clock = document.getElementById('lockClock');
-      if (badge && result.rule && result.rule.badge) badge.textContent = result.rule.badge;
-      if (msgs && Array.isArray(result.lines)) {
-        msgs.innerHTML = '';
-        result.lines.forEach((line, idx) => {
-          const p = document.createElement('p');
-          p.className = idx === 0 ? 'lock-line--lead' : 'lock-line--body';
-          p.textContent = line.text || '';
-          msgs.appendChild(p);
-        });
-      }
-      if (clock) clock.textContent = result.clockText || '';
-      const copyText = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
-      document.querySelectorAll('[data-dynamic-copyright]').forEach((el) => { el.textContent = copyText; });
-    }
-
-    async function syncHeaderLock() {
-      if (isLoginPage()) return;
-      const engine = window.SteveLockEngine;
-      if (!engine) return;
-      try {
-        let res = { locked: false };
-        if (typeof engine.sync === 'function') res = await engine.sync(new Date(), false);
-        else if (typeof engine.check === 'function') res = engine.check(new Date());
-        applyHeaderLockState(res);
-      } catch (_) {}
-    }
-
-    syncHeaderLock();
-    setInterval(syncHeaderLock, 15000);
-
-    window.SteveFooter = {
-      sync() {
-        const footer = document.getElementById('steveFooter');
-        if (!footer) return;
-        const locked = document.body.classList.contains('steve-header-locked');
-        footer.classList.toggle('is-hidden', locked);
-        const copyText = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
-        footer.querySelectorAll('[data-dynamic-copyright]').forEach((el) => { el.textContent = copyText; });
-      }
-    };
-    window.SteveFooter.sync();
 
     function applyThemeMode(mode) {
       const normalized = (mode === 'light' || mode === 'dark') ? mode : 'auto';
@@ -1183,14 +978,6 @@
 
     document.getElementById("goRegisterBtn").addEventListener("click", () => openAuth("register"));
     document.getElementById("goLoginBtn").addEventListener("click", () => openAuth("login"));
-    document.getElementById("footerLoginLink")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      openAuth("login");
-    });
-    document.getElementById("footerTermsLink")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      showView(viewAgreement);
-    });
 
     function updateReadyState() {
       const ok = emailInput.value.trim().includes("@") && passwordInput.value.length >= 6;
@@ -1246,7 +1033,7 @@
           routeAuthenticatedUser(cred.user);
         }
       } catch (err) {
-        authStatus.textContent = err && err.message ? err.message : "Sikertelen művelet.";
+        authStatus.textContent = "Hiba: " + err.message;
       }
     }
 
@@ -1257,8 +1044,10 @@
 
     document.querySelectorAll(".agree-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const user = pendingNewUser || auth.currentUser;
-        if (user) markAgreementAccepted(user.uid);
+        const activeUser = pendingNewUser || auth.currentUser;
+        if (activeUser) {
+          markAgreementAccepted(activeUser.uid);
+        }
         pendingNewUser = null;
         window.location.replace(MEMBER_HUB_URL);
       });
@@ -1266,20 +1055,28 @@
 
     document.querySelectorAll(".decline-trigger").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (isDecliningAgreement) return;
         isDecliningAgreement = true;
+        const activeUser = pendingNewUser || auth.currentUser;
         try {
-          const user = pendingNewUser || auth.currentUser;
-          if (user) {
-            clearAgreementFlags(user.uid);
-            await deleteUser(user);
+          if (activeUser) {
+            clearAgreementFlags(activeUser.uid);
+            await deleteUser(activeUser);
           }
-        } catch (_) {}
-        pendingNewUser = null;
-        isDecliningAgreement = false;
-        showView(viewLanding);
+        } catch {
+          await signOut(auth);
+        } finally {
+          pendingNewUser = null;
+          emailInput.value = "";
+          passwordInput.value = "";
+          updateReadyState();
+          openAuth("register");
+          authStatus.textContent = "A szerződést elutasította, a fiók nem lett mentve. Kérjük, regisztráljon újra.";
+          isDecliningAgreement = false;
+        }
       });
     });
   </script>
+
+  <script src="./steve.footer.js" defer></script>
 </body>
 </html>
