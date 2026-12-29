@@ -233,6 +233,10 @@
             justify-content: space-between;
             z-index: 1000;
         }
+        header[data-header-locked="true"],
+        body.steve-header-locked header {
+            display: none !important;
+        }
         .logo { text-decoration: none; color: var(--text); cursor: pointer; }
         .logo-handwriting { font-family: 'Caveat', cursive; font-size: 34px; font-weight: 600; transform: rotate(-2.5deg) translateY(1px); line-height: 1; display: inline-block; }
         .theme-segmented { display: inline-flex; padding: 2px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--liquid-bg); }
@@ -563,7 +567,7 @@
         <p class="lock-copyright" data-dynamic-copyright>Copyright © 2026 Steve Store. Minden jog fenntartva.</p>
     </div>
 
-    <header>
+    <header id="steveHeader" data-lock-guard="header">
         <a href="index.html" class="logo" id="headerLogo" aria-label="Steve főoldal">
             <span class="logo-handwriting">Steve</span>
         </a>
@@ -603,6 +607,7 @@
 
         const htmlEl = document.documentElement;
         const bodyEl = document.body;
+        const headerEl = document.querySelector('header');
         const splash = document.getElementById('splashScreen');
         const headerLogo = document.getElementById('headerLogo');
         const lockScreen = document.getElementById('lockScreen');
@@ -620,6 +625,27 @@
         let archiveLoading = false;
         let carouselRafId = null;
         let carouselState = { itemsSignature: '', activeIndex: 0, isPaused: false, elapsed: 0 };
+
+        function isLoginPage() {
+            const p = (window.location.pathname || '').toLowerCase();
+            return p.endsWith('/login.html') || p === 'login.html';
+        }
+
+        function syncHeaderLockState(locked) {
+            if (!headerEl) return;
+            if (isLoginPage()) {
+                headerEl.removeAttribute('data-header-locked');
+                bodyEl.classList.remove('steve-header-locked');
+                return;
+            }
+            if (locked) {
+                headerEl.setAttribute('data-header-locked', 'true');
+                bodyEl.classList.add('steve-header-locked');
+            } else {
+                headerEl.removeAttribute('data-header-locked');
+                bodyEl.classList.remove('steve-header-locked');
+            }
+        }
 
         function syncDynamicCopyright() {
             const text = `Copyright © ${new Date().getFullYear()} Steve Store. Minden jog fenntartva.`;
@@ -1221,6 +1247,7 @@
         function applyLockState(result) {
             const locked = Boolean(result && result.locked);
             syncDynamicCopyright();
+            syncHeaderLockState(locked);
             if (locked) {
                 hideSplashFast();
                 const rule = result.rule || {};
@@ -1272,6 +1299,7 @@
         }
 
         async function initApp() {
+            syncHeaderLockState(false);
             syncFooter();
             try {
                 if (window.SteveNewsWatcher && typeof window.SteveNewsWatcher.start === 'function') {
